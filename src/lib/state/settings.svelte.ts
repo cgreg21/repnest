@@ -56,9 +56,14 @@ export const settings = {
 		})();
 		return loading;
 	},
+	/** Enregistre, puis affiche : un réglage visible n'est jamais perdu, même si l'application se ferme. */
 	async set<K extends keyof Settings>(key: K, value: Settings[K]) {
-		current[key] = value;
-		if (key === 'theme' || key === 'palette') applyTheme();
-		await db.settings.put({ key, value });
+		try {
+			await db.settings.put({ key, value });
+		} finally {
+			// Stockage plein ou bloqué : le réglage vaut au moins pour cette visite.
+			current[key] = value;
+			if (key === 'theme' || key === 'palette') applyTheme();
+		}
 	}
 };

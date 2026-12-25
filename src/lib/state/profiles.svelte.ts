@@ -40,8 +40,8 @@ export const profiles = {
 		return loading;
 	},
 	async select(id: string) {
-		activeId = id;
 		await db.settings.put({ key: 'activeProfile', value: id });
+		activeId = id;
 	},
 	/** Enregistre le profil, l'active et efface le brouillon, en une seule transaction. */
 	async save(profile: Profile) {

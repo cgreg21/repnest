@@ -66,3 +66,4 @@
 - **« Yoga » et « Assis » sont des onglets, pas des catégories** : un exercice garde sa catégorie, qui sert au programme.
 - **« Souplesse » à l’écran, `mobilite` dans le code** : le mot est plus courant, et renommer la donnée casserait les sauvegardes.
 - **Pas encore couverts** : usage d’un seul bras, amputation, hémiplégie. Il faudrait des exercices et des dessins propres à chaque situation.
+- **Un réglage s’affiche une fois enregistré**, jamais avant, comme les séances et le programme : ce qui est visible n’est pas perdu si l’application se ferme.

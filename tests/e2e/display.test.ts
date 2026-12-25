@@ -39,6 +39,7 @@ test('l’affichage simple est le réglage de départ, et l’avancé montre tou
 	await page.getByRole('link', { name: 'Passer en affichage avancé' }).click();
 	await expect(page.getByRole('radio', { name: 'Simple', exact: true })).toBeChecked();
 	await page.getByText('Avancé', { exact: true }).click();
+	await expect(page.getByText('Tout : les 26 semaines')).toBeVisible();
 	await page.goto('/progres');
 	await expect(page.getByRole('heading', { name: 'Volume' })).toBeVisible();
 	await expect(page.getByRole('link', { name: 'Passer en affichage avancé' })).toHaveCount(0);
@@ -88,4 +89,34 @@ test('l’affichage simple garde toutes les consignes de santé', async ({ page 
 	await page.goto('/programme/w1s1');
 	await page.getByRole('button', { name: 'Commencer la séance' }).click();
 	await expect(page.getByRole('button', { name: 'J’ai mal' })).toBeVisible();
+});
+
+test('un réglage affiché est déjà enregistré, même sur un téléphone lent', async ({ page }) => {
+	await page.goto('/');
+	await build(page);
+	await page.goto('/profil');
+	await expect(page.getByRole('radio', { name: /Avancé/ })).toBeVisible();
+	// Une autre écriture occupe la base pendant une seconde.
+	await page.evaluate(
+		() =>
+			new Promise<void>((started) => {
+				const open = indexedDB.open('repnest');
+				open.onsuccess = () => {
+					const store = open.result.transaction('settings', 'readwrite').objectStore('settings');
+					const end = performance.now() + 1000;
+					const spin = () => {
+						store.get('display').onsuccess = () => {
+							if (performance.now() < end) spin();
+							else open.result.close();
+						};
+					};
+					spin();
+					started();
+				};
+			})
+	);
+	await page.getByText('Avancé', { exact: true }).click();
+	await expect(page.getByText('Tout : les 26 semaines')).toBeVisible();
+	await page.goto('/exercices');
+	await expect(page.getByText('Écartés')).toBeVisible();
 });
