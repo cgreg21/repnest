@@ -141,7 +141,7 @@
 		}
 	});
 
-	// Chaque réponse est gardée : on reprend au même endroit après une fermeture.
+	// Une réponse saisie est gardée tout de suite : on reprend au même endroit après une fermeture.
 	$effect(() => {
 		if (!draft || editing || saving) return;
 		// Rien à garder tant qu'on n'a pas commencé : le premier écran s'ouvre sans charger la base.
@@ -165,6 +165,8 @@
 	}
 
 	async function show(id: StepId) {
+		// L'écran suivant n'arrive qu'une fois la réponse écrite : on peut fermer juste après.
+		if (!editing) await profiles.saveDraft($state.snapshot(draft!) as Draft, id).catch(console.warn);
 		step = id;
 		error = '';
 		await tick();
