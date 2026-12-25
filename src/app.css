@@ -1,0 +1,656 @@
+@import 'tailwindcss';
+/* Petit téléphone, ou barre du navigateur affichée. */
+@custom-variant short (@media (max-height: 700px));
+@import '@fontsource/michroma/latin-400.css';
+@import '@fontsource-variable/onest/wght.css';
+
+:root {
+	--accent-1: #1af0d6;
+	--accent-2: #1cc4ff;
+	--on-accent: #04121c;
+	--bg: #070b16;
+	--glow-1: rgb(26 240 214 / 0.13);
+	--glow-2: rgb(28 124 255 / 0.16);
+	--surface: #101a2f;
+	--surface-2: #112338;
+	--control: #1c273c;
+	--line: #24324b;
+	/* Teinte d'accent posée sur une surface : onglet ouvert, choix coché. */
+	--tint: rgb(26 240 214 / 0.13);
+	--edge: rgb(255 255 255 / 0.05);
+	--shade: rgb(0 0 0 / 0.55);
+	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--ink: #f3f7fb;
+	--muted: #a3b0c4;
+	--mark: #1af0d6;
+	--danger: #ff9086;
+	--on-danger: #04121c;
+	/* Silhouettes : la scène reste sombre dans les deux thèmes. */
+	--stage-1: #0f1930;
+	--stage-2: #12303f;
+	--stage-base: rgb(26 240 214 / 0.1);
+	--body: #1d2840;
+	--body-far: #192338;
+	--plate: #55627d;
+	--plate-light: #8392af;
+	--plate-far: #333f58;
+	--muscle-far: #14555f;
+	--head: #64718c;
+	--hair: #35415a;
+	--disc: #172032;
+	--cut: #0e192d;
+	--gear: #c9d3e2;
+	--gear-line: #0e192d;
+	--muscle-2: #14808a;
+	color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+	--bg: #eaf0f6;
+	--glow-1: rgb(26 240 214 / 0.28);
+	--glow-2: rgb(28 160 255 / 0.18);
+	--surface: #ffffff;
+	--surface-2: #f3f9fb;
+	--control: #dde5ee;
+	--line: #cfdae6;
+	--tint: rgb(0 160 170 / 0.13);
+	--edge: rgb(255 255 255 / 0.9);
+	--shade: rgb(20 50 90 / 0.22);
+	--ink: #0a1424;
+	--muted: #47566c;
+	--mark: #00707a;
+	--danger: #b3261e;
+	--on-danger: #ffffff;
+	color-scheme: light;
+}
+
+@theme inline {
+	--color-bg: var(--bg);
+	--color-surface: var(--surface);
+	--color-control: var(--control);
+	--color-line: var(--line);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-mark: var(--mark);
+	--color-on-accent: var(--on-accent);
+	--color-danger: var(--danger);
+	--color-on-danger: var(--on-danger);
+	--radius-md: 0.875rem;
+	--font-sans: 'Onest Variable', system-ui, sans-serif;
+	--font-display: 'Michroma', 'Onest Variable', system-ui, sans-serif;
+}
+
+@layer base {
+	html {
+		background: var(--bg);
+		color: var(--ink);
+		-webkit-tap-highlight-color: transparent;
+	}
+	body {
+		min-height: 100dvh;
+		line-height: 1.5;
+	}
+	/* Halos fixes, sur leur propre calque : rien à redessiner pendant le défilement. */
+	body::before {
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		background:
+			radial-gradient(28rem 22rem at 100% 0%, var(--glow-2), transparent 70%),
+			radial-gradient(30rem 26rem at 0% 100%, var(--glow-1), transparent 70%);
+		content: '';
+	}
+	html {
+		interpolate-size: allow-keywords;
+	}
+	/* Un volet se déplie au lieu d'apparaître d'un coup. */
+	details::details-content {
+		height: 0;
+		overflow: clip;
+		transition:
+			height 0.3s var(--ease),
+			content-visibility 0.3s allow-discrete;
+	}
+	details[open]::details-content {
+		height: auto;
+	}
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-display);
+		line-height: 1.35;
+		text-transform: uppercase;
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+	h1 {
+		font-size: clamp(1.25rem, 5.5vw, 1.875rem);
+	}
+	h2 {
+		font-size: 0.875rem;
+	}
+	:focus-visible {
+		outline: 2px solid var(--mark);
+		outline-offset: 3px;
+	}
+}
+
+@layer components {
+	.title {
+		font-family: var(--font-display);
+		font-weight: 400;
+		line-height: 1.35;
+		text-transform: uppercase;
+	}
+	.accent {
+		background: linear-gradient(120deg, var(--accent-2), var(--accent-1));
+		color: var(--on-accent);
+	}
+	.card {
+		border: 1px solid var(--line);
+		border-radius: 1.25rem;
+		background: linear-gradient(135deg, var(--surface), var(--surface-2));
+		box-shadow:
+			inset 0 1px 0 var(--edge),
+			0 0.75rem 1.5rem -1rem var(--shade);
+	}
+	/* Carte qui se déplie : la flèche tourne à l'ouverture. */
+	details.card > summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		list-style: none;
+	}
+	details.card > summary::-webkit-details-marker {
+		display: none;
+	}
+	details.card > summary::after {
+		width: 0.5rem;
+		height: 0.5rem;
+		flex: none;
+		margin-right: 0.25rem;
+		border: solid var(--muted);
+		border-width: 0 2px 2px 0;
+		content: '';
+		rotate: 45deg;
+		transition: rotate 0.3s var(--ease);
+	}
+	details.card[open] > summary::after {
+		rotate: 225deg;
+	}
+	/* Carte principale : lueur d'accent dans l'angle. */
+	.hero {
+		border-color: color-mix(in srgb, var(--mark) 55%, var(--line));
+		background:
+			radial-gradient(18rem 12rem at 100% 0%, var(--tint), transparent),
+			linear-gradient(135deg, var(--surface), var(--surface-2));
+	}
+	.stage {
+		border: 1px solid var(--line);
+		border-radius: 1.25rem;
+		background: radial-gradient(circle at 50% 35%, var(--stage-2), var(--stage-1) 75%);
+		overflow: hidden;
+	}
+	/* Vignette d'un exercice, dans une carte. */
+	.thumb {
+		display: flex;
+		flex: none;
+		align-items: center;
+		align-self: stretch;
+		margin: 0.375rem;
+		border-radius: 0.9375rem;
+		background: radial-gradient(circle at 50% 35%, var(--stage-2), var(--stage-1) 75%);
+		overflow: hidden;
+	}
+	.btn {
+		display: inline-flex;
+		min-height: 3rem;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		border-radius: 1rem;
+		padding: 0.5rem 1.25rem;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		text-align: center;
+		cursor: pointer;
+	}
+	.btn-primary {
+		background: linear-gradient(100deg, var(--accent-2), var(--accent-1));
+		box-shadow: 0 0.5rem 1.5rem -0.75rem var(--accent-1);
+		color: var(--on-accent);
+		font-family: var(--font-display);
+		font-size: 0.75rem;
+		font-weight: 400;
+		text-transform: uppercase;
+	}
+	.btn-quiet {
+		background: var(--control);
+		color: var(--ink);
+	}
+	/* Choix exclusif : <label class="tab"><input type="radio" class="sr-only">…</label> */
+	.tab {
+		position: relative;
+		display: flex;
+		min-height: 2.75rem;
+		align-items: center;
+		justify-content: center;
+		border: 1px solid transparent;
+		border-radius: 0.8125rem;
+		padding: 0.375rem 0.5rem;
+		color: var(--muted);
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1.25;
+		text-align: center;
+		cursor: pointer;
+	}
+	/* Plusieurs choix côte à côte forment une seule barre. */
+	:is(.grid, .flex):has(> .tab) {
+		gap: 0.25rem;
+		border-radius: 1.0625rem;
+		background: var(--control);
+		padding: 0.25rem;
+	}
+	.tab:has(:checked) {
+		border-color: var(--mark);
+		background: linear-gradient(var(--tint), var(--tint)) var(--surface);
+		color: var(--ink);
+	}
+	.tab:has(:focus-visible) {
+		outline: 2px solid var(--mark);
+		outline-offset: 3px;
+	}
+	/* Pastilles sur une ligne, à faire défiler du doigt jusqu'aux bords de l'écran. */
+	.chips {
+		position: relative;
+		display: flex;
+		gap: 0.5rem;
+		margin-inline: calc(var(--spacing) * -4);
+		padding: 0.25rem calc(var(--spacing) * 4);
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.chips > .tab {
+		flex: none;
+		border-radius: 99px;
+		background: var(--control);
+		padding-inline: 1.125rem;
+	}
+	.chips > .tab:has(:checked) {
+		background: linear-gradient(var(--tint), var(--tint)) var(--surface);
+	}
+	/* Volet qui monte du bas de l'écran, à portée du pouce. */
+	.sheet {
+		position: fixed;
+		inset: auto 0 0;
+		width: 100%;
+		max-width: 28rem;
+		max-height: 90dvh;
+		margin: 0 auto;
+		border: 1px solid var(--line);
+		border-bottom: 0;
+		border-radius: 1.75rem 1.75rem 0 0;
+		background: linear-gradient(160deg, var(--surface), var(--surface-2));
+		padding: 1.75rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+		color: var(--ink);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		translate: 0 100%;
+		transition:
+			translate 0.35s var(--ease),
+			display 0.35s allow-discrete,
+			overlay 0.35s allow-discrete;
+	}
+	.sheet::before {
+		position: absolute;
+		top: 0.625rem;
+		left: 50%;
+		width: 2.5rem;
+		height: 0.25rem;
+		border-radius: 99px;
+		background: var(--muted);
+		opacity: 0.5;
+		content: '';
+		translate: -50%;
+	}
+	.sheet::backdrop {
+		background: rgb(3 6 14 / 0.75);
+		opacity: 0;
+		transition:
+			opacity 0.35s,
+			display 0.35s allow-discrete,
+			overlay 0.35s allow-discrete;
+	}
+	.sheet[open] {
+		translate: 0 0;
+	}
+	.sheet[open]::backdrop {
+		opacity: 1;
+	}
+	@starting-style {
+		.sheet[open] {
+			translate: 0 100%;
+		}
+		.sheet[open]::backdrop {
+			opacity: 0;
+		}
+	}
+	/* Contenu qui vient de changer dans une page restée ouverte. */
+	.enter {
+		animation: enter 0.25s var(--ease);
+	}
+	/* Réponse immédiate au doigt. */
+	:is(a, button).card,
+	:is(.btn, .tab, .option) {
+		transition:
+			scale 0.2s var(--ease),
+			background-color 0.2s,
+			border-color 0.2s,
+			color 0.2s;
+	}
+	:is(a, button).card:active,
+	:is(.btn, .tab, .option):active {
+		scale: 0.97;
+	}
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		border: 1px solid var(--line);
+		border-radius: 99px;
+		background: var(--edge);
+		padding: 0.125rem 0.625rem;
+		font-size: 0.8125rem;
+	}
+	.switch {
+		position: relative;
+		width: 3rem;
+		height: 1.75rem;
+		flex: none;
+		appearance: none;
+		border: 1px solid var(--muted);
+		border-radius: 99px;
+		background: var(--control);
+		cursor: pointer;
+	}
+	.switch::before {
+		position: absolute;
+		top: 0.1875rem;
+		left: 0.1875rem;
+		width: 1.25rem;
+		height: 1.25rem;
+		border-radius: 99px;
+		background: var(--muted);
+		content: '';
+		transition: translate 0.15s;
+	}
+	.switch:checked {
+		border-color: transparent;
+		background: linear-gradient(100deg, var(--accent-2), var(--accent-1)) border-box;
+	}
+	.switch:checked::before {
+		background: var(--on-accent);
+		translate: 1.25rem;
+	}
+	/* Progression segmentée : un <i> par étape, data-done sur les étapes faites. */
+	.steps {
+		display: flex;
+		gap: 0.25rem;
+	}
+	.steps > i {
+		height: 0.375rem;
+		flex: 1;
+		border-radius: 99px;
+		background: var(--control);
+	}
+	.steps > i[data-done] {
+		background: linear-gradient(100deg, var(--accent-2), var(--accent-1));
+	}
+	/* Partie en cours : remplissage proportionnel, --fill de 0 à 1. */
+	.steps > i[data-part] {
+		background: linear-gradient(100deg, var(--accent-2), var(--accent-1)) 0 0 / calc(var(--fill) * 100%)
+			100% no-repeat var(--control);
+		transition: background-size 0.5s var(--ease);
+	}
+	/* Réponse sur toute la largeur : <label class="option"><input class="sr-only">…</label> */
+	.option {
+		display: flex;
+		min-height: 3.5rem;
+		align-items: center;
+		gap: 0.75rem;
+		border: 1px solid var(--line);
+		border-radius: 1.125rem;
+		background: linear-gradient(135deg, var(--surface), var(--surface-2));
+		padding: 0.75rem 1rem;
+		cursor: pointer;
+	}
+	.option::before {
+		width: 1.125rem;
+		height: 1.125rem;
+		flex: none;
+		border: 2px solid var(--muted);
+		border-radius: 99px;
+		content: '';
+	}
+	.option:has([type='checkbox'])::before {
+		border-radius: 0.25rem;
+	}
+	.option:has(:checked) {
+		border-color: var(--mark);
+		background: linear-gradient(var(--tint), var(--tint)) var(--surface);
+	}
+	.option:has(:checked)::before {
+		border-color: var(--mark);
+		background: var(--mark);
+		box-shadow: inset 0 0 0 2px var(--surface);
+	}
+	.option:has(:focus-visible) {
+		outline: 2px solid var(--mark);
+		outline-offset: 3px;
+	}
+	.option:has(:disabled) {
+		cursor: not-allowed;
+		opacity: 0.55;
+	}
+	.field {
+		width: 100%;
+		min-height: 3.5rem;
+		border: 1px solid var(--muted);
+		border-radius: 1.125rem;
+		background: var(--surface);
+		padding: 0.75rem 1rem;
+		color: var(--ink);
+		font-size: 1.125rem;
+	}
+}
+
+/*
+ * Texte agrandi par la personne : moins de marges, une seule colonne, et la police de lecture à la
+ * place de la police large. `data-big` est posé par LargeText.svelte.
+ */
+:root[data-big] {
+	--spacing: 0.15rem;
+
+	& body {
+		hyphens: auto;
+		overflow-wrap: anywhere;
+	}
+	& .sheet {
+		padding-inline: 0.5rem;
+	}
+	& .chips {
+		flex-wrap: wrap;
+	}
+	& .thumb {
+		margin: 0.25rem;
+	}
+	& .grid:is(.grid-cols-2, .grid-cols-3):not(.keep-cols) {
+		grid-template-columns: minmax(0, 1fr);
+
+		& > .col-span-2 {
+			grid-column: auto;
+		}
+	}
+	/* Les titres sont déjà grands : ils suivent à moitié, pour ne pas couper les mots. */
+	& h1 {
+		font-size: 0.9375rem;
+	}
+	& h2 {
+		font-size: 0.75rem;
+	}
+	/* Nom et nombre sur une ligne, barre dessous. */
+	& .bars > li {
+		grid-template-columns: minmax(0, 1fr) auto;
+
+		& > :nth-child(2) {
+			grid-area: 2 / 1 / auto / -1;
+		}
+	}
+	& .player-top > p {
+		order: 1;
+		flex-basis: 100%;
+	}
+	& .player-stage {
+		height: 20dvh;
+	}
+	& :is(dl, div).divide-x > * {
+		border-inline: 0;
+	}
+	& .flex.justify-between {
+		flex-wrap: wrap;
+	}
+	& .btn,
+	& .tab {
+		padding: 0.25rem;
+		font-family: var(--font-sans);
+		font-size: 0.875rem;
+		text-transform: none;
+	}
+	& .option,
+	& .field {
+		padding: 0.5rem;
+	}
+	/* Barre du bas : les cinq icônes grandissent, seul le nom de la page ouverte s'affiche. */
+	& nav a:not([aria-current]) span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	& nav li:has([aria-current]) {
+		flex: none;
+	}
+}
+
+/*
+ * Passage d'une page à l'autre (src/lib/motion.ts pose `data-move`). L'ancienne page s'efface dans
+ * un sens, la nouvelle arrive de l'autre.
+ */
+@keyframes enter {
+	from {
+		opacity: 0;
+		translate: 0 0.75rem;
+	}
+}
+@keyframes page-out {
+	to {
+		opacity: 0;
+		translate: var(--out);
+	}
+}
+@keyframes page-in {
+	from {
+		opacity: 0;
+		translate: var(--in);
+	}
+}
+:root {
+	--in: 0 0;
+	--out: 0 0;
+
+	&[data-move='right'] {
+		--in: 3.5rem 0;
+		--out: -3.5rem 0;
+	}
+	&[data-move='left'] {
+		--in: -3.5rem 0;
+		--out: 3.5rem 0;
+	}
+	&[data-move='forward'] {
+		--in: 0 2rem;
+	}
+	&[data-move='back'] {
+		--out: 0 2rem;
+	}
+	&[data-move='open'] {
+		--in: 0 8rem;
+	}
+	&[data-move='close'] {
+		--out: 0 8rem;
+	}
+}
+/* L'écran répond au doigt même pendant l'animation. */
+::view-transition {
+	background: var(--bg);
+	pointer-events: none;
+}
+::view-transition-old(root) {
+	animation: page-out 0.12s ease-in both;
+}
+::view-transition-new(root) {
+	animation: page-in 0.32s 0.05s var(--ease) both;
+}
+/* La barre du bas ne bouge pas : seul son repère glisse. */
+::view-transition-old(nav) {
+	display: none;
+}
+::view-transition-new(nav) {
+	animation: none;
+}
+::view-transition-old(nav):only-child {
+	--out: 0 130%;
+	display: block;
+	animation: page-out 0.25s ease-in both;
+}
+::view-transition-new(nav):only-child {
+	--in: 0 130%;
+	animation: page-in 0.35s var(--ease) both;
+}
+/* Vignette vers grande silhouette, carte vers séance : même élément, qui grandit. */
+::view-transition-group(morph-image),
+::view-transition-group(morph-card) {
+	border-radius: 1.25rem;
+	animation-duration: 0.38s;
+	animation-timing-function: var(--ease);
+	overflow: clip;
+}
+::view-transition-old(morph-image),
+::view-transition-new(morph-image) {
+	height: 100%;
+	object-fit: cover;
+}
+::view-transition-old(morph-card),
+::view-transition-new(morph-card) {
+	height: 100%;
+	animation-duration: 0.16s;
+	object-fit: none;
+	object-position: left top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+	/* À part : un navigateur qui ne connaît pas ces sélecteurs ignorerait toute la règle. */
+	.sheet::backdrop {
+		transition-duration: 0.01ms !important;
+	}
+	details::details-content {
+		transition-duration: 0.01ms !important;
+	}
+}

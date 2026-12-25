@@ -1,0 +1,1678 @@
+import type { ExerciseText } from '../data/types.ts';
+
+/** Respirations les plus courantes. */
+const LOWER = 'Inspire en descendant, souffle en remontant.';
+const PULL = 'Souffle en tirant, inspire en revenant.';
+const PUSH = 'Souffle en poussant, inspire en revenant.';
+const EFFORT = 'Souffle pendant l’effort, inspire en revenant.';
+const CALM = 'Respire lentement, sans jamais bloquer ton souffle.';
+const EVEN = 'Garde un souffle régulier : tu dois pouvoir dire une phrase courte.';
+
+/** Conseils de placement partagés par plusieurs exercices. */
+const LONG_LEGS = 'Écarte un peu plus les pieds et surélève les talons de 2 cm : ton buste restera plus droit.';
+const SHORT_LEGS = 'Tu peux garder les pieds à largeur de hanches et le buste bien droit.';
+const LONG_ARMS = 'Descends moins bas : tes bras longs étirent davantage les épaules.';
+const LONG_LEGS_HINGE = 'Plie un peu plus les genoux pour garder le dos plat jusqu’en bas.';
+const SHORT_ARMS_HINGE = 'Arrête la descente sous les genoux si ton dos commence à s’arrondir.';
+const STURDY_SQUAT = 'Tourne les pointes de pieds vers l’extérieur pour laisser de la place à tes hanches.';
+const LONG_LEGS_LUNGE = 'Fais un pas plus grand, pour garder le tibia avant presque vertical.';
+
+export const exercises: Record<string, ExerciseText> = {
+	/* Haltères */
+	'squat-goblet': {
+		name: 'Squat gobelet à l’haltère',
+		steps: [
+			'Tiens un haltère à deux mains contre ta poitrine.',
+			'Écarte les pieds à la largeur des épaules.',
+			'Descends les fesses en arrière, comme pour t’asseoir.',
+			'Pousse dans tout le pied pour remonter.'
+		],
+		breathing: LOWER,
+		mistakes: ['Laisser les genoux rentrer vers l’intérieur', 'Décoller les talons'],
+		tips: { 'jambes-longues': LONG_LEGS, 'jambes-courtes': SHORT_LEGS, robuste: STURDY_SQUAT }
+	},
+	'fente-arriere-halteres': {
+		name: 'Fente arrière avec haltères',
+		steps: [
+			'Debout, un haltère dans chaque main, bras le long du corps.',
+			'Fais un grand pas en arrière.',
+			'Descends jusqu’à ce que le genou arrière frôle le sol.',
+			'Pousse dans le pied avant pour revenir.'
+		],
+		breathing: LOWER,
+		mistakes: ['Faire un pas trop court', 'Pencher le buste sur le côté'],
+		tips: { 'jambes-longues': LONG_LEGS_LUNGE }
+	},
+	'souleve-roumain-halteres': {
+		name: 'Soulevé roumain aux haltères',
+		steps: [
+			'Debout, haltères devant les cuisses, genoux à peine pliés.',
+			'Recule les fesses et laisse le buste s’incliner.',
+			'Descends les haltères le long des jambes, dos plat.',
+			'Serre les fessiers pour te redresser.'
+		],
+		breathing: LOWER,
+		mistakes: ['Arrondir le dos', 'Plier les genoux comme pour un squat'],
+		tips: { 'jambes-longues': LONG_LEGS_HINGE, 'bras-courts': SHORT_ARMS_HINGE }
+	},
+	'developpe-sol-halteres': {
+		name: 'Développé au sol aux haltères',
+		steps: [
+			'Allonge-toi sur le dos, pieds à plat, haltères au-dessus de la poitrine.',
+			'Descends jusqu’à poser doucement les coudes au sol.',
+			'Garde les coudes à mi-chemin entre le corps et les épaules.',
+			'Repousse les haltères vers le plafond.'
+		],
+		breathing: PUSH,
+		mistakes: ['Laisser tomber les coudes au sol', 'Écarter les coudes à hauteur des épaules'],
+		tips: { 'bras-longs': 'Le sol limite la descente : cette version convient bien à tes bras longs.' }
+	},
+	'developpe-epaules-halteres': {
+		name: 'Développé des épaules aux haltères',
+		steps: [
+			'Debout, haltères à hauteur des épaules, paumes vers l’avant.',
+			'Serre les fessiers et le ventre.',
+			'Pousse les haltères au-dessus de la tête.',
+			'Redescends lentement jusqu’aux épaules.'
+		],
+		breathing: PUSH,
+		mistakes: ['Creuser le bas du dos', 'Avancer la tête sous la charge'],
+		tips: { 'bras-longs': 'Prends plus léger qu’à la poitrine : la barre de levier est plus longue.' }
+	},
+	'elevations-laterales': {
+		name: 'Élévations latérales aux haltères',
+		steps: [
+			'Debout, un haltère léger dans chaque main.',
+			'Lève les bras sur les côtés, coudes un peu pliés.',
+			'Arrête à hauteur des épaules.',
+			'Redescends en deux secondes.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['Prendre de l’élan avec le dos', 'Hausser les épaules vers les oreilles'],
+		tips: { 'bras-longs': 'Plie un peu plus les coudes pour soulager les épaules.' }
+	},
+	'rowing-haltere': {
+		name: 'Tirage à un bras avec haltère',
+		steps: [
+			'Pose une main sur un banc ou une chaise stable, dos plat.',
+			'Laisse pendre l’autre bras avec l’haltère.',
+			'Tire le coude vers la hanche, près du corps.',
+			'Redescends lentement, puis change de côté.'
+		],
+		breathing: PULL,
+		mistakes: ['Tourner le buste pour finir le geste', 'Tirer vers l’épaule au lieu de la hanche']
+	},
+	'curl-halteres': {
+		name: 'Flexion des bras aux haltères',
+		steps: [
+			'Debout, bras tendus, paumes vers l’avant.',
+			'Garde les coudes collés au corps.',
+			'Plie les bras jusqu’à la poitrine.',
+			'Redescends en deux secondes.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['Balancer le buste', 'Avancer les coudes']
+	},
+	'extension-triceps-haltere': {
+		name: 'Extension des triceps derrière la tête',
+		steps: [
+			'Tiens un haltère à deux mains au-dessus de la tête.',
+			'Plie les coudes pour le descendre derrière la nuque.',
+			'Garde les coudes pointés vers le plafond.',
+			'Tends les bras sans bouger les épaules.'
+		],
+		breathing: 'Inspire en descendant, souffle en tendant les bras.',
+		mistakes: ['Écarter les coudes', 'Creuser le bas du dos']
+	},
+	'marche-fermier': {
+		name: 'Marche du fermier',
+		steps: [
+			'Prends un haltère dans chaque main, dos plat.',
+			'Tiens-toi grand, épaules basses.',
+			'Marche à petits pas réguliers.',
+			'Repose les haltères en pliant les genoux.'
+		],
+		breathing: EVEN,
+		mistakes: ['Laisser les épaules tomber en avant', 'Marcher trop vite'],
+		tips: { 'bras-longs': 'Plie à peine les coudes pour que les haltères ne touchent pas les genoux.' }
+	},
+	'mollets-halteres': {
+		name: 'Montée sur pointes avec haltères',
+		steps: [
+			'Debout, un haltère dans chaque main.',
+			'Monte sur la pointe des pieds.',
+			'Tiens une seconde en haut.',
+			'Redescends lentement les talons.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['Rebondir en bas', 'Laisser les chevilles partir vers l’extérieur']
+	},
+	'squat-bulgare-halteres': {
+		name: 'Squat bulgare avec haltères',
+		steps: [
+			'Pose le dessus d’un pied sur un banc derrière toi.',
+			'Tiens un haltère dans chaque main.',
+			'Descends droit vers le sol sur la jambe avant.',
+			'Remonte en poussant dans le talon avant.'
+		],
+		breathing: LOWER,
+		mistakes: ['Pousser avec la jambe arrière', 'Se placer trop près du banc'],
+		tips: { 'jambes-longues': 'Avance davantage le pied avant pour garder le talon au sol.' }
+	},
+
+	/* Kettlebell */
+	'swing-kettlebell': {
+		name: 'Balancier à la kettlebell',
+		steps: [
+			'Pieds écartés, saisis la kettlebell à deux mains.',
+			'Recule les fesses et passe la charge entre tes jambes.',
+			'Tends les hanches d’un coup pour la faire monter.',
+			'Laisse-la redescendre et enchaîne, bras relâchés.'
+		],
+		breathing: 'Souffle d’un coup sec quand les hanches se tendent.',
+		mistakes: ['Lever la charge avec les bras', 'Faire un squat au lieu de reculer les fesses'],
+		tips: { 'jambes-longues': LONG_LEGS_HINGE }
+	},
+	'souleve-kettlebell': {
+		name: 'Soulevé de terre à la kettlebell',
+		steps: [
+			'Place la kettlebell entre tes pieds.',
+			'Recule les fesses, plie les genoux et saisis la poignée.',
+			'Dos plat, pousse le sol pour te redresser.',
+			'Repose-la en reculant les fesses.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arrondir le dos', 'Tirer avec les bras'],
+		tips: { 'bras-courts': 'Pose la kettlebell sur une marche ou un gros livre pour partir plus haut.' }
+	},
+	'squat-kettlebell': {
+		name: 'Squat gobelet à la kettlebell',
+		steps: [
+			'Tiens la kettlebell par les côtés, contre la poitrine.',
+			'Écarte les pieds à la largeur des épaules.',
+			'Descends entre tes genoux, buste droit.',
+			'Pousse dans tout le pied pour remonter.'
+		],
+		breathing: LOWER,
+		mistakes: ['Éloigner la charge du corps', 'Laisser les genoux rentrer'],
+		tips: { 'jambes-longues': LONG_LEGS, robuste: STURDY_SQUAT }
+	},
+	'rowing-kettlebell': {
+		name: 'Tirage à un bras à la kettlebell',
+		steps: [
+			'Un pied devant, appuie l’avant-bras libre sur la cuisse.',
+			'Penche-toi, dos plat, kettlebell au bout du bras.',
+			'Tire le coude vers la hanche.',
+			'Redescends lentement, puis change de côté.'
+		],
+		breathing: PULL,
+		mistakes: ['Arrondir le dos', 'Tourner les épaules']
+	},
+	'porter-valise': {
+		name: 'Marche avec une seule charge',
+		steps: [
+			'Tiens la kettlebell d’un seul côté, comme une valise.',
+			'Garde les deux épaules à la même hauteur.',
+			'Marche lentement, bien droit.',
+			'Change de main à chaque série.'
+		],
+		breathing: EVEN,
+		mistakes: ['Se pencher du côté de la charge', 'Se pencher du côté opposé']
+	},
+
+	/* Barre et banc */
+	'developpe-couche': {
+		name: 'Développé couché à la barre',
+		steps: [
+			'Allonge-toi, pieds au sol, omoplates serrées sur le banc.',
+			'Descends la barre vers le milieu de la poitrine.',
+			'Garde les poignets droits au-dessus des coudes.',
+			'Repousse la barre. Demande à quelqu’un de t’assurer.'
+		],
+		breathing: PUSH,
+		mistakes: ['Faire rebondir la barre', 'Décoller les fesses du banc'],
+		tips: { 'bras-longs': LONG_ARMS, robuste: 'Une prise un peu plus large peut être plus confortable.' }
+	},
+	'developpe-incline-halteres': {
+		name: 'Développé incliné aux haltères',
+		steps: [
+			'Règle le dossier à environ 30 degrés.',
+			'Place les haltères au-dessus des épaules.',
+			'Descends-les de chaque côté de la poitrine.',
+			'Repousse-les vers le plafond.'
+		],
+		breathing: PUSH,
+		mistakes: ['Trop redresser le dossier', 'Descendre plus bas que les épaules ne le permettent'],
+		tips: { 'bras-longs': LONG_ARMS }
+	},
+	'squat-barre': {
+		name: 'Squat à la barre',
+		steps: [
+			'Pose la barre sur le haut du dos, jamais sur le cou.',
+			'Écarte les pieds, prends une grande inspiration.',
+			'Descends en gardant la barre au-dessus du milieu du pied.',
+			'Remonte en poussant le sol. Règle les sécurités avant de commencer.'
+		],
+		breathing: LOWER,
+		mistakes: ['Décoller les talons', 'Laisser le buste plonger en avant', 'Oublier les barres de sécurité'],
+		tips: {
+			'jambes-longues': 'Commence par le squat gobelet ou sur caisse, talons surélevés, avant la barre.',
+			'jambes-courtes': SHORT_LEGS,
+			robuste: STURDY_SQUAT
+		}
+	},
+	'squat-box': {
+		name: 'Squat sur caisse à la barre',
+		steps: [
+			'Place une caisse ou un banc stable derrière toi.',
+			'Barre sur le haut du dos, recule les fesses.',
+			'Assieds-toi doucement, sans te relâcher.',
+			'Remonte en poussant dans les talons.'
+		],
+		breathing: LOWER,
+		mistakes: ['Se laisser tomber sur la caisse', 'Basculer le buste pour se relever'],
+		tips: { 'jambes-longues': 'La caisse te donne un repère de profondeur : elle convient bien à tes jambes longues.' }
+	},
+	'souleve-de-terre': {
+		name: 'Soulevé de terre',
+		steps: [
+			'Barre au-dessus du milieu des pieds, contre les tibias.',
+			'Saisis-la, dos plat, épaules juste devant la barre.',
+			'Pousse le sol et garde la barre près de toi.',
+			'Redresse-toi, puis repose-la en reculant les fesses.'
+		],
+		breathing: 'Inspire en bas, souffle une fois debout.',
+		mistakes: ['Arrondir le dos', 'Éloigner la barre des jambes', 'Se pencher en arrière en haut'],
+		tips: {
+			'bras-courts': 'Surélève la barre de quelques centimètres pour garder le dos plat.',
+			'jambes-longues': 'Pars les hanches un peu plus hautes, sans arrondir le dos.'
+		}
+	},
+	'souleve-roumain': {
+		name: 'Soulevé de terre roumain',
+		steps: [
+			'Debout, barre contre les cuisses, genoux à peine pliés.',
+			'Recule les fesses en gardant le dos plat.',
+			'Descends jusqu’à sentir l’arrière des cuisses s’étirer.',
+			'Serre les fessiers pour te redresser.'
+		],
+		breathing: LOWER,
+		mistakes: ['Arrondir le dos', 'Chercher à toucher le sol'],
+		tips: { 'jambes-longues': LONG_LEGS_HINGE, 'bras-courts': SHORT_ARMS_HINGE }
+	},
+	'rowing-barre': {
+		name: 'Tirage buste penché à la barre',
+		steps: [
+			'Penche le buste à partir des hanches, dos plat.',
+			'Laisse pendre la barre, bras tendus.',
+			'Tire la barre vers le nombril.',
+			'Redescends-la sans bouger le dos.'
+		],
+		breathing: PULL,
+		mistakes: ['Se redresser à chaque répétition', 'Tirer avec les poignets'],
+		tips: { 'jambes-longues': 'Plie davantage les genoux pour soulager le bas du dos.' }
+	},
+	'developpe-militaire': {
+		name: 'Développé militaire à la barre',
+		steps: [
+			'Debout, barre en haut de la poitrine, mains juste plus larges que les épaules.',
+			'Serre le ventre et les fessiers.',
+			'Pousse la barre au-dessus de la tête, en reculant un peu le menton.',
+			'Redescends-la avec contrôle.'
+		],
+		breathing: PUSH,
+		mistakes: ['Se pencher en arrière', 'Pousser la barre vers l’avant'],
+		tips: { 'bras-longs': 'Progresse par très petites charges : le trajet est plus long pour toi.' }
+	},
+	'hip-thrust': {
+		name: 'Poussée de hanches à la barre',
+		steps: [
+			'Appuie le haut du dos sur un banc stable.',
+			'Place la barre sur le pli des hanches, avec une protection.',
+			'Monte les hanches jusqu’à aligner épaules et genoux.',
+			'Serre les fessiers une seconde, puis redescends.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Creuser le bas du dos en haut', 'Pousser sur la pointe des pieds'],
+		tips: { 'jambes-longues': 'Avance un peu les pieds : les tibias doivent être verticaux en haut.' }
+	},
+
+	/* Barre de traction */
+	traction: {
+		name: 'Traction à la barre fixe',
+		steps: [
+			'Suspends-toi, mains plus larges que les épaules, paumes devant.',
+			'Descends les épaules, loin des oreilles.',
+			'Tire les coudes vers le bas jusqu’à passer le menton.',
+			'Redescends lentement, bras presque tendus.'
+		],
+		breathing: PULL,
+		mistakes: ['Se balancer', 'Redescendre d’un coup'],
+		tips: { 'bras-longs': 'Fais moins de répétitions par série : ton trajet est plus long.' }
+	},
+	'traction-supination': {
+		name: 'Traction paumes vers toi',
+		steps: [
+			'Suspends-toi, mains à largeur d’épaules, paumes vers toi.',
+			'Descends les épaules, loin des oreilles.',
+			'Tire jusqu’à amener le menton au-dessus de la barre.',
+			'Redescends lentement.'
+		],
+		breathing: PULL,
+		mistakes: ['Se balancer', 'Tendre brusquement les coudes en bas']
+	},
+	'traction-elastique': {
+		name: 'Traction aidée par un élastique',
+		steps: [
+			'Accroche un élastique épais à la barre et place les pieds dedans.',
+			'Suspends-toi, bras tendus.',
+			'Tire les coudes vers les côtes.',
+			'Redescends lentement, sans te laisser tomber.'
+		],
+		breathing: PULL,
+		mistakes: ['Prendre un élastique usé ou mal accroché', 'Rebondir en bas']
+	},
+	'suspension-active': {
+		name: 'Suspension active',
+		steps: [
+			'Suspends-toi, mains à largeur d’épaules.',
+			'Sans plier les bras, descends les épaules loin des oreilles.',
+			'Tiens la position, ventre serré.',
+			'Pose les pieds au sol pour finir, sans sauter.'
+		],
+		breathing: CALM,
+		mistakes: ['Se laisser pendre, épaules aux oreilles', 'Plier les coudes']
+	},
+	'releve-genoux-suspendu': {
+		name: 'Relevé de genoux suspendu',
+		steps: [
+			'Suspends-toi à la barre, épaules basses.',
+			'Monte les genoux vers la poitrine.',
+			'Enroule légèrement le bassin en haut.',
+			'Redescends lentement, sans te balancer.'
+		],
+		breathing: 'Souffle en montant les genoux, inspire en descendant.',
+		mistakes: ['Prendre de l’élan', 'Laisser retomber les jambes']
+	},
+	'rowing-australien': {
+		name: 'Tirage allongé sous une barre basse',
+		steps: [
+			'Règle une barre solide à hauteur de hanches.',
+			'Allonge-toi dessous, corps droit, talons au sol.',
+			'Tire la poitrine vers la barre.',
+			'Redescends lentement, bras tendus.'
+		],
+		breathing: PULL,
+		mistakes: ['Laisser tomber les hanches', 'Utiliser une barre qui peut bouger'],
+		tips: { 'jambes-longues': 'Plie les genoux, pieds à plat, si le corps est trop lourd à tenir droit.' }
+	},
+
+	/* Élastiques */
+	'tirage-elastique-assis': {
+		name: 'Tirage assis à l’élastique',
+		steps: [
+			'Assis au sol, passe l’élastique autour de tes pieds.',
+			'Dos droit, bras tendus devant toi.',
+			'Tire les coudes en arrière, le long du corps.',
+			'Serre les omoplates, puis reviens lentement.'
+		],
+		breathing: PULL,
+		mistakes: ['Se pencher en arrière', 'Hausser les épaules'],
+		tips: { 'jambes-longues': 'Plie un peu les genoux ou assieds-toi sur un coussin pour garder le dos droit.' }
+	},
+	'tirage-vertical-elastique': {
+		name: 'Tirage vertical à l’élastique',
+		steps: [
+			'Accroche l’élastique en hauteur, à un point solide.',
+			'Saisis une extrémité dans chaque main, bras levés.',
+			'Tire les coudes vers les côtes.',
+			'Remonte lentement en résistant.'
+		],
+		breathing: PULL,
+		mistakes: ['Se pencher en arrière', 'Accrocher l’élastique à un point fragile']
+	},
+	'developpe-elastique': {
+		name: 'Développé debout à l’élastique',
+		steps: [
+			'Accroche l’élastique derrière toi, à hauteur de poitrine.',
+			'Un pied devant l’autre, mains près de la poitrine.',
+			'Pousse les mains droit devant toi.',
+			'Reviens lentement, sans te laisser tirer.'
+		],
+		breathing: PUSH,
+		mistakes: ['Se pencher en avant', 'Hausser les épaules']
+	},
+	'ecarte-elastique': {
+		name: 'Écarté à l’élastique',
+		steps: [
+			'Debout, tiens l’élastique devant toi à hauteur d’épaules.',
+			'Écarte les bras jusqu’à former un T.',
+			'Serre les omoplates.',
+			'Reviens lentement.'
+		],
+		breathing: PULL,
+		mistakes: ['Creuser le dos', 'Hausser les épaules'],
+		tips: { 'bras-longs': 'Rapproche les mains sur l’élastique pour garder de la tension.' }
+	},
+	'curl-elastique': {
+		name: 'Flexion des bras à l’élastique',
+		steps: [
+			'Place les pieds au milieu de l’élastique.',
+			'Tiens une extrémité dans chaque main, coudes au corps.',
+			'Plie les bras vers les épaules.',
+			'Redescends lentement.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['Avancer les coudes', 'Laisser l’élastique redescendre d’un coup']
+	},
+	'extension-triceps-elastique': {
+		name: 'Extension des triceps à l’élastique',
+		steps: [
+			'Accroche l’élastique en hauteur, devant toi.',
+			'Colle les coudes au corps, avant-bras pliés.',
+			'Tends les bras vers le bas.',
+			'Remonte lentement jusqu’à l’angle droit.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Décoller les coudes', 'Pousser avec le poids du corps']
+	},
+	'squat-elastique': {
+		name: 'Squat à l’élastique',
+		steps: [
+			'Place les pieds sur l’élastique, à largeur d’épaules.',
+			'Tiens les extrémités à hauteur des épaules.',
+			'Descends les fesses en arrière.',
+			'Remonte en poussant contre la résistance.'
+		],
+		breathing: LOWER,
+		mistakes: ['Laisser l’élastique glisser sous les pieds', 'Laisser les genoux rentrer'],
+		tips: { 'jambes-longues': LONG_LEGS, robuste: STURDY_SQUAT }
+	},
+	'charniere-elastique': {
+		name: 'Charnière de hanche à l’élastique',
+		steps: [
+			'Accroche l’élastique derrière toi, près du sol.',
+			'Passe-le entre tes jambes et tiens-le à deux mains.',
+			'Recule les fesses, dos plat.',
+			'Pousse les hanches vers l’avant pour te redresser.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Tirer avec les bras', 'Arrondir le dos'],
+		tips: { 'jambes-longues': LONG_LEGS_HINGE }
+	},
+	'pas-lateral-elastique': {
+		name: 'Pas latéraux avec élastique',
+		steps: [
+			'Place un petit élastique juste au-dessus des genoux.',
+			'Plie légèrement les genoux.',
+			'Fais un pas de côté sans relâcher la tension.',
+			'Ramène l’autre pied lentement.'
+		],
+		breathing: EVEN,
+		mistakes: ['Laisser les genoux rentrer', 'Balancer le buste']
+	},
+	'rotation-elastique': {
+		name: 'Rotation en diagonale à l’élastique',
+		steps: [
+			'Accroche l’élastique en hauteur, sur ton côté.',
+			'Saisis-le à deux mains, bras presque tendus.',
+			'Tire en diagonale vers la hanche opposée.',
+			'Reviens lentement, puis change de côté.'
+		],
+		breathing: PULL,
+		mistakes: ['Tirer seulement avec les bras', 'Aller trop vite']
+	},
+	'kickback-elastique': {
+		name: 'Extension de hanche à l’élastique',
+		steps: [
+			'Passe un élastique autour de tes chevilles.',
+			'Tiens le dossier d’une chaise stable.',
+			'Tends une jambe vers l’arrière.',
+			'Reviens lentement, puis change de jambe.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Creuser le bas du dos', 'Se pencher de plus en plus']
+	},
+	'rotation-externe-elastique': {
+		name: 'Rotation des épaules à l’élastique',
+		steps: [
+			'Coudes pliés contre le corps, tiens l’élastique devant toi.',
+			'Écarte les mains sans décoller les coudes.',
+			'Tiens une seconde.',
+			'Reviens lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Décoller les coudes', 'Casser les poignets']
+	},
+
+	/* Machines */
+	'presse-cuisses': {
+		name: 'Presse à cuisses',
+		steps: [
+			'Installe-toi, dos et bassin collés au dossier.',
+			'Place les pieds à largeur de hanches sur le plateau.',
+			'Plie les genoux sans décoller le bassin.',
+			'Repousse le plateau sans bloquer les genoux.'
+		],
+		breathing: LOWER,
+		mistakes: ['Décoller le bas du dos', 'Verrouiller les genoux'],
+		tips: { 'jambes-longues': 'Place les pieds un peu plus haut et réduis la descente.' }
+	},
+	'extension-jambes-machine': {
+		name: 'Extension des jambes à la machine',
+		steps: [
+			'Aligne tes genoux avec l’axe de la machine.',
+			'Place le boudin au-dessus des chevilles.',
+			'Tends les jambes sans à-coup.',
+			'Redescends en deux secondes.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Lancer la charge', 'Décoller les fesses du siège']
+	},
+	'flexion-jambes-machine': {
+		name: 'Flexion des jambes à la machine',
+		steps: [
+			'Aligne tes genoux avec l’axe de la machine.',
+			'Place le boudin derrière les chevilles.',
+			'Plie les genoux vers l’arrière.',
+			'Reviens lentement, jambes presque tendues.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Creuser le dos', 'Laisser la charge remonter d’un coup']
+	},
+	'tirage-vertical-machine': {
+		name: 'Tirage vertical à la poulie',
+		steps: [
+			'Assieds-toi, cuisses calées, bras levés.',
+			'Descends d’abord les épaules.',
+			'Tire la barre vers le haut de la poitrine.',
+			'Remonte lentement, bras presque tendus.'
+		],
+		breathing: PULL,
+		mistakes: ['Tirer derrière la nuque', 'Se pencher loin en arrière']
+	},
+	'tirage-horizontal-machine': {
+		name: 'Tirage assis à la poulie',
+		steps: [
+			'Assieds-toi, pieds calés, genoux un peu pliés.',
+			'Dos droit, bras tendus devant toi.',
+			'Tire la poignée vers le nombril.',
+			'Reviens lentement sans arrondir le dos.'
+		],
+		breathing: PULL,
+		mistakes: ['Se balancer d’avant en arrière', 'Hausser les épaules']
+	},
+	'developpe-machine': {
+		name: 'Développé assis à la machine',
+		steps: [
+			'Règle le siège : poignées à hauteur de poitrine.',
+			'Garde le dos contre le dossier.',
+			'Pousse les poignées devant toi.',
+			'Reviens lentement.'
+		],
+		breathing: PUSH,
+		mistakes: ['Verrouiller les coudes', 'Décoller le dos'],
+		tips: { 'bras-longs': 'Règle le départ un peu plus en avant pour ne pas trop étirer les épaules.' }
+	},
+	'triceps-poulie': {
+		name: 'Extension des triceps à la poulie',
+		steps: [
+			'Debout face à la poulie haute, coudes au corps.',
+			'Tends les bras vers le bas.',
+			'Tiens une seconde.',
+			'Remonte jusqu’à l’angle droit.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Avancer les épaules', 'Écarter les coudes']
+	},
+
+	/* Poids du corps : squat */
+	'assis-debout': {
+		name: 'Assis-debout',
+		steps: [
+			'Assieds-toi au bord d’une chaise stable, pieds à plat.',
+			'Avance le buste au-dessus de tes pieds.',
+			'Lève-toi sans t’aider des mains si tu peux.',
+			'Rassieds-toi lentement.'
+		],
+		breathing: 'Souffle en te levant, inspire en t’asseyant.',
+		mistakes: ['Se laisser tomber sur la chaise', 'Laisser les genoux rentrer'],
+		tips: { 'jambes-longues': 'Prends une chaise plus haute ou ajoute un coussin ferme.' }
+	},
+	squat: {
+		name: 'Squat au poids du corps',
+		steps: [
+			'Debout, pieds à largeur d’épaules.',
+			'Recule les fesses et plie les genoux.',
+			'Descends aussi bas que ton dos reste plat.',
+			'Pousse dans tout le pied pour remonter.'
+		],
+		breathing: LOWER,
+		mistakes: ['Décoller les talons', 'Laisser les genoux rentrer'],
+		tips: { 'jambes-longues': LONG_LEGS, 'jambes-courtes': SHORT_LEGS, robuste: STURDY_SQUAT }
+	},
+	'squat-sumo': {
+		name: 'Squat jambes écartées',
+		steps: [
+			'Écarte largement les pieds, pointes vers l’extérieur.',
+			'Garde le buste droit.',
+			'Descends en ouvrant les genoux.',
+			'Remonte en serrant l’intérieur des cuisses.'
+		],
+		breathing: LOWER,
+		mistakes: ['Laisser les genoux rentrer', 'Pencher le buste'],
+		tips: { 'jambes-longues': 'Cette position large demande moins de pencher le buste : elle te convient bien.' }
+	},
+	'chaise-mur': {
+		name: 'Chaise contre un mur',
+		steps: [
+			'Colle ton dos au mur, pieds avancés.',
+			'Glisse vers le bas jusqu’à plier les genoux.',
+			'Tiens la position, dos contre le mur.',
+			'Remonte en poussant dans les talons.'
+		],
+		breathing: CALM,
+		mistakes: ['Appuyer les mains sur les cuisses', 'Avancer les genoux au-delà des orteils'],
+		tips: { 'jambes-longues': 'Éloigne un peu plus les pieds du mur.' }
+	},
+
+	/* Pousser */
+	pompe: {
+		name: 'Pompe',
+		steps: [
+			'Mains au sol, un peu plus larges que les épaules.',
+			'Garde le corps droit, de la tête aux talons.',
+			'Descends la poitrine près du sol.',
+			'Repousse le sol sans creuser le dos.'
+		],
+		breathing: PUSH,
+		mistakes: ['Laisser tomber les hanches', 'Écarter les coudes à angle droit'],
+		tips: { 'bras-longs': 'Écarte un peu plus les mains pour réduire le trajet.' }
+	},
+	'pompe-genoux': {
+		name: 'Pompe sur les genoux',
+		steps: [
+			'Mains au sol, genoux sur un tapis.',
+			'Aligne la tête, le dos et les cuisses.',
+			'Descends la poitrine près du sol.',
+			'Repousse le sol en gardant l’alignement.'
+		],
+		breathing: PUSH,
+		mistakes: ['Laisser les fesses en l’air', 'Avancer la tête']
+	},
+	'pompe-mur': {
+		name: 'Pompe contre un mur',
+		steps: [
+			'Face au mur, mains à hauteur de poitrine.',
+			'Recule d’un pas, corps droit.',
+			'Plie les coudes pour approcher le visage du mur.',
+			'Repousse le mur lentement.'
+		],
+		breathing: PUSH,
+		mistakes: ['Plier aux hanches', 'Hausser les épaules']
+	},
+	'pompe-inclinee': {
+		name: 'Pompe mains surélevées',
+		steps: [
+			'Pose les mains sur un banc ou une chaise bien calée.',
+			'Recule les pieds, corps droit.',
+			'Descends la poitrine vers l’appui.',
+			'Repousse en gardant le ventre serré.'
+		],
+		breathing: PUSH,
+		mistakes: ['Utiliser un appui qui glisse', 'Creuser le dos']
+	},
+	'pompe-declinee': {
+		name: 'Pompe pieds surélevés',
+		steps: [
+			'Pose les pieds sur un banc stable, mains au sol.',
+			'Serre le ventre et les fessiers.',
+			'Descends lentement la poitrine.',
+			'Repousse le sol, corps droit.'
+		],
+		breathing: PUSH,
+		mistakes: ['Creuser le bas du dos', 'Laisser la tête toucher le sol']
+	},
+	'pompe-pike': {
+		name: 'Pompe hanches hautes',
+		steps: [
+			'Mains et pieds au sol, fesses vers le plafond.',
+			'Regarde tes pieds, nuque longue.',
+			'Plie les coudes pour approcher la tête du sol.',
+			'Repousse le sol vers l’arrière.'
+		],
+		breathing: PUSH,
+		mistakes: ['Descendre les hanches', 'Poser la tête au sol'],
+		tips: { 'jambes-longues': 'Plie un peu les genoux pour garder les hanches hautes.' }
+	},
+	'dips-chaise': {
+		name: 'Dips sur une chaise',
+		steps: [
+			'Mains au bord d’une chaise calée contre un mur.',
+			'Avance les pieds, fesses juste devant le siège.',
+			'Plie les coudes vers l’arrière, sans forcer sur les épaules.',
+			'Tends les bras pour remonter.'
+		],
+		breathing: PUSH,
+		mistakes: ['Descendre trop bas', 'Éloigner les fesses de la chaise'],
+		tips: { 'bras-longs': LONG_ARMS }
+	},
+
+	/* Tirer sans matériel */
+	nageur: {
+		name: 'Nageur au sol',
+		steps: [
+			'Allongé sur le ventre, bras tendus devant toi.',
+			'Décolle légèrement la poitrine et les bras.',
+			'Ramène les mains vers les hanches par les côtés.',
+			'Serre les omoplates, puis repars devant.'
+		],
+		breathing: 'Souffle en ramenant les bras, inspire en les tendant.',
+		mistakes: ['Relever la tête', 'Forcer sur le bas du dos']
+	},
+	'tirage-serviette': {
+		name: 'Tirage à la serviette',
+		steps: [
+			'Tiens une serviette tendue au-dessus de la tête.',
+			'Tire les deux mains vers l’extérieur, sans relâcher.',
+			'Descends les coudes vers les côtes en gardant la tension.',
+			'Remonte lentement.'
+		],
+		breathing: PULL,
+		mistakes: ['Relâcher la serviette', 'Hausser les épaules']
+	},
+
+	/* Fentes */
+	'fente-appui': {
+		name: 'Petite fente avec appui',
+		steps: [
+			'Tiens le dossier d’une chaise stable.',
+			'Place un pied devant, l’autre derrière sur la pointe.',
+			'Descends de quelques centimètres, buste droit.',
+			'Remonte en poussant dans le pied avant.'
+		],
+		breathing: LOWER,
+		mistakes: ['Descendre dans la douleur', 'S’appuyer lourdement sur la chaise']
+	},
+	'fente-arriere': {
+		name: 'Fente arrière',
+		steps: [
+			'Debout, mains sur les hanches.',
+			'Fais un grand pas en arrière.',
+			'Descends le genou arrière près du sol.',
+			'Pousse dans le pied avant pour revenir.'
+		],
+		breathing: LOWER,
+		mistakes: ['Faire un pas trop court', 'Laisser le genou avant rentrer'],
+		tips: { 'jambes-longues': LONG_LEGS_LUNGE }
+	},
+	'fente-avant': {
+		name: 'Fente avant',
+		steps: [
+			'Debout, mains sur les hanches.',
+			'Fais un grand pas en avant.',
+			'Descends jusqu’à plier les deux genoux à angle droit.',
+			'Repousse le sol pour revenir debout.'
+		],
+		breathing: LOWER,
+		mistakes: ['Pencher le buste en avant', 'Poser le pied trop près'],
+		tips: { 'jambes-longues': LONG_LEGS_LUNGE }
+	},
+	'fente-laterale': {
+		name: 'Fente latérale',
+		steps: [
+			'Debout, pieds très écartés.',
+			'Plie un genou et recule les fesses de ce côté.',
+			'Garde l’autre jambe tendue, pied à plat.',
+			'Repousse le sol pour revenir au centre.'
+		],
+		breathing: LOWER,
+		mistakes: ['Décoller le talon', 'Laisser le genou rentrer']
+	},
+	'squat-bulgare': {
+		name: 'Squat bulgare',
+		steps: [
+			'Pose le dessus d’un pied sur un appui stable derrière toi.',
+			'Avance l’autre pied d’un grand pas.',
+			'Descends droit vers le sol.',
+			'Remonte en poussant dans le talon avant.'
+		],
+		breathing: LOWER,
+		mistakes: ['Pousser avec la jambe arrière', 'Se placer trop près de l’appui'],
+		tips: { 'jambes-longues': 'Avance davantage le pied avant pour garder le talon au sol.' }
+	},
+	'montee-marche': {
+		name: 'Montée sur une marche',
+		steps: [
+			'Pose un pied entier sur une marche stable.',
+			'Penche-toi légèrement en avant.',
+			'Monte en poussant sur la jambe du haut.',
+			'Redescends lentement avec contrôle.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['S’élancer avec la jambe du bas', 'Poser seulement la pointe du pied'],
+		tips: { 'jambes-courtes': 'Choisis une marche plus basse, pour ne pas dépasser l’angle droit au genou.' }
+	},
+
+	/* Charnière */
+	'pont-fessier': {
+		name: 'Pont fessier',
+		steps: [
+			'Allongé sur le dos, pieds à plat près des fesses.',
+			'Serre les fessiers et monte les hanches.',
+			'Aligne épaules, hanches et genoux.',
+			'Redescends lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Creuser le bas du dos', 'Pousser avec les orteils']
+	},
+	'pont-une-jambe': {
+		name: 'Pont fessier sur une jambe',
+		steps: [
+			'Allongé sur le dos, un pied au sol, l’autre jambe tendue.',
+			'Monte les hanches en poussant dans le talon.',
+			'Garde le bassin bien horizontal.',
+			'Redescends lentement, puis change de jambe.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Laisser une hanche tomber', 'Creuser le dos']
+	},
+	'charniere-hanche': {
+		name: 'Charnière de hanche',
+		steps: [
+			'Debout, mains sur les hanches, genoux souples.',
+			'Recule les fesses comme pour fermer une porte.',
+			'Garde le dos plat, le buste s’incline tout seul.',
+			'Serre les fessiers pour te redresser.'
+		],
+		breathing: LOWER,
+		mistakes: ['Arrondir le dos', 'Plier trop les genoux'],
+		tips: { 'jambes-longues': LONG_LEGS_HINGE }
+	},
+	'souleve-une-jambe': {
+		name: 'Bascule sur une jambe',
+		steps: [
+			'Debout sur une jambe, genou souple.',
+			'Penche le buste pendant que l’autre jambe part en arrière.',
+			'Garde les hanches tournées vers le sol.',
+			'Reviens debout, puis change de jambe.'
+		],
+		breathing: LOWER,
+		mistakes: ['Ouvrir la hanche sur le côté', 'Arrondir le dos']
+	},
+	'extension-hanche-sol': {
+		name: 'Extension de hanche à quatre pattes',
+		steps: [
+			'À quatre pattes, mains sous les épaules.',
+			'Garde le genou plié et pousse un talon vers le plafond.',
+			'Arrête quand la cuisse est alignée avec le dos.',
+			'Redescends lentement, puis change de jambe.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Creuser le bas du dos', 'Balancer la jambe']
+	},
+	'mollets-debout': {
+		name: 'Montée sur la pointe des pieds',
+		steps: [
+			'Debout, pieds à largeur de hanches.',
+			'Monte sur la pointe des pieds.',
+			'Tiens une seconde.',
+			'Redescends lentement. Appuie-toi à un mur si besoin.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['Rebondir', 'Rouler sur le bord des pieds']
+	},
+	'abduction-allongee': {
+		name: 'Lever de jambe sur le côté',
+		steps: [
+			'Allongé sur le côté, jambes tendues, tête sur le bras.',
+			'Lève la jambe du dessus, pied vers l’avant.',
+			'Arrête avant que le bassin bascule.',
+			'Redescends lentement, puis change de côté.'
+		],
+		breathing: 'Souffle en levant la jambe, inspire en descendant.',
+		mistakes: ['Rouler le bassin en arrière', 'Tourner le pied vers le plafond']
+	},
+
+	/* Gainage */
+	'planche-genoux': {
+		name: 'Planche sur les genoux',
+		steps: [
+			'Avant-bras au sol, coudes sous les épaules.',
+			'Recule les genoux et baisse les hanches.',
+			'Aligne la tête, le dos et les cuisses.',
+			'Serre le ventre et tiens.'
+		],
+		breathing: CALM,
+		mistakes: ['Laisser le ventre tomber', 'Monter les fesses']
+	},
+	planche: {
+		name: 'Planche',
+		steps: [
+			'Avant-bras au sol, coudes sous les épaules.',
+			'Tends les jambes, appui sur les orteils.',
+			'Serre le ventre et les fessiers.',
+			'Tiens sans creuser le dos.'
+		],
+		breathing: CALM,
+		mistakes: ['Laisser tomber les hanches', 'Bloquer sa respiration'],
+		tips: { 'jambes-longues': 'Écarte un peu les pieds pour être plus stable.' }
+	},
+	'planche-laterale-genoux': {
+		name: 'Planche latérale sur les genoux',
+		steps: [
+			'Sur le côté, genoux pliés, bras tendu ou avant-bras au sol.',
+			'Monte les hanches.',
+			'Aligne la tête, le bassin et les genoux.',
+			'Tiens, puis change de côté.'
+		],
+		breathing: CALM,
+		mistakes: ['Laisser le bassin descendre', 'S’affaisser sur l’épaule']
+	},
+	'planche-laterale': {
+		name: 'Planche latérale',
+		steps: [
+			'Sur le côté, jambes tendues, main ou avant-bras sous l’épaule.',
+			'Monte les hanches.',
+			'Garde le corps en ligne droite.',
+			'Tiens, puis change de côté.'
+		],
+		breathing: CALM,
+		mistakes: ['Laisser le bassin descendre', 'Tourner le buste vers le sol'],
+		tips: { 'jambes-longues': 'Place le pied du dessus devant l’autre pour gagner en stabilité.' }
+	},
+	'planche-epaules': {
+		name: 'Planche avec toucher d’épaule',
+		steps: [
+			'En position haute de pompe, pieds écartés.',
+			'Décolle une main et touche l’épaule opposée.',
+			'Repose-la doucement.',
+			'Alterne sans bouger les hanches.'
+		],
+		breathing: EVEN,
+		mistakes: ['Balancer le bassin', 'Aller trop vite']
+	},
+	'gainage-ours': {
+		name: 'Position de l’ours',
+		steps: [
+			'À quatre pattes, orteils retournés au sol.',
+			'Décolle les genoux de quelques centimètres.',
+			'Garde le dos plat.',
+			'Tiens, puis repose les genoux.'
+		],
+		breathing: CALM,
+		mistakes: ['Monter trop les fesses', 'Arrondir le dos']
+	},
+	'dead-bug': {
+		name: 'Bras et jambe opposés sur le dos',
+		steps: [
+			'Sur le dos, bras vers le plafond, genoux à angle droit.',
+			'Plaque le bas du dos au sol.',
+			'Tends un bras et la jambe opposée.',
+			'Reviens lentement et change de côté.'
+		],
+		breathing: 'Souffle en tendant, inspire en revenant.',
+		mistakes: ['Décoller le bas du dos', 'Aller trop vite']
+	},
+	'bird-dog': {
+		name: 'Bras et jambe opposés à quatre pattes',
+		steps: [
+			'À quatre pattes, dos plat.',
+			'Tends une jambe derrière et le bras opposé devant.',
+			'Tiens une à deux secondes.',
+			'Reviens lentement et change de côté.'
+		],
+		breathing: 'Souffle en tendant, inspire en revenant.',
+		mistakes: ['Creuser le dos', 'Lever la jambe trop haut']
+	},
+	superman: {
+		name: 'Extension du dos au sol',
+		steps: [
+			'Allongé sur le ventre, bras devant toi.',
+			'Décolle un peu les bras et les jambes.',
+			'Garde la nuque longue, regard vers le sol.',
+			'Redescends lentement.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['Relever la tête', 'Monter trop haut']
+	},
+	crunch: {
+		name: 'Enroulement du buste',
+		steps: [
+			'Sur le dos, pieds à plat, bras vers les genoux.',
+			'Rentre légèrement le menton.',
+			'Décolle les épaules en soufflant.',
+			'Redescends lentement, vertèbre après vertèbre.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['Tirer sur la nuque', 'Prendre de l’élan']
+	},
+	'abaisse-jambes': {
+		name: 'Abaissé de jambes',
+		steps: [
+			'Sur le dos, jambes vers le plafond.',
+			'Plaque le bas du dos au sol.',
+			'Descends les jambes aussi bas que ton dos reste au sol.',
+			'Remonte en serrant le ventre.'
+		],
+		breathing: 'Souffle en descendant, inspire en remontant.',
+		mistakes: ['Laisser le dos se creuser', 'Descendre d’un coup'],
+		tips: { 'jambes-longues': 'Plie les genoux : tes jambes longues pèsent davantage sur le dos.' }
+	},
+	'gainage-creux': {
+		name: 'Gainage en barque',
+		steps: [
+			'Sur le dos, plaque les lombaires au sol.',
+			'Décolle les épaules, bras derrière la tête.',
+			'Tends les jambes juste au-dessus du sol.',
+			'Tiens sans creuser le dos.'
+		],
+		breathing: CALM,
+		mistakes: ['Décoller le bas du dos', 'Bloquer sa respiration'],
+		tips: { 'jambes-longues': 'Garde les genoux pliés tant que ton dos se creuse.' }
+	},
+
+	/* Rotation */
+	'rotation-debout': {
+		name: 'Rotation du buste debout',
+		steps: [
+			'Debout, pieds à largeur de hanches, bras devant toi.',
+			'Tourne doucement le buste d’un côté.',
+			'Garde le bassin vers l’avant.',
+			'Reviens au centre, puis tourne de l’autre côté.'
+		],
+		breathing: 'Souffle en tournant, inspire au centre.',
+		mistakes: ['Tourner par à-coups', 'Forcer en fin de mouvement']
+	},
+	'velo-au-sol': {
+		name: 'Pédalage au sol',
+		steps: [
+			'Sur le dos, mains près des tempes.',
+			'Décolle les épaules et plie un genou.',
+			'Tourne le buste vers ce genou, l’autre jambe se tend.',
+			'Alterne lentement.'
+		],
+		breathing: EVEN,
+		mistakes: ['Tirer sur la nuque', 'Pédaler trop vite']
+	},
+
+	/* Porter */
+	'porter-sac': {
+		name: 'Marche avec un sac contre soi',
+		steps: [
+			'Remplis un sac à dos avec un poids léger.',
+			'Serre-le contre ta poitrine à deux bras.',
+			'Tiens-toi grand, ventre serré.',
+			'Marche lentement, sur place ou en avançant.'
+		],
+		breathing: EVEN,
+		mistakes: ['Se pencher en arrière', 'Ramasser le sac le dos rond']
+	},
+	'marche-gainee': {
+		name: 'Marche lente, corps gainé',
+		steps: [
+			'Debout, serre les poings le long du corps.',
+			'Tiens-toi grand, ventre serré.',
+			'Monte lentement un genou à hauteur de hanche.',
+			'Tiens une seconde, puis change. Reste près d’un appui si besoin.'
+		],
+		breathing: EVEN,
+		mistakes: ['Se pencher en arrière', 'Aller trop vite']
+	},
+
+	/* Cardio */
+	'marche-sur-place': {
+		name: 'Marche sur place',
+		steps: ['Debout, bras pliés.', 'Lève les genoux l’un après l’autre.', 'Balance les bras à l’opposé des jambes.'],
+		breathing: EVEN,
+		mistakes: ['Taper fort des pieds', 'Regarder le sol']
+	},
+	'marche-rapide': {
+		name: 'Marche rapide',
+		steps: [
+			'Marche dehors ou sur un tapis de course.',
+			'Attaque le sol avec le talon et déroule le pied.',
+			'Accélère jusqu’à respirer un peu plus vite.'
+		],
+		breathing: EVEN,
+		mistakes: ['Faire des pas trop grands', 'Pencher le buste en avant']
+	},
+	course: {
+		name: 'Course à pied',
+		steps: [
+			'Cours dehors ou sur un tapis de course.',
+			'Fais de petites foulées, pied sous le corps.',
+			'Garde les épaules relâchées.',
+			'Alterne avec de la marche si tu t’essouffles.'
+		],
+		breathing: EVEN,
+		mistakes: ['Partir trop vite', 'Poser le pied loin devant toi'],
+		tips: { 'jambes-longues': 'Raccourcis ta foulée et augmente la cadence pour ménager les genoux.' }
+	},
+	'montees-genoux': {
+		name: 'Montées de genoux',
+		steps: [
+			'Cours sur place en montant les genoux.',
+			'Reste sur l’avant du pied.',
+			'Garde le buste droit et le ventre serré.'
+		],
+		breathing: 'Souffle court et régulier.',
+		mistakes: ['Se pencher en arrière', 'Retomber sur les talons']
+	},
+	'talons-fesses': {
+		name: 'Talons-fesses',
+		steps: [
+			'Cours sur place.',
+			'Ramène les talons vers les fesses.',
+			'Garde les cuisses presque verticales.'
+		],
+		breathing: EVEN,
+		mistakes: ['Creuser le dos', 'Taper fort au sol']
+	},
+	'jumping-jack': {
+		name: 'Jumping jack',
+		steps: [
+			'Debout, pieds joints, bras le long du corps.',
+			'Saute en écartant les pieds et en levant les bras.',
+			'Saute de nouveau pour revenir.',
+			'Amortis en pliant un peu les genoux.'
+		],
+		breathing: 'Souffle court et régulier.',
+		mistakes: ['Retomber jambes raides', 'Laisser les genoux rentrer']
+	},
+	'pas-lateral': {
+		name: 'Pas chassés sans saut',
+		steps: [
+			'Fais un pas sur le côté en ouvrant les bras.',
+			'Ramène l’autre pied.',
+			'Repars dans l’autre sens, sans sauter.'
+		],
+		breathing: EVEN,
+		mistakes: ['Croiser les pieds', 'Traîner les pieds']
+	},
+	patineur: {
+		name: 'Sauts du patineur',
+		steps: [
+			'Saute sur le côté et retombe sur une jambe.',
+			'Amortis en pliant le genou et la hanche.',
+			'Laisse l’autre jambe passer derrière.',
+			'Repars de l’autre côté.'
+		],
+		breathing: 'Souffle à chaque saut.',
+		mistakes: ['Laisser le genou rentrer', 'Sauter trop loin pour rester stable']
+	},
+	'corde-imaginaire': {
+		name: 'Corde à sauter imaginaire',
+		steps: [
+			'Coudes au corps, fais tourner les poignets.',
+			'Saute à quelques centimètres du sol.',
+			'Reste sur l’avant du pied, genoux souples.'
+		],
+		breathing: EVEN,
+		mistakes: ['Sauter trop haut', 'Retomber sur les talons']
+	},
+	boxe: {
+		name: 'Boxe dans le vide',
+		steps: [
+			'Un pied devant, poings devant le visage.',
+			'Lance un poing droit devant toi.',
+			'Ramène-le vite en protection.',
+			'Alterne les bras sans verrouiller les coudes.'
+		],
+		breathing: 'Souffle à chaque coup.',
+		mistakes: ['Verrouiller les coudes', 'Baisser l’autre poing']
+	},
+	step: {
+		name: 'Montées de marche en rythme',
+		steps: [
+			'Face à une marche basse et stable, monte un pied entier.',
+			'Monte l’autre pied.',
+			'Redescends un pied après l’autre.',
+			'Change de jambe de départ à mi-temps.'
+		],
+		breathing: EVEN,
+		mistakes: ['Poser seulement la pointe du pied', 'Regarder ailleurs que la marche']
+	},
+	'squat-saute': {
+		name: 'Squat sauté',
+		steps: [
+			'Descends en squat, bras en arrière.',
+			'Saute en lançant les bras devant.',
+			'Retombe doucement, genoux pliés.',
+			'Reprends ton équilibre avant de repartir.'
+		],
+		breathing: 'Inspire en descendant, souffle en sautant.',
+		mistakes: ['Retomber jambes raides', 'Laisser les genoux rentrer']
+	},
+	grimpeur: {
+		name: 'Grimpeur',
+		steps: [
+			'En position haute de pompe, ventre serré.',
+			'Amène un genou vers la poitrine.',
+			'Change de jambe d’un petit saut.',
+			'Garde les épaules au-dessus des mains.'
+		],
+		breathing: 'Souffle court et régulier.',
+		mistakes: ['Monter les fesses', 'Laisser le dos se creuser']
+	},
+	burpee: {
+		name: 'Burpee',
+		steps: [
+			'Accroupis-toi et pose les mains au sol.',
+			'Envoie les pieds en arrière, corps droit.',
+			'Ramène les pieds près des mains.',
+			'Relève-toi et saute, bras en l’air.'
+		],
+		breathing: 'Souffle en sautant, inspire en descendant.',
+		mistakes: ['Laisser tomber les hanches', 'Retomber jambes raides']
+	},
+	velo: {
+		name: 'Vélo',
+		steps: [
+			'Règle la selle : jambe presque tendue en bas.',
+			'Pédale avec une résistance légère à moyenne.',
+			'Garde les épaules et les mains relâchées.'
+		],
+		breathing: EVEN,
+		mistakes: ['Régler la selle trop bas', 'Se crisper sur le guidon'],
+		tips: { 'jambes-longues': 'Monte et recule la selle : le genou ne doit pas dépasser la pédale à l’horizontale.' }
+	},
+	'velo-danseuse': {
+		name: 'Vélo debout sur les pédales',
+		steps: [
+			'Augmente la résistance avant de te lever.',
+			'Lève-toi, hanches au-dessus du pédalier.',
+			'Pédale à un rythme régulier.',
+			'Rassieds-toi pour récupérer.'
+		],
+		breathing: 'Souffle fort et régulier.',
+		mistakes: ['Se lever sans résistance', 'S’appuyer lourdement sur le guidon']
+	},
+	rameur: {
+		name: 'Rameur',
+		steps: [
+			'Pars genoux pliés, bras tendus, dos droit.',
+			'Pousse d’abord avec les jambes.',
+			'Incline un peu le buste, puis tire la poignée vers le ventre.',
+			'Reviens dans l’ordre inverse : bras, buste, jambes.'
+		],
+		breathing: PULL,
+		mistakes: ['Tirer avec les bras avant de pousser', 'Arrondir le dos'],
+		tips: { 'jambes-longues': 'Arrête le retour quand les tibias sont verticaux.' }
+	},
+
+	/* Mobilité au sol */
+	'chat-vache': {
+		name: 'Chat-vache',
+		steps: [
+			'À quatre pattes, mains sous les épaules.',
+			'Arrondis le dos en regardant ton ventre.',
+			'Creuse doucement le dos en ouvrant la poitrine.',
+			'Enchaîne lentement.'
+		],
+		breathing: 'Souffle en arrondissant, inspire en creusant.',
+		mistakes: ['Aller trop vite', 'Forcer sur la nuque']
+	},
+	'posture-enfant': {
+		name: 'Posture de l’enfant',
+		steps: [
+			'À quatre pattes, recule les fesses vers les talons.',
+			'Allonge les bras devant toi.',
+			'Relâche la tête et les épaules.',
+			'Respire profondément.'
+		],
+		breathing: CALM,
+		mistakes: ['Forcer sur les genoux', 'Garder les épaules crispées'],
+		tips: { robuste: 'Écarte les genoux pour laisser de la place à ton buste.' }
+	},
+	cobra: {
+		name: 'Cobra',
+		steps: [
+			'Allongé sur le ventre, mains sous les épaules.',
+			'Pousse doucement pour lever la poitrine.',
+			'Garde le bassin au sol et les épaules basses.',
+			'Redescends lentement.'
+		],
+		breathing: CALM,
+		mistakes: ['Hausser les épaules', 'Monter au-delà du confort']
+	},
+	'chien-tete-en-bas': {
+		name: 'Chien tête en bas',
+		steps: [
+			'Mains et pieds au sol, genoux pliés.',
+			'Pousse les fesses vers le plafond.',
+			'Tends doucement les jambes, talons vers le sol.',
+			'Garde le dos long et la tête relâchée.'
+		],
+		breathing: CALM,
+		mistakes: ['Arrondir le dos pour tendre les jambes', 'Forcer pour poser les talons'],
+		tips: { 'jambes-longues': 'Garde les genoux pliés : un dos long compte plus que des jambes tendues.' }
+	},
+	'rotation-thoracique': {
+		name: 'Ouverture du buste à quatre pattes',
+		steps: [
+			'À quatre pattes, dos plat.',
+			'Lève un bras vers le plafond en ouvrant la poitrine.',
+			'Suis ta main du regard.',
+			'Reviens lentement, puis change de côté.'
+		],
+		breathing: 'Inspire en ouvrant, souffle en revenant.',
+		mistakes: ['Tourner le bassin', 'Forcer sur l’épaule']
+	},
+	'genou-poitrine': {
+		name: 'Genou vers la poitrine',
+		steps: [
+			'Sur le dos, pieds à plat.',
+			'Attrape un genou à deux mains.',
+			'Ramène-le doucement vers toi.',
+			'Tiens, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Tirer par à-coups', 'Décoller la tête']
+	},
+	'bascule-bassin': {
+		name: 'Bascule du bassin',
+		steps: [
+			'Sur le dos, pieds à plat.',
+			'Plaque doucement le bas du dos au sol.',
+			'Relâche pour retrouver le creux naturel.',
+			'Répète lentement.'
+		],
+		breathing: 'Souffle en plaquant le dos, inspire en relâchant.',
+		mistakes: ['Pousser avec les jambes', 'Bloquer sa respiration']
+	},
+	'etirement-ischios-sol': {
+		name: 'Étirement de l’arrière des cuisses, assis',
+		steps: [
+			'Assis au sol, jambes tendues.',
+			'Grandis-toi, puis penche-toi à partir des hanches.',
+			'Avance les mains vers les pieds, sans forcer.',
+			'Tiens et respire.'
+		],
+		breathing: CALM,
+		mistakes: ['Donner des à-coups', 'Arrondir le haut du dos pour aller plus loin'],
+		tips: { 'jambes-longues': 'Assieds-toi sur un coussin et plie un peu les genoux.' }
+	},
+	'etirement-hanche': {
+		name: 'Étirement de l’avant de la hanche',
+		steps: [
+			'Un genou au sol sur un tapis, l’autre pied devant.',
+			'Serre le fessier du côté du genou au sol.',
+			'Avance doucement le bassin.',
+			'Tiens, puis change de côté.'
+		],
+		breathing: CALM,
+		mistakes: ['Creuser le bas du dos', 'Pencher le buste en avant']
+	},
+
+	/* Mobilité debout */
+	'etirement-adducteurs': {
+		name: 'Étirement de l’intérieur des cuisses',
+		steps: [
+			'Debout, pieds très écartés, mains sur les hanches.',
+			'Plie un genou et déplace le bassin de ce côté.',
+			'Garde l’autre jambe tendue.',
+			'Tiens, puis change de côté.'
+		],
+		breathing: CALM,
+		mistakes: ['Donner des à-coups', 'Décoller le pied de la jambe tendue']
+	},
+	'etirement-ischios-debout': {
+		name: 'Étirement de l’arrière des cuisses, debout',
+		steps: [
+			'Pose un talon sur une marche ou une chaise basse.',
+			'Garde la jambe presque tendue.',
+			'Penche-toi à partir des hanches, dos plat.',
+			'Tiens, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Arrondir le dos', 'Verrouiller le genou']
+	},
+	'etirement-quadriceps': {
+		name: 'Étirement de l’avant de la cuisse',
+		steps: [
+			'Tiens une chaise d’une main.',
+			'Attrape ta cheville derrière toi.',
+			'Garde les genoux proches et le bassin droit.',
+			'Tiens, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Creuser le dos', 'Tirer fort sur le pied'],
+		tips: { 'bras-courts': 'Passe une serviette autour de la cheville si tu ne l’atteins pas.' }
+	},
+	'etirement-mollets': {
+		name: 'Étirement des mollets au mur',
+		steps: [
+			'Mains au mur, un pied loin derrière.',
+			'Garde le talon arrière au sol, jambe tendue.',
+			'Avance le bassin vers le mur.',
+			'Tiens, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Décoller le talon', 'Tourner le pied arrière vers l’extérieur']
+	},
+	'mobilite-cheville': {
+		name: 'Genou vers le mur',
+		steps: [
+			'Un pied devant, à une main du mur.',
+			'Avance le genou vers le mur.',
+			'Garde le talon bien au sol.',
+			'Reviens, puis change de pied après la série.'
+		],
+		breathing: CALM,
+		mistakes: ['Décoller le talon', 'Laisser le genou rentrer']
+	},
+	'squat-profond-tenu': {
+		name: 'Position accroupie tenue',
+		steps: [
+			'Pieds un peu plus larges que les épaules.',
+			'Descends aussi bas que possible, talons au sol.',
+			'Écarte les genoux avec les coudes.',
+			'Tiens et respire. Aide-toi d’un appui si besoin.'
+		],
+		breathing: CALM,
+		mistakes: ['Décoller les talons', 'Forcer malgré une douleur au genou'],
+		tips: { 'jambes-longues': 'Place une petite cale sous les talons.' }
+	},
+	'balancement-jambe': {
+		name: 'Balancement de jambe',
+		steps: [
+			'Tiens une chaise stable d’une main.',
+			'Balance une jambe d’avant en arrière.',
+			'Augmente peu à peu l’amplitude, sans forcer.',
+			'Change de jambe.'
+		],
+		breathing: EVEN,
+		mistakes: ['Lancer la jambe trop fort', 'Balancer le buste']
+	},
+	'ouverture-poitrine': {
+		name: 'Ouverture de la poitrine',
+		steps: [
+			'Debout, joins les mains derrière le dos.',
+			'Descends les épaules.',
+			'Éloigne les mains du corps en ouvrant la poitrine.',
+			'Tiens et respire.'
+		],
+		breathing: CALM,
+		mistakes: ['Creuser le bas du dos', 'Avancer la tête'],
+		tips: { 'bras-courts': 'Tiens une serviette entre les mains si tu ne peux pas les joindre.' }
+	},
+	'cercles-bras': {
+		name: 'Grands cercles des bras',
+		steps: [
+			'Debout, bras le long du corps.',
+			'Fais de grands cercles vers l’arrière.',
+			'Passe les bras près des oreilles.',
+			'Change de sens à mi-série.'
+		],
+		breathing: 'Inspire bras en haut, souffle en descendant.',
+		mistakes: ['Creuser le dos', 'Aller trop vite']
+	},
+	'inclinaison-laterale': {
+		name: 'Inclinaison sur le côté',
+		steps: [
+			'Debout, pieds écartés.',
+			'Lève un bras au-dessus de la tête.',
+			'Incline-toi du côté opposé.',
+			'Reviens lentement, puis change de côté.'
+		],
+		breathing: 'Souffle en t’inclinant, inspire en revenant.',
+		mistakes: ['Pencher le buste en avant', 'Bloquer la hanche']
+	},
+	'etirement-triceps': {
+		name: 'Étirement de l’arrière du bras',
+		steps: [
+			'Lève un bras et plie le coude, main dans le dos.',
+			'Avec l’autre main, tire doucement le coude.',
+			'Garde la tête droite.',
+			'Tiens, puis change de bras.'
+		],
+		breathing: CALM,
+		mistakes: ['Pousser la tête en avant', 'Tirer fort sur le coude']
+	},
+	'extension-dos-debout': {
+		name: 'Extension du dos debout',
+		steps: [
+			'Debout, mains sur le bas du dos.',
+			'Serre légèrement les fessiers.',
+			'Penche-toi doucement en arrière.',
+			'Reviens droit et recommence.'
+		],
+		breathing: 'Souffle en t’inclinant, inspire en revenant.',
+		mistakes: ['Laisser tomber la tête en arrière', 'Aller jusqu’à la douleur']
+	},
+
+	/* Au bureau */
+	'extension-genou-bureau': {
+		name: 'Extension de jambe assis au bureau',
+		steps: [
+			'Assis, dos droit, pieds à plat.',
+			'Tends une jambe sous le bureau.',
+			'Tiens une à deux secondes, pointe vers toi.',
+			'Redescends lentement, puis change de jambe.'
+		],
+		breathing: EFFORT,
+		mistakes: ['S’affaisser sur le siège', 'Lancer la jambe']
+	},
+	'mollets-assis': {
+		name: 'Montée des talons assis',
+		steps: [
+			'Assis, pieds à plat sous les genoux.',
+			'Décolle les deux talons.',
+			'Tiens une seconde.',
+			'Redescends lentement.'
+		],
+		breathing: EVEN,
+		mistakes: ['Rebondir', 'Avancer les pieds trop loin']
+	},
+	'marche-assise': {
+		name: 'Marche assise',
+		steps: [
+			'Assis au bord du siège, dos droit.',
+			'Lève un genou de quelques centimètres.',
+			'Repose le pied doucement.',
+			'Alterne sans te pencher en arrière.'
+		],
+		breathing: EVEN,
+		mistakes: ['S’appuyer sur le dossier', 'Arrondir le dos']
+	},
+	'serrage-omoplates': {
+		name: 'Serrage des omoplates',
+		steps: [
+			'Assis ou debout, coudes pliés de chaque côté.',
+			'Tire les coudes vers l’arrière et le bas.',
+			'Serre les omoplates pendant trois secondes.',
+			'Relâche.'
+		],
+		breathing: 'Souffle en serrant, inspire en relâchant.',
+		mistakes: ['Hausser les épaules', 'Creuser le dos']
+	},
+	'pompe-bureau': {
+		name: 'Pompe contre un bureau',
+		steps: [
+			'Mains au bord d’un bureau lourd et stable.',
+			'Recule les pieds, corps droit.',
+			'Descends la poitrine vers le bureau.',
+			'Repousse lentement.'
+		],
+		breathing: PUSH,
+		mistakes: ['Utiliser un bureau à roulettes', 'Creuser le dos']
+	},
+	'extension-hanche-bureau': {
+		name: 'Extension de hanche au bureau',
+		steps: [
+			'Debout, mains sur un bureau stable.',
+			'Penche-toi légèrement, dos plat.',
+			'Tends une jambe vers l’arrière.',
+			'Reviens lentement, puis change de jambe.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Creuser le bas du dos', 'Monter la jambe trop haut']
+	},
+	'abduction-bureau': {
+		name: 'Lever de jambe de côté au bureau',
+		steps: [
+			'Debout face au bureau, mains posées dessus.',
+			'Écarte une jambe sur le côté.',
+			'Garde le buste droit et le pied vers l’avant.',
+			'Reviens lentement, puis change de jambe.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Pencher le buste', 'Tourner le pied vers le plafond']
+	},
+	'pression-paumes': {
+		name: 'Pression des paumes',
+		steps: [
+			'Joins les paumes devant la poitrine, coudes ouverts.',
+			'Pousse les mains l’une contre l’autre.',
+			'Tiens sans bloquer ta respiration.',
+			'Relâche doucement.'
+		],
+		breathing: CALM,
+		mistakes: ['Hausser les épaules', 'Bloquer sa respiration']
+	},
+	'inclinaison-cou': {
+		name: 'Inclinaison du cou',
+		steps: [
+			'Assis ou debout, épaules relâchées.',
+			'Penche doucement l’oreille vers l’épaule.',
+			'Tiens sans tirer avec la main.',
+			'Reviens au centre, puis change de côté.'
+		],
+		breathing: CALM,
+		mistakes: ['Monter l’épaule vers l’oreille', 'Faire des cercles rapides']
+	},
+	'chat-vache-assis': {
+		name: 'Chat-vache assis',
+		steps: [
+			'Assis au bord du siège, mains sur les genoux.',
+			'Ouvre la poitrine et regarde devant toi.',
+			'Arrondis doucement le dos en regardant ton ventre.',
+			'Enchaîne lentement.'
+		],
+		breathing: 'Inspire en ouvrant, souffle en arrondissant.',
+		mistakes: ['Bouger seulement la tête', 'Aller trop vite']
+	},
+	'inclinaison-assise': {
+		name: 'Relâchement du dos assis',
+		steps: [
+			'Assis, pieds à plat et écartés.',
+			'Penche-toi en avant et laisse pendre les bras.',
+			'Relâche la nuque.',
+			'Remonte lentement, en t’aidant des mains sur les cuisses.'
+		],
+		breathing: CALM,
+		mistakes: ['Remonter trop vite', 'Utiliser une chaise à roulettes non bloquée']
+	},
+	'etirement-poignets': {
+		name: 'Étirement des poignets',
+		steps: [
+			'Tends un bras devant toi.',
+			'Relève la main, doigts vers le plafond, et tiens.',
+			'Baisse la main, doigts vers le sol, et tiens.',
+			'Change de bras.'
+		],
+		breathing: CALM,
+		mistakes: ['Tirer fort avec l’autre main', 'Hausser l’épaule']
+	}
+};

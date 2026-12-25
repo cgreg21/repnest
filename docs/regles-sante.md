@@ -1,0 +1,201 @@
+# Règles de santé
+
+> Fichier produit par `npm run docs:sante`. Ne pas le modifier à la main : changer `src/lib/engine/health-rules.ts`.
+
+**Ces règles n’ont pas été relues par un professionnel de santé. Cette relecture est nécessaire avant toute diffusion publique**, en priorité pour les points signalés plus bas.
+
+## Principe
+
+Chaque exercice déclare les contraintes qu’il impose au corps (`genou-profond`, `charge`, `impact-eleve`…). Les règles ci-dessous portent sur ces contraintes. Un seul « interdit » suffit à écarter un exercice, quelles que soient les autres conditions. Un exercice peut ajouter une règle plus stricte, jamais en assouplir une.
+
+## Blocage avant tout programme
+
+Inspiré du questionnaire Q-AAP+ et des signes d’alerte du guide de la HAS ([has-guide](#has-guide)). Un seul « oui » bloque tout, jusqu’à la confirmation d’un accord médical :
+
+- Un médecin t’a-t-il déjà parlé d’un problème cardiaque ?
+- Ressens-tu parfois une douleur ou un poids dans la poitrine ? Au repos, dans la journée ou pendant un effort.
+- As-tu eu un malaise, des vertiges ou une perte de connaissance ? Au cours des 12 derniers mois.
+- Es-tu essoufflé·e de façon anormale ? Au repos, pour un petit effort, ou avec le cœur qui s’emballe.
+- As-tu eu une opération ou une hospitalisation récente ? Au cours des 6 derniers mois. Un accouchement est demandé plus loin.
+- Un médecin t’a-t-il déconseillé le sport ? Ou conseillé de n’en faire que sous surveillance médicale.
+
+Un accord médical est aussi exigé pour : une tension mal contrôlée ([has-hta](#has-hta)), une complication du diabète ([has-diabete](#has-diabete)), une fracture liée à l’ostéoporose ([bjsm](#bjsm)), des signes d’alerte du dos ou du cou ([has-lombalgie](#has-lombalgie)), la grossesse et la première année après l’accouchement ([has-grossesse](#has-grossesse), [csep](#csep)).
+
+Deux situations bloquent même avec un accord, tant que la réponse n’a pas changé : un asthme non contrôlé ([has-asthme](#has-asthme)) et une poussée d’arthrose ([has-arthrose](#has-arthrose)).
+
+Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré annule l’accord précédent.
+
+## Limites selon l’âge
+
+- **Moins de 13 ans** : application refusée.
+- **13 à 15 ans** : aucune charge extérieure (haltères, kettlebell, barre, machines). La HAS réserve le travail avec charge à l’après-puberté ([has-ado](#has-ado)).
+- **16 et 17 ans** : charges légères, avec un adulte compétent.
+- **Avant 18 ans** : pas de charge maximale, au moins 2 répétitions en réserve, aucune question sur le poids ou la corpulence.
+- **65 ans et plus** : appui proche pour l’équilibre, au moins 2 répétitions en réserve.
+- **70 ans et plus** : effort modéré au maximum. La HAS conseille un avis médical avant l’effort intense ([has-guide](#has-guide)).
+
+## Autres limites
+
+- Effort modéré au maximum : hypertension, grossesse, post-partum, ou accord médical requis.
+- Effort léger au maximum : 6 premières semaines après l’accouchement, 10 après une césarienne ([has-grossesse](#has-grossesse)).
+- Grossesse et post-partum : seuls les exercices marqués pour cette période sont proposés.
+
+## Règles par condition
+
+### Bas du dos
+
+- **Interdit** : `enroulement`, `torsion`, `impact-eleve`
+- **À adapter** : `impact-moyen` (Fais-le sans saut, un pied toujours au sol.), `charge-axiale` (Prends une charge légère, que tu contrôles du début à la fin.), `buste-penche` (Garde le dos droit et penche-toi à partir des hanches.), `dos-arrondi` (Réduis l’amplitude et reste dans la zone sans douleur.)
+- **Sources** : [has-lombalgie](#has-lombalgie), [prudence](#prudence)
+
+### Hernie discale
+
+- **Interdit** : `enroulement`, `torsion`, `charge-axiale`, `buste-penche`, `impact-eleve`, `impact-moyen`
+- **À adapter** : `dos-arrondi` (Réduis l’amplitude et reste dans la zone sans douleur.), `charge` (Prends une charge légère, que tu contrôles du début à la fin.)
+- **Sources** : [has-lombalgie](#has-lombalgie), [prudence](#prudence)
+
+### Cou (cervicales)
+
+- **Interdit** : `nuque`, `tete-basse`, `impact-eleve`, `charge-axiale`, `enroulement`
+- **À adapter** : `bras-leves` (Prends une charge légère, que tu contrôles du début à la fin.)
+- **Sources** : [prudence](#prudence)
+
+### Épaule
+
+- **Interdit** : `bras-leves`, `suspension`, `epaule-etiree`
+- **À adapter** : `bras-horizontaux` (Ne monte pas les bras au-dessus de la zone sans douleur.), `appui-mains` (Réduis l’amplitude et reste dans la zone sans douleur.)
+- **Sources** : [prudence](#prudence)
+
+### Coude
+
+- **Interdit** : `suspension`, `epaule-etiree`
+- **À adapter** : `coude` (Charge légère, sans verrouiller le coude.)
+- **Sources** : [prudence](#prudence)
+
+### Poignet
+
+- **Interdit** : `appui-mains`
+- **À adapter** : `charge` (Garde le poignet dans l’axe de l’avant-bras.), `suspension` (Garde le poignet dans l’axe de l’avant-bras.)
+- **Sources** : [prudence](#prudence)
+
+### Hanche
+
+- **Interdit** : `impact-eleve`
+- **À adapter** : `impact-moyen` (Fais-le sans saut, un pied toujours au sol.), `hanche-profonde` (Descends moins bas, sans pincement à la hanche.), `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.)
+- **Sources** : [has-arthrose](#has-arthrose), [prudence](#prudence)
+
+### Genou
+
+- **Interdit** : `genou-profond`, `impact-eleve`
+- **À adapter** : `impact-moyen` (Fais-le sans saut, un pied toujours au sol.), `appui-genoux` (Mets un coussin ou un tapis épais sous les genoux.)
+- **Sources** : [has-arthrose](#has-arthrose), [prudence](#prudence)
+
+### Cheville
+
+- **Interdit** : `impact-eleve`, `impact-moyen`
+- **À adapter** : `cheville` (Réduis l’amplitude de la cheville.), `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.)
+- **Sources** : [prudence](#prudence)
+
+### Hypertension
+
+- **Interdit** : `intensite-elevee`, `tete-basse`
+- **À adapter** : `charge` (Souffle pendant l’effort, sans jamais bloquer ta respiration.), `statique` (Tiens moins longtemps, et respire en continu.)
+- **Sources** : [has-hta](#has-hta), [prudence](#prudence)
+
+### Asthme
+
+- **Interdit** : rien
+- **À adapter** : `intensite-elevee` (Échauffe-toi bien et augmente l’effort petit à petit.)
+- **Sources** : [has-asthme](#has-asthme)
+
+### Diabète
+
+- **Interdit** : rien
+- **À adapter** : `intensite-elevee` (Échauffe-toi bien et augmente l’effort petit à petit.)
+- **Sources** : [has-diabete](#has-diabete)
+
+### Surpoids important
+
+- **Interdit** : `impact-eleve`
+- **À adapter** : `impact-moyen` (Fais-le sans saut, un pied toujours au sol.), `appui-genoux` (Mets un coussin ou un tapis épais sous les genoux.)
+- **Sources** : [has-surpoids](#has-surpoids), [prudence](#prudence)
+
+### Arthrose
+
+- **Interdit** : `impact-eleve`
+- **À adapter** : `impact-moyen` (Fais-le sans saut, un pied toujours au sol.), `intensite-elevee` (Reste à un effort modéré : tu dois pouvoir parler.)
+- **Sources** : [has-arthrose](#has-arthrose), [prudence](#prudence)
+
+### Ostéoporose
+
+- **Interdit** : `enroulement`, `dos-arrondi`, `torsion`
+- **À adapter** : `impact-eleve` (Échauffe-toi bien et augmente l’effort petit à petit.), `buste-penche` (Garde le dos droit et penche-toi à partir des hanches.), `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.)
+- **Sources** : [bjsm](#bjsm)
+
+### Grossesse
+
+- **Interdit** : `intensite-elevee`, `impact-eleve`, `impact-moyen`, `statique`, `equilibre`, `suspension`, `enroulement`, `torsion`, `tete-basse`, `sur-le-ventre`
+- **À adapter** : `sur-le-dos` (En cas de malaise sur le dos, passe sur le côté ou assis·e.), `debout-immobile` (Ne reste pas immobile debout : marche entre les séries.), `charge` (Souffle pendant l’effort, sans jamais bloquer ta respiration.)
+- **Sources** : [has-grossesse](#has-grossesse), [prudence](#prudence)
+
+### Accouchement il y a moins d’un an
+
+- **Interdit** : `intensite-elevee`, `impact-eleve`, `enroulement`
+- **À adapter** : `charge` (Souffle pendant l’effort, sans jamais bloquer ta respiration.), `statique` (Tiens moins longtemps, et respire en continu.)
+- **Sources** : [has-grossesse](#has-grossesse), [csep](#csep), [prudence](#prudence)
+
+## Règles ajoutées par une précision
+
+### Diabète avec complication
+
+- **Interdit** : `intensite-elevee`, `statique`, `tete-basse`, `impact-eleve`, `impact-moyen`
+- **À adapter** : `charge` (Souffle pendant l’effort, sans jamais bloquer ta respiration.), `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.)
+- **Sources** : [has-diabete](#has-diabete)
+
+### Ostéoporose avec fracture
+
+- **Interdit** : `impact-eleve`, `impact-moyen`, `charge-axiale`
+- **À adapter** : `charge` (Prends une charge légère, que tu contrôles du début à la fin.)
+- **Sources** : [bjsm](#bjsm)
+
+### Grossesse, à partir de 24 semaines d’aménorrhée
+
+- **Interdit** : `sur-le-dos`
+- **À adapter** : rien
+- **Sources** : [has-grossesse](#has-grossesse)
+
+### Post-partum, rééducation du périnée non terminée
+
+- **Interdit** : `impact-moyen`
+- **À adapter** : rien
+- **Sources** : [has-grossesse](#has-grossesse)
+
+### 65 ans et plus, ou chute récente
+
+- **Interdit** : rien
+- **À adapter** : `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.), `impact-eleve` (Échauffe-toi bien et augmente l’effort petit à petit.)
+- **Sources** : [has-chutes](#has-chutes), [prudence](#prudence)
+
+## À relire en priorité par un professionnel
+
+- Toutes les règles dont la source est `prudence` : cou, épaule, coude, poignet, hanche, genou, cheville, hernie discale. Elles limitent les gestes les plus contraignants, sans recommandation officielle qui le demande mot pour mot.
+- L’âge de 16 ans comme repère de l’« après-puberté ».
+- Le choix des exercices autorisés pendant la grossesse et le post-partum.
+- La règle « accord médical déclaré par la personne », que l’application ne peut pas vérifier.
+- Le délai de 6 mois après une opération.
+
+## Sources
+
+- <a id="has-guide"></a>**has-guide** : [HAS, Guide de consultation et prescription médicale d’activité physique (Q-AAP+, signes d’alerte)](https://www.has-sante.fr/jcms/c_2876894/fr/)
+- <a id="has-hta"></a>**has-hta** : [HAS, Prescription d’activité physique, hypertension artérielle (2022)](https://www.has-sante.fr/jcms/p_3360237/fr/)
+- <a id="has-diabete"></a>**has-diabete** : [HAS, Prescription d’activité physique, diabète de type 2 (2022)](https://www.has-sante.fr/jcms/p_3360221/fr/)
+- <a id="has-asthme"></a>**has-asthme** : [HAS, Prescription d’activité physique, asthme (2022)](https://www.has-sante.fr/jcms/p_3360236/fr/)
+- <a id="has-arthrose"></a>**has-arthrose** : [HAS, Prescription d’activité physique, arthroses périphériques (2022)](https://www.has-sante.fr/jcms/p_3360250/fr/)
+- <a id="has-surpoids"></a>**has-surpoids** : [HAS, Prescription d’activité physique, surpoids et obésité de l’adulte (2022)](https://www.has-sante.fr/upload/docs/application/pdf/2022-08/synthese_aps_surpoids_obesite_vf.pdf)
+- <a id="has-grossesse"></a>**has-grossesse** : [HAS, Prescription d’activité physique, grossesse et post-partum (2022)](https://www.has-sante.fr/jcms/p_3360251/fr/)
+- <a id="has-lombalgie"></a>**has-lombalgie** : [HAS, Prise en charge du patient présentant une lombalgie commune (2019)](https://www.has-sante.fr/jcms/c_2961499/fr/)
+- <a id="has-chutes"></a>**has-chutes** : [HAS, Prescription d’activité physique, personnes âgées à risque de chute (2024)](https://www.has-sante.fr/jcms/p_3506172/fr/)
+- <a id="has-ado"></a>**has-ado** : [HAS, Activité physique chez l’enfant et l’adolescent, synthèse (2025)](https://www.has-sante.fr/jcms/p_3702017/fr/)
+- <a id="bjsm"></a>**bjsm** : [Strong, steady and straight, consensus britannique sur l’ostéoporose (BJSM, 2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9304091/)
+- <a id="csep"></a>**csep** : [Directive canadienne 2025 sur l’activité physique la première année après l’accouchement](https://pubmed.ncbi.nlm.nih.gov/40139673/)
+- <a id="prudence"></a>**prudence** : Choix de prudence de l’application, sans source directe

@@ -1,0 +1,73 @@
+import { expect, type Page } from '@playwright/test';
+
+export const heading = (page: Page) => page.getByRole('heading', { level: 1 });
+export const next = (page: Page) => page.getByRole('button', { name: /^(C’est parti|Continuer|Terminer|Enregistrer)$/ }).click();
+export const noOverflow = async (page: Page, label: string) =>
+	expect(
+		await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
+		label
+	).toBeLessThanOrEqual(0);
+
+interface Options {
+	name?: string;
+	age?: number;
+	/** Questions préalables dont la réponse est oui. */
+	yes?: string[];
+	conditions?: string[];
+	details?: [question: RegExp, answer: 'Oui' | 'Non'][];
+	cleared?: boolean;
+	/** Contrôle supplémentaire sur chaque écran. */
+	onScreen?: (title: string) => Promise<void>;
+}
+/** Remplit tout le questionnaire, écran par écran. */
+export async function build(page: Page, options: Options = {}) {
+	const age = options.age ?? 30;
+	// Une vingtaine d'écrans à passer : sans animation. Le mouvement est testé dans motion.test.ts.
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await expect(heading(page)).toHaveText('Avant de commencer');
+	await next(page);
+	await page.getByLabel('Prénom ou surnom').fill(options.name ?? 'Sam');
+	await next(page);
+	await page.getByLabel('Mois').selectOption('01');
+	// Né en janvier : l'âge est atteint à partir de février.
+	const now = new Date();
+	const year = now.getFullYear() - age - (now.getMonth() === 0 ? 1 : 0);
+	await page.getByLabel('Année').fill(String(year));
+	await next(page);
+	for (let i = 0; i < 40; i++) {
+		const title = (await heading(page).textContent())!;
+		await noOverflow(page, title);
+		await options.onScreen?.(title);
+		if (title === 'Ton profil est prêt') break;
+		if (title.startsWith('Quelle silhouette')) await page.getByText('Femme').click();
+		else if (title.startsWith('Quelle est ta morphologie')) await page.getByText('Intermédiaire').click();
+		else if (title === 'Tes proportions') {
+			for (const group of await page.getByRole('group').all()) await group.getByText(/Moyen/).click();
+		} else if (title.includes('niveau')) await page.getByText('Débutant').click();
+		else if (title.includes('objectif')) await page.getByText('Remise en forme').click();
+		else if (title.startsWith('Combien de temps')) {
+			await page.getByRole('radio', { name: '3', exact: true }).check({ force: true });
+			await page.getByText('30 min').click();
+		} else if (title.startsWith('Où')) await page.getByText('Maison').click();
+		else if (title.startsWith('As-tu une articulation') || title.includes('ces situations')) {
+			for (const item of options.conditions ?? []) {
+				const box = page.getByRole('checkbox', { name: item, exact: true });
+				if (await box.count()) await box.check({ force: true });
+			}
+		} else if (title.includes('accord d’un médecin')) {
+			if (options.cleared) await page.getByText('J’ai l’accord').click();
+		} else if (await page.getByRole('button', { name: 'Non', exact: true }).count()) {
+			const detail = options.details?.find(([question]) => question.test(title))?.[1];
+			const answer = detail ?? (options.yes?.some((part) => title.includes(part)) ? 'Oui' : 'Non');
+			await page.getByRole('button', { name: answer, exact: true }).click();
+			await expect(heading(page)).not.toHaveText(title);
+			continue;
+		}
+		await next(page);
+		await expect(heading(page)).not.toHaveText(title);
+	}
+	await expect(heading(page)).toHaveText('Ton profil est prêt');
+	await next(page);
+	await expect(heading(page)).toHaveText('Aujourd’hui');
+	if (!options.onScreen) await page.emulateMedia({ reducedMotion: null });
+}

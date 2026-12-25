@@ -1,0 +1,51 @@
+{
+	"name": "repnest",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"build:pages": "vite build && cp build/index.html build/404.html",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test": "vitest run",
+		"test:e2e": "playwright test",
+		"test:pages": "playwright test --config playwright.pages.config.ts",
+		"icons": "node scripts/icons.mjs",
+		"docs:sante": "node scripts/health-doc.mjs",
+		"serve": "node scripts/serve.mjs",
+		"measure": "node scripts/measure.mjs"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
+		"@playwright/test": "^1.66.1",
+		"@sveltejs/adapter-static": "^4.0.2",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/ts-content-mapper": "^0.2.2",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^26.6.12",
+		"@vite-pwa/sveltekit": "^2.0.6",
+		"fake-indexeddb": "^6.2.9",
+		"magicast": "^0.5.5",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.6",
+		"vitest": "^5.1.2"
+	},
+	"dependencies": {
+		"@fontsource-variable/onest": "^5.3.2",
+		"@fontsource/michroma": "^5.3.1",
+		"dexie": "^4.4.7",
+		"zod": "^4.6.7"
+	}
+}

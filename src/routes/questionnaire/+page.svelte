@@ -1,0 +1,635 @@
+<script lang="ts">
+	import { onMount, tick } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import HealthSummary from '#lib/components/HealthSummary.svelte';
+	import { addDays, ageOn, weeksSince } from '#lib/engine/dates.ts';
+	import { askedConditions, assess, isTeen, settleHealth } from '#lib/engine/health.ts';
+	import { LIMITS } from '#lib/engine/health-rules.ts';
+	import {
+		allowedEquipment,
+		finish,
+		firstMissing,
+		HEIGHT,
+		isAnswered,
+		newDraft,
+		PHASES,
+		stepsFor,
+		WEIGHT,
+		type Draft,
+		type Phase,
+		type StepId
+	} from '#lib/engine/questionnaire.ts';
+	import {
+		BUILDS,
+		EQUIPMENT,
+		GOALS,
+		JOINTS,
+		LEVELS,
+		PLACES,
+		PROPORTIONS,
+		SCREENING,
+		SEXES,
+		type Condition,
+		type Health,
+		type ScreeningQuestion
+	} from '#lib/engine/types.ts';
+	import { i18n } from '#lib/i18n/index.svelte.ts';
+	import { questionText } from '#lib/i18n/questions.ts';
+	import { pathTo } from '#lib/path.ts';
+	import { profiles, today } from '#lib/state/profiles.svelte.ts';
+
+	const t = $derived({ ...i18n.t.profile, ...questionText() });
+	const day = today();
+	const months = Array.from({ length: 12 }, (_, i) =>
+		new Date(2000, i, 1).toLocaleDateString(i18n.locale, { month: 'long' })
+	);
+
+	let draft = $state<Draft>();
+	let step = $state<StepId>('avertissement');
+	/** Partie à modifier ; sans valeur, on construit un nouveau profil. */
+	let editing = $state<Phase>();
+	let error = $state('');
+	let saving = false;
+	let heading = $state<HTMLHeadingElement>();
+	let birthMonth = $state('');
+	let birthYear = $state<number | null>(null);
+
+	const all = $derived(draft ? stepsFor(draft, day) : []);
+	const steps = $derived(
+		editing ? all.filter((item) => item.phase === editing && item.id !== 'avertissement') : all
+	);
+	const index = $derived(Math.max(0, steps.findIndex((item) => item.id === step)));
+	const phase = $derived(all.find((item) => item.id === step)?.phase ?? 'toi');
+	const tooYoung = $derived(
+		step === 'naissance' && draft?.birth !== undefined && ageOn(draft.birth, day) < LIMITS.minAge
+	);
+	const teen = $derived(draft?.birth ? isTeen({ birth: draft.birth }, day) : false);
+	const noLoad = $derived(draft?.birth ? ageOn(draft.birth, day) < LIMITS.loadAge : false);
+	const person = $derived(
+		draft?.birth && draft.sex ? { birth: draft.birth, sex: draft.sex, health: draft.health } : undefined
+	);
+	const asked = $derived(person ? askedConditions(person, day) : []);
+	/** Silhouettes chargées après le premier écran, pour un démarrage plus léger. */
+	let maps = $state.raw<{
+		JointMap: typeof import('#lib/silhouette/JointMap.svelte').default;
+		MuscleMap: typeof import('#lib/silhouette/MuscleMap.svelte').default;
+	}>();
+	async function loadMaps() {
+		const [joint, muscle] = await Promise.all([
+			import('#lib/silhouette/JointMap.svelte'),
+			import('#lib/silhouette/MuscleMap.svelte')
+		]);
+		maps = { JointMap: joint.default, MuscleMap: muscle.default };
+	}
+	$effect(() => {
+		// Sur grand écran, la silhouette est visible dès l'accueil.
+		if (step !== 'avertissement' || matchMedia('(min-width: 48rem)').matches) void loadMaps();
+	});
+	/** Avancement de chaque partie, de 0 à 1. */
+	const fills = $derived(
+		PHASES.map((item) => {
+			if (step === 'bilan') return 1;
+			const own = steps.filter((other) => other.phase === item);
+			const done = own.filter((other) => steps.indexOf(other) < index).length;
+			return own.length ? done / own.length : editing ? 1 : 0;
+		})
+	);
+	const measures = $derived(
+		teen
+			? [{ key: 'height' as const, range: HEIGHT }]
+			: [
+					{ key: 'height' as const, range: HEIGHT },
+					{ key: 'weight' as const, range: WEIGHT }
+				]
+	);
+	const result = $derived(person ? assess(person, day) : undefined);
+	const weeks = $derived.by(() => {
+		const start = draft?.health.details['grossesse-semaine'];
+		return start ? weeksSince(start, day) : '';
+	});
+	const isLast = $derived(index === steps.length - 1);
+	const isQuestion = $derived(
+		(SCREENING as readonly string[]).includes(step) ||
+			[
+				'dos-alerte',
+				'hypertension-stable',
+				'asthme-controle',
+				'diabete-hypo',
+				'diabete-complication',
+				'arthrose-poussee',
+				'osteoporose-fracture',
+				'cesarienne',
+				'perinee',
+				'chute'
+			].includes(step)
+	);
+
+	onMount(async () => {
+		await profiles.load();
+		const part = page.url.searchParams.get('partie') as Phase | null;
+		const active = profiles.active;
+		if (part && PHASES.includes(part) && active) {
+			editing = part;
+			draft = structuredClone($state.snapshot(active)) as Draft;
+			step = steps[0]!.id;
+		} else {
+			const saved = await profiles.loadDraft();
+			draft = saved?.draft ?? newDraft(crypto.randomUUID());
+			const known = stepsFor(draft, day).some((item) => item.id === saved?.step);
+			step = known ? (saved!.step as StepId) : 'avertissement';
+		}
+		if (draft.birth) {
+			birthYear = Number(draft.birth.slice(0, 4));
+			birthMonth = draft.birth.slice(5);
+		}
+	});
+
+	// Chaque réponse est gardée : on reprend au même endroit après une fermeture.
+	$effect(() => {
+		if (draft && !editing && !saving) void profiles.saveDraft($state.snapshot(draft) as Draft, step);
+	});
+
+	interface Choice {
+		value: string | number;
+		label: string;
+		hint?: string;
+	}
+	function options<T extends string | number>(
+		values: readonly T[],
+		labels: Record<T, Omit<Choice, 'value'>>
+	): Choice[] {
+		return values.map((value) => ({ value, ...labels[value] }));
+	}
+
+	async function show(id: StepId) {
+		step = id;
+		error = '';
+		await tick();
+		scrollTo(0, 0);
+		heading?.focus({ preventScroll: true });
+	}
+
+	function setBirth() {
+		draft!.birth =
+			birthMonth && birthYear && birthYear > 1900 ? `${birthYear}-${birthMonth}` : undefined;
+		if (draft!.birth && draft!.sex) updateHealth({});
+	}
+
+	/** Toute réponse de santé passe par ici : un nouveau risque annule l'accord médical. */
+	function updateHealth(change: Partial<Health>) {
+		const now = $state.snapshot(draft!) as Draft;
+		const base = { birth: now.birth!, sex: now.sex! };
+		draft!.health = settleHealth(
+			{ ...base, health: now.health },
+			{ ...base, health: { ...now.health, ...change } },
+			day
+		);
+	}
+	function toggle<T>(list: readonly T[] | undefined, item: T): T[] {
+		return list?.includes(item) ? list.filter((other) => other !== item) : [...(list ?? []), item];
+	}
+
+	function answer(value: boolean) {
+		if ((SCREENING as readonly string[]).includes(step)) {
+			updateHealth({
+				screening: { ...draft!.health.screening, [step as ScreeningQuestion]: value }
+			});
+		} else {
+			updateHealth({ details: { ...draft!.health.details, [step]: value } });
+		}
+		void next();
+	}
+	const answered = (value: boolean) =>
+		draft!.health.screening[step as ScreeningQuestion] === value ||
+		draft!.health.details[step as 'chute'] === value;
+
+	async function next(event?: SubmitEvent) {
+		event?.preventDefault();
+		if (tooYoung) return;
+		if (!isAnswered(step, draft!, day)) {
+			error = ['taille', 'naissance'].includes(step) ? t.form.invalid : t.form.missing;
+			return;
+		}
+		if (!isLast) return show(steps[index + 1]!.id);
+		const missing = firstMissing(draft!, day);
+		if (missing) {
+			// Une réponse modifiée peut en demander d'autres : on les pose avant d'enregistrer.
+			if (editing) editing = missing.phase;
+			return show(missing.id);
+		}
+		await save();
+	}
+
+	async function save() {
+		const ready = finish($state.snapshot(draft!) as Draft, day, Date.now())!;
+		if (!editing || editing === 'sante') ready.health.answeredOn = day;
+		ready.health = settleHealth(undefined, ready, day);
+		saving = true;
+		try {
+			await profiles.save(ready);
+			await goto(pathTo(editing ? '/profil' : '/'), { replaceState: true });
+		} catch (cause) {
+			console.warn(cause);
+			saving = false;
+			error = t.form.saveError;
+		}
+	}
+
+	function back() {
+		if (index > 0) void show(steps[index - 1]!.id);
+		else void cancel();
+	}
+	async function cancel() {
+		saving = true;
+		if (!editing) await profiles.dropDraft();
+		await goto(pathTo('/profil'), { replaceState: true });
+	}
+</script>
+
+<svelte:head><title>{t.form.title} · {i18n.t.app.name}</title></svelte:head>
+
+{#if draft}
+	<header>
+		<div class="flex items-center justify-between gap-3">
+			<p class="title text-xs">{t.phases[phase]}</p>
+			<span class="chip">{t.form.progress(index + 1, steps.length)}</span>
+		</div>
+		<div class="steps mt-3" aria-hidden="true">
+			{#each fills as fill, i (i)}<i data-part style:--fill={fill}></i>{/each}
+		</div>
+	</header>
+
+	<form
+		class="mt-6 pb-24"
+		onsubmit={next}
+		novalidate
+	>
+		{#key step}
+		<div class="enter min-w-0">
+			<h1 bind:this={heading} tabindex="-1" class="outline-none">{t.questions[step].title}</h1>
+			{#if t.questions[step].help}<p id="help" class="mt-3 text-muted">{t.questions[step].help}</p>{/if}
+
+			<div class="mt-6 space-y-3">
+				{#if step === 'avertissement'}
+					<p class="text-lg">{t.form.introLead}</p>
+					<p>{t.form.introLocal}</p>
+					<div class="card border-mark p-5">
+						<h2>{i18n.t.medical.title}</h2>
+						<p class="mt-2">{t.form.introMedical}</p>
+					</div>
+				{:else if step === 'prenom'}
+					<label class="block">
+						<span class="mb-2 block font-semibold">{t.form.name}</span>
+						<input class="field" maxlength="40" autocomplete="off" bind:value={draft.name} />
+					</label>
+				{:else if step === 'naissance'}
+					<div class="grid grid-cols-2 gap-3">
+						<label class="block">
+							<span class="mb-2 block font-semibold">{t.form.month}</span>
+							<select class="field capitalize" bind:value={birthMonth} onchange={setBirth}>
+								<option value="" disabled></option>
+								{#each months as month, i (month)}
+									<option value={String(i + 1).padStart(2, '0')}>{month}</option>
+								{/each}
+							</select>
+						</label>
+						<label class="block">
+							<span class="mb-2 block font-semibold">{t.form.year}</span>
+							<input
+								class="field"
+								type="number"
+								inputmode="numeric"
+								bind:value={birthYear}
+								oninput={setBirth}
+							/>
+						</label>
+					</div>
+					{#if tooYoung}
+						<div class="card border-danger p-5" role="alert">
+							<h2>{t.blocks['trop-jeune'].title}</h2>
+							<p class="mt-2">{t.blocks['trop-jeune'].text}</p>
+						</div>
+					{/if}
+				{:else if step === 'silhouette'}
+					<fieldset class="grid grid-cols-3 gap-2">
+						<legend class="sr-only">{t.questions[step].title}</legend>
+						{#each SEXES as value (value)}
+							<label class="pick stage cursor-pointer">
+								<input
+									type="radio"
+									name="sex"
+									class="sr-only"
+									{value}
+									checked={draft.sex === value}
+									onchange={() => {
+										draft!.sex = value;
+										if (draft!.birth) updateHealth({});
+									}}
+								/>
+								<span class="block aspect-square" aria-hidden="true">
+									{#if maps}<maps.MuscleMap side="face" sex={value} label="" />{/if}
+								</span>
+								<span class="block bg-control px-1 py-3 text-center text-sm font-semibold">
+									{t.sexes[value]}
+								</span>
+							</label>
+						{/each}
+					</fieldset>
+				{:else if step === 'taille'}
+					<div class="grid gap-4">
+						{#each measures as { key, range } (key)}
+							<label class="block">
+								<span class="mb-2 block font-semibold">{t.form[key]}</span>
+								<input
+									class="field"
+									type="number"
+									inputmode="numeric"
+									min={range.min}
+									max={range.max}
+									value={draft[key] ?? ''}
+									oninput={(event) =>
+										(draft![key] = event.currentTarget.value
+											? event.currentTarget.valueAsNumber
+											: undefined)}
+								/>
+								<span class="mt-1 block text-sm text-muted">{t.form.range(range.min, range.max)}</span>
+							</label>
+						{/each}
+					</div>
+				{:else if step === 'morphologie'}
+					{@render choices('build', options(BUILDS, t.builds))}
+				{:else if step === 'niveau'}
+					{@render choices('level', options(LEVELS, t.levels))}
+				{:else if step === 'objectif'}
+					{@render choices('goal', options(GOALS, t.goals))}
+				{:else if step === 'proportions'}
+					{#each ['legs', 'arms'] as const as key (key)}
+						<fieldset class="card p-5">
+							<legend class="float-left font-semibold">{t.form[key]}</legend>
+							<p class="clear-both text-sm text-muted">{t.form[`${key}Hint`]}</p>
+							<div class="mt-3 grid grid-cols-3 gap-2">
+								{#each PROPORTIONS as value (value)}
+									<label class="tab">
+										<input type="radio" name={key} class="sr-only" {value} bind:group={draft[key]} />
+										{t.proportions[key][value]}
+									</label>
+								{/each}
+							</div>
+						</fieldset>
+					{/each}
+				{:else if step === 'rythme'}
+					<fieldset class="card p-5">
+						<legend class="float-left mb-3 font-semibold">{t.form.sessions}</legend>
+						<div class="clear-both grid grid-cols-5 gap-2">
+							{#each [2, 3, 4, 5, 6] as value (value)}
+								<label class="tab">
+									<input type="radio" name="sessions" class="sr-only" {value} bind:group={draft.sessions} />
+									{value}
+								</label>
+							{/each}
+						</div>
+					</fieldset>
+					<fieldset class="card p-5">
+						<legend class="float-left mb-3 font-semibold">{t.form.minutes}</legend>
+						<div class="clear-both grid grid-cols-3 gap-2">
+							{#each [15, 20, 30, 45, 60, 75] as value (value)}
+								<label class="tab">
+									<input type="radio" name="minutes" class="sr-only" {value} bind:group={draft.minutes} />
+									{t.form.minutesValue(value)}
+								</label>
+							{/each}
+						</div>
+					</fieldset>
+				{:else if step === 'jours'}
+					<fieldset class="grid grid-cols-4 gap-2">
+						<legend class="sr-only">{t.questions[step].title}</legend>
+						{#each t.form.days as label, i (label)}
+							<label class="tab min-h-14">
+								<input
+									type="checkbox"
+									class="sr-only"
+									aria-label={t.form.dayNames[i]}
+									checked={draft.days?.includes(i + 1)}
+									onchange={() => (draft!.days = toggle(draft!.days, i + 1))}
+								/>
+								{label}
+							</label>
+						{/each}
+					</fieldset>
+				{:else if step === 'lieux'}
+					<fieldset class="space-y-3">
+						<legend class="sr-only">{t.questions[step].title}</legend>
+						{#each PLACES as value (value)}
+							<label class="option">
+								<input
+									type="checkbox"
+									class="sr-only"
+									checked={draft.places?.includes(value)}
+									onchange={() => (draft!.places = toggle(draft!.places, value))}
+								/>
+								{t.places[value]}
+							</label>
+						{/each}
+					</fieldset>
+				{:else if step === 'materiel'}
+					{#if noLoad}<p class="card border-mark p-4">{t.form.youngEquipment}</p>{/if}
+					<fieldset class="grid gap-3">
+						<legend class="sr-only">{t.questions[step].title}</legend>
+						{#each draft.birth ? allowedEquipment(EQUIPMENT, draft.birth, day) : EQUIPMENT as value (value)}
+							<label class="option">
+								<input
+									type="checkbox"
+									class="sr-only"
+									checked={draft.equipment?.includes(value)}
+									onchange={() => (draft!.equipment = toggle(draft!.equipment, value))}
+								/>
+								{t.equipment[value]}
+							</label>
+						{/each}
+					</fieldset>
+				{:else if isQuestion}
+					<div class="grid grid-cols-2 gap-3">
+						{#each [true, false] as value (value)}
+							<button
+								type="button"
+								class="btn btn-quiet min-h-20 border border-line text-base aria-pressed:border-mark"
+								aria-pressed={answered(value)}
+								aria-describedby={t.questions[step].help ? 'help' : undefined}
+								onclick={() => answer(value)}
+							>
+								{value ? t.form.yes : t.form.no}
+							</button>
+						{/each}
+					</div>
+				{:else if step === 'articulations'}
+					<div class="stage mx-auto aspect-square max-w-72">
+						{#if maps}
+							<maps.JointMap
+								sex={draft.sex}
+								selected={draft.health.conditions}
+								label={t.form.joints}
+								inputs="condition-"
+							/>
+						{/if}
+					</div>
+					{@render conditions(asked.filter((item) => (JOINTS as readonly string[]).includes(item)))}
+				{:else if step === 'general'}
+					{@render conditions(asked.filter((item) => !(JOINTS as readonly string[]).includes(item)))}
+				{:else if step === 'grossesse-semaine'}
+					<label class="block">
+						<span class="mb-2 block font-semibold">{t.form.weeks}</span>
+						<input
+							class="field"
+							type="number"
+							inputmode="numeric"
+							min="1"
+							max={LIMITS.pregnancyWeeks}
+							value={weeks}
+							onchange={(event) => {
+								const typed = event.currentTarget.valueAsNumber;
+								const valid = typed >= 1 && typed <= LIMITS.pregnancyWeeks;
+								updateHealth({
+									details: {
+										...draft!.health.details,
+										'grossesse-semaine': valid ? addDays(day, -7 * Math.floor(typed)) : undefined
+									}
+								});
+							}}
+						/>
+						<span class="mt-1 block text-sm text-muted">{t.form.range(1, LIMITS.pregnancyWeeks)}</span>
+					</label>
+				{:else if step === 'accouchement-date'}
+					<label class="block">
+						<span class="mb-2 block font-semibold">{t.form.birthDate}</span>
+						<input
+							class="field"
+							type="date"
+							min={addDays(day, -7 * LIMITS.postpartumWeeks)}
+							max={day}
+							value={draft.health.details['accouchement-date'] ?? ''}
+							onchange={(event) => {
+								const field = event.currentTarget;
+								updateHealth({
+									details: {
+										...draft!.health.details,
+										'accouchement-date': field.value && field.validity.valid ? field.value : undefined
+									}
+								});
+							}}
+						/>
+					</label>
+				{:else if step === 'accord' && result}
+					{#if result.blocks.includes('urgence-dos')}
+						<div class="card border-danger p-5" role="alert">
+							<h2 class="text-danger">{t.blocks['urgence-dos'].title}</h2>
+							<p class="mt-2">{t.blocks['urgence-dos'].text}</p>
+						</div>
+					{/if}
+					<div class="card p-5">
+						<h2>{t.form.clearanceFor}</h2>
+						<ul class="mt-3 list-disc space-y-2 pl-5 marker:text-mark">
+							{#each result.needsClearance as item (item)}
+								<li>
+									{item in t.conditions
+										? t.conditions[item as Condition]
+										: t.questions[item as ScreeningQuestion].title}
+								</li>
+							{/each}
+						</ul>
+					</div>
+					<label class="option">
+						<input
+							type="checkbox"
+							class="sr-only"
+							checked={Boolean(draft.health.clearedOn)}
+							onchange={(event) =>
+								(draft!.health.clearedOn = event.currentTarget.checked ? day : undefined)}
+						/>
+						{t.form.clearance}
+					</label>
+					<p class="text-muted">{t.form.clearanceLater}</p>
+				{:else if step === 'bilan' && person}
+					<p>{t.form.readyText}</p>
+					<HealthSummary person={{ ...person, health: { ...person.health, answeredOn: day } }} />
+				{/if}
+			</div>
+			{#if error}<p class="mt-4 font-semibold text-danger" role="alert">{error}</p>{/if}
+		</div>
+		{/key}
+
+		<div
+			class="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-bg pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+		>
+			<div class="mx-auto flex max-w-md justify-between gap-3 px-4">
+				{#if index > 0}
+					<button type="button" class="btn btn-quiet" onclick={back}>{t.form.back}</button>
+				{:else if editing || profiles.active}
+					<button type="button" class="btn btn-quiet" onclick={cancel}>{t.form.cancel}</button>
+				{/if}
+				{#if !tooYoung && (!isQuestion || isAnswered(step, draft, day))}
+					<button type="submit" class="btn btn-primary ml-auto min-w-40">
+						{step === 'avertissement'
+							? t.form.start
+							: !isLast
+								? t.form.next
+								: editing
+									? t.form.save
+									: t.form.finish}
+					</button>
+				{/if}
+			</div>
+		</div>
+	</form>
+{/if}
+
+{#snippet choices(key: 'build' | 'level' | 'goal', items: Choice[])}
+	<fieldset class="space-y-3">
+		<legend class="sr-only">{t.questions[step].title}</legend>
+		{#each items as { value, label, hint } (value)}
+			<label class="option">
+				<input
+					type="radio"
+					name={key}
+					class="sr-only"
+					checked={draft?.[key] === value}
+					onchange={() => Object.assign(draft!, { [key]: value })}
+				/>
+				<span>
+					<span class="block font-semibold">{label}</span>
+					<span class="block text-sm text-muted">{hint}</span>
+				</span>
+			</label>
+		{/each}
+	</fieldset>
+{/snippet}
+
+{#snippet conditions(values: Condition[])}
+	<fieldset class="grid gap-3">
+		<legend class="sr-only">{t.questions[step].title}</legend>
+		{#each values as value (value)}
+			<label class="option">
+				<input
+					id="condition-{value}"
+					type="checkbox"
+					class="sr-only"
+					aria-label={t.conditions[value]}
+					checked={draft?.health.conditions.includes(value)}
+					onchange={() => updateHealth({ conditions: toggle(draft!.health.conditions, value) })}
+				/>
+				{t.conditions[value]}
+			</label>
+		{/each}
+	</fieldset>
+{/snippet}
+
+<style>
+	.pick:has(:checked) {
+		border-color: var(--mark);
+		box-shadow: 0 0 0 1px var(--mark);
+	}
+	.pick:has(:focus-visible) {
+		outline: 2px solid var(--mark);
+		outline-offset: 3px;
+	}
+</style>

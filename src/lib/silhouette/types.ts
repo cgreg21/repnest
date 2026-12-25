@@ -1,0 +1,102 @@
+/**
+ * Repère : centimètres, x vers la droite, y vers le haut, sol à y = 0.
+ * Angles en degrés, sens trigonométrique : 0 = droite, 90 = haut, -90 = bas.
+ * De profil, le personnage debout regarde vers la droite.
+ */
+export type Point = readonly [x: number, y: number];
+export type Sex = 'femme' | 'homme' | 'neutre';
+export type View = 'profil' | 'face' | 'dos';
+
+export const MUSCLES = [
+	'pectoraux',
+	'dorsaux',
+	'trapezes',
+	'deltoides',
+	'biceps',
+	'triceps',
+	'avant-bras',
+	'abdominaux',
+	'obliques',
+	'lombaires',
+	'fessiers',
+	'quadriceps',
+	'ischios',
+	'adducteurs',
+	'abducteurs',
+	'mollets'
+] as const;
+export type Muscle = (typeof MUSCLES)[number];
+
+/** Membre décrit par les angles de ses deux segments. */
+export interface LimbAngles {
+	a: Point;
+	/** Direction de la main ou du pied. */
+	end?: number;
+}
+
+/** Membre dont l'extrémité est fixée (appui au sol, prise) : l'articulation du milieu est calculée. */
+export interface LimbTarget {
+	to: Point;
+	/** Côté du pli. Par défaut : genou vers l'avant, coude vers l'arrière. */
+	bend?: 1 | -1;
+	end?: number;
+	/** Raccourci de perspective des deux segments, 1 = aucun. */
+	scale?: Point;
+}
+
+export type LimbPose = LimbAngles | LimbTarget;
+
+export interface Pose {
+	hip: Point;
+	/** Direction bassin → taille. */
+	torso: number;
+	/** Flexion du haut du dos par rapport au bas du dos. */
+	curve?: number;
+	/** Inclinaison de la tête par rapport au haut du dos. */
+	head?: number;
+	arm: LimbPose;
+	leg: LimbPose;
+	/** Second membre. Absent : identique de profil, symétrique de face et de dos. */
+	arm2?: LimbPose;
+	leg2?: LimbPose;
+}
+
+export type Gear =
+	| { type: 'barre'; at?: 'mains' | 'epaules'; radius?: number; behind?: boolean }
+	| { type: 'halteres'; axis: 'bout' | 'long'; single?: boolean }
+	| { type: 'tapis'; from: number; to: number }
+	| { type: 'banc'; from: number; to: number; y: number }
+	| { type: 'chaise'; x: number; y: number }
+	| { type: 'bureau'; from: number; to: number; y: number }
+	| { type: 'barre-fixe'; from: number; to: number; y: number }
+	| { type: 'rameur' }
+	/** Tendu d'un point fixe, des pieds ou de l'autre main vers les mains, les genoux ou la cheville. */
+	| { type: 'elastique'; from: Point | 'pieds' | 'mains'; to?: 'mains' | 'genoux' | 'cheville' }
+	| { type: 'kettlebell'; single?: boolean }
+	| { type: 'mur'; x: number; side: 1 | -1 }
+	/** Marche, caisse ou banc plein. */
+	| { type: 'bloc'; from: number; to: number; y: number }
+	| { type: 'poulie'; mast: number; pulley: Point }
+	/** Assise et dossier de machine, calés sur le corps. */
+	| { type: 'siege' }
+	/** Bras de machine : du pivot aux mains, ou à la cheville avec un boudin devant (1) ou derrière (-1). */
+	| { type: 'levier'; pivot: Point; to: 'mains' | 'cheville'; side?: 1 | -1 }
+	| { type: 'presse' }
+	| { type: 'velo'; crank: Point; bar: Point }
+	| { type: 'sac' };
+
+/** Étape du mouvement : rejoindre une pose en `move` secondes, puis la tenir `hold` secondes. */
+export interface Beat {
+	pose: number;
+	move: number;
+	hold?: number;
+}
+
+export interface Illustration {
+	view: View;
+	poses: Pose[];
+	cycle: Beat[];
+	/** Mouvement continu, sans ralentir à chaque pose : marche, course, pédalage. */
+	flow?: boolean;
+	gear?: Gear[];
+}

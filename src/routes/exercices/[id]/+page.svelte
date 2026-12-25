@@ -1,0 +1,253 @@
+<script lang="ts">
+	import { page } from '$app/state';
+	import BackLink from '#lib/components/BackLink.svelte';
+	import ExerciseList from '#lib/components/ExerciseList.svelte';
+	import HealthSummary from '#lib/components/HealthSummary.svelte';
+	import Reasons from '#lib/components/Reasons.svelte';
+	import SetDetail from '#lib/components/SetDetail.svelte';
+	import { catalog, findExercise } from '#lib/data/catalog.ts';
+	import type { Exercise } from '#lib/data/types.ts';
+	import { assess, checkExercise, safeExercises } from '#lib/engine/health.ts';
+	import { adviceDose } from '#lib/engine/dose.ts';
+	import { nextTarget } from '#lib/engine/progress.ts';
+	import { alternatives, isAvailable, traitsOf } from '#lib/engine/select.ts';
+	import { catalogText, exerciseText } from '#lib/i18n/catalog.ts';
+	import { i18n } from '#lib/i18n/index.svelte.ts';
+	import { formatDay, programText } from '#lib/i18n/program.ts';
+	import { pathTo } from '#lib/path.ts';
+	import MuscleMap from '#lib/silhouette/MuscleMap.svelte';
+	import Silhouette from '#lib/silhouette/Silhouette.svelte';
+	import { isVisible } from '#lib/silhouette/anatomy.ts';
+	import { endPose } from '#lib/silhouette/skeleton.ts';
+	import { profiles, today } from '#lib/state/profiles.svelte.ts';
+	import { plan } from '#lib/state/program.svelte.ts';
+
+	const VIEWS = ['motion', 'start', 'end'] as const;
+	const SIDES = ['face', 'dos'] as const;
+
+	const t = $derived(catalogText());
+	const labels = $derived(i18n.t.profile);
+	const profile = $derived(profiles.active);
+	const exercise = $derived(findExercise(page.params.id));
+	const text = $derived(exercise && exerciseText(exercise.id));
+	const highlight = $derived(
+		exercise && { primary: exercise.primary, secondary: exercise.secondary }
+	);
+	const blocked = $derived(profile ? assess(profile, today()).blocks.length > 0 : true);
+	const verdict = $derived(exercise && profile ? checkExercise(exercise, profile, today()) : undefined);
+	const forbidden = $derived(verdict?.status === 'interdit');
+	const pool = $derived(
+		profile ? safeExercises(catalog, profile, today()).map((item) => item.exercise) : []
+	);
+	const usable = $derived(profile ? pool.filter((item) => isAvailable(item, profile)) : []);
+	const swaps = $derived(exercise ? alternatives(exercise, usable) : []);
+	const variants = $derived(
+		exercise
+			? (['easier', 'harder'] as const).flatMap((kind) => {
+					const other = findExercise(exercise[`${kind}Id`]);
+					return other && pool.includes(other) ? [{ kind, other }] : [];
+				})
+			: []
+	);
+	const tips = $derived(
+		profile && text?.tips
+			? traitsOf(profile).flatMap((trait) => (text.tips![trait] ? [text.tips![trait]] : []))
+			: []
+	);
+	const young = $derived(profile && !forbidden && verdict?.reasons.some((item) => item.from === 'age'));
+
+	$effect(() => {
+		if (profile) void plan.load(profile);
+	});
+	/** Série prévue dans la prochaine séance qui contient l'exercice, sinon un dosage conseillé. */
+	const dose = $derived.by(() => {
+		if (!exercise || !profile || blocked || forbidden) return undefined;
+		const now = today();
+		const mine = plan.ready(profile) ? plan.sessions : [];
+		const next = mine.find((session) => !session.done && session.date >= now && session.main.some((item) => item.exerciseId === exercise.id));
+		const week = mine.find((session) => !session.done && session.date >= now)?.week ?? 1;
+		const notes = new Set(verdict?.reasons.flatMap(({ note }) => (note ? [note] : [])));
+		const item =
+			next?.main.find((one) => one.exerciseId === exercise.id) ??
+			adviceDose(exercise, notes, { goal: profile.goal, level: profile.level, week, limits: assess(profile, now) });
+		const progresses = exercise.category !== 'mobilite' && item.amount[0] !== item.amount[1];
+		const target = progresses ? nextTarget(item, exercise, plan.ready(profile) ? plan.logs : [], next?.light) : undefined;
+		return { item, target, session: next };
+	});
+
+	let view = $state<(typeof VIEWS)[number]>('motion');
+	/** Côté où les muscles principaux se voient le mieux. */
+	const bestSide = (item: Exercise) =>
+		item.primary.filter((muscle) => isVisible(muscle, 'dos')).length >
+		item.primary.filter((muscle) => isVisible(muscle, 'face')).length
+			? 'dos'
+			: 'face';
+	let side = $derived<(typeof SIDES)[number]>(exercise ? bestSide(exercise) : 'face');
+	const needs = $derived(
+		exercise
+			? [
+					...exercise.equipment.map((item) => labels.equipment[item]),
+					...exercise.props.map((item) => t.props[item])
+				]
+			: []
+	);
+</script>
+
+<svelte:head><title>{text?.name ?? i18n.t.nav.exercises} · {i18n.t.app.name}</title></svelte:head>
+<BackLink href={pathTo('/exercices')} label={t.back} />
+
+{#if !exercise || !text}
+	<h1 class="mt-2">{t.unknown}</h1>
+{:else if profile && blocked}
+	<h1 class="mt-2">{text.name}</h1>
+	<div class="mt-6 space-y-4"><HealthSummary person={profile} link /></div>
+{:else if profile}
+	<div class="mt-3 grid items-start gap-6">
+		<div class="min-w-0">
+			<div class="stage" data-morph={exercise.id}>
+				{#key `${exercise.id} ${view}`}
+					<Silhouette
+						illustration={exercise.illustration}
+						sex={profile.sex}
+						{highlight}
+						pose={view === 'motion' ? undefined : view === 'start' ? 0 : endPose(exercise.illustration)}
+						label={view === 'motion'
+							? t.animated(text.name)
+							: view === 'start'
+								? t.beginning(text.name)
+								: t.arrival(text.name)}
+					/>
+				{/key}
+			</div>
+			<fieldset class="mt-2 grid grid-cols-3 gap-2">
+				<legend class="sr-only">{t.view}</legend>
+				{#each VIEWS as value (value)}
+					<label class="tab">
+						<input type="radio" name="view" class="sr-only" {value} bind:group={view} />{t[value]}
+					</label>
+				{/each}
+			</fieldset>
+			<h1 class="mt-5">{text.name}</h1>
+			<p class="mt-3 flex flex-wrap gap-2">
+				<span class="chip">{t.categories[exercise.category]}</span>
+				{#if t.patterns[exercise.pattern] !== t.categories[exercise.category]}
+					<span class="chip">{t.patterns[exercise.pattern]}</span>
+				{/if}
+				<span class="chip">{t.levels[exercise.level]}</span>
+				{#if exercise.unilateral}<span class="chip">{t.unilateral}</span>{/if}
+			</p>
+		</div>
+
+		<div class="min-w-0 space-y-6">
+			{#if forbidden}
+				<div class="card border-danger p-5" role="note">
+					<h2 class="text-danger">{t.forbidden}</h2>
+					<div class="mt-2"><Reasons reasons={verdict!.reasons} /></div>
+					<p class="mt-3">{t.forbiddenText}</p>
+				</div>
+			{:else if verdict?.reasons.length}
+				<div class="card border-mark p-5" role="note">
+					<h2>{t.safety}</h2>
+					<div class="mt-2"><Reasons reasons={verdict.reasons} /></div>
+					{#if young}<p class="mt-2">{t.young}</p>{/if}
+				</div>
+			{/if}
+			{#if dose}
+				<section class="card p-5">
+					<h2>{programText().set.title}</h2>
+					<p class="mt-1 mb-3 text-sm text-muted">
+						{#if dose.session}
+							<a href={pathTo(`/programme/${dose.session.id}`)} class="underline underline-offset-4">
+								{programText().set.from(formatDay(dose.session.date))}</a
+							>
+						{:else}{programText().set.advice}{/if}
+					</p>
+					<SetDetail item={dose.item} {exercise} target={dose.target} />
+				</section>
+			{/if}
+			<section>
+				<h2>{t.steps}</h2>
+				<ol class="mt-3 space-y-3">
+					{#each text.steps as step, i (i)}
+						<li class="flex gap-3">
+							<span class="chip h-7 flex-none text-mark" aria-hidden="true">{i + 1}</span>{step}
+						</li>
+					{/each}
+				</ol>
+			</section>
+			<section>
+				<h2>{t.breathing}</h2>
+				<p class="mt-2">{text.breathing}</p>
+			</section>
+			<section>
+				<h2>{t.mistakes}</h2>
+				<ul class="mt-2 list-disc space-y-1 pl-5 marker:text-danger">
+					{#each text.mistakes as mistake (mistake)}<li>{mistake}</li>{/each}
+				</ul>
+			</section>
+			{#if tips.length}
+				<section>
+					<h2>{t.tips}</h2>
+					{#each tips as tip (tip)}<p class="mt-2">{tip}</p>{/each}
+				</section>
+			{/if}
+			<section>
+				<h2>{t.need}</h2>
+				<p class="mt-2">{needs.join(' · ') || t.nothing}</p>
+			</section>
+			<section class="card p-4">
+				<div class="flex items-center justify-between gap-3">
+					<h2>{t.targets}</h2>
+					<fieldset class="flex gap-1">
+						<legend class="sr-only">{t.side}</legend>
+						{#each SIDES as value (value)}
+							<label class="tab min-w-16">
+								<input type="radio" name="side" class="sr-only" {value} bind:group={side} />{t.sides[value]}
+							</label>
+						{/each}
+					</fieldset>
+				</div>
+				<div class="mt-3 grid grid-cols-2 items-center gap-4">
+					<div class="stage">
+						<MuscleMap {side} sex={profile.sex} {highlight} label={t.mapLabel(t.sides[side].toLowerCase())} />
+					</div>
+					<dl class="space-y-3 text-sm">
+						<div>
+							<dt class="flex items-center gap-2 text-muted">
+								<span class="size-3 flex-none bg-linear-to-br from-(--accent-2) to-(--accent-1)"></span>{t.primary}
+							</dt>
+							{#each exercise.primary as muscle (muscle)}<dd class="mt-1 font-semibold">{t.muscles[muscle]}</dd>{/each}
+						</div>
+						{#if exercise.secondary.length}
+							<div>
+								<dt class="flex items-center gap-2 text-muted">
+									<span class="size-3 flex-none bg-(--muscle-2)"></span>{t.secondary}
+								</dt>
+								{#each exercise.secondary as muscle (muscle)}<dd class="mt-1">{t.muscles[muscle]}</dd>{/each}
+							</div>
+						{/if}
+					</dl>
+				</div>
+			</section>
+		</div>
+	</div>
+
+	{#if variants.length && !forbidden}
+		<h2 class="mt-10">{t.variants}</h2>
+		<ul class="mt-3 grid gap-2">
+			{#each variants as { kind, other } (kind)}
+				<li>
+					<a href={pathTo(`/exercices/${other.id}`)} class="card flex min-h-14 h-full flex-col justify-center px-4 py-2">
+						<span class="text-sm text-muted">{t[kind]}</span>
+						<strong>{exerciseText(other.id).name}</strong>
+					</a>
+				</li>
+			{/each}
+		</ul>
+	{/if}
+	<h2 class="mt-10 mb-3">{t.alternatives}</h2>
+	{#if swaps.length}<ExerciseList items={swaps} sex={profile.sex} />{:else}<p>{t.noAlternative}</p>{/if}
+{:else if profiles.ready}
+	<h1 class="mt-2">{text.name}</h1>
+	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{labels.manage.create}</a>
+{/if}

@@ -1,0 +1,45 @@
+import { db } from '#lib/db/index.ts';
+
+export type Theme = 'auto' | 'light' | 'dark';
+
+export interface Settings {
+	theme: Theme;
+	sound: boolean;
+	vibration: boolean;
+	/** Heure des séances exportées vers l'agenda. */
+	calendarTime: string;
+	/** Jour de la dernière sauvegarde, et du dernier « plus tard ». Vide : jamais. */
+	backedUpOn: string;
+	backupLaterOn: string;
+}
+
+const defaults: Settings = { theme: 'dark', sound: true, vibration: true, calendarTime: '18:00', backedUpOn: '', backupLaterOn: '' };
+const current = $state<Settings>({ ...defaults });
+
+export function applyTheme(theme: Theme) {
+	const dark =
+		theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+	document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+	try {
+		// Copie lue par static/theme.js avant l'ouverture d'IndexedDB.
+		localStorage.setItem('theme', theme);
+	} catch {
+		// Stockage bloqué : le thème reste valable pour cette visite.
+	}
+}
+
+export const settings = {
+	get value(): Readonly<Settings> {
+		return current;
+	},
+	async load() {
+		const rows = await db.settings.bulkGet(Object.keys(defaults));
+		for (const row of rows) if (row) Object.assign(current, { [row.key]: row.value });
+		applyTheme(current.theme);
+	},
+	async set<K extends keyof Settings>(key: K, value: Settings[K]) {
+		current[key] = value;
+		if (key === 'theme') applyTheme(current.theme);
+		await db.settings.put({ key, value });
+	}
+};

@@ -1,0 +1,248 @@
+<script lang="ts">
+	import Chart from '#lib/charts/Chart.svelte';
+	import { findExercise } from '#lib/data/catalog.ts';
+	import { addDays } from '#lib/engine/dates.ts';
+	import type { Session } from '#lib/engine/program-types.ts';
+	import { curve, levelOf, monday, musclesSince, pointsOf, records, testTracks, tracks, weekly, type Best, type PersonalBest } from '#lib/engine/stats.ts';
+	import type { Day } from '#lib/engine/types.ts';
+	import { catalogText, exerciseText } from '#lib/i18n/catalog.ts';
+	import { dataText } from '#lib/i18n/data.ts';
+	import { i18n } from '#lib/i18n/index.svelte.ts';
+	import { formatDay, programText } from '#lib/i18n/program.ts';
+	import { progressText } from '#lib/i18n/progress.ts';
+	import { pathTo } from '#lib/path.ts';
+	import MuscleMap from '#lib/silhouette/MuscleMap.svelte';
+	import Thumb from '#lib/silhouette/Thumb.svelte';
+	import { pastSessions } from '#lib/state/data.ts';
+	import { profiles, today } from '#lib/state/profiles.svelte.ts';
+	import { plan } from '#lib/state/program.svelte.ts';
+	import { current } from '#lib/state/run.svelte.ts';
+
+	const t = $derived(progressText());
+	const now = today();
+	const profile = $derived(profiles.active);
+	let past = $state.raw<Session[]>();
+	$effect(() => {
+		const person = profile;
+		if (!person) return;
+		void Promise.all([plan.load(person), current.load(person)]).then(async () => {
+			past = await pastSessions(person.id, plan.program?.id);
+		});
+	});
+	const ready = $derived(profile && past && plan.ready(profile) && current.ready(profile));
+
+	const sessions = $derived([...(past ?? []), ...plan.sessions].filter((item) => item.done));
+	const minis = $derived(current.minis);
+	const logs = $derived(plan.logs.filter((log) => findExercise(log.exerciseId)));
+	const empty = $derived(sessions.length + minis.length + logs.length === 0);
+
+	const points = $derived(pointsOf(sessions, minis));
+	const level = $derived(levelOf(points));
+	const minutes = $derived(
+		sessions.reduce((sum, item) => sum + (item.done!.minutes ?? item.minutes), 0) + minis.reduce((sum, item) => sum + item.minutes, 0)
+	);
+	const muscles = $derived(musclesSince(logs, minis, findExercise, addDays(now, -6)));
+	const most = $derived(muscles.worked[0]?.sets ?? 1);
+	const highlight = $derived({ primary: muscles.worked.map((item) => item.muscle), secondary: muscles.helped });
+
+	let range = $state<13 | 26>(13);
+	let measure = $state<'sets' | 'minutes'>('sets');
+	const at = (day: Day) => Date.parse(day);
+	const month = (day: Day) => new Intl.DateTimeFormat(i18n.locale, { month: 'short', timeZone: 'UTC' }).format(at(day));
+	const weeks = $derived(
+		weekly({ sessions, minis, logs }, findExercise, now, range).map((week, i, all) => ({
+			...week,
+			at: at(week.start),
+			label: week.start === monday(now) ? t.thisWeek : t.weekOf(formatDay(week.start, 'day')),
+			// Un repère au premier lundi de chaque mois, sans serrer les deux premiers.
+			tick: i > 0 && month(week.start) !== month(all[i - 1]!.start) ? month(week.start) : undefined
+		}))
+	);
+
+	const followed = $derived(tracks(logs).filter((track) => track.points.length >= 2));
+	const keyOf = ({ exerciseId, unit }: { exerciseId: string; unit: string }) => `${exerciseId} ${unit}`;
+	let chosen = $state<string>();
+	const track = $derived(followed.find((item) => keyOf(item) === chosen) ?? followed[0]);
+	const line = $derived(track && curve(track));
+	const from = $derived(addDays(monday(now), -7 * (range - 1)));
+	const measured = $derived.by(() => {
+		const inRange = line?.points.filter((point) => point.date >= from) ?? [];
+		return inRange.length >= 2 ? inRange : (line?.points ?? []);
+	});
+	const lineFormat = (value: number) =>
+		line?.metric === 'charge' ? t.exercise.load(value) : track?.unit === 'secondes' ? programText().duration(value) : t.exercise.reps(value);
+
+	const best = (value: Best, unit: PersonalBest['unit']) => t.best(value, unit, programText().duration);
+	const won = $derived(records(logs));
+	const tests = $derived(testTracks(logs));
+	const signed = (value: number, unit: PersonalBest['unit']) =>
+		`${value > 0 ? '+' : '−'} ${unit === 'reps' ? t.exercise.reps(Math.abs(value)) : programText().duration(Math.abs(value))}`;
+</script>
+
+<svelte:head><title>{i18n.t.nav.progress} · {i18n.t.app.name}</title></svelte:head>
+<h1>{i18n.t.nav.progress}</h1>
+
+{#snippet picture(id: string)}
+	{const exercise = $derived(findExercise(id)!)}
+	<span class="thumb w-16">
+		<Thumb illustration={exercise.illustration} sex={profile?.sex} highlight={{ primary: exercise.primary, secondary: exercise.secondary }} />
+	</span>
+{/snippet}
+{#snippet record(item: PersonalBest)}
+	<li class="card flex min-h-20 items-center overflow-hidden">
+		{@render picture(item.exerciseId)}
+		<div class="min-w-0 flex-1 px-4 py-2">
+			<strong class="block leading-snug">{exerciseText(item.exerciseId).name}</strong>
+			<span class="block text-lg text-mark">{best(item.best, item.unit)}</span>
+			<span class="block text-sm text-muted">{t.records.before(best(item.previous, item.unit))} · {formatDay(item.best.date, 'day')}</span>
+		</div>
+	</li>
+{/snippet}
+
+{#if ready && empty}
+	<div class="card mt-6 p-5">
+		<p>{t.empty}</p>
+		<a href={pathTo('/')} class="btn btn-primary mt-4">{t.emptyAction}</a>
+	</div>
+{:else if ready}
+	<section class="card mt-6 p-5">
+		<div class="flex items-baseline justify-between gap-3">
+			<h2 class="text-xl">{t.level(level.level)}</h2>
+			<p class="text-sm text-muted">{t.points(points, level.to)}</p>
+		</div>
+		<div class="steps mt-3" aria-hidden="true">
+			{#each Array.from({ length: 10 }, (_, i) => i) as i (i)}
+				<i data-part style:--fill={Math.min(1, Math.max(0, ((points - level.from) / (level.to - level.from)) * 10 - i))}></i>
+			{/each}
+		</div>
+		<p class="mt-3 text-sm text-muted">{t.levelText}</p>
+		<dl class="mt-4 grid grid-cols-3 divide-x divide-line border-t border-line pt-4 text-center">
+			{#each [[t.totals.sessions, sessions.length], [t.totals.minis, minis.length], [t.totals.hours, t.number(minutes / 60)]] as [label, value] (label)}
+				<div class="flex flex-col-reverse px-1">
+					<dt class="text-xs text-muted">{label}</dt>
+					<dd class="text-2xl font-semibold">{value}</dd>
+				</div>
+			{/each}
+		</dl>
+	</section>
+
+	<section class="card mt-4 p-5">
+		<h2>{t.muscles.title}</h2>
+		<p class="mt-1 text-sm text-muted">{muscles.worked.length ? t.muscles.text : t.muscles.none}</p>
+		<!-- Le corps n’occupe que le milieu du cadre carré : on l’agrandit. -->
+		<div class="keep-cols stage mt-3 grid grid-cols-2 *:overflow-hidden">
+			<div><MuscleMap side="face" sex={profile!.sex} {highlight} label={t.muscles.front} class="-ml-[30%] w-[160%] max-w-none" /></div>
+			<div><MuscleMap side="dos" sex={profile!.sex} {highlight} label={t.muscles.back} class="-ml-[30%] w-[160%] max-w-none" /></div>
+		</div>
+		{#if muscles.worked.length}
+			<p class="mt-2 text-sm text-muted">{t.muscles.legend}</p>
+			<ul class="bars mt-3 space-y-2 text-sm">
+				{#each muscles.worked as { muscle, sets } (muscle)}
+					<li class="grid grid-cols-[8.5rem_1fr_1.75rem] items-center gap-2">
+						<span class="leading-tight">{catalogText().muscles[muscle]}</span>
+						<span class="h-3 rounded-r bg-mark" style:width="{(sets / most) * 100}%"></span>
+						<span class="text-right font-semibold">{sets}</span>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</section>
+
+	<fieldset class="mt-8">
+		<legend class="sr-only">{t.range}</legend>
+		<div class="grid grid-cols-2 gap-2">
+			{#each [13, 26] as const as value (value)}
+				<label class="tab"><input type="radio" name="range" class="sr-only" {value} bind:group={range} />{t.ranges[value]}</label>
+			{/each}
+		</div>
+	</fieldset>
+	<section class="card mt-3 p-5">
+		<h2>{t.regularity}</h2>
+		<Chart kind="colonnes" title={t.regularity} head={t.week} format={t.activeDays} max={7} points={weeks.map((week) => ({ ...week, value: week.days }))} />
+	</section>
+	<section class="card mt-4 p-5">
+		<h2>{t.volume}</h2>
+		<fieldset class="mt-3">
+			<legend class="sr-only">{t.volumeBy}</legend>
+			<div class="grid grid-cols-2 gap-2">
+				{#each ['sets', 'minutes'] as const as value (value)}
+					<label class="tab"><input type="radio" name="measure" class="sr-only" {value} bind:group={measure} />{t[value]}</label>
+				{/each}
+			</div>
+		</fieldset>
+		<Chart
+			kind="colonnes"
+			title={t.volume}
+			head={t.week}
+			format={measure === 'sets' ? t.setsValue : t.minutesValue}
+			points={weeks.map((week) => ({ ...week, value: week[measure] }))}
+		/>
+	</section>
+	<section class="card mt-4 p-5">
+		<h2>{t.exercise.title}</h2>
+		{#if track && line}
+			<label class="mt-3 block">
+				<span class="sr-only">{t.exercise.choose}</span>
+				<select class="field" value={keyOf(track)} onchange={(event) => (chosen = event.currentTarget.value)}>
+					{#each followed as item (keyOf(item))}<option value={keyOf(item)}>{exerciseText(item.exerciseId).name}</option>{/each}
+				</select>
+			</label>
+			{#key keyOf(track)}
+				<Chart
+					kind="courbe"
+					title={t.exercise.chart(exerciseText(track.exerciseId).name)}
+					head={t.date}
+					format={lineFormat}
+					points={measured.map(({ date, value }, i) => ({
+						at: at(date), value, label: formatDay(date),
+						tick: i === 0 || i === measured.length - 1 ? formatDay(date, 'day') : undefined
+					}))}
+				/>
+			{/key}
+			<p class="text-sm text-muted">{t.exercise.since(lineFormat(line.points[0]!.value))}</p>
+		{:else}<p class="mt-2 text-muted">{t.exercise.none}</p>{/if}
+	</section>
+
+	<section class="mt-8">
+		<h2>{t.records.title}</h2>
+		{#if won.length}
+			<ul class="mt-3 space-y-3">{#each won.slice(0, 3) as item (keyOf(item))}{@render record(item)}{/each}</ul>
+			{#if won.length > 3}
+				<details class="mt-2">
+					<summary class="flex min-h-12 cursor-pointer items-center text-mark">{t.records.more(won.length - 3)}</summary>
+					<ul class="mt-1 space-y-3">{#each won.slice(3) as item (keyOf(item))}{@render record(item)}{/each}</ul>
+				</details>
+			{/if}
+		{:else}<p class="mt-2 text-muted">{t.records.none}</p>{/if}
+	</section>
+
+	<section class="mt-8">
+		<h2>{t.tests.title}</h2>
+		<p class="mt-1 text-sm text-muted">{tests.length ? t.tests.text : t.tests.none}</p>
+		<ul class="mt-3 space-y-3">
+			{#each tests as item (keyOf(item))}
+				{const change = $derived(item.points.at(-1)!.amount - item.points[0]!.amount)}
+				<li class="card flex min-h-20 items-center overflow-hidden">
+					{@render picture(item.exerciseId)}
+					<div class="min-w-0 flex-1 px-4 py-2">
+						<strong class="block leading-snug">{exerciseText(item.exerciseId).name}</strong>
+						<ol class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+							{#each item.points as point (point.date)}
+								<li>
+									<span class="block font-semibold">{best(point, item.unit)}</span>
+									<span class="block text-xs text-muted">{formatDay(point.date, 'day')}</span>
+								</li>
+							{/each}
+						</ol>
+						{#if item.points.length > 1}
+							<p class="mt-1 text-sm">{change === 0 ? t.tests.same : t.tests.change(signed(change, item.unit))}</p>
+						{/if}
+					</div>
+				</li>
+			{/each}
+		</ul>
+	</section>
+	<a href={pathTo('/profil#donnees')} class="btn btn-quiet mt-8">{dataText().backup}</a>
+{:else if profiles.ready && !profile}
+	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{i18n.t.profile.manage.create}</a>
+{/if}

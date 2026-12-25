@@ -1,0 +1,5 @@
+import { frQuestions, type QuestionMessages } from './fr-questions.ts';
+import { i18n, type Locale } from './index.svelte.ts';
+
+const texts: Record<Locale, QuestionMessages> = { fr: frQuestions };
+export const questionText = (): QuestionMessages => texts[i18n.locale];

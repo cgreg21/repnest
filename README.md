@@ -1,0 +1,97 @@
+# RepNest
+
+Application de sport pour téléphone, installable, entièrement hors ligne. Les données restent sur l'appareil. Le cahier des charges est dans [PROMPT.md](PROMPT.md), les choix techniques dans [docs/decisions.md](docs/decisions.md).
+
+## Commandes
+
+| Commande | Effet |
+|---|---|
+| `npm install` | Installe les dépendances |
+| `npm run dev` | Lance le serveur de développement (sans mode hors ligne) |
+| `npm run build` puis `npm run serve` | Construit et sert la version finale, hors ligne compris |
+| `npm run check` | Vérifie les types |
+| `npm test` | Teste le moteur et les poses |
+| `npm run test:e2e` | Teste le dossier `build/` dans Chromium ; construire avant |
+| `npm run measure` | Mesure le poids, la vitesse et la fluidité du dossier `build/` |
+| `npm run icons` | Régénère les icônes PNG |
+| `npm run docs:sante` | Réécrit `docs/regles-sante.md` à partir des règles du moteur |
+
+Le premier lancement des tests navigateur demande `npx playwright install chromium`.
+
+`npm run check` et `npm run build` ne doivent pas tourner en même temps : ils écrivent dans le même dossier.
+
+## Avancement
+
+- [x] 1. Socle
+- [x] 2. Silhouettes : moteur et 10 exercices
+- [x] 3. Profil et santé : questionnaire par étapes, filtre de santé, plusieurs profils. Les [règles](docs/regles-sante.md) restent à faire relire par un professionnel.
+- [x] 4. Catalogue : 143 exercices avec poses, consignes, erreurs fréquentes et conseils de morphologie ; recherche, filtres et fiches ([planche](docs/catalogue.png))
+- [x] 5. Programme : 26 semaines en quatre phases, semaines allégées, bilans, détail de chaque série, progression, reprise après une absence, déplacement et remplacement ([règles et sources](docs/programme.md), à faire relire par un professionnel)
+- [x] 6. Séance : lecteur guidé avec minuteurs et reprise, bouton « J’ai mal », mini-séances maison et travail ([règles et sources](docs/seance.md), à faire relire par un professionnel)
+- [x] 7. Progrès et sauvegarde : niveaux, muscles travaillés, graphiques, records, bilans, sauvegarde et restauration, rappel mensuel, séances vers l’agenda ([règles et format](docs/progres.md))
+- [x] 8. Finition : accessibilité vérifiée écran par écran, texte à 200 %, mesures ci-dessous
+
+## Objectifs et mesures
+
+Mesuré le 25 décembre 2026 sur un ordinateur, avec un processeur bridé quatre fois pour imiter un téléphone moyen. **Aucune mesure n'a encore été faite sur un téléphone réel.**
+
+| Objectif | Résultat |
+|---|---|
+| Lighthouse mobile, 95 ou plus | Performance 96 au premier lancement, 100 sur l'accueil et la séance ; accessibilité et bonnes pratiques 100 |
+| JavaScript initial, moins de 100 Ko gzip | 96,5 Ko au premier lancement, 99,7 Ko sur l'accueil avec un profil |
+| Animations à 60 images/s | 60 images/s pendant une série. Entre deux pages, quelques images en retard à l'ouverture d'une longue liste |
+| Programme de 26 semaines, moins de 500 ms | 232 à 262 ms, affichage compris, pour le profil le plus chargé |
+
+Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:4173 --form-factor=mobile` pendant que `npm run serve` tourne.
+
+## Critères d'acceptation
+
+| Critère | Vérifié par |
+|---|---|
+| Tout fonctionne en mode avion, même après redémarrage | `tests/e2e/shell.test.ts` |
+| Le site publié dans un sous-dossier : navigation, installation, hors ligne | `tests/pages/pages.test.ts` |
+| Aucune requête vers un domaine externe | `tests/e2e/shell.test.ts` |
+| Plus de 1 000 programmes au hasard sans exercice interdit, matériel absent ni âge non respecté | `tests/unit/program-sweep-*.test.ts` |
+| Règles des 13-17 ans | `tests/unit/health.test.ts`, `tests/unit/program.test.ts` |
+| Catalogue valide : poses, étapes, erreurs, santé, variantes | `tests/unit/catalog.test.ts`, `tests/unit/drawing-*.test.ts` |
+| Une séance fermée brutalement reprend à la bonne série | `tests/unit/player.test.ts`, `tests/e2e/player.test.ts` |
+| Exporter puis importer rend les mêmes données | `tests/unit/backup.test.ts`, `tests/e2e/progress.test.ts` |
+| Interface à 360 × 640, 360 × 800 et 430 × 932, en portrait | `tests/e2e/shell.test.ts`, `tests/e2e/player.test.ts` |
+| Transitions entre pages, retour au même endroit d'une liste, « réduire les animations » | `tests/unit/motion.test.ts`, `tests/e2e/motion.test.ts` |
+| WCAG 2.2 AA, dans les deux thèmes et avec le texte à 200 % | `tests/e2e/a11y.test.ts`. L'outil automatique ne remplace pas un essai avec TalkBack ou VoiceOver |
+
+## Mettre en ligne et installer
+
+### GitHub Pages, automatiquement
+
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) vérifie puis publie l'application à chaque envoi sur la branche `main`. Si un test échoue, rien n'est publié.
+
+1. Créer un dépôt sur GitHub et y envoyer le projet, sur la branche `main`. Avec un compte gratuit, le dépôt doit être public.
+2. Dans le dépôt : **Settings → Pages → Source → GitHub Actions**. À faire avant le premier envoi, sinon relancer l'action ensuite depuis l'onglet **Actions**.
+3. L'adresse du site s'affiche à la fin de l'action.
+
+Le sous-dossier du site (`/nom-du-depot`) est trouvé tout seul. Pour essayer la même chose sur l'ordinateur :
+
+```sh
+export BASE_PATH=/nom-du-depot
+npm run build:pages && npm run test:pages
+npm run serve   # puis http://127.0.0.1:4173/nom-du-depot/
+unset BASE_PATH && npm run build   # revenir à la version normale
+```
+
+Changer le nom du dépôt ou ajouter un domaine change l'adresse : sauvegarder ses données avant, puis réinstaller l'application.
+
+### Un autre hébergeur
+
+Le dossier `build/` contient tout : n'importe quel hébergeur de fichiers statiques convient. Deux conditions :
+
+- **HTTPS**, sinon le téléphone refuse l'installation et le mode hors ligne ;
+- **toute adresse inconnue doit renvoyer `index.html`**, sinon `/programme` ouvert directement donne une erreur.
+
+L'hébergeur sert seulement les fichiers de l'application. Les données de la personne restent sur son téléphone, liées à cette adresse : en changer demande une sauvegarde puis une restauration.
+
+## Reste à faire avant une diffusion publique
+
+- Faire relire les règles de santé et d'entraînement par un professionnel.
+- Essayer sur de vrais téléphones, Android et iPhone : installation, rotation, sons, écran allumé, sauvegarde, agenda, lecteur d'écran.
+- Ajouter un travail d'équilibre à partir de 65 ans ([limites connues](docs/programme.md)).

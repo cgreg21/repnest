@@ -1,0 +1,53 @@
+# Décisions
+
+- **Nom : « RepNest ».** Nom anglais demandé le 25 décembre 2026. « Rep » pour les répétitions, « nest » pour la maison et les données qui restent sur le téléphone. OwnPace, Upbeat, Steady et Sturdy ont été écartés : des apps de sport portent déjà ces noms. Simple recherche web, pas une recherche de marque. Le nom se change dans `vite.config.ts`, `src/app.html`, `src/lib/i18n/fr.ts`, `src/lib/i18n/fr-data.ts`, et dans les noms des fichiers exportés (`src/lib/state/data.ts`, `src/lib/components/CalendarExport.svelte`). Le même nom sert d'identifiant interne (`repnest` : base IndexedDB, marqueur des sauvegardes, UID du calendrier). Une fois l'app installée, ne plus changer cet identifiant : les données enregistrées et les anciennes sauvegardes ne seraient plus reconnues.
+- **SvelteKit 3 et `@vite-pwa/sveltekit`.** C'est l'intégration SvelteKit de `vite-plugin-pwa`. Elle produit le même service worker Workbox.
+- **Deux polices embarquées** : Michroma pour les titres, Onest pour le texte. Aucune n'est chargée depuis Internet.
+- **Direction visuelle inspirée de « Ready Player Fit »** (Phenomenon Studio), à la demande du porteur du projet. Seuls le style et les principes de mise en page sont repris ; tous les tracés sont originaux. Thème modernisé ensuite à sa demande, avec les mêmes couleurs et la même police de titre : titres droits comme dans les écrans de la référence, angles plus ronds, halos à la place des lignes du fond, boutons secondaires et onglets en police de lecture, volets qui montent du bas de l'écran.
+- **Muscles déformés selon leur longueur** (`src/lib/silhouette/flex.ts`), déduite des angles des articulations. Aucune donnée à saisir par exercice. Un muscle gonfle quand il se raccourcit et s'affine quand il s'étire. Cela montre sa longueur, pas son effort : en bas d'un squat, les quadriceps forcent, mais ils sont étirés. Les amplitudes sont volontairement exagérées pour les muscles ciblés.
+- **Muscles dessinés un par un** dans `src/lib/silhouette/anatomy.ts`, pour les vues de profil, de face et de dos. Chaque contour est défini par sa position relative sur un segment du corps, donc il suit tous les mouvements et les trois corpulences.
+- **`localStorage` contient une copie du thème**, lue avant le premier affichage pour éviter un flash. Toutes les autres données sont dans IndexedDB.
+- **`style-src 'unsafe-inline'`** est autorisé, car Svelte génère des attributs `style`. Les scripts et les connexions restent limités à l'application.
+- **Silhouettes : segments de longueur identique pour tous les corps.** Une pose est écrite une seule fois et reste juste pour les trois silhouettes. Seules les largeurs changent.
+- **Appuis et prises calculés.** Une pose fixe la position de la main ou du pied, puis le moteur calcule le coude ou le genou. Les pieds ne glissent donc pas pendant l'animation.
+- **`/dev/silhouettes` reste dans l'application livrée**, sans lien vers elle, pour vérifier les poses sur un vrai téléphone.
+- **Proportions et attaches vérifiées sur des mesures publiées** : voir [anatomie.md](anatomie.md). Des tests échouent si le dessin s'en écarte.
+- **La hanche de profil a son propre tracé** (`src/lib/silhouette/hip.ts`), car les fessiers relient deux segments. La fesse s'écrase sur le siège, le banc ou le sol.
+- **Un exercice déclare ses contraintes, les règles de santé portent sur elles** (`src/lib/engine/health-rules.ts`). Écrire une règle par condition pour chacun des 120 exercices multiplierait les oublis. Un exercice peut quand même ajouter sa propre règle, seulement plus stricte.
+- **Aucune charge extérieure avant 16 ans.** Le prompt prévoyait des charges légères à modérées dès 13 ans ; la HAS les réserve à l'après-puberté. L'option la plus sûre l'emporte. Entre 16 et 17 ans : charges légères, avec un adulte.
+- **Pas de question sur la corpulence avant 18 ans**, en plus du poids : la morphologie est alors réglée sur « intermédiaire ».
+- **Accord médical** : déclaré par la personne, annulé dès qu'un nouveau risque est coché, et redemandé avec le questionnaire au bout d'un an. Un asthme non contrôlé ou une poussée d'arthrose bloque même avec un accord.
+- **Grossesse et post-partum** : liste blanche. Un exercice non marqué pour cette période n'est jamais proposé.
+- **Mois de naissance plutôt que date complète** : suffisant pour l'âge, et l'anniversaire ne compte qu'à partir du mois suivant.
+- **Le questionnaire est sauvegardé à chaque réponse** (`settings`, clé `draft`) et reprend au même endroit.
+- **Le tapis n’est pas un matériel obligatoire.** C’est un confort : une serviette épaisse suffit. Les objets courants (chaise, mur, marche, serviette, sac) sont annoncés à part, dans `props`.
+- **Remplaçants calculés, pas écrits à la main.** Le champ `alternativeIds` du prompt est remplacé par `alternatives()` : même mouvement, puis mêmes muscles, parmi les seuls exercices déjà sûrs pour la personne. Une liste fixe pourrait devenir vide ou périmée après le filtre de santé.
+- **Conditions par exercice déduites des contraintes**, avec une règle propre quand il le faut (`health`).
+- **Course, talons-fesses et corde comptés en impact élevé et effort intense**, donc écartés en cas d’hypertension ou de problème de genou.
+- **Tapis de course** : traité comme une variante de la marche et de la course, pas comme une machine à charge.
+- **Textes des exercices dans `src/lib/i18n/fr-exercises.ts`**, sous le même identifiant que les données. Ils sont chargés seulement par les pages d’exercices.
+- **Mouvements continus** (marche, course, vélo) : vitesse constante entre les poses, jusqu’à 8 poses pour le pédalage au lieu de 4, sinon le pied ne suivrait pas un cercle.
+- **Programme calculé une fois, puis enregistré.** Une graine et le jour de départ suffisent à le recalculer à l’identique. Seules les séances à venir sont recalculées ; une séance faite ou passée ne change plus.
+- **La semaine 1 commence le jour choisi**, pas forcément un lundi : personne n’attend pour démarrer. Un décalage après une absence se fait en semaines entières, pour garder les jours préférés.
+- **Deux zones pour les 48 h de récupération : haut et bas.** Le centre du corps compte avec le bas. Aux jours modérés (cardio, mobilité), aucun effort intense. Si les jours choisis se suivent, la répartition change au lieu d’ignorer la règle.
+- **Une séance se fait dans un seul lieu**, le mieux équipé parmi ceux du profil. Le cardio se fait dehors si ce lieu est coché.
+- **Sélection vérifiée au premier et au dernier jour de chaque semaine**, car une grossesse avance et un ado grandit pendant six mois. Les semaines après le terme n’ont pas de séance.
+- **Remplacer un exercice vaut pour toutes les séances à venir**, sinon la progression n’aurait pas de sens.
+- **Aucune reprise automatique après une absence.** L’application propose, la personne décide.
+- **« Bien », « Facile » ou « Trop dur » notent les séries comme prévues.** Cela ne sert plus qu’aux séances faites sans l’application : la séance guidée enregistre les répétitions et les charges réelles.
+- **Chiffres du programme et leurs sources** : voir [programme.md](programme.md).
+- **Téléphone uniquement, en portrait.** Demande faite pendant l’étape 6 : les dispositions pour tablette sont supprimées et la rotation est bloquée. Sur un écran plus large, l’application garde la largeur d’un téléphone.
+- **Séance guidée et mini-séances** : voir [seance.md](seance.md).
+- **Progrès, sauvegarde et agenda** : voir [progres.md](progres.md).
+- **Graphiques en SVG sans bibliothèque** (`src/lib/charts/`), avec une seule couleur. Chaque graphique a sa version en chiffres, pour les lecteurs d’écran et pour qui préfère un tableau.
+- **Une séance cochée « sans l’application » porte la marque `assumed`** dans l’historique. Ses séries sont supposées : elles guident la suite, mais ne créent jamais de record.
+- **Silhouettes en 2D, pas de 3D.** Option étudiée après l’étape 7 et écartée à la demande de l’utilisateur.
+- **Texte agrandi** (`LargeText.svelte`, attribut `data-big`) : quand la personne grossit beaucoup le texte, toute l’application passe sur une colonne, avec moins de marges et la police de lecture sur les boutons. Dans la barre du bas, seul le nom de la page ouverte reste visible ; les autres sont lus par le lecteur d’écran.
+- **Un seul bouton principal pendant la séance**, dont le texte change : le focus du clavier et du lecteur d’écran ne se perd pas entre deux phases.
+- **Textes du questionnaire séparés** des autres (`fr-questions.ts`), pour garder l’accueil sous 100 Ko.
+- **Transitions natives du navigateur** (`src/lib/motion.ts`, animations dans `src/app.css`), sans bibliothèque. Un ancien navigateur change de page sans animation. Rien ne bouge non plus avec « réduire les animations », ni quand le geste « retour » du téléphone a déjà sa propre animation.
+- **Un seul élément grandit de la liste au détail** : la vignette d'un exercice ou la carte d'une séance, marquée `data-morph` des deux côtés. S'il n'est pas à l'écran, la page change avec le fondu simple.
+- **Le lien « retour » d'un détail revient dans l'historique** quand on vient de sa liste : on la retrouve à la même hauteur, avec la même semaine choisie. Sinon, il ouvre la liste.
+- **Vignettes dessinées quelques-unes par image** (`Thumb.svelte`), pour ne pas bloquer l'animation d'ouverture d'une longue liste.
+- **Adresses écrites avec `pathTo()`** (`src/lib/path.ts`), jamais en dur : sur GitHub Pages, l'application est servie dans un sous-dossier, donné par `BASE_PATH` à la construction. `resolve()` de SvelteKit fait la même chose, mais faisait passer l'accueil au-dessus de 100 Ko.
+- **« Tout effacer » ne touche qu'aux données de l'application** : sur GitHub Pages, tous les sites d'un même compte partagent le stockage du navigateur.
