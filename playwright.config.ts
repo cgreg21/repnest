@@ -12,7 +12,8 @@ export default defineConfig({
 	timeout: process.env.CI ? 60_000 : 20_000,
 	retries: process.env.CI ? 1 : 0,
 	forbidOnly: !!process.env.CI,
-	reporter: 'line',
+	// Sur GitHub, chaque échec devient aussi une annotation, lisible sans ouvrir le journal.
+	reporter: process.env.CI ? [['line'], ['github']] : 'line',
 	outputDir: 'test-results',
 	use: { actionTimeout: process.env.CI ? 15_000 : 5_000, baseURL: `http://127.0.0.1:${port}`, viewport: { width: 360, height: 800 } },
 	webServer: {
