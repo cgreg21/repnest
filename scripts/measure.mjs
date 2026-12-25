@@ -35,7 +35,7 @@ const addProfile = (page) =>
 		write.objectStore('profiles').put({
 			id: 'mesure', name: 'Mesure', createdAt: 1, birth: '1990-01', sex: 'neutre', build: 'intermediaire', legs: 'moyennes', arms: 'moyennes',
 			level: 3, goal: 'forme', places: ['maison', 'salle', 'exterieur'], sessions: 6, minutes: 75, days: [],
-			equipment: ['elastiques', 'halteres', 'kettlebell', 'barre-banc', 'barre-traction', 'machines', 'velo', 'rameur'],
+			equipment: ['elastiques', 'halteres', 'kettlebell', 'barre-banc', 'barre-traction', 'machines', 'velo', 'rameur', 'elliptique', 'batons', 'chien'],
 			health: { screening: no, answeredOn: today, conditions: [], details: {} }
 		});
 		await new Promise((resolve) => (write.oncomplete = resolve));

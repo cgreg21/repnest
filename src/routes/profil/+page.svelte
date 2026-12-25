@@ -2,13 +2,17 @@
 	import { onMount } from 'svelte';
 	import DataCard from '#lib/components/DataCard.svelte';
 	import ProfileCard from '#lib/components/ProfileCard.svelte';
+	import { dataText } from '#lib/i18n/data.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
+	import { PALETTES } from '#lib/palettes.ts';
 	import { pathTo } from '#lib/path.ts';
+	import MuscleMap from '#lib/silhouette/MuscleMap.svelte';
 	import { install, isIos } from '#lib/state/install.svelte.ts';
 	import { profiles } from '#lib/state/profiles.svelte.ts';
 	import { settings, type Theme } from '#lib/state/settings.svelte.ts';
 
 	const t = $derived(i18n.t.settings);
+	const more = $derived(dataText());
 	const themes = $derived<[Theme, string][]>([
 		['dark', t.themeDark],
 		['light', t.themeLight],
@@ -60,6 +64,38 @@
 			{/each}
 		</div>
 	</fieldset>
+	<fieldset class="py-5">
+		<legend class="float-left w-full font-semibold">{more.palette}</legend>
+		<p class="clear-both text-sm text-muted">{more.paletteText}</p>
+		<div class="mt-3 flex gap-3 bg-transparent! p-0!">
+			<div class="grid keep-cols flex-1 grid-cols-2 gap-1">
+				{#each PALETTES as value (value)}
+					<label class="tab min-h-16 flex-col gap-1">
+						<input
+							type="radio"
+							name="palette"
+							class="sr-only"
+							{value}
+							checked={settings.value.palette === value}
+							onchange={() => settings.set('palette', value)}
+						/>
+						<span class="swatch" data-palette={value}></span>
+						{more.palettes[value]}
+					</label>
+				{/each}
+			</div>
+			<div class="stage flex w-2/5 flex-none items-center">
+				<MuscleMap
+					side="face"
+					zoom="haut"
+					sex={profiles.active?.sex}
+					label={more.preview}
+					highlight={{ primary: ['pectoraux', 'biceps'], secondary: ['deltoides', 'abdominaux'] }}
+					class="w-full"
+				/>
+			</div>
+		</div>
+	</fieldset>
 	{#each ['sound', 'vibration'] as const as key (key)}
 		<label class="flex min-h-14 items-center justify-between gap-4 py-2">
 			{t[key]}
@@ -73,14 +109,14 @@
 	{/each}
 	<section class="scroll-mt-4 py-5" id="donnees">
 		<h2>{t.data}</h2>
-		<p class="mt-1 text-muted">{t.dataLocal}</p>
+		<p class="mt-1 text-muted">{more.dataLocal}</p>
 		{#if persisted !== null}
-			<p class="mt-2">{persisted ? t.persisted : t.notPersisted}</p>
+			<p class="mt-2">{persisted ? more.persisted : more.notPersisted}</p>
 		{/if}
 		{#if persisted === false}
-			<button class="btn btn-quiet mt-3" onclick={persist}>{t.persist}</button>
+			<button class="btn btn-quiet mt-3" onclick={persist}>{more.persist}</button>
 		{/if}
-		{#if refused}<p role="status" class="mt-2">{t.persistRefused}</p>{/if}
+		{#if refused}<p role="status" class="mt-2">{more.persistRefused}</p>{/if}
 		<div class="mt-5"><DataCard /></div>
 	</section>
 	<section class="py-5">

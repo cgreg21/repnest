@@ -121,3 +121,46 @@ test('téléphone couché : l’application demande de le redresser, sans rien p
 	expect(manifest.orientation).toBe('portrait');
 	await context.close();
 });
+
+test('les palettes changent toute l’application, silhouettes comprises, et restent lisibles', async ({ page }) => {
+	await page.goto('/profil');
+	await page.getByRole('radio', { name: 'Turquoise' }).waitFor({ state: 'attached' });
+	const seen = new Set<string>();
+	for (const theme of ['Sombre', 'Clair']) {
+		await page.getByText(theme, { exact: true }).click();
+		for (const name of ['Turquoise', 'Bleu', 'Violet', 'Rose', 'Orange', 'Vert']) {
+			await page.getByText(name, { exact: true }).click();
+			await expect(page.locator('html')).toHaveAttribute('data-palette', name.toLowerCase());
+			const { ratios, muscle } = await page.evaluate(() => {
+				const canvas = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
+				const probe = document.body.appendChild(document.createElement('i'));
+				/** Luminance d'une couleur posée sur un fond opaque. */
+				const light = (value: string) => {
+					probe.style.color = `var(--${value})`;
+					canvas.fillStyle = getComputedStyle(probe).color;
+					canvas.fillRect(0, 0, 1, 1);
+					const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].map((n) => (n / 255 <= 0.04045 ? n / 255 / 12.92 : ((n / 255 + 0.055) / 1.055) ** 2.4)) as [number, number, number];
+					return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+				};
+				const ratio = (a: string, b: string) => {
+					const [x, y] = [light(a), light(b)].sort((m, n) => n - m) as [number, number];
+					return (x + 0.05) / (y + 0.05);
+				};
+				const texts = [['ink', 'bg'], ['ink', 'surface'], ['ink', 'control'], ['muted', 'bg'], ['muted', 'surface'], ['muted', 'surface-2'], ['muted', 'control'], ['mark', 'bg'], ['mark', 'surface'], ['mark', 'surface-2'], ['danger', 'surface'], ['on-accent', 'accent-1'], ['on-accent', 'accent-2']];
+				const shapes = [['muscle-1', 'stage-1'], ['muscle-1', 'stage-2'], ['muscle-1b', 'stage-2'], ['plate', 'cut'], ['gear', 'stage-1']];
+				const steps = [['muscle-1', 'muscle-2'], ['muscle-1b', 'muscle-2']];
+				const list = [...texts.map((pair) => [...pair, 4.5]), ...shapes.map((pair) => [...pair, 2.4]), ...steps.map((pair) => [...pair, 1.5])] as [string, string, number][];
+				const ratios = list.map(([a, b, least]) => ({ pair: `${a} / ${b}`, value: Math.round(ratio(a, b) * 100) / 100, least }));
+				probe.remove();
+				return { ratios, muscle: getComputedStyle(document.querySelector('main svg stop.to')!).stopColor };
+			});
+			expect.soft(ratios.filter(({ value, least }) => value < least), `${theme} ${name}`).toEqual([]);
+			seen.add(muscle);
+		}
+	}
+	// Chaque palette donne sa propre couleur aux muscles, en sombre comme en clair.
+	expect(seen.size).toBe(12);
+	await page.reload();
+	await expect(page.locator('html')).toHaveAttribute('data-palette', 'vert');
+	await expect(page.getByRole('radio', { name: 'Vert' })).toBeChecked();
+});

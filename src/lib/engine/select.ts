@@ -1,4 +1,4 @@
-import type { Exercise, Trait } from '../data/types.ts';
+import type { Category, Exercise, Trait } from '../data/types.ts';
 import type { Profile } from './types.ts';
 
 type Kit = Pick<Profile, 'equipment' | 'places'>;
@@ -10,6 +10,9 @@ export const hasEquipment = (exercise: Pick<Exercise, 'equipment'>, { equipment 
 export const isAvailable = (exercise: Pick<Exercise, 'equipment' | 'places'>, kit: Kit) =>
 	hasEquipment(exercise, kit) && exercise.places.some((place) => kit.places.includes(place));
 
+/** Le souffle et l'équilibre ne se remplacent que par eux-mêmes. */
+const APART: readonly Category[] = ['cardio', 'equilibre'];
+
 /**
  * Remplaçants, du plus proche au plus éloigné : même mouvement, puis mêmes muscles.
  * `pool` doit déjà être passé par le filtre de santé.
@@ -18,7 +21,11 @@ export function alternatives(exercise: Exercise, pool: readonly Exercise[], coun
 	const shared = (other: Exercise) =>
 		other.primary.filter((muscle) => exercise.primary.includes(muscle)).length;
 	return pool
-		.filter((other) => other.id !== exercise.id && other.category !== 'cardio' === (exercise.category !== 'cardio'))
+		.filter(
+			(other) =>
+				other.id !== exercise.id &&
+				APART.every((category) => (other.category === category) === (exercise.category === category))
+		)
 		.map((other) => ({
 			other,
 			score:

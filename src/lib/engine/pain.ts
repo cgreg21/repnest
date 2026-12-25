@@ -43,6 +43,7 @@ export function painAlternatives(
 			item.id !== sore.id && !taken.includes(item.id) &&
 			(item.category === 'mobilite') === (sore.category === 'mobilite') &&
 			(item.category === 'cardio') === (sore.category === 'cardio') &&
+			(item.category === 'equilibre') === (sore.category === 'equilibre') &&
 			item.level <= sore.level && item.intensity !== 'elevee' &&
 			isAvailable(item, { equipment: profile.equipment, places: [place] }) &&
 			sparesZone(item, sore, zone, profile, day)

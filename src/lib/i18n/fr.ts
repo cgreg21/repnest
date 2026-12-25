@@ -22,14 +22,7 @@ export const fr = {
 		themeDark: 'Sombre',
 		sound: 'Sons des minuteurs',
 		vibration: 'Vibrations',
-		data: 'Données',
-		dataLocal:
-			'Tout reste sur cet appareil. Effacer les données du navigateur supprime aussi ton historique.',
-		persisted: 'Stockage protégé : le navigateur ne l’effacera pas de lui-même.',
-		notPersisted: 'Stockage non protégé : le navigateur peut l’effacer s’il manque de place.',
-		persist: 'Protéger le stockage',
-		persistRefused:
-			'Le navigateur a refusé pour l’instant. Installe l’application, puis réessaie.'
+		data: 'Données'
 	},
 	install: {
 		title: 'Installer l’application',

@@ -16,7 +16,7 @@ const turn = (from: number, to: number) => ((((to - from) % 360) + 540) % 360) -
 const elbow = (l: Limb) => turn(angleOf(l.root, l.mid), angleOf(l.mid, l.end));
 const knee = (l: Limb) => -elbow(l);
 
-describe.each([...catalog])('$id', ({ id, pattern, illustration, primary, secondary, category, strains }) => {
+describe.each([...catalog])('$id', ({ id, pattern, illustration, primary, secondary, category, strains, unilateral }) => {
 	const total = cycleDuration(illustration);
 	const times = Array.from({ length: 60 }, (_, i) => (total * i) / 60);
 	const at = (time: number) => buildSkeleton(poseAt(illustration, time), illustration.view, 'neutre');
@@ -55,6 +55,7 @@ describe.each([...catalog])('$id', ({ id, pattern, illustration, primary, second
 	const still =
 		category === 'mobilite' ||
 		pattern === 'gainage' ||
+		(pattern === 'equilibre' && unilateral) ||
 		strains.includes('statique') ||
 		// Rotation de l'humérus sur lui-même : invisible de face.
 		id === 'rotation-externe-elastique';

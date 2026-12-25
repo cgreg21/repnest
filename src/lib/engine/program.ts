@@ -2,6 +2,7 @@ import { basisOf } from './basis.ts';
 import { MAIN_PATTERNS, type Exercise, type Pattern } from '../data/types.ts';
 import { addDays, daysBetween, weekday } from './dates.ts';
 import {
+	balanceDose,
 	cardioDose,
 	isLoaded,
 	itemSeconds,
@@ -11,11 +12,12 @@ import {
 	WEEKLY_SETS,
 	type DoseContext
 } from './dose.ts';
-import type { Note } from './health-rules.ts';
+import { LIMITS, type Note } from './health-rules.ts';
 import { assess, safeExercises, type Assessment } from './health.ts';
 import {
 	isLight,
 	phaseOf,
+	PHASES,
 	TEST_WEEKS,
 	WEEKS,
 	type Focus,
@@ -164,6 +166,7 @@ interface Picks {
 	cardio: Option[];
 	mobility: Option[];
 	stretches: Option[];
+	balance: Option[];
 	walk?: Option;
 }
 
@@ -230,9 +233,22 @@ function pickSession(plan: Plan, week: number, index: number, used: Set<string>)
 		focus === 'cardio' || focus === 'mobilite' || exercise.primary.some((muscle) => TRAINS[focus].includes(zoneOf(muscle)));
 	const moves = pool.filter(({ exercise }) => exercise.category === 'mobilite' && exercise.level <= profile.level);
 	const cardio = pool.filter(({ exercise }) => exercise.category === 'cardio');
-	const mild = ({ exercise }: Option) => exercise.category === 'cardio' && exercise.intensity === 'legere' && exercise.impact === 'faible';
+	// Un échauffement se fait partout : pas besoin de sortir le chien avant chaque séance.
+	const mild = ({ exercise }: Option) => exercise.category === 'cardio' && !exercise.equipment.includes('chien') && exercise.intensity === 'legere' && exercise.impact === 'faible';
+	// D'abord avec un appui solide, puis plus difficile à chaque phase, jamais à plus d'un niveau du sien.
+	const hardest = Math.min(3, PHASES.indexOf(phase) + 1, profile.level + 1);
+	const steady = sorted(
+		pool.filter(({ exercise }) => exercise.category === 'equilibre' && exercise.level <= hardest),
+		({ exercise }) => 1.2 * exercise.level - (used.has(exercise.id) ? 2 : 0)
+	);
+	// Une position tenue, un mouvement, et ainsi de suite. Une séance sur deux commence par le mouvement.
+	const [holds, moving] = [true, false].map((held) => steady.filter(({ exercise }) => exercise.unilateral === held)) as [Option[], Option[]];
+	const [one, two] = index % 2 === 0 ? [holds, moving] : [moving, holds];
+	const balance = swapped(steady.flatMap((_, i) => [one[i], two[i]].filter((item) => item !== undefined)));
+	for (const { exercise } of balance.slice(0, 2)) used.add(exercise.id);
 	return {
 		place,
+		balance,
 		main: picked,
 		cardio: swapped(
 			sorted(
@@ -243,6 +259,8 @@ function pickSession(plan: Plan, week: number, index: number, used: Set<string>)
 						(exercise.intensity !== 'elevee' || (phase !== 'adaptation' && TRAINS[focus].length > 0 && fits(exercise, focus)))
 				),
 				({ exercise, notes }) =>
+					// Ce que la personne a chez elle, ou son chien, passe avant.
+					(exercise.equipment.length > 0 ? 0.4 : 0) +
 					(STEADY.includes(exercise.id) ? (focus === 'cardio' ? 3 : 1) : 0) +
 					(exercise.intensity === 'elevee' && profile.goal === 'endurance' ? 1 : 0) -
 					(notes.size > 0 ? 1 : 0) -
@@ -304,7 +322,8 @@ function buildWeek(plan: Plan, week: number, programId: string, picks: Picks[]):
 	const { start, comeback } = plan.weeks[week - 1]!;
 	const light = isLight(week) || comeback === true;
 	const context: DoseContext = { goal: profile.goal, level: profile.level, week, limits };
-	const { warm, cool } = margins(profile, limits.age);
+	const { warm, cool: calmDown } = margins(profile, limits.age);
+	const senior = limits.age >= LIMITS.balanceAge;
 	const weekly = new Map<string, number>();
 	const tests = TEST_WEEKS.includes(week) ? [...plan.tests] : [];
 
@@ -316,12 +335,28 @@ function buildWeek(plan: Plan, week: number, programId: string, picks: Picks[]):
 		const time = (item: Item) => itemSeconds(item, known.get(item.exerciseId)!.exercise);
 		const total = (items: Item[]) => items.reduce((sum, item) => sum + time(item), 0);
 
+		// L'équilibre se travaille juste après l'échauffement, avant que les jambes soient fatiguées.
+		const balance: Item[] = [];
+		if (senior) {
+			// En 15 min, une minute : il doit rester trois séries de renforcement ou de souffle.
+			let open = profile.minutes < 20 ? 60 : Math.min(480, profile.minutes * 60 * 0.13);
+			for (const { exercise } of pick.balance) {
+				const full = balanceDose(exercise, week);
+				const item = time(full) <= open ? full : { ...full, sets: 1 };
+				if (time(item) > open && balance.length > 0) continue;
+				balance.push(item);
+				open -= time(item);
+			}
+		}
+		// Ces gestes sont calmes : ils prennent leur temps sur le retour au calme, au-delà de 5 min.
+		const cool = Math.max(Math.min(calmDown, 300), calmDown - total(balance));
+		const free = profile.minutes * 60 - warm - cool - total(balance);
+
 		const testItems: Item[] = [];
 		for (const test of [...tests]) {
 			if (!fits(test.exercise, focus)) continue;
-			tests.splice(tests.indexOf(test), 1);
 			const timed = test.exercise.id === 'assis-debout';
-			testItems.push({
+			const item: Item = {
 				exerciseId: test.exercise.id,
 				sets: 1,
 				unit: timed || test.exercise.measure !== 'repetitions' ? 'secondes' : 'reps',
@@ -329,10 +364,15 @@ function buildWeek(plan: Plan, week: number, programId: string, picks: Picks[]):
 				rest: 60,
 				reserve: Math.max(2, limits.minReserve),
 				most: true
-			});
+			};
+			// Séance trop courte pour tout le bilan : la suite attend une autre séance de la semaine.
+			const later = plan.focuses.slice(index + 1).some((other) => fits(test.exercise, other));
+			if (later && total([...testItems, item]) > free) continue;
+			tests.splice(tests.indexOf(test), 1);
+			testItems.push(item);
 		}
 
-		const room = profile.minutes * 60 - warm - cool - total(testItems);
+		const room = free - total(testItems);
 		// Une séance courte va à l'essentiel : le renforcement, sauf si l'objectif est le souffle.
 		const share = room < 600 && profile.goal !== 'endurance' ? { cardio: 0, mobility: 0 } : SHARES[profile.goal];
 		const rest = TRAINS[focus].length === 0;
@@ -412,7 +452,7 @@ function buildWeek(plan: Plan, week: number, programId: string, picks: Picks[]):
 			if (share.mobility > 0) mobility(room * share.mobility);
 			if (left > 240) cardio(Math.min(left, 1200), calm);
 		}
-		if (left > 240) mobility(left);
+		if (left > 240 || main.length === 0) mobility(left);
 
 		// Échauffement : souffle, puis mobilité, puis une série facile du premier exercice chargé.
 		const taken = new Set(main.map((item) => item.exerciseId));
@@ -455,11 +495,11 @@ function buildWeek(plan: Plan, week: number, programId: string, picks: Picks[]):
 		}
 
 		const short = left > Math.max(300, room * 0.3);
-		const all = [...warmup, ...testItems, ...cooldown];
+		const all = [...warmup, ...balance, ...testItems, ...cooldown];
 		const work = light ? lighten(main) : main;
 		return {
 			programId, id: `w${week}s${index + 1}`, week, date: addDays(start, day), focus, place: pick.place, light,
-			tests: testItems, warmup, main: work, cooldown,
+			tests: testItems, warmup, ...(balance.length > 0 ? { balance } : {}), main: work, cooldown,
 			minutes: Math.max(1, Math.round((total(all) + total(work)) / 60)),
 			...(short ? { short } : {})
 		};
@@ -518,6 +558,7 @@ function noticesOf(plan: Plan, sessions: readonly Session[]): Notice[] {
 		notices.push({ code: 'sans-mouvement', pattern, why: safe.length > 0 ? 'materiel' : 'sante' });
 	}
 	if (sessions.some((session) => session.short)) notices.push({ code: 'courte' });
+	if (profile.sessions < 3 && sessions.some((session) => session.balance)) notices.push({ code: 'equilibre' });
 	if (plan.tests.length < TESTS.length) notices.push({ code: 'bilan-partiel' });
 	if (plan.limits.some((item) => !item)) notices.push({ code: 'pause' });
 	return notices;

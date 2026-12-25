@@ -3,6 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { EXTRA_RULES, LIMITS, RULES, SOURCES } from '../src/lib/engine/health-rules.ts';
 import { profile as t } from '../src/lib/i18n/fr-profile.ts';
+import { frCatalog } from '../src/lib/i18n/fr-catalog.ts';
 import { frQuestions as q } from '../src/lib/i18n/fr-questions.ts';
 
 const EXTRA = {
@@ -10,14 +11,15 @@ const EXTRA = {
 	'osteoporose-fracture': 'Ostéoporose avec fracture',
 	'grossesse-24': `Grossesse, à partir de ${LIMITS.supineWeeks} semaines d’aménorrhée`,
 	'sans-perinee': 'Post-partum, rééducation du périnée non terminée',
-	equilibre: `${LIMITS.balanceAge} ans et plus, ou chute récente`
+	equilibre: `${LIMITS.balanceAge} ans et plus`,
+	chute: 'Chute dans l’année, à partir de ' + LIMITS.balanceAge + ' ans'
 };
 const cite = (sources) => sources.map((id) => `[${id}](#${id})`).join(', ');
 const section = (title, { sources, rules }) => {
 	const line = (status) =>
 		Object.entries(rules)
 			.filter(([, rule]) => rule[0] === status)
-			.map(([factor, rule]) => (status === 'adapter' ? `\`${factor}\` (${t.notes[rule[1]]})` : `\`${factor}\``))
+			.map(([factor, rule]) => (status === 'adapter' ? `\`${factor}\` (${frCatalog.notes[rule[1]]})` : `\`${factor}\``))
 			.join(', ') || 'rien';
 	return `### ${title}\n\n- **Interdit** : ${line('interdit')}\n- **À adapter** : ${line('adapter')}\n- **Sources** : ${cite(sources)}\n`;
 };
@@ -50,7 +52,7 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 - **${LIMITS.minAge} à ${LIMITS.loadAge - 1} ans** : aucune charge extérieure (haltères, kettlebell, barre, machines). La HAS réserve le travail avec charge à l’après-puberté (${cite(['has-ado'])}).
 - **${LIMITS.loadAge} et ${LIMITS.adultAge - 1} ans** : charges légères, avec un adulte compétent.
 - **Avant ${LIMITS.adultAge} ans** : pas de charge maximale, au moins 2 répétitions en réserve, aucune question sur le poids ou la corpulence.
-- **${LIMITS.balanceAge} ans et plus** : appui proche pour l’équilibre, au moins 2 répétitions en réserve.
+- **${LIMITS.balanceAge} ans et plus** : appui proche et travail d’équilibre à chaque séance (${cite(['has-chutes'])}), au moins 2 répétitions en réserve.
 - **${LIMITS.intenseAge} ans et plus** : effort modéré au maximum. La HAS conseille un avis médical avant l’effort intense (${cite(['has-guide'])}).
 
 ## Autres limites

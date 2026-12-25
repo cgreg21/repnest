@@ -62,6 +62,7 @@ export async function eraseAll() {
 	try {
 		// Seulement notre clé : d'autres sites peuvent partager ce domaine, par exemple sur GitHub Pages.
 		localStorage.removeItem('theme');
+		localStorage.removeItem('palette');
 	} catch {
 		// Stockage bloqué : il n'y avait rien à effacer.
 	}

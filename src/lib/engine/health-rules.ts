@@ -28,7 +28,10 @@ export const NOTES = [
 	'court',
 	'cote-ou-assis',
 	'bouge',
-	'progressif'
+	'progressif',
+	'chien-calme',
+	'chien-tire',
+	'garde-appui'
 ] as const;
 export type Note = (typeof NOTES)[number];
 
@@ -68,6 +71,10 @@ export const SOURCES = {
 	'has-chutes': {
 		title: 'HAS, Prescription d’activité physique, personnes âgées à risque de chute (2024)',
 		url: 'https://www.has-sante.fr/jcms/p_3506172/fr/'
+	},
+	'chiens-chutes': {
+		title: 'Pirruccio et al., fractures après une chute en promenant un chien en laisse, 65 ans et plus (JAMA Surgery, 2019)',
+		url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6537776'
 	},
 	'has-ado': {
 		title: 'HAS, Activité physique chez l’enfant et l’adolescent, synthèse (2025)',
@@ -216,8 +223,10 @@ export const RULES: Record<Condition, RuleSet> = {
 		}
 	},
 	osteoporose: {
-		sources: ['bjsm'],
+		sources: ['bjsm', 'chiens-chutes'],
 		rules: {
+			chien: adapt('chien-calme'),
+			'chien-attache': no('chien-tire'),
 			enroulement: no(),
 			'dos-arrondi': no(),
 			torsion: no(),
@@ -234,6 +243,7 @@ export const RULES: Record<Condition, RuleSet> = {
 			'impact-moyen': no('impact'),
 			statique: no(),
 			equilibre: no(),
+			chien: no('chien-tire'),
 			suspension: no(),
 			enroulement: no(),
 			torsion: no(),
@@ -268,7 +278,8 @@ export const EXTRA_RULES = {
 			'impact-eleve': no('impact'),
 			'impact-moyen': no('impact'),
 			charge: adapt('souffle'),
-			equilibre: adapt('appui-proche')
+			equilibre: adapt('appui-proche'),
+			'sans-appui': no('garde-appui')
 		}
 	},
 	'osteoporose-fracture': {
@@ -277,6 +288,8 @@ export const EXTRA_RULES = {
 			'impact-eleve': no('impact'),
 			'impact-moyen': no('impact'),
 			'charge-axiale': no(),
+			'sans-appui': no('garde-appui'),
+			chien: no('chien-tire'),
 			charge: adapt('charge-legere')
 		}
 	},
@@ -288,10 +301,20 @@ export const EXTRA_RULES = {
 		sources: ['has-grossesse'],
 		rules: { 'impact-moyen': no('impact') }
 	},
-	/** 65 ans et plus, ou chute récente. */
+	/** 65 ans et plus. */
 	equilibre: {
-		sources: ['has-chutes', 'prudence'],
-		rules: { equilibre: adapt('appui-proche'), 'impact-eleve': adapt('progressif') }
+		sources: ['has-chutes', 'chiens-chutes', 'prudence'],
+		rules: {
+			equilibre: adapt('appui-proche'),
+			'impact-eleve': adapt('progressif'),
+			chien: adapt('chien-calme'),
+			'chien-attache': no('chien-tire')
+		}
+	},
+	/** Chute dans l'année : jamais sans se tenir, et pas de chien qui peut tirer. */
+	chute: {
+		sources: ['has-chutes', 'chiens-chutes', 'prudence'],
+		rules: { 'sans-appui': no('garde-appui'), chien: no('chien-tire') }
 	}
 } as const satisfies Record<string, RuleSet>;
 

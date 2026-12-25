@@ -41,7 +41,8 @@ const patterns: Record<Pattern, string> = {
 	porter: 'porter une charge',
 	isolation: 'travail ciblé',
 	cardio: 'cardio',
-	mobilite: 'mobilité'
+	mobilite: 'mobilité',
+	equilibre: 'équilibre'
 };
 const steps: Record<Step, (amount: string, load?: string) => string> = {
 	debut: (amount) => `Première fois : vise ${amount}.`,
@@ -116,6 +117,7 @@ export const frProgram = {
 		materiel: (pattern: Pattern) => `Aucun exercice pour « ${patterns[pattern]} » avec ton matériel et ton lieu.`,
 		sante: (pattern: Pattern) => `Aucun exercice pour « ${patterns[pattern]} » : ta situation de santé les écarte.`,
 		courte: 'Certaines séances sont plus courtes que prévu : il y a trop peu d’exercices adaptés. Ajoute du matériel ou un lieu dans ton profil.',
+		equilibre: 'À partir de 65 ans, l’OMS conseille l’équilibre au moins 3 fois par semaine. Ajoute une mini-séance un autre jour : elle en contient toujours.',
 		'bilan-partiel': 'Le bilan est incomplet : une partie ne convient pas à ta situation.',
 		pause: 'Le programme s’arrête avant la fin : tes réponses de santé devront être mises à jour.'
 	},
@@ -134,6 +136,8 @@ export const frProgram = {
 		undo: 'Annuler',
 		tests: 'Bilan',
 		warmup: 'Échauffement',
+		balance: 'Équilibre',
+		balanceText: 'Garde un appui solide à portée de main. Si tu vacilles, tiens-toi ou repose le pied.',
 		main: 'Séance',
 		cooldown: 'Retour au calme',
 		move: 'Déplacer',

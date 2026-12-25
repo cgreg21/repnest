@@ -1,4 +1,5 @@
 import type { Category, Pattern, Prop } from '../data/types.ts';
+import type { Note } from '../engine/health-rules.ts';
 import type { Level } from '../engine/types.ts';
 import type { Muscle } from '../silhouette/types.ts';
 import { exercises } from './fr-exercises.ts';
@@ -25,7 +26,8 @@ const categories: Record<Category, string> = {
 	musculation: 'Musculation',
 	renforcement: 'Renfo',
 	cardio: 'Cardio',
-	mobilite: 'Mobilité'
+	mobilite: 'Mobilité',
+	equilibre: 'Équilibre'
 };
 const patterns: Record<Pattern, string> = {
 	pousser: 'Pousser',
@@ -38,7 +40,8 @@ const patterns: Record<Pattern, string> = {
 	porter: 'Porter',
 	isolation: 'Ciblé',
 	cardio: 'Cardio',
-	mobilite: 'Mobilité'
+	mobilite: 'Mobilité',
+	equilibre: 'Équilibre'
 };
 const props: Record<Prop, string> = {
 	tapis: 'Tapis ou serviette épaisse, conseillé',
@@ -48,9 +51,36 @@ const props: Record<Prop, string> = {
 	bureau: 'Bureau stable',
 	serviette: 'Serviette',
 	sac: 'Sac à dos',
-	support: 'Banc ou chaise bien calée'
+	support: 'Banc ou chaise bien calée',
+	appui: 'Appui solide : plan de travail ou mur'
 };
 const levels: Record<Level, string> = { 1: 'Débutant', 2: 'Intermédiaire', 3: 'Avancé' };
+
+const notes: Record<Note, string> = {
+	'pas-pour-toi': 'Pas adapté à ta situation.',
+	impact: 'Trop de chocs pour ta situation.',
+	'sans-saut': 'Fais-le sans saut, un pied toujours au sol.',
+	'dos-neutre': 'Garde le dos droit et penche-toi à partir des hanches.',
+	'petit-mouvement': 'Réduis l’amplitude et reste dans la zone sans douleur.',
+	'charge-legere': 'Prends une charge légère, que tu contrôles du début à la fin.',
+	souffle: 'Souffle pendant l’effort, sans jamais bloquer ta respiration.',
+	'effort-modere': 'Reste à un effort modéré : tu dois pouvoir parler.',
+	'bras-bas': 'Ne monte pas les bras au-dessus de la zone sans douleur.',
+	'coude-doux': 'Charge légère, sans verrouiller le coude.',
+	'poignet-neutre': 'Garde le poignet dans l’axe de l’avant-bras.',
+	'hanche-courte': 'Descends moins bas, sans pincement à la hanche.',
+	'genou-court': 'Plie moins le genou.',
+	coussin: 'Mets un coussin ou un tapis épais sous les genoux.',
+	'cheville-courte': 'Réduis l’amplitude de la cheville.',
+	'appui-proche': 'Fais-le à côté d’un mur ou d’une chaise stable.',
+	court: 'Tiens moins longtemps, et respire en continu.',
+	'cote-ou-assis': 'En cas de malaise sur le dos, passe sur le côté ou assis·e.',
+	bouge: 'Ne reste pas immobile debout : marche entre les séries.',
+	progressif: 'Échauffe-toi bien et augmente l’effort petit à petit.',
+	'chien-calme': 'Seulement avec un chien calme. Tiens la laisse à la main, sans l’enrouler : s’il tire fort, lâche-la.',
+	'chien-tire': 'Un chien qui tire d’un coup peut te faire tomber.',
+	'garde-appui': 'Garde toujours une main sur un appui : choisis la version avec appui.'
+};
 
 /** Textes du catalogue, chargés seulement par les pages qui affichent des exercices. */
 export const frCatalog = {
@@ -60,6 +90,7 @@ export const frCatalog = {
 	patterns,
 	props,
 	levels,
+	notes,
 	lead: 'Choisis un exercice pour voir le mouvement et les consignes.',
 	search: 'Rechercher un exercice',
 	filters: 'Filtres',

@@ -14,7 +14,11 @@ export const EQUIPMENT = [
 	'barre-traction',
 	'machines',
 	'velo',
-	'rameur'
+	'rameur',
+	'elliptique',
+	'batons',
+	/** Pour les sorties à deux : proposé seulement à qui en a un. */
+	'chien'
 ] as const;
 /** Matériel qui ajoute une charge extérieure. Les élastiques n'en font pas partie. */
 export const LOADED: readonly Equipment[] = ['halteres', 'kettlebell', 'barre-banc', 'machines'];
@@ -87,6 +91,12 @@ export const STRAINS = [
 	'appui-genoux',
 	'cheville',
 	'equilibre',
+	/** Équilibre sans se tenir. S'ajoute à « equilibre ». */
+	'sans-appui',
+	/** Un chien en laisse peut tirer d'un coup et faire tomber. */
+	'chien',
+	/** Longe attachée à la taille : on ne peut pas la lâcher. */
+	'chien-attache',
 	/** Position tenue plus de quelques secondes sous tension. */
 	'statique',
 	'tete-basse',

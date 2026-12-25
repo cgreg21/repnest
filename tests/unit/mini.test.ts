@@ -6,7 +6,7 @@ import { assess, checkExercise } from '../../src/lib/engine/health.ts';
 import { busyZones, MINI_MINUTES, MINI_PLACES, miniSession, type MiniPlace } from '../../src/lib/engine/mini.ts';
 import { activeDays, streak, weekDays } from '../../src/lib/engine/week.ts';
 import { zoneOf } from '../../src/lib/engine/split.ts';
-import { random, TODAY } from './people.ts';
+import { person, random, TODAY } from './people.ts';
 import { generate, profileOf, randomProfile } from './program.ts';
 
 const base = { minutes: 5, day: TODAY, seed: 4, recent: [], sessions: [] } as const;
@@ -64,6 +64,15 @@ describe('mini-séances', () => {
 			expect(mini.filter((id) => last.has(id)), `jour ${i}`).toEqual([]);
 			recent.push({ date: day, exerciseIds: mini });
 		}
+	});
+	test.each(MINI_PLACES)('%s : de l’équilibre avec appui dès 65 ans, jamais avant', (place) => {
+		const kinds = (age: number) => [3, 5, 10].map((minutes) =>
+			miniSession(profileOf({ ...person(age, [], age < 65 ? {} : { chute: false }), level: 3 }), catalog, { ...base, place, minutes: minutes as 3 })!.items
+				.map((item) => findExercise(item.exerciseId)!)
+				.filter((item) => item.category === 'equilibre'));
+		expect(kinds(70).map((list) => list.length)).toEqual([1, 1, 2]);
+		expect(kinds(70).flat().some((item) => item.strains.includes('sans-appui'))).toBe(false);
+		expect(kinds(64).flat()).toEqual([]);
 	});
 	test('un profil bloqué n’a pas de mini-séance', () => {
 		expect(miniSession(profileOf({ birth: '2016-01' }), catalog, { ...base, place: 'maison' })).toBeUndefined();

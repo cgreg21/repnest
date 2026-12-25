@@ -1,5 +1,4 @@
 import type { Advice, Block } from '#lib/engine/health.ts';
-import type { Note } from '#lib/engine/health-rules.ts';
 import type { Phase } from '#lib/engine/questionnaire.ts';
 import type {
 	Build,
@@ -61,7 +60,10 @@ const equipment: Record<Equipment, string> = {
 	'barre-traction': 'Barre de traction',
 	machines: 'Machines de salle',
 	velo: 'Vélo',
-	rameur: 'Rameur'
+	rameur: 'Rameur',
+	elliptique: 'Vélo elliptique',
+	batons: 'Bâtons de marche',
+	chien: 'Un chien'
 };
 const conditions: Record<Condition, string> = {
 	lombaires: 'Bas du dos',
@@ -141,30 +143,8 @@ const advice: Record<Advice, string> = {
 	'post-partum':
 		'Reprends en douceur, après ta consultation postnatale. Arrête-toi et consulte en cas de saignement inhabituel, de douleur au ventre ou à la cicatrice, ou de mollet gonflé.',
 	senior: 'Garde un appui stable à portée de main pour les exercices d’équilibre.',
+	chute: 'Parle de ta chute à ton médecin : il peut te proposer un programme encadré. Ici, garde toujours une main sur un appui.',
 	reprise: 'Suis d’abord les consignes de ton médecin : elles passent avant celles de l’application.'
-};
-
-const notes: Record<Note, string> = {
-	'pas-pour-toi': 'Pas adapté à ta situation.',
-	impact: 'Trop de chocs pour ta situation.',
-	'sans-saut': 'Fais-le sans saut, un pied toujours au sol.',
-	'dos-neutre': 'Garde le dos droit et penche-toi à partir des hanches.',
-	'petit-mouvement': 'Réduis l’amplitude et reste dans la zone sans douleur.',
-	'charge-legere': 'Prends une charge légère, que tu contrôles du début à la fin.',
-	souffle: 'Souffle pendant l’effort, sans jamais bloquer ta respiration.',
-	'effort-modere': 'Reste à un effort modéré : tu dois pouvoir parler.',
-	'bras-bas': 'Ne monte pas les bras au-dessus de la zone sans douleur.',
-	'coude-doux': 'Charge légère, sans verrouiller le coude.',
-	'poignet-neutre': 'Garde le poignet dans l’axe de l’avant-bras.',
-	'hanche-courte': 'Descends moins bas, sans pincement à la hanche.',
-	'genou-court': 'Plie moins le genou.',
-	coussin: 'Mets un coussin ou un tapis épais sous les genoux.',
-	'cheville-courte': 'Réduis l’amplitude de la cheville.',
-	'appui-proche': 'Fais-le à côté d’un mur ou d’une chaise stable.',
-	court: 'Tiens moins longtemps, et respire en continu.',
-	'cote-ou-assis': 'En cas de malaise sur le dos, passe sur le côté ou assis·e.',
-	bouge: 'Ne reste pas immobile debout : marche entre les séries.',
-	progressif: 'Échauffe-toi bien et augmente l’effort petit à petit.'
 };
 
 export const profile = {
@@ -179,7 +159,6 @@ export const profile = {
 	conditions,
 	blocks,
 	advice,
-	notes,
 	summary: {
 		health: 'Règles de sécurité',
 		allowed: 'Tu peux commencer',

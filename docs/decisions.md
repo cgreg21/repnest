@@ -51,3 +51,6 @@
 - **Vignettes dessinées quelques-unes par image** (`Thumb.svelte`), pour ne pas bloquer l'animation d'ouverture d'une longue liste.
 - **Adresses écrites avec `pathTo()`** (`src/lib/path.ts`), jamais en dur : sur GitHub Pages, l'application est servie dans un sous-dossier, donné par `BASE_PATH` à la construction. `resolve()` de SvelteKit fait la même chose, mais faisait passer l'accueil au-dessus de 100 Ko.
 - **« Tout effacer » ne touche qu'aux données de l'application** : sur GitHub Pages, tous les sites d'un même compte partagent le stockage du navigateur.
+- **Six palettes de couleurs** (`src/app.css`, `[data-palette]`). Une palette ne donne que la teinte des gris, deux accents et un accent foncé ; tout le reste s’en déduit, silhouettes comprises. En thème clair, la scène des silhouettes devient claire elle aussi. Un test calcule les contrastes des 12 combinaisons.
+- **L’équilibre est une partie à part de la séance**, facultative dans les données : les programmes et les sauvegardes d’avant restent valables. Il ne compte ni dans les séries, ni dans les records.
+- **Un chien compte comme du matériel** : les sorties à deux ne sont proposées qu’à ceux qui cochent « Un chien ».

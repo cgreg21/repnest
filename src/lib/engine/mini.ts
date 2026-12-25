@@ -1,7 +1,8 @@
 import type { Exercise } from '../data/types.ts';
-import { daysBetween } from './dates.ts';
-import { itemSeconds, mobilityDose, strengthDose } from './dose.ts';
+import { ageOn, daysBetween } from './dates.ts';
+import { balanceDose, itemSeconds, mobilityDose, strengthDose } from './dose.ts';
 import { assess, safeExercises } from './health.ts';
+import { LIMITS } from './health-rules.ts';
 import type { Focus, Item, Session } from './program-types.ts';
 import { draws } from './random.ts';
 import { TRAINS, zoneOf, type Zone } from './split.ts';
@@ -35,7 +36,10 @@ const FLOOR = ['sur-le-dos', 'sur-le-ventre', 'appui-genoux', 'tete-basse'] as c
 
 /** Exercices possibles : sans matériel, sans bruit, et discrets au travail. */
 export function miniPool(profile: Profile, catalog: readonly Exercise[], place: MiniPlace, day: Day, busy: ReadonlySet<Zone>) {
+	const senior = ageOn(profile.birth, day) >= LIMITS.balanceAge;
 	return safeExercises(catalog, profile, day).filter(({ exercise }) => {
+		// Équilibre : à partir de 65 ans, et toujours avec un appui hors d'une séance.
+		if (exercise.category === 'equilibre' && (!senior || exercise.strains.includes('sans-appui'))) return false;
 		if (exercise.equipment.length > 0 || exercise.category === 'cardio' || !exercise.places.includes(place)) return false;
 		if (exercise.impact !== 'faible' || exercise.intensity === 'elevee' || exercise.level > profile.level) return false;
 		if (place === 'travail' && (!exercise.discreet || exercise.intensity !== 'legere' || FLOOR.some((item) => exercise.strains.includes(item)))) {
@@ -85,11 +89,19 @@ export function miniSession(
 		.map((option) => ({ ...option, score: 10 * rested(option.exercise.id) + draw() }))
 		.sort((a, b) => b.score - a.score || a.exercise.id.localeCompare(b.exercise.id));
 	const moves = ranked.filter(({ exercise }) => exercise.category === 'mobilite');
-	const work = ranked.filter(({ exercise }) => exercise.category !== 'mobilite');
+	const work = ranked.filter(({ exercise }) => exercise.category !== 'mobilite' && exercise.category !== 'equilibre');
+	const steady = ranked.filter(({ exercise }) => exercise.category === 'equilibre');
 
 	const items: Item[] = [];
 	const used = new Set<string>();
 	let left = minutes * 60;
+	// Dès 65 ans, l'équilibre d'abord : c'est ce qui permet d'atteindre 3 fois par semaine.
+	for (const { exercise } of steady.slice(0, minutes >= 10 ? 2 : 1)) {
+		const item = balanceDose(exercise, 1);
+		items.push(item);
+		for (const muscle of exercise.primary) used.add(muscle);
+		left -= itemSeconds(item, exercise);
+	}
 	// Un mouvement de mobilité, un de renforcement, et ainsi de suite.
 	for (let turn = 0; moves.length + work.length > 0; turn++) {
 		const [first, second] = turn % 2 === 0 ? [moves, work] : [work, moves];

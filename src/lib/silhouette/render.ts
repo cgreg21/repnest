@@ -510,6 +510,10 @@ export function frameOf(illustration: Illustration): Frame {
 		}
 		if (item.type === 'presse') xs.push(122);
 		if (item.type === 'velo') xs.push(item.crank[0] - 40, item.crank[0] + 48);
+		if (item.type === 'elliptique') xs.push(-82, 76);
+		if (item.type === 'batons') xs.push(-62);
+		if (item.type === 'pente') xs.push(-56, 56);
+		if (item.type === 'chien') xs.push(128);
 		if (item.type === 'chaise') xs.push(item.x - 14, item.x + 16);
 	}
 	const pad = 14;

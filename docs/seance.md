@@ -20,7 +20,7 @@ Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pa
 - **La fin de séance ne dépend d’aucun geste** : si le dernier exercice va au bout du minuteur, l’écran de fin s’affiche seul.
 - **Rien ne se compte tout seul.** Après une mise en veille, la série suivante attend. Une série chronométrée quittée en cours est à refaire.
 - **Chaque action est enregistrée aussitôt.** La séance reprend à la même série après une fermeture.
-- **Mini-séances** : sans matériel ni bruit ; au travail, jamais au sol. Elles évitent les zones des séances voisines et les gestes des jours précédents.
+- **Mini-séances** : sans matériel ni bruit ; au travail, jamais au sol. Elles évitent les zones des séances voisines et les gestes des jours précédents. Dès 65 ans, elles commencent par un exercice d’équilibre avec appui.
 - **Jours actifs** : la série s’affiche à partir de deux jours et sa fin n’est jamais signalée.
 
 ## Limites

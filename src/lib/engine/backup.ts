@@ -1,5 +1,6 @@
 import * as z from 'zod/mini';
 import { PATTERNS } from '../data/types.ts';
+import { PALETTES } from '../palettes.ts';
 import { MINI_PLACES, type MiniLog } from './mini.ts';
 import { PARTS, type Run } from './player.ts';
 import { FOCUSES, RATINGS, type Item, type Log, type Notice, type Program, type Session } from './program-types.ts';
@@ -8,7 +9,7 @@ import { JOINTS, PLACES, type Profile } from './types.ts';
 
 export const BACKUP_VERSION = 1;
 /** Réglages sauvegardés. Le brouillon du questionnaire et les dates de rappel restent sur l'appareil. */
-export const BACKUP_SETTINGS = ['theme', 'sound', 'vibration', 'calendarTime', 'activeProfile'] as const;
+export const BACKUP_SETTINGS = ['theme', 'palette', 'sound', 'vibration', 'calendarTime', 'activeProfile'] as const;
 
 export interface Backup {
 	app: 'repnest';
@@ -53,6 +54,7 @@ const session: z.ZodMiniType<Session> = z.strictObject({
 	light: z.boolean(),
 	tests: z.array(item),
 	warmup: z.array(item),
+	balance: z.optional(z.array(item)),
 	main: z.array(item),
 	cooldown: z.array(item),
 	minutes: count,
@@ -62,6 +64,7 @@ const session: z.ZodMiniType<Session> = z.strictObject({
 const notice: z.ZodMiniType<Notice> = z.union([
 	z.strictObject({ code: z.literal('sans-mouvement'), pattern: z.enum(PATTERNS), why: z.enum(['materiel', 'sante']) }),
 	z.strictObject({ code: z.literal('courte') }),
+	z.strictObject({ code: z.literal('equilibre') }),
 	z.strictObject({ code: z.literal('bilan-partiel') }),
 	z.strictObject({ code: z.literal('pause') })
 ]);
@@ -128,6 +131,7 @@ const run: z.ZodMiniType<Run> = z.strictObject({
 });
 const setting = z.union([
 	z.strictObject({ key: z.literal('theme'), value: z.enum(['auto', 'light', 'dark']) }),
+	z.strictObject({ key: z.literal('palette'), value: z.enum(PALETTES) }),
 	z.strictObject({ key: z.enum(['sound', 'vibration']), value: z.boolean() }),
 	z.strictObject({ key: z.literal('calendarTime'), value: z.string().check(z.regex(/^([01]\d|2[0-3]):[0-5]\d$/)) }),
 	z.strictObject({ key: z.literal('activeProfile'), value: text })
@@ -163,7 +167,7 @@ function isCoherent(data: Backup, knows: (exerciseId: string) => boolean): boole
 	const people = new Set(data.profiles.map(({ id }) => id));
 	const programs = new Set(data.programs.map(({ id }) => id));
 	const used = [
-		...data.sessions.flatMap(({ tests, warmup, main, cooldown }) => [...tests, ...warmup, ...main, ...cooldown]),
+		...data.sessions.flatMap(({ tests, warmup, balance = [], main, cooldown }) => [...tests, ...warmup, ...balance, ...main, ...cooldown]),
 		...data.runs.flatMap(({ items }) => items.map((entry) => entry.item)),
 		...data.logs
 	].map(({ exerciseId }) => exerciseId);

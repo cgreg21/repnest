@@ -26,6 +26,7 @@ interface Options {
 	conditions?: string[];
 	details?: [question: RegExp, answer: 'Oui' | 'Non'][];
 	cleared?: boolean;
+	equipment?: string[];
 	/** Contrôle supplémentaire sur chaque écran. */
 	onScreen?: (title: string) => Promise<void>;
 }
@@ -59,6 +60,9 @@ export async function build(page: Page, options: Options = {}) {
 			await page.getByRole('radio', { name: '3', exact: true }).check({ force: true });
 			await page.getByText('30 min').click();
 		} else if (title.startsWith('Où')) await page.getByText('Maison').click();
+		else if (title.startsWith('Quel matériel')) {
+			for (const item of options.equipment ?? []) await page.getByText(item, { exact: true }).click();
+		}
 		else if (title.startsWith('As-tu une articulation') || title.includes('ces situations')) {
 			for (const item of options.conditions ?? []) {
 				const box = page.getByRole('checkbox', { name: item, exact: true });

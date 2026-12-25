@@ -8,7 +8,8 @@ import { isLight, phaseOf, WEEKS, type Session } from '../../src/lib/engine/prog
 import { addSwap } from '../../src/lib/engine/progress.ts';
 import { alternatives } from '../../src/lib/engine/select.ts';
 import { clash, planDays, planFocus } from '../../src/lib/engine/split.ts';
-import { GOALS } from '../../src/lib/engine/types.ts';
+import { safeExercises } from '../../src/lib/engine/health.ts';
+import { GOALS, PLACES, type Profile } from '../../src/lib/engine/types.ts';
 import { born, clear, person, TODAY } from './people.ts';
 import { allItems, generate, problems, profileOf } from './program.ts';
 
@@ -155,6 +156,75 @@ describe('programme', () => {
 			'adaptation', 'adaptation', 'construction', 'construction', 'intensification', 'intensification', 'consolidation', 'consolidation'
 		]);
 		expect([1, 13, 26].some(isLight)).toBe(false);
+	});
+});
+
+describe('équilibre à partir de 65 ans', () => {
+	const old = (extra: Partial<Profile> = {}, chute = false, age = 70) =>
+		profileOf({ ...person(age, [], { chute }), ...extra });
+	const balanceOf = (profile: Profile) => generate(profile)!.sessions.map((item) => item.balance ?? []);
+	const strains = (id: string) => findExercise(id)!.strains;
+
+	test('présent à chaque séance, quels que soient le lieu, la durée et l’objectif', () => {
+		for (const place of PLACES) for (const minutes of [15, 30, 75]) for (const goal of ['force', 'endurance', 'mobilite'] as const) {
+			for (const sessions of [2, 3, 6]) {
+				const profile = old({ places: [place], minutes, goal, sessions });
+				const built = generate(profile)!;
+				const label = `${place} ${minutes} ${goal} ${sessions}`;
+				expect(built.sessions.every((item) => item.balance!.length > 0), label).toBe(true);
+				expect(problems(profile, built), label).toEqual([]);
+				expect(built.sessions.flatMap((item) => item.balance!).every((item) => findExercise(item.exerciseId)!.category === 'equilibre')).toBe(true);
+			}
+		}
+	});
+	test('absent avant 65 ans, et il commence le mois de l’anniversaire', () => {
+		expect(balanceOf(profileOf()).flat()).toEqual([]);
+		const birthday = generate({ ...old(), birth: '1962-03' })!.sessions;
+		expect(birthday[0]!.balance).toBeUndefined();
+		expect(birthday.at(-1)!.balance!.length).toBeGreaterThan(0);
+	});
+	test('d’abord avec un appui et des tenues de 10 s, puis plus difficile', () => {
+		const all = generate(old({ level: 2, minutes: 45 }))!.sessions;
+		const of = (week: number) => ofWeek(all, week).flatMap((item) => item.balance!);
+		const hardest = (week: number) => Math.max(...of(week).map((item) => findExercise(item.exerciseId)!.level));
+		expect([1, 6, 14].map(hardest)).toEqual([1, 2, 3]);
+		expect(of(1).filter((item) => findExercise(item.exerciseId)!.unilateral).every((item) => item.amount[1] === 10)).toBe(true);
+		expect(of(12).some((item) => strains(item.exerciseId).includes('sans-appui'))).toBe(false);
+	});
+	test('un débutant ou une personne tombée dans l’année garde toujours un appui', () => {
+		for (const profile of [old({ level: 1 }), old({ level: 3 }, true)]) {
+			const used = balanceOf(profile).flat().map((item) => item.exerciseId);
+			expect(used.length).toBeGreaterThan(0);
+			expect(used.filter((id) => strains(id).includes('sans-appui'))).toEqual([]);
+		}
+	});
+	test('avec 2 séances, le programme conseille une mini-séance en plus', () => {
+		expect(generate(old({ sessions: 2 }))!.program.notices).toContainEqual({ code: 'equilibre' });
+		expect(generate(old({ sessions: 3 }))!.program.notices).not.toContainEqual({ code: 'equilibre' });
+	});
+	test('le bilan reste complet dans une séance courte', () => {
+		const all = generate(old({ minutes: 15, sessions: 2 }))!.sessions;
+		expect(new Set(ofWeek(all, 1).flatMap((item) => item.tests.map((one) => one.exerciseId))).size).toBe(3);
+	});
+});
+
+describe('dehors et avec un chien', () => {
+	const walker = (extra: Partial<Profile> = {}) => profileOf({ places: ['exterieur'], equipment: ['chien'], sessions: 5, goal: 'endurance', minutes: 45, ...extra });
+	const ids = (profile: Profile) => new Set(generate(profile)!.sessions.flatMap(allItems).map((item) => item.exerciseId));
+	const dog = (list: Set<string>) => [...list].filter((id) => findExercise(id)!.equipment.includes('chien'));
+
+	test('les sorties avec un chien ne sont proposées qu’à qui en a un', () => {
+		expect(dog(ids(walker())).length).toBeGreaterThan(0);
+		expect(dog(ids(walker({ equipment: [] })))).toEqual([]);
+	});
+	test('jamais de chien attaché à la taille dès 65 ans, ni de chien après une chute', () => {
+		const at = (age: number, chute: boolean) => dog(new Set(safeExercises(catalog, person(age, [], { chute }), TODAY).map(({ exercise }) => exercise.id)));
+		expect(at(40, false)).toContain('course-chien');
+		expect(at(66, false)).toEqual(['marche-chien', 'marche-chien-rythmee']);
+		expect(at(66, true)).toEqual([]);
+	});
+	test('le vélo elliptique sert à la maison', () => {
+		expect([...ids(profileOf({ equipment: ['elliptique'], goal: 'endurance', minutes: 45 }))].some((id) => id.startsWith('elliptique'))).toBe(true);
 	});
 });
 

@@ -26,7 +26,7 @@ const pedaling = (hip: Point, torso: number, hands: Point, head: number): Pose[]
 	});
 
 /** Course sur place ou en avant : appui, envol, puis l'autre côté. */
-function run(knee: LimbPose, under: LimbPose, lift = 5): Pose[] {
+export function run(knee: LimbPose, under: LimbPose, lift = 5): Pose[] {
 	const flight: LimbPose = { a: [-108, -140], end: -50 };
 	const ahead: LimbPose = { a: [-44, -98], end: -8 };
 	const at = (hip: Point, arm: LimbPose, arm2: LimbPose, leg: LimbPose, leg2: LimbPose): Pose => ({

@@ -1,5 +1,6 @@
 import { db } from '#lib/db/index.ts';
 import { basisOf } from '#lib/engine/basis.ts';
+import { ageOn } from '#lib/engine/dates.ts';
 import type { Built } from '#lib/engine/program.ts';
 import type { Log, Program, Rating, Session } from '#lib/engine/program-types.ts';
 import { addSwap, shiftProgram } from '#lib/engine/progress.ts';
@@ -90,6 +91,11 @@ export const plan = {
 			}
 			if (!program) return;
 			if (basisOf(profile) !== program.basis) adapted = await rebuild(profile, { program, sessions });
+			// Programme créé avant le travail d'équilibre : on l'ajoute aux séances à venir.
+			else if (ageOn(profile.birth, today()) >= 65) {
+				const next = sessions.filter((item) => !item.done && item.date >= today());
+				if (next.length > 0 && !next.some((item) => item.balance)) await rebuild(profile, { program, sessions });
+			}
 		}),
 	create: (current: Profile, start: Day) =>
 		enqueue(async () => {

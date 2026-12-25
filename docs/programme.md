@@ -16,6 +16,11 @@ Ce document dit d’où viennent les chiffres du programme de 26 semaines. Le co
 | Hausse de charge | 2,5 à 5 %, après deux séances de suite en haut de la fourchette. La source donne 2 à 10 % | [ACSM, Progression Models][acsm02] |
 | Semaines allégées | Une toutes les 4 semaines, moins de séries. En pratique : toutes les 4 à 6 semaines, environ 7 jours | [Bell et al. 2023][bell] |
 | Échauffement | 5 à 8 min ; jusqu’à 10 min dès 65 ans, avec de l’asthme ou de l’hypertension. La HAS demande au moins 5 à 10 min | [HAS][has] |
+| Équilibre dès 65 ans | Un bloc dans chaque séance, et un exercice dans chaque mini-séance. L’OMS conseille au moins 3 fois par semaine | [OMS 2020][oms], [HAS, chutes][has-c] |
+| Progression de l’équilibre | D’abord une main sur un appui, puis sans. Tenues de 10 s, jusqu’à 30 s ; 10 répétitions ; 2 séries | [Programme Otago][otago] |
+| Chute dans l’année | Toujours un appui, et le conseil d’en parler à son médecin | [HAS, chutes][has-c] |
+| Chien en laisse dès 65 ans | Chien calme seulement, jamais attaché à la taille. Aucun exercice avec un chien après une chute | [Pirruccio et al. 2019][chiens] |
+| Vélo elliptique | Compté sans choc. Avec un genou fragile : résistance faible, car l’avant des cuisses et les genoux travaillent plus qu’en marchant | [Lu et al. 2007][elliptique] |
 | Grossesse | Jusqu’à 10 min avant et après. La HAS demande 10 à 15 min | [HAS, grossesse][has-g] |
 | Charges avant 16 ans | Aucune. La HAS les réserve à l’après-puberté | [HAS, enfant et ado][has-ado] |
 
@@ -28,13 +33,17 @@ Ces points viennent du cahier des charges ou de la prudence. Aucune des sources 
 - **48 h entre deux séances intenses de la même zone.** Le corps est séparé en deux zones, haut et bas ; le centre du corps compte avec le bas. La HAS demande au moins un jour de repos entre deux séances d’activité physique adaptée.
 - **Tempo.** Il aide à contrôler le geste. L’ACSM 2026 ne trouve pas d’effet de la vitesse sur la prise de muscle.
 - **Fourchettes de répétitions par objectif** : 5 à 8 pour la force, jusqu’à 15 à 20 pour l’endurance. Jamais moins de 8 pour un ado ou en cas de problème de santé, et jamais moins de 12 avec une charge « légère ».
+- **Durée de l’équilibre** : 13 % de la séance, 8 min au plus, et une minute dans une séance de 15 min. Une partie est prise sur le retour au calme, qui garde au moins 5 min.
+- **Exercices sans appui** : à partir de la semaine 13, et jamais pour un débutant. L’application ne voit pas la personne : elle rappelle de revenir à l’appui si la position tient moins de 10 s.
+- **Course avec un chien** : harnais, longe élastique, croissance finie et avis du vétérinaire. Ce sont des conseils de pratiquants et de magasins de sport, qui ne s’accordent pas sur l’âge exact du chien.
 - **Absences** : décaler dès 4 jours, alléger dès 14 jours, proposer un nouveau départ après 30 jours. Les études lues suivent surtout des arrêts de plusieurs mois ([revue de 2022][detrain]) : elles ne fixent pas ces seuils.
 
 ## Limites connues
 
 - **Séances de 15 min** : l’échauffement et le retour au calme en prennent plus de la moitié. Il reste 2 ou 3 exercices.
 - **Grossesse avec des séances courtes** : l’échauffement est limité au tiers de la séance, donc sous les 10 min demandées en dessous de 30 min.
-- **Équilibre à partir de 65 ans** : l’OMS conseille un travail d’équilibre 3 fois par semaine. Le programme n’a pas encore de bloc dédié.
+- **Équilibre avec 2 séances par semaine** : le programme n’en donne que 2 fois. Il conseille alors une mini-séance un autre jour, mais ne peut pas vérifier qu’elle est faite.
+- **Lieu et matériel** : une séance se fait à un seul endroit. Une sortie avec un chien n’apparaît donc que si la séance a lieu dehors.
 - **Endurance** : avec un objectif de force ou de muscle, le programme n’atteint pas à lui seul les 150 min de cardio par semaine de l’OMS.
 - **Sources non lues** : les textes de la NSCA et du consensus international de 2014 sur la musculation des jeunes n’étaient pas accessibles. Les règles pour ados s’appuient sur la HAS et sur le cahier des charges.
 
@@ -50,3 +59,8 @@ Ces points viennent du cahier des charges ou de la prudence. Aucune des sources 
 [has]: https://www.has-sante.fr/jcms/c_2876894/fr/
 [has-g]: https://www.has-sante.fr/jcms/p_3360251/fr/
 [has-ado]: https://www.has-sante.fr/jcms/p_3702017/fr/
+[oms]: https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/table/T4
+[has-c]: https://www.has-sante.fr/jcms/p_3506172/fr/
+[otago]: https://www.med.unc.edu/aging/cgwep/wp-content/uploads/sites/865/2024/04/Otago-Guide-for-PT_April-2024-update.pdf
+[chiens]: https://pmc.ncbi.nlm.nih.gov/articles/PMC6537776
+[elliptique]: https://pubmed.ncbi.nlm.nih.gov/17805099/

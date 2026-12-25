@@ -148,3 +148,28 @@ test('le programme suit une nouvelle réponse de santé', async ({ page }) => {
 	await page.getByRole('button', { name: 'Compris' }).click();
 	await expect(page.getByText('Ton programme suit tes nouvelles réponses')).toBeHidden();
 });
+
+test('à 70 ans : équilibre dans la séance et la mini-séance, et sorties avec le chien', async ({ page }) => {
+	await page.goto('/');
+	await build(page, { name: 'Dominique', age: 70, equipment: ['Un chien', 'Vélo elliptique'] });
+	await create(page);
+	await page.goto('/programme/w1s1');
+	await expect(page.getByRole('heading', { name: 'Équilibre', exact: true })).toBeVisible();
+	await expect(page.getByText('Garde un appui solide à portée de main.')).toBeVisible();
+	await noOverflow(page, 'séance avec équilibre');
+	// Dans la séance guidée, l'équilibre vient juste après l'échauffement.
+	await page.getByRole('button', { name: 'Commencer la séance' }).click();
+	const chip = page.getByRole('main').getByText('Équilibre', { exact: true });
+	for (let i = 0; i < 8 && !(await chip.isVisible()); i++) {
+		await page.getByRole('button', { name: 'Passer', exact: true }).click();
+		await page.waitForTimeout(50);
+	}
+	await expect(chip).toBeVisible();
+	await page.goto('/mini');
+	await expect(page.getByText(/Équilibre,|Transfert de poids|Pointes puis talons|Pas de côté lents/).first()).toBeVisible();
+	await page.goto('/exercices/marche-chien');
+	await expect(page.getByText('Seulement avec un chien calme.')).toBeVisible();
+	await page.goto('/exercices/course-chien');
+	await expect(page.getByRole('heading', { name: 'Cet exercice n’est pas pour toi en ce moment' })).toBeVisible();
+	await expect(page.getByText('Un chien qui tire d’un coup')).toBeVisible();
+});

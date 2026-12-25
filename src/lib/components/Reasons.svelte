@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Reason } from '#lib/engine/health.ts';
+	import { catalogText } from '#lib/i18n/catalog.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 
 	/** Explique pourquoi un exercice est écarté ou doit être adapté. */
@@ -9,9 +10,10 @@
 		reason.from === 'age' || reason.from === 'limite' ? undefined : t.conditions[reason.from];
 	const text = (reason: Reason) =>
 		reason.text ??
-		(reason.from === 'age' && reason.status === 'interdit'
+		// « Pas avant l'âge » vaut pour les plus jeunes ; les règles des 65 ans ont leur propre consigne.
+		(reason.from === 'age' && reason.note === 'pas-pour-toi'
 			? t.catalog.young
-			: t.notes[reason.note ?? 'pas-pour-toi']);
+			: catalogText().notes[reason.note ?? 'pas-pour-toi']);
 </script>
 
 <ul class="space-y-1">

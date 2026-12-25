@@ -47,6 +47,7 @@ export type Advice =
 	| 'ado'
 	| 'ado-charge'
 	| 'senior'
+	| 'chute'
 	| 'reprise';
 
 export interface Assessment {
@@ -154,6 +155,7 @@ export function assess(person: Person, today: Day): Assessment {
 	if (teen) advice.unshift('ado');
 	if (teen && age >= LIMITS.loadAge) advice.push('ado-charge');
 	if (age >= LIMITS.balanceAge) advice.push('senior');
+	if (details.chute) advice.push('chute');
 	if (needsClearance.length > 0) advice.push('reprise');
 
 	return {
@@ -186,6 +188,7 @@ function ruleSets(person: Person, age: number, today: Day): [Condition | 'age', 
 	);
 	add(has('post-partum') && details.perinee !== true, 'post-partum', 'sans-perinee');
 	add(age >= LIMITS.balanceAge || details.chute === true, 'age', 'equilibre');
+	add(details.chute === true, 'age', 'chute');
 	return sets;
 }
 

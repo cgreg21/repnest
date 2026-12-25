@@ -3,7 +3,7 @@ import type { Item, Log, Rating, Session } from './program-types.ts';
 import { nextTarget } from './progress.ts';
 import type { Day, Joint, Place } from './types.ts';
 
-export const PARTS = ['warmup', 'tests', 'main', 'cooldown'] as const;
+export const PARTS = ['warmup', 'balance', 'tests', 'main', 'cooldown'] as const;
 export type Part = (typeof PARTS)[number];
 
 /** Millisecondes de l'horloge réelle, passées par l'appelant. */
@@ -97,7 +97,7 @@ export function startRun(
 	now: Now
 ): Run {
 	const items = PARTS.flatMap((part) =>
-		content[part].flatMap((item) => {
+		(content[part] ?? []).flatMap((item) => {
 			const exercise = context.find(item.exerciseId);
 			return exercise ? [toRunItem(part, item, exercise, context, content.light)] : [];
 		})

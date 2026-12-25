@@ -40,7 +40,7 @@ export function randomProfile(r: ReturnType<typeof random>): Profile {
 }
 
 export const allItems = (session: Session): Item[] => [
-	...session.warmup, ...session.tests, ...session.main, ...session.cooldown
+	...session.warmup, ...(session.balance ?? []), ...session.tests, ...session.main, ...session.cooldown
 ];
 const get = (item: Item): Exercise => findExercise(item.exerciseId)!;
 const isStrength = (item: Item) => ['musculation', 'renforcement'].includes(get(item).category);

@@ -1674,5 +1674,254 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: CALM,
 		mistakes: ['Tirer fort avec l’autre main', 'Hausser l’épaule']
+	},
+
+	/* Équilibre */
+	'pieds-decales': {
+		name: 'Équilibre, pieds décalés',
+		steps: [
+			'Pose une main sur un plan de travail ou un mur.',
+			'Avance un pied de moitié : son talon touche l’avant de l’autre pied, sur le côté.',
+			'Tiens-toi grand, regard loin devant.',
+			'Tiens la position, puis change de pied.'
+		],
+		breathing: CALM,
+		mistakes: ['Regarder ses pieds', 'S’appuyer de tout son poids sur la main']
+	},
+	'pieds-ligne-appui': {
+		name: 'Équilibre, pieds en ligne avec appui',
+		steps: [
+			'Pose une main sur un plan de travail ou un mur.',
+			'Place un pied juste devant l’autre, talon contre orteils.',
+			'Tiens-toi grand, regard loin devant.',
+			'Allège peu à peu ta main, puis change de pied.'
+		],
+		breathing: CALM,
+		mistakes: ['Regarder ses pieds', 'Bloquer les genoux']
+	},
+	'pieds-ligne': {
+		name: 'Équilibre, pieds en ligne sans appui',
+		steps: [
+			'Commence avec une main sur l’appui, un pied juste devant l’autre.',
+			'Lâche l’appui et garde la main juste au-dessus.',
+			'Tiens sans bouger les pieds.',
+			'Moins de 10 s ? Reviens à la version avec appui.'
+		],
+		breathing: CALM,
+		mistakes: ['S’éloigner de l’appui', 'Regarder ses pieds']
+	},
+	'une-jambe-appui': {
+		name: 'Équilibre sur une jambe avec appui',
+		steps: [
+			'Pose une main sur un plan de travail ou un mur.',
+			'Décolle un pied du sol, genou devant toi.',
+			'Garde le bassin droit et le regard loin devant.',
+			'Repose le pied en douceur, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Pencher le buste sur le côté', 'Coller la jambe levée contre l’autre']
+	},
+	'une-jambe': {
+		name: 'Équilibre sur une jambe sans appui',
+		steps: [
+			'Commence avec une main sur l’appui et un pied décollé.',
+			'Lâche l’appui et garde la main juste au-dessus.',
+			'Tiens, puis repose le pied et change de jambe.',
+			'Moins de 10 s ? Reviens à la version avec appui.'
+		],
+		breathing: CALM,
+		mistakes: ['S’éloigner de l’appui', 'Sautiller pour rester debout']
+	},
+	'transfert-poids': {
+		name: 'Transfert de poids',
+		steps: [
+			'Face à un plan de travail, pose les deux mains et écarte les pieds.',
+			'Glisse lentement ton poids sur un pied.',
+			'Allège l’autre pied sans le décoller.',
+			'Reviens au milieu et passe de l’autre côté.'
+		],
+		breathing: EVEN,
+		mistakes: ['Pencher le buste au lieu de déplacer le bassin', 'Aller trop vite']
+	},
+	'pointes-talons': {
+		name: 'Pointes puis talons',
+		steps: [
+			'Pose les deux mains sur un plan de travail.',
+			'Monte sur la pointe des pieds et marque un temps.',
+			'Repose les talons.',
+			'Lève les orteils, talons au sol, puis repose.'
+		],
+		breathing: EVEN,
+		mistakes: ['Se balancer d’avant en arrière', 'Reculer les fesses en levant les orteils']
+	},
+	'pas-cotes': {
+		name: 'Pas de côté lents',
+		steps: [
+			'Face à un plan de travail ou un mur, garde les mains dessus.',
+			'Fais un pas de côté, puis ramène l’autre pied.',
+			'Fais une dizaine de pas dans un sens.',
+			'Reviens dans l’autre sens.'
+		],
+		breathing: EVEN,
+		mistakes: ['Croiser les pieds', 'Traîner les pieds au sol']
+	},
+	'marche-ligne': {
+		name: 'Marche sur une ligne',
+		steps: [
+			'Longe un plan de travail ou un mur, une main dessus.',
+			'À chaque pas, pose le talon juste devant les orteils de l’autre pied.',
+			'Regarde loin devant et fais une dizaine de pas.',
+			'Demi-tour lentement, puis reviens.'
+		],
+		breathing: EVEN,
+		mistakes: ['Regarder ses pieds', 'Se retourner d’un coup']
+	},
+	'marche-arriere': {
+		name: 'Marche arrière lente',
+		steps: [
+			'Vérifie que le sol est libre derrière toi.',
+			'Longe un plan de travail ou un mur, une main dessus.',
+			'Recule un pied, pose la pointe puis le talon.',
+			'Fais une dizaine de petits pas, puis reviens en avant.'
+		],
+		breathing: EVEN,
+		mistakes: ['Faire de grands pas', 'Pencher le buste en arrière']
+	},
+
+	/* Vélo elliptique */
+	elliptique: {
+		name: 'Vélo elliptique',
+		steps: [
+			'Tiens les poignées mobiles et pose tout le pied sur la pédale.',
+			'Pousse et tire avec les bras en même temps que les jambes.',
+			'Garde le buste droit et les épaules basses.',
+			'Règle la résistance pour pouvoir encore parler.'
+		],
+		breathing: EVEN,
+		mistakes: ['S’accrocher aux poignées', 'Décoller les talons', 'Se pencher en avant']
+	},
+	'elliptique-arriere': {
+		name: 'Vélo elliptique en arrière',
+		steps: [
+			'Démarre en avant, puis ralentis jusqu’à l’arrêt.',
+			'Pédale en arrière, lentement, avec peu de résistance.',
+			'Garde les genoux souples et les mains sur les poignées.'
+		],
+		breathing: EVEN,
+		mistakes: ['Changer de sens d’un coup', 'Tendre les genoux à fond']
+	},
+	'elliptique-intervalles': {
+		name: 'Vélo elliptique par intervalles',
+		steps: [
+			'Échauffe-toi à un rythme facile.',
+			'Accélère franchement pendant l’effort, sans perdre le contrôle.',
+			'Pédale doucement pendant le repos, sans descendre.',
+			'Finis par quelques minutes tranquilles.'
+		],
+		breathing: EVEN,
+		mistakes: ['Partir trop vite dès la première série', 'S’arrêter net après l’effort']
+	},
+
+	/* Dehors */
+	'marche-nordique': {
+		name: 'Marche nordique',
+		steps: [
+			'Marche d’un bon pas, le bras opposé à la jambe.',
+			'Plante le bâton derrière toi, en biais.',
+			'Pousse dessus jusqu’à passer la main derrière la hanche.',
+			'Ouvre la main à la fin de la poussée.'
+		],
+		breathing: EVEN,
+		mistakes: ['Planter les bâtons devant soi', 'Avancer le bras et la jambe du même côté']
+	},
+	'marche-cote': {
+		name: 'Marche en côte',
+		steps: [
+			'Choisis un chemin qui monte ou un terrain vallonné.',
+			'Raccourcis tes pas et penche-toi à peine, depuis les chevilles.',
+			'Pousse le sol avec tout le pied.',
+			'Descends lentement, genoux souples.'
+		],
+		breathing: EVEN,
+		mistakes: ['Se plier en deux dans la montée', 'Dévaler la pente']
+	},
+	'course-fractionnee': {
+		name: 'Course par intervalles',
+		steps: [
+			'Trottine 10 minutes pour t’échauffer.',
+			'Cours vite mais relâché pendant l’effort.',
+			'Marche ou trottine pendant le repos.',
+			'Garde la même vitesse de la première à la dernière série.'
+		],
+		breathing: EVEN,
+		mistakes: ['Sprinter dès le début', 'Le faire deux jours de suite']
+	},
+	'course-cote': {
+		name: 'Course en côte',
+		steps: [
+			'Choisis une montée régulière, au sol stable.',
+			'Monte à petites foulées, genoux hauts et bras actifs.',
+			'Regarde quelques mètres devant toi.',
+			'Redescends en marchant : c’est ton repos.'
+		],
+		breathing: EVEN,
+		mistakes: ['Redescendre en courant', 'Se plier en deux']
+	},
+	'foulees-bondissantes': {
+		name: 'Foulées bondissantes',
+		steps: [
+			'Va sur un sol souple : herbe, terre ou piste.',
+			'Pousse fort dans le sol et monte le genou opposé.',
+			'Reste un court instant en l’air à chaque foulée.',
+			'Atterris souple, pied sous le corps.'
+		],
+		breathing: EVEN,
+		mistakes: ['Atterrir jambe tendue', 'Le faire sur du béton', 'Continuer quand les appuis deviennent lourds']
+	},
+	'pas-chasses': {
+		name: 'Pas chassés',
+		steps: [
+			'Plie un peu les genoux, pieds écartés.',
+			'Déplace-toi sur le côté, un pied chassant l’autre.',
+			'Reste bas et léger sur l’avant des pieds.',
+			'Après une dizaine de pas, repars dans l’autre sens.'
+		],
+		breathing: EVEN,
+		mistakes: ['Croiser les pieds', 'Se redresser à chaque pas']
+	},
+
+	/* Avec un chien */
+	'marche-chien': {
+		name: 'Marche avec ton chien',
+		steps: [
+			'Tiens la laisse à la main, sans l’enrouler autour du poignet.',
+			'Laisse-le d’abord renifler, puis marche d’un bon pas.',
+			'Garde-le à côté de toi ou juste devant.',
+			'Prends de l’eau pour vous deux et évite les heures chaudes.'
+		],
+		breathing: EVEN,
+		mistakes: ['Regarder son téléphone', 'Enrouler la laisse autour de la main']
+	},
+	'marche-chien-rythmee': {
+		name: 'Balade rythmée avec ton chien',
+		steps: [
+			'Marche quelques minutes tranquillement.',
+			'Accélère pendant l’effort, jusqu’à respirer plus vite.',
+			'Ralentis pendant le repos et laisse-le renifler.',
+			'Adapte-toi à lui : s’il traîne, ralentis.'
+		],
+		breathing: EVEN,
+		mistakes: ['Tirer sur la laisse pour le faire suivre', 'Accélérer sur un sol glissant']
+	},
+	'course-chien': {
+		name: 'Course avec ton chien',
+		steps: [
+			'Vérifie avec ton vétérinaire qu’il peut courir et qu’il a fini sa croissance.',
+			'Mets-lui un harnais, relié à ta ceinture par une longe élastique.',
+			'Commence par de courtes sorties, à son rythme.',
+			'Évite la chaleur et arrête-toi s’il halète fort ou traîne.'
+		],
+		breathing: EVEN,
+		mistakes: ['Attacher la longe à un collier', 'Courir juste après son repas', 'Allonger trop vite les sorties']
 	}
 };

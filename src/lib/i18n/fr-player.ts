@@ -4,6 +4,7 @@ import type { Part, RunItem } from '../engine/player.ts';
 const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count > 1 ? many : one}`;
 const parts: Record<Part, string> = {
 	warmup: 'Échauffement',
+	balance: 'Équilibre',
 	tests: 'Bilan',
 	main: 'Séance',
 	cooldown: 'Retour au calme'

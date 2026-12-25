@@ -28,7 +28,7 @@ function sample(seed: number): Backup | undefined {
 	const going = act(startRun(profile.id, source(second!.id), second!, context, TODAY, 5), { type: 'demarrer' }, 6);
 	return {
 		app: 'repnest', version: 1, date: TODAY,
-		settings: [{ key: 'theme', value: 'light' }, { key: 'sound', value: false }, { key: 'calendarTime', value: '07:30' }, { key: 'activeProfile', value: profile.id }],
+		settings: [{ key: 'theme', value: 'light' }, { key: 'palette', value: 'violet' }, { key: 'sound', value: false }, { key: 'calendarTime', value: '07:30' }, { key: 'activeProfile', value: profile.id }],
 		profiles: [profile], programs: [built.program],
 		sessions: built.sessions.map((item, i) => (i === 0 ? { ...item, done: { date: TODAY, rating: 'bien', minutes: 31 } } : item)),
 		logs: toLogs(run, 'bien', TODAY).map((row, i) => ({ id: i + 1, ...row })),

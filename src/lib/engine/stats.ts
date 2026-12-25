@@ -57,7 +57,7 @@ export function musclesSince(logs: readonly Log[], minis: readonly Mini[], find:
 	const sets = new Map<Muscle, number>();
 	const helped = new Set<Muscle>();
 	const add = (exercise: Exercise | undefined, count: number) => {
-		if (!exercise || exercise.category === 'mobilite') return;
+		if (!exercise || exercise.category === 'mobilite' || exercise.category === 'equilibre') return;
 		for (const muscle of exercise.primary) sets.set(muscle, (sets.get(muscle) ?? 0) + count);
 		for (const muscle of exercise.secondary) helped.add(muscle);
 	};

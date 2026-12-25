@@ -8,6 +8,17 @@ const refusals: Record<BackupRefusal, string> = {
 };
 /** Sauvegarde, effacement et agenda. */
 export const frData = {
+	palette: 'Couleurs',
+	paletteText: 'Les silhouettes changent aussi.',
+	palettes: { turquoise: 'Turquoise', bleu: 'Bleu', violet: 'Violet', rose: 'Rose', orange: 'Orange', vert: 'Vert' },
+	preview: 'Aperçu des couleurs sur une silhouette',
+	dataLocal:
+		'Tout reste sur cet appareil. Effacer les données du navigateur supprime aussi ton historique.',
+	persisted: 'Stockage protégé : le navigateur ne l’effacera pas de lui-même.',
+	notPersisted: 'Stockage non protégé : le navigateur peut l’effacer s’il manque de place.',
+	persist: 'Protéger le stockage',
+	persistRefused:
+		'Le navigateur a refusé pour l’instant. Installe l’application, puis réessaie.',
 	refusals,
 	backup: 'Sauvegarde',
 	text: 'Un fichier avec tes profils, ton programme et ton historique. Lui seul peut tout récupérer si les données du navigateur sont effacées.',

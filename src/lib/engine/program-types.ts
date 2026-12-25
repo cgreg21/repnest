@@ -43,6 +43,8 @@ export interface Session {
 	light: boolean;
 	tests: Item[];
 	warmup: Item[];
+	/** Travail d'équilibre, à partir de 65 ans. */
+	balance?: Item[];
 	main: Item[];
 	cooldown: Item[];
 	/** Durée estimée, en minutes. */
@@ -55,6 +57,8 @@ export interface Session {
 export type Notice =
 	| { code: 'sans-mouvement'; pattern: Pattern; why: 'materiel' | 'sante' }
 	| { code: 'courte' }
+	/** Moins de 3 séances : l'équilibre se complète avec les mini-séances. */
+	| { code: 'equilibre' }
 	| { code: 'bilan-partiel' }
 	| { code: 'pause' };
 

@@ -64,13 +64,13 @@
 		if (!exercise || !profile || blocked || forbidden) return undefined;
 		const now = today();
 		const mine = plan.ready(profile) ? plan.sessions : [];
-		const next = mine.find((session) => !session.done && session.date >= now && session.main.some((item) => item.exerciseId === exercise.id));
+		const next = mine.find((session) => !session.done && session.date >= now && [...(session.balance ?? []), ...session.main].some((item) => item.exerciseId === exercise.id));
 		const week = mine.find((session) => !session.done && session.date >= now)?.week ?? 1;
 		const notes = new Set(verdict?.reasons.flatMap(({ note }) => (note ? [note] : [])));
 		const item =
-			next?.main.find((one) => one.exerciseId === exercise.id) ??
+			[...(next?.balance ?? []), ...(next?.main ?? [])].find((one) => one.exerciseId === exercise.id) ??
 			adviceDose(exercise, notes, { goal: profile.goal, level: profile.level, week, limits: assess(profile, now) });
-		const progresses = exercise.category !== 'mobilite' && item.amount[0] !== item.amount[1];
+		const progresses = exercise.category !== 'mobilite' && exercise.category !== 'equilibre' && item.amount[0] !== item.amount[1];
 		const target = progresses ? nextTarget(item, exercise, plan.ready(profile) ? plan.logs : [], next?.light) : undefined;
 		return { item, target, session: next };
 	});

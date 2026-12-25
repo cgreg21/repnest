@@ -99,8 +99,28 @@ export function mobilityDose(exercise: Exercise, notes: ReadonlySet<Note>, sets 
 	};
 }
 
+/**
+ * Travail d'équilibre. Le programme Otago tient 10 s, puis 30 s une fois l'appui lâché, avec deux
+ * séries. Les marches durent le temps d'une dizaine de pas dans chaque sens.
+ */
+export function balanceDose(exercise: Exercise, week: number): Item {
+	const phase = phaseOf(week);
+	const free = exercise.strains.includes('sans-appui');
+	const hold: ByPhase<Range> = {
+		adaptation: [10, 10],
+		construction: free ? [10, 10] : [10, 20],
+		intensification: free ? [10, 20] : [20, 30],
+		consolidation: [20, 30]
+	};
+	const common = { exerciseId: exercise.id, sets: 2, rest: 10, effort: 'leger' as const };
+	if (exercise.measure === 'repetitions') return { ...common, unit: 'reps', amount: [10, 10] };
+	return { ...common, unit: 'secondes', amount: exercise.unilateral ? hold[phase] : [30, 30] };
+}
+
 /** Exercices de souffle qui se tiennent plusieurs minutes d'affilée. */
-export const STEADY: readonly string[] = ['velo', 'rameur', 'marche-rapide', 'course'];
+export const STEADY: readonly string[] = [
+	'velo', 'rameur', 'marche-rapide', 'course', 'elliptique', 'marche-nordique', 'marche-cote', 'marche-chien', 'course-chien'
+];
 
 /** Cardio d'une durée donnée, en continu ou en intervalles. */
 export function cardioDose(exercise: Exercise, seconds: number, context: DoseContext): Item {
@@ -117,6 +137,8 @@ export function cardioDose(exercise: Exercise, seconds: number, context: DoseCon
 		if (hard && level === 1) return repeat(phaseOf(week) === 'adaptation' ? 60 : 120, 60, 12);
 		return item(1, Math.max(60, 60 * Math.floor((seconds - 30) / 60)), 30);
 	}
+	// En côte, le repos sert à redescendre en marchant.
+	if (exercise.id === 'course-cote') return repeat(level < 3 ? 20 : 30, 75, 8);
 	if (hard) return repeat([20, 30, 40][level - 1]!, [40, 30, 30][level - 1]!, 10);
 	return repeat(week <= 12 ? 60 : 90, 20, 6);
 }
@@ -124,7 +146,7 @@ export function cardioDose(exercise: Exercise, seconds: number, context: DoseCon
 /** Durée estimée d'un exercice, en secondes. */
 export function itemSeconds(item: Item, exercise: Pick<Exercise, 'unilateral' | 'category'>): number {
 	const middle = (item.amount[0] + item.amount[1]) / 2;
-	const pace = item.tempo ? item.tempo[0] + item.tempo[1] + item.tempo[2] : exercise.category === 'mobilite' ? 4 : 2;
+	const pace = item.tempo ? item.tempo[0] + item.tempo[1] + item.tempo[2] : exercise.category === 'mobilite' || exercise.category === 'equilibre' ? 4 : 2;
 	const work = item.unit === 'secondes' ? middle : middle * pace;
 	return item.sets * (work * (exercise.unilateral ? 2 : 1) + item.rest);
 }
@@ -132,6 +154,7 @@ export function itemSeconds(item: Item, exercise: Pick<Exercise, 'unilateral' | 
 /** Dosage conseillé pour un exercice isolé, hors de toute séance. */
 export function adviceDose(exercise: Exercise, notes: ReadonlySet<Note>, context: DoseContext): Item {
 	if (exercise.category === 'mobilite') return mobilityDose(exercise, notes, 2);
+	if (exercise.category === 'equilibre') return balanceDose(exercise, context.week);
 	if (exercise.category === 'cardio') return cardioDose(exercise, STEADY.includes(exercise.id) ? 630 : 400, context);
 	return strengthDose(exercise, notes, context);
 }

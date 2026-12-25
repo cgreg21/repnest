@@ -1,7 +1,7 @@
 import type { ExerciseSafety, Level, Place } from '../engine/types.ts';
 import type { Illustration, Muscle } from '../silhouette/types.ts';
 
-export const CATEGORIES = ['musculation', 'renforcement', 'cardio', 'mobilite'] as const;
+export const CATEGORIES = ['musculation', 'renforcement', 'cardio', 'mobilite', 'equilibre'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 /** Grands mouvements que chaque programme doit équilibrer, puis les autres. */
@@ -16,13 +16,14 @@ export const PATTERNS = [
 	'porter',
 	'isolation',
 	'cardio',
-	'mobilite'
+	'mobilite',
+	'equilibre'
 ] as const;
 export type Pattern = (typeof PATTERNS)[number];
 export const MAIN_PATTERNS = PATTERNS.slice(0, 8);
 
 /** Objets courants, à portée de main. Ils ne comptent pas comme du matériel de sport. */
-export const PROPS = ['tapis', 'chaise', 'mur', 'marche', 'bureau', 'serviette', 'sac', 'support'] as const;
+export const PROPS = ['tapis', 'chaise', 'mur', 'marche', 'bureau', 'serviette', 'sac', 'support', 'appui'] as const;
 export type Prop = (typeof PROPS)[number];
 
 export const TRAITS = [

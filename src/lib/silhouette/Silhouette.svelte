@@ -111,10 +111,10 @@
 		display: block;
 	}
 	.from {
-		stop-color: var(--accent-2);
+		stop-color: var(--muscle-1b);
 	}
 	.to {
-		stop-color: var(--accent-1);
+		stop-color: var(--muscle-1);
 	}
 	.light {
 		stop-color: var(--plate-light);
@@ -124,7 +124,7 @@
 	}
 	.base {
 		fill: var(--stage-base);
-		stroke: var(--accent-1);
+		stroke: var(--mark);
 		stroke-width: 1.4;
 	}
 	.body {
@@ -162,7 +162,7 @@
 	.halo,
 	.glow {
 		fill: none;
-		stroke: var(--accent-1);
+		stroke: var(--muscle-1);
 		stroke-width: 6;
 		stroke-linejoin: round;
 		opacity: 0.07;

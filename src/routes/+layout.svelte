@@ -25,7 +25,7 @@
 		void settings.load();
 		void profiles.load();
 		const media = matchMedia('(prefers-color-scheme: dark)');
-		const onChange = () => applyTheme(settings.value.theme);
+		const onChange = () => applyTheme();
 		media.addEventListener('change', onChange);
 		const stop = install.listen();
 		return () => {

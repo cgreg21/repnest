@@ -68,6 +68,8 @@ export type Gear =
 	| { type: 'banc'; from: number; to: number; y: number }
 	| { type: 'chaise'; x: number; y: number }
 	| { type: 'bureau'; from: number; to: number; y: number }
+	/** Plan de travail : appui solide, à hauteur de hanche. */
+	| { type: 'plan'; from: number; to: number; y: number }
 	| { type: 'barre-fixe'; from: number; to: number; y: number }
 	| { type: 'rameur' }
 	/** Tendu d'un point fixe, des pieds ou de l'autre main vers les mains, les genoux ou la cheville. */
@@ -83,7 +85,14 @@ export type Gear =
 	| { type: 'levier'; pivot: Point; to: 'mains' | 'cheville'; side?: 1 | -1 }
 	| { type: 'presse' }
 	| { type: 'velo'; crank: Point; bar: Point }
-	| { type: 'sac' };
+	| { type: 'sac' }
+	/** Pédales sur une ellipse couchée, poignées mobiles. */
+	| { type: 'elliptique'; center: Point; wide: number; high: number }
+	| { type: 'batons' }
+	/** Sol qui monte vers la droite. */
+	| { type: 'pente'; slope: number; y: number }
+	/** Chien devant, longe tenue à la main ou attachée à la taille. */
+	| { type: 'chien'; to: 'main' | 'taille' };
 
 /** Étape du mouvement : rejoindre une pose en `move` secondes, puis la tenir `hold` secondes. */
 export interface Beat {

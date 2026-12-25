@@ -4,63 +4,123 @@
 @import '@fontsource/michroma/latin-400.css';
 @import '@fontsource-variable/onest/wght.css';
 
-:root {
+/*
+ * Une palette ne donne que quatre valeurs : la teinte des gris, deux accents, et l'accent foncé du
+ * thème clair. Tout le reste en découle, silhouettes comprises. Le même attribut colore les pastilles
+ * des réglages.
+ */
+:root,
+[data-palette='turquoise'] {
+	--hue: 263;
 	--accent-1: #1af0d6;
 	--accent-2: #1cc4ff;
+	--deep: #00707a;
+}
+[data-palette='bleu'] {
+	--hue: 262;
+	--accent-1: #7fd0ff;
+	--accent-2: #4f9dff;
+	--deep: #0f5bb8;
+}
+[data-palette='violet'] {
+	--hue: 295;
+	--accent-1: #d3a8ff;
+	--accent-2: #9c86ff;
+	--deep: #6a3bc4;
+}
+[data-palette='rose'] {
+	--hue: 335;
+	--accent-1: #ffa3d1;
+	--accent-2: #ff74a8;
+	--deep: #ad1f63;
+}
+[data-palette='orange'] {
+	--hue: 45;
+	--accent-1: #ffc861;
+	--accent-2: #ff8f4d;
+	--deep: #9c4300;
+}
+[data-palette='vert'] {
+	--hue: 160;
+	--accent-1: #b9f26a;
+	--accent-2: #3ddc8b;
+	--deep: #1d6e33;
+}
+
+:root {
 	--on-accent: #04121c;
-	--bg: #070b16;
-	--glow-1: rgb(26 240 214 / 0.13);
-	--glow-2: rgb(28 124 255 / 0.16);
-	--surface: #101a2f;
-	--surface-2: #112338;
-	--control: #1c273c;
-	--line: #24324b;
+	--bg: oklch(0.151 0.025 var(--hue));
+	--glow-1: color-mix(in srgb, var(--accent-1) 13%, transparent);
+	--glow-2: color-mix(in srgb, var(--accent-2) 14%, transparent);
+	--surface: oklch(0.22 0.044 var(--hue));
+	--surface-2: oklch(0.25 0.046 var(--hue));
+	--control: oklch(0.273 0.042 var(--hue));
+	--line: oklch(0.317 0.049 var(--hue));
 	/* Teinte d'accent posée sur une surface : onglet ouvert, choix coché. */
-	--tint: rgb(26 240 214 / 0.13);
+	--tint: color-mix(in srgb, var(--accent-1) 13%, transparent);
 	--edge: rgb(255 255 255 / 0.05);
 	--shade: rgb(0 0 0 / 0.55);
 	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-	--ink: #f3f7fb;
-	--muted: #a3b0c4;
-	--mark: #1af0d6;
+	--ink: oklch(0.974 0.007 var(--hue));
+	--muted: oklch(0.754 0.032 var(--hue));
+	--mark: var(--accent-1);
 	--danger: #ff9086;
 	--on-danger: #04121c;
-	/* Silhouettes : la scène reste sombre dans les deux thèmes. */
-	--stage-1: #0f1930;
-	--stage-2: #12303f;
-	--stage-base: rgb(26 240 214 / 0.1);
-	--body: #1d2840;
-	--body-far: #192338;
-	--plate: #55627d;
-	--plate-light: #8392af;
-	--plate-far: #333f58;
-	--muscle-far: #14555f;
-	--head: #64718c;
-	--hair: #35415a;
-	--disc: #172032;
-	--cut: #0e192d;
-	--gear: #c9d3e2;
-	--gear-line: #0e192d;
-	--muscle-2: #14808a;
+	/* Silhouettes : la scène, le corps et les muscles suivent la palette et le thème. */
+	--stage-1: oklch(0.218 0.048 var(--hue));
+	--stage-2: color-mix(in srgb, var(--accent-1) 11%, var(--stage-1));
+	--stage-base: color-mix(in srgb, var(--accent-1) 10%, transparent);
+	--body: oklch(0.279 0.047 var(--hue));
+	--body-far: oklch(0.258 0.042 var(--hue));
+	--plate: oklch(0.496 0.046 var(--hue));
+	--plate-light: oklch(0.658 0.047 var(--hue));
+	--plate-far: oklch(0.368 0.046 var(--hue));
+	--head: oklch(0.548 0.045 var(--hue));
+	--hair: oklch(0.376 0.046 var(--hue));
+	--disc: oklch(0.244 0.037 var(--hue));
+	--cut: oklch(0.215 0.043 var(--hue));
+	--gear: oklch(0.864 0.023 var(--hue));
+	--gear-line: var(--cut);
+	--muscle-1: var(--accent-1);
+	--muscle-1b: var(--accent-2);
+	--muscle-2: color-mix(in srgb, var(--accent-1) 48%, var(--stage-1));
+	--muscle-far: color-mix(in srgb, var(--accent-1) 29%, var(--stage-1));
 	color-scheme: dark;
 }
 
 :root[data-theme='light'] {
-	--bg: #eaf0f6;
-	--glow-1: rgb(26 240 214 / 0.28);
-	--glow-2: rgb(28 160 255 / 0.18);
+	--bg: oklch(0.952 0.01 var(--hue));
+	--glow-1: color-mix(in srgb, var(--accent-1) 28%, transparent);
+	--glow-2: color-mix(in srgb, var(--accent-2) 18%, transparent);
 	--surface: #ffffff;
-	--surface-2: #f3f9fb;
-	--control: #dde5ee;
-	--line: #cfdae6;
-	--tint: rgb(0 160 170 / 0.13);
+	--surface-2: oklch(0.978 0.007 var(--hue));
+	--control: oklch(0.918 0.015 var(--hue));
+	--line: oklch(0.884 0.02 var(--hue));
+	--tint: color-mix(in srgb, var(--deep) 12%, transparent);
 	--edge: rgb(255 255 255 / 0.9);
-	--shade: rgb(20 50 90 / 0.22);
-	--ink: #0a1424;
-	--muted: #47566c;
-	--mark: #00707a;
+	--shade: oklch(0.33 0.07 var(--hue) / 0.22);
+	--ink: oklch(0.191 0.036 var(--hue));
+	--muted: oklch(0.449 0.041 var(--hue));
+	--mark: var(--deep);
 	--danger: #b3261e;
 	--on-danger: #ffffff;
+	--stage-1: oklch(0.905 0.02 var(--hue));
+	--stage-2: color-mix(in srgb, var(--accent-1) 9%, oklch(0.975 0.007 var(--hue)));
+	--stage-base: color-mix(in srgb, var(--deep) 14%, transparent);
+	--body: oklch(0.84 0.022 var(--hue));
+	--body-far: oklch(0.87 0.018 var(--hue));
+	--plate: oklch(0.6 0.04 var(--hue));
+	--plate-light: oklch(0.73 0.035 var(--hue));
+	--plate-far: oklch(0.775 0.028 var(--hue));
+	--head: oklch(0.65 0.038 var(--hue));
+	--hair: oklch(0.47 0.045 var(--hue));
+	--disc: oklch(0.85 0.022 var(--hue));
+	--cut: oklch(0.965 0.009 var(--hue));
+	--gear: oklch(0.4 0.045 var(--hue));
+	--muscle-1: var(--deep);
+	--muscle-1b: color-mix(in srgb, var(--accent-2) 45%, var(--deep));
+	--muscle-2: color-mix(in srgb, var(--accent-2) 55%, oklch(0.8 0.03 var(--hue)));
+	--muscle-far: color-mix(in srgb, var(--accent-2) 30%, oklch(0.8 0.03 var(--hue)));
 	color-scheme: light;
 }
 
@@ -450,6 +510,13 @@
 		border-color: var(--mark);
 		background: var(--mark);
 		box-shadow: inset 0 0 0 2px var(--surface);
+	}
+	/* Pastille d'une palette : `data-palette` lui donne ses propres couleurs. */
+	.swatch {
+		width: 2rem;
+		height: 2rem;
+		border-radius: 99px;
+		background: linear-gradient(120deg, var(--accent-2), var(--accent-1));
 	}
 	.option:has(:focus-visible) {
 		outline: 2px solid var(--mark);

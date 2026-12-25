@@ -25,7 +25,7 @@ Le premier lancement des tests navigateur demande `npx playwright install chromi
 - [x] 1. Socle
 - [x] 2. Silhouettes : moteur et 10 exercices
 - [x] 3. Profil et santé : questionnaire par étapes, filtre de santé, plusieurs profils. Les [règles](docs/regles-sante.md) restent à faire relire par un professionnel.
-- [x] 4. Catalogue : 143 exercices avec poses, consignes, erreurs fréquentes et conseils de morphologie ; recherche, filtres et fiches ([planche](docs/catalogue.png))
+- [x] 4. Catalogue : 165 exercices (équilibre, vélo elliptique, sorties avec ou sans chien compris) avec poses, consignes, erreurs fréquentes et conseils de morphologie ; recherche, filtres et fiches ([planche](docs/catalogue.png))
 - [x] 5. Programme : 26 semaines en quatre phases, semaines allégées, bilans, détail de chaque série, progression, reprise après une absence, déplacement et remplacement ([règles et sources](docs/programme.md), à faire relire par un professionnel)
 - [x] 6. Séance : lecteur guidé avec minuteurs et reprise, bouton « J’ai mal », mini-séances maison et travail ([règles et sources](docs/seance.md), à faire relire par un professionnel)
 - [x] 7. Progrès et sauvegarde : niveaux, muscles travaillés, graphiques, records, bilans, sauvegarde et restauration, rappel mensuel, séances vers l’agenda ([règles et format](docs/progres.md))
@@ -38,9 +38,9 @@ Mesuré le 25 décembre 2026 sur un ordinateur, avec un processeur bridé quatre
 | Objectif | Résultat |
 |---|---|
 | Lighthouse mobile, 95 ou plus | Performance 96 au premier lancement, 100 sur l'accueil et la séance ; accessibilité et bonnes pratiques 100 |
-| JavaScript initial, moins de 100 Ko gzip | 96,5 Ko au premier lancement, 99,7 Ko sur l'accueil avec un profil |
+| JavaScript initial, moins de 100 Ko gzip | 96,2 Ko au premier lancement, 99,8 Ko sur l'accueil avec un profil |
 | Animations à 60 images/s | 60 images/s pendant une série. Entre deux pages, quelques images en retard à l'ouverture d'une longue liste |
-| Programme de 26 semaines, moins de 500 ms | 232 à 262 ms, affichage compris, pour le profil le plus chargé |
+| Programme de 26 semaines, moins de 500 ms | 246 à 272 ms, affichage compris, pour le profil le plus chargé |
 
 Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:4173 --form-factor=mobile` pendant que `npm run serve` tourne.
 
@@ -58,6 +58,8 @@ Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:
 | Exporter puis importer rend les mêmes données | `tests/unit/backup.test.ts`, `tests/e2e/progress.test.ts` |
 | Interface à 360 × 640, 360 × 800 et 430 × 932, en portrait | `tests/e2e/shell.test.ts`, `tests/e2e/player.test.ts` |
 | Transitions entre pages, retour au même endroit d'une liste, « réduire les animations » | `tests/unit/motion.test.ts`, `tests/e2e/motion.test.ts` |
+| Équilibre à chaque séance dès 65 ans, appui gardé après une chute | `tests/unit/program.test.ts`, `tests/unit/mini.test.ts`, `tests/e2e/program.test.ts` |
+| Contrastes des six palettes, en sombre et en clair | `tests/e2e/shell.test.ts` |
 | WCAG 2.2 AA, dans les deux thèmes et avec le texte à 200 % | `tests/e2e/a11y.test.ts`. L'outil automatique ne remplace pas un essai avec TalkBack ou VoiceOver |
 
 ## Mettre en ligne et installer
@@ -94,4 +96,3 @@ L'hébergeur sert seulement les fichiers de l'application. Les données de la pe
 
 - Faire relire les règles de santé et d'entraînement par un professionnel.
 - Essayer sur de vrais téléphones, Android et iPhone : installation, rotation, sons, écran allumé, sauvegarde, agenda, lecteur d'écran.
-- Ajouter un travail d'équilibre à partir de 65 ans ([limites connues](docs/programme.md)).

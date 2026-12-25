@@ -1,4 +1,4 @@
-import { bar, circle, polygon } from './outline.ts';
+import { bar, blob, circle, polygon } from './outline.ts';
 import { add, angleOf, polar, type Skeleton } from './skeleton.ts';
 import type { Gear, Point } from './types.ts';
 
@@ -91,6 +91,12 @@ export function drawGear(gear: Gear, s: Skeleton): GearShape[] {
 				back(box(gear.from, gear.y - 4, gear.to, gear.y)),
 				back(bar([gear.from + 30, gear.y + 1], [gear.from + 42, gear.y + 27], 2.5)),
 				back(box(gear.from + 8, gear.y, gear.from + 31, gear.y + 2.5))
+			];
+		case 'plan':
+			return [
+				back(box(gear.from + 5, 0, gear.from + 9, gear.y - 5)),
+				back(box(gear.to - 9, 0, gear.to - 5, gear.y - 5)),
+				back(box(gear.from, gear.y - 5, gear.to, gear.y))
 			];
 		case 'barre-fixe':
 			return [back(bar([gear.from, gear.y], [gear.to, gear.y], 4))];
@@ -205,6 +211,76 @@ export function drawGear(gear: Gear, s: Skeleton): GearShape[] {
 			return [
 				{ d: polygon([at(-17, -9), at(-17, 9), at(13, 10), at(18, 4), at(18, -9)]), role: 'gear', depth: 'under-arm' },
 				{ d: polygon([at(-12, 2), at(-12, 9), at(0, 9), at(0, 2)]), role: 'gear', depth: 'under-arm' }
+			];
+		}
+		case 'elliptique': {
+			const wheel: Point = [-58, 32];
+			const pivot: Point = [50, 86];
+			const pedal = (limb: Skeleton['leg']) => add(limb.end, add(polar(limb.dir, 5), polar(limb.dir + 90, -9)));
+			/** Bielle : du volant à la pédale, puis au bas du levier que tient la main. */
+			const link = (leg: Skeleton['leg'], arm: Skeleton['arm']): string[] => {
+				const foot = pedal(leg);
+				const turn = angleOf(gear.center, [foot[0], gear.center[1] + ((foot[1] - gear.center[1]) * gear.wide) / gear.high]);
+				const crank = add(wheel, polar(turn, 13));
+				const low = add(pivot, polar(angleOf(arm.grip, pivot), 54));
+				return [
+					bar(crank, foot, 3.4),
+					bar(foot, low, 3.4),
+					bar(low, arm.grip, 3.4),
+					bar(add(foot, polar(leg.dir, -14)), add(foot, polar(leg.dir, 14)), 4.5)
+				];
+			};
+			return [
+				...link(s.leg2, s.arm2).map((d) => back(d)),
+				back(circle(wheel, 24), 'disc'),
+				back(circle(wheel, 15), 'rim'),
+				back(circle(wheel, 4)),
+				back(box(wheel[0] - 18, 0, 76, 4)),
+				back(bar([62, 4], [54, 136], 5)),
+				back(bar([47, 132], [59, 142], 5)),
+				...link(s.leg, s.arm).map((d) => front(d))
+			];
+		}
+		case 'batons': {
+			// La pointe touche le sol derrière la main, d'autant plus loin que le bras est en arrière.
+			const pole = ({ grip }: Skeleton['arm']) => {
+				const tip: Point = [grip[0] - 34 + Math.min(0, grip[0]) * 0.5, 0];
+				const dir = angleOf(tip, grip);
+				return [bar(tip, add(grip, polar(dir, 5)), 2), bar(add(tip, polar(dir, 4)), add(tip, polar(dir, 7)), 6)];
+			};
+			return [...pole(s.arm2).map((d) => back(d)), ...pole(s.arm).map((d) => front(d))];
+		}
+		case 'pente': {
+			const at = (x: number, drop = 0): Point => [x, gear.y + x * gear.slope - drop];
+			return [
+				back(polygon([at(-64), at(64), [64, -11.5], [-64, -11.5]]), 'disc'),
+				back(polygon([at(-64), at(64), at(64, 2), at(-64, 2)]))
+			];
+		}
+		case 'chien': {
+			const x = 80;
+			// Le trot suit les pas de la personne : diagonales en alternance.
+			const step = Math.max(-1, Math.min(1, (s.leg.end[0] - s.leg2.end[0]) / 50));
+			const paw = (top: Point, way: number, hind: boolean) => {
+				const end: Point = [top[0] + way * 11, 2.5 + 3 * (1 - Math.abs(way))];
+				const mid: Point = [(top[0] + end[0]) / 2 + (hind ? -4 : 1.5), top[1] * 0.45];
+				return blob([
+					add(top, [-6, 3]), add(top, [6, 3]), add(mid, [3, 0]), add(end, [2.4, 1]), add(end, [6, -2.2]), add(end, [-2.4, -2.2]), add(mid, [-2.6, 0])
+				], 0.7);
+			};
+			const [fore, rear]: Point[] = [[x + 19, 34], [x - 19, 36]];
+			const collar: Point = [x + 27, 51];
+			const from = gear.to === 'main' ? s.arm2.grip : add(s.waist, [7, 0]);
+			return [
+				back(paw(fore!, -step, false), 'disc'),
+				back(paw(rear!, step, true), 'disc'),
+				back(blob([[x - 23, 44], [x - 33, 53], [x - 41, 64], [x - 37, 54], [x - 26, 39]], 0.8)),
+				back(paw(fore!, step, false)),
+				back(paw(rear!, -step, true)),
+				back(blob([[x - 27, 40], [x - 18, 48], [x, 46], [x + 16, 48], [x + 27, 44], [x + 27, 33], [x + 14, 27], [x - 6, 32], [x - 22, 32]])),
+				back(blob([[x + 14, 47], [x + 24, 59], [x + 32, 67], [x + 40, 65], [x + 52, 58], [x + 52, 53], [x + 40, 53], [x + 34, 46], [x + 27, 36]], 0.8)),
+				back(blob([[x + 31, 68], [x + 25, 60], [x + 28, 53], [x + 34, 60]], 0.8), 'disc'),
+				back(bar(from, gear.to === 'main' ? collar : [x + 4, 47], 1.5))
 			];
 		}
 		case 'rameur': {

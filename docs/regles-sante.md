@@ -31,7 +31,7 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 - **13 à 15 ans** : aucune charge extérieure (haltères, kettlebell, barre, machines). La HAS réserve le travail avec charge à l’après-puberté ([has-ado](#has-ado)).
 - **16 et 17 ans** : charges légères, avec un adulte compétent.
 - **Avant 18 ans** : pas de charge maximale, au moins 2 répétitions en réserve, aucune question sur le poids ou la corpulence.
-- **65 ans et plus** : appui proche pour l’équilibre, au moins 2 répétitions en réserve.
+- **65 ans et plus** : appui proche et travail d’équilibre à chaque séance ([has-chutes](#has-chutes)), au moins 2 répétitions en réserve.
 - **70 ans et plus** : effort modéré au maximum. La HAS conseille un avis médical avant l’effort intense ([has-guide](#has-guide)).
 
 ## Autres limites
@@ -128,13 +128,13 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 
 ### Ostéoporose
 
-- **Interdit** : `enroulement`, `dos-arrondi`, `torsion`
-- **À adapter** : `impact-eleve` (Échauffe-toi bien et augmente l’effort petit à petit.), `buste-penche` (Garde le dos droit et penche-toi à partir des hanches.), `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.)
-- **Sources** : [bjsm](#bjsm)
+- **Interdit** : `chien-attache`, `enroulement`, `dos-arrondi`, `torsion`
+- **À adapter** : `chien` (Seulement avec un chien calme. Tiens la laisse à la main, sans l’enrouler : s’il tire fort, lâche-la.), `impact-eleve` (Échauffe-toi bien et augmente l’effort petit à petit.), `buste-penche` (Garde le dos droit et penche-toi à partir des hanches.), `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.)
+- **Sources** : [bjsm](#bjsm), [chiens-chutes](#chiens-chutes)
 
 ### Grossesse
 
-- **Interdit** : `intensite-elevee`, `impact-eleve`, `impact-moyen`, `statique`, `equilibre`, `suspension`, `enroulement`, `torsion`, `tete-basse`, `sur-le-ventre`
+- **Interdit** : `intensite-elevee`, `impact-eleve`, `impact-moyen`, `statique`, `equilibre`, `chien`, `suspension`, `enroulement`, `torsion`, `tete-basse`, `sur-le-ventre`
 - **À adapter** : `sur-le-dos` (En cas de malaise sur le dos, passe sur le côté ou assis·e.), `debout-immobile` (Ne reste pas immobile debout : marche entre les séries.), `charge` (Souffle pendant l’effort, sans jamais bloquer ta respiration.)
 - **Sources** : [has-grossesse](#has-grossesse), [prudence](#prudence)
 
@@ -148,13 +148,13 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 
 ### Diabète avec complication
 
-- **Interdit** : `intensite-elevee`, `statique`, `tete-basse`, `impact-eleve`, `impact-moyen`
+- **Interdit** : `intensite-elevee`, `statique`, `tete-basse`, `impact-eleve`, `impact-moyen`, `sans-appui`
 - **À adapter** : `charge` (Souffle pendant l’effort, sans jamais bloquer ta respiration.), `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.)
 - **Sources** : [has-diabete](#has-diabete)
 
 ### Ostéoporose avec fracture
 
-- **Interdit** : `impact-eleve`, `impact-moyen`, `charge-axiale`
+- **Interdit** : `impact-eleve`, `impact-moyen`, `charge-axiale`, `sans-appui`, `chien`
 - **À adapter** : `charge` (Prends une charge légère, que tu contrôles du début à la fin.)
 - **Sources** : [bjsm](#bjsm)
 
@@ -170,11 +170,17 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 - **À adapter** : rien
 - **Sources** : [has-grossesse](#has-grossesse)
 
-### 65 ans et plus, ou chute récente
+### 65 ans et plus
 
-- **Interdit** : rien
-- **À adapter** : `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.), `impact-eleve` (Échauffe-toi bien et augmente l’effort petit à petit.)
-- **Sources** : [has-chutes](#has-chutes), [prudence](#prudence)
+- **Interdit** : `chien-attache`
+- **À adapter** : `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.), `impact-eleve` (Échauffe-toi bien et augmente l’effort petit à petit.), `chien` (Seulement avec un chien calme. Tiens la laisse à la main, sans l’enrouler : s’il tire fort, lâche-la.)
+- **Sources** : [has-chutes](#has-chutes), [chiens-chutes](#chiens-chutes), [prudence](#prudence)
+
+### Chute dans l’année, à partir de 65 ans
+
+- **Interdit** : `sans-appui`, `chien`
+- **À adapter** : rien
+- **Sources** : [has-chutes](#has-chutes), [chiens-chutes](#chiens-chutes), [prudence](#prudence)
 
 ## À relire en priorité par un professionnel
 
@@ -195,6 +201,7 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 - <a id="has-grossesse"></a>**has-grossesse** : [HAS, Prescription d’activité physique, grossesse et post-partum (2022)](https://www.has-sante.fr/jcms/p_3360251/fr/)
 - <a id="has-lombalgie"></a>**has-lombalgie** : [HAS, Prise en charge du patient présentant une lombalgie commune (2019)](https://www.has-sante.fr/jcms/c_2961499/fr/)
 - <a id="has-chutes"></a>**has-chutes** : [HAS, Prescription d’activité physique, personnes âgées à risque de chute (2024)](https://www.has-sante.fr/jcms/p_3506172/fr/)
+- <a id="chiens-chutes"></a>**chiens-chutes** : [Pirruccio et al., fractures après une chute en promenant un chien en laisse, 65 ans et plus (JAMA Surgery, 2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6537776)
 - <a id="has-ado"></a>**has-ado** : [HAS, Activité physique chez l’enfant et l’adolescent, synthèse (2025)](https://www.has-sante.fr/jcms/p_3702017/fr/)
 - <a id="bjsm"></a>**bjsm** : [Strong, steady and straight, consensus britannique sur l’ostéoporose (BJSM, 2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9304091/)
 - <a id="csep"></a>**csep** : [Directive canadienne 2025 sur l’activité physique la première année après l’accouchement](https://pubmed.ncbi.nlm.nih.gov/40139673/)

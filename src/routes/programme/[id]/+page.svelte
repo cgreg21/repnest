@@ -25,7 +25,7 @@
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
 	import { plan } from '#lib/state/program.svelte.ts';
 
-	const PARTS = ['warmup', 'tests', 'main', 'cooldown'] as const;
+	const PARTS = ['warmup', 'balance', 'tests', 'main', 'cooldown'] as const;
 	const t = $derived(programText());
 	const profile = $derived(profiles.active);
 	const now = today();
@@ -41,7 +41,7 @@
 		session && profile
 			? PARTS.map((part) => ({
 					part,
-					rows: session[part].flatMap((item) => {
+					rows: (session[part] ?? []).flatMap((item) => {
 						const exercise = findExercise(item.exerciseId);
 						if (!exercise) return [];
 						const { reasons } = checkExercise(exercise, profile, now);
@@ -70,7 +70,7 @@
 	const movable = $derived(days.some(({ day, refusal }) => !refusal && day !== session?.date));
 	const options = $derived.by(() => {
 		if (!from || !profile || !session) return [];
-		const used = PARTS.flatMap((part) => session[part].map((item) => item.exerciseId));
+		const used = PARTS.flatMap((part) => (session[part] ?? []).map((item) => item.exerciseId));
 		const pool = safeExercises(catalog, profile, session.date < now ? now : session.date)
 			.map(({ exercise }) => exercise)
 			.filter((item) => isAvailable(item, { equipment: profile.equipment, places: [session.place] }))
@@ -203,7 +203,7 @@
 	{#each parts as { part, rows } (part)}
 		<section class="mt-8">
 			<h2>{t.session[part]}</h2>
-			{#if part === 'tests'}<p class="mt-1 text-sm text-muted">{t.testText}</p>{/if}
+			{#if part === 'tests'}<p class="mt-1 text-sm text-muted">{t.testText}</p>{:else if part === 'balance'}<p class="mt-1 text-sm text-muted">{t.session.balanceText}</p>{/if}
 			<ul class="mt-3 grid items-start gap-3">
 				{#each rows as { item, exercise, reasons, target }, i (`${part}${i}${exercise.id}`)}
 					{@render row(item, exercise, reasons, target)}
