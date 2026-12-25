@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import BackLink from '#lib/components/BackLink.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import { catalog, findExercise } from '#lib/data/catalog.ts';
 	import { flows } from '#lib/data/flows.ts';
@@ -14,6 +12,7 @@
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { programText } from '#lib/i18n/program.ts';
 	import { pathTo } from '#lib/path.ts';
+	import { go } from '#lib/shell.svelte.ts';
 	import { unlock } from '#lib/player/cues.ts';
 	import Thumb from '#lib/silhouette/Thumb.svelte';
 	import { player } from '#lib/state/player.svelte.ts';
@@ -44,12 +43,11 @@
 		if (!profile || !choice || !flow) return;
 		unlock();
 		await player.startMini(profile, { place: 'maison', minutes: flow.minutes, items: flow.items, flow: choice.id }, { find: findExercise, logs: [], longest: 60 });
-		await goto(pathTo('/seance'));
+		await go('/seance');
 	};
 </script>
 
 <svelte:head><title>{text?.name ?? t.title} · {i18n.t.app.name}</title></svelte:head>
-<BackLink href={pathTo('/yoga')} label={t.back} />
 
 {#if profile && blocked}
 	<h1 class="mt-2">{t.title}</h1>

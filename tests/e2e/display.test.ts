@@ -58,14 +58,14 @@ test('revenir à l’affichage simple ne garde aucun filtre caché', async ({ pa
 	await expect(list.first()).toBeVisible();
 	const total = await list.count();
 	const tab = (name: string) => page.getByRole('navigation').getByRole('link', { name, exact: true }).click();
-	await tab('Profil');
+	await page.getByRole('link', { name: 'Profil et réglages' }).click();
 	await page.getByText('Avancé', { exact: true }).click();
 	await tab('Exercices');
 	await page.getByText('Filtres', { exact: true }).click();
 	await page.getByLabel('Muscle').selectOption('mollets');
 	await page.getByText('Autre matériel ou lieu').click();
 	await expect(list).not.toHaveCount(total);
-	await tab('Profil');
+	await page.getByRole('link', { name: 'Profil et réglages' }).click();
 	await page.getByText('Simple', { exact: true }).click();
 	await tab('Exercices');
 	await expect(list).toHaveCount(total);

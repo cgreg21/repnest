@@ -28,7 +28,7 @@ test('premier lancement, puis toute la navigation reste dans le sous-dossier', a
 
 	await restore(page);
 	expect(path(page)).toBe(`${base}/`);
-	for (const [name, to] of [['Programme', '/programme'], ['Exercices', '/exercices'], ['Progrès', '/progres'], ['Profil', '/profil'], ['Aujourd’hui', '/']] as const) {
+	for (const [name, to] of [['Programme', '/programme'], ['Exercices', '/exercices'], ['Aujourd’hui', '/']] as const) {
 		await page.getByRole('navigation').getByRole('link', { name }).click();
 		await expect(page.getByRole('navigation').getByRole('link', { name })).toHaveAttribute('aria-current', 'page');
 		expect(path(page)).toBe(base + to);
@@ -38,8 +38,8 @@ test('premier lancement, puis toute la navigation reste dans le sous-dossier', a
 	await page.getByRole('navigation').getByRole('link', { name: 'Exercices' }).click();
 	await page.getByRole('main').getByRole('listitem').first().getByRole('link').click();
 	await expect(page.getByRole('heading', { name: 'Comment faire' })).toBeVisible();
-	await page.getByRole('link', { name: 'Tous les exercices' }).click();
-	await expect(page.getByRole('searchbox')).toBeVisible();
+	await page.getByRole('button', { name: 'Retour' }).click();
+	await expect(page.getByRole('radio', { name: 'Musculation' })).toBeVisible();
 	await page.goto(`${base}/programme/w17s1`);
 	await page.getByRole('button', { name: 'Commencer la séance' }).click();
 	await expect(page.getByRole('button', { name: 'J’ai mal' })).toBeVisible();

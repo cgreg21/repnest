@@ -1,4 +1,4 @@
-import { db } from '#lib/db/index.ts';
+import { database, hasData } from '#lib/db/open.ts';
 import type { Draft } from '#lib/engine/questionnaire.ts';
 import type { Profile } from '#lib/engine/types.ts';
 import { settings } from './settings.svelte.ts';
@@ -27,26 +27,28 @@ export const profiles = {
 	},
 	load(): Promise<void> {
 		loading ??= (async () => {
-			const [rows, active] = await Promise.all([
-				db.profiles.orderBy('createdAt').toArray(),
-				db.settings.get('activeProfile'),
-				// Les pages attendent les profils : elles s'ouvrent ainsi tout de suite dans le bon affichage.
-				settings.load()
-			]);
-			list = rows;
-			activeId = active?.value as string | undefined;
+			// Les pages attendent les profils : elles s'ouvrent ainsi tout de suite dans le bon affichage.
+			const shown = settings.load();
+			if (await hasData()) {
+				const db = await database();
+				const [rows, active] = await Promise.all([db.profiles.orderBy('createdAt').toArray(), db.settings.get('activeProfile')]);
+				list = rows;
+				activeId = active?.value as string | undefined;
+			}
+			await shown;
 			ready = true;
 		})();
 		return loading;
 	},
 	async select(id: string) {
-		await db.settings.put({ key: 'activeProfile', value: id });
+		await (await database()).settings.put({ key: 'activeProfile', value: id });
 		activeId = id;
 	},
 	/** Enregistre le profil, l'active et efface le brouillon, en une seule transaction. */
 	async save(profile: Profile) {
 		const { profileSchema } = await import('#lib/engine/schema.ts');
 		const row = profileSchema.parse(profile);
+		const db = await database();
 		await db.transaction('rw', db.profiles, db.settings, async () => {
 			await db.profiles.put(row);
 			await db.settings.put({ key: 'activeProfile', value: row.id });
@@ -59,6 +61,7 @@ export const profiles = {
 	},
 	/** Supprime le profil avec ses programmes et son historique. */
 	async remove(id: string) {
+		const db = await database();
 		await db.transaction('rw', db.tables, async () => {
 			const programs = await db.programs.where({ profileId: id }).primaryKeys();
 			await db.sessions.where('programId').anyOf(programs).delete();
@@ -73,12 +76,13 @@ export const profiles = {
 		activeId = undefined;
 	},
 	async loadDraft() {
-		return (await db.settings.get('draft'))?.value as { draft: Draft; step: string } | undefined;
+		if (!(await hasData())) return undefined;
+		return (await (await database()).settings.get('draft'))?.value as { draft: Draft; step: string } | undefined;
 	},
 	async saveDraft(draft: Draft, step: string) {
-		await db.settings.put({ key: 'draft', value: { draft, step } });
+		await (await database()).settings.put({ key: 'draft', value: { draft, step } });
 	},
 	async dropDraft() {
-		await db.settings.delete('draft');
+		await (await database()).settings.delete('draft');
 	}
 };

@@ -1,7 +1,6 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
-	import { pathTo } from '#lib/path.ts';
+	import { go } from '#lib/shell.svelte.ts';
 	import { profiles } from '#lib/state/profiles.svelte.ts';
 
 	const profile = $derived(profiles.active);
@@ -9,7 +8,7 @@
 	const content = $derived(profile && import('#lib/components/Today.svelte'));
 	// Premier lancement : on construit d'abord le profil.
 	$effect(() => {
-		if (profiles.ready && !profiles.active) void goto(pathTo('/questionnaire'), { replaceState: true });
+		if (profiles.ready && !profiles.active) void go('/questionnaire');
 	});
 </script>
 

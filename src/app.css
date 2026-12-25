@@ -60,6 +60,8 @@
 	--tint: color-mix(in srgb, var(--accent-1) 13%, transparent);
 	--edge: rgb(255 255 255 / 0.05);
 	--shade: rgb(0 0 0 / 0.55);
+	/* Devant la page, derrière un volet. */
+	--veil: rgb(3 6 14 / 0.6);
 	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 	--ink: oklch(0.974 0.007 var(--hue));
 	--muted: oklch(0.754 0.032 var(--hue));
@@ -99,6 +101,7 @@
 	--tint: color-mix(in srgb, var(--deep) 12%, transparent);
 	--edge: rgb(255 255 255 / 0.9);
 	--shade: oklch(0.33 0.07 var(--hue) / 0.22);
+	--veil: oklch(0.33 0.07 var(--hue) / 0.3);
 	--ink: oklch(0.191 0.036 var(--hue));
 	--muted: oklch(0.449 0.041 var(--hue));
 	--mark: var(--deep);
@@ -145,6 +148,11 @@
 		background: var(--bg);
 		color: var(--ink);
 		-webkit-tap-highlight-color: transparent;
+		-webkit-touch-callout: none;
+		/* Ni rebond du navigateur, ni « tirer pour recharger » : l'application gère son écran. */
+		overscroll-behavior: none;
+		/* Une ancre s'arrête sous la barre du haut. */
+		scroll-padding-top: calc(4rem + env(safe-area-inset-top));
 	}
 	body {
 		min-height: 100dvh;
@@ -182,6 +190,10 @@
 	}
 	details[open]::details-content {
 		height: auto;
+	}
+	/* Un appui long sur une commande ne sélectionne pas son texte. */
+	:is(button, nav, header, summary, label, a) {
+		user-select: none;
 	}
 	h1,
 	h2,
@@ -254,6 +266,11 @@
 		background:
 			radial-gradient(18rem 12rem at 100% 0%, var(--tint), transparent),
 			linear-gradient(135deg, var(--surface), var(--surface-2));
+	}
+	/* Verre dépoli : la page se devine derrière une barre ou un volet. Réservé à ce qui ne défile pas. */
+	.glass {
+		background: color-mix(in srgb, var(--control) 62%, transparent);
+		backdrop-filter: blur(20px) saturate(1.6);
 	}
 	.stage {
 		border: 1px solid var(--line);
@@ -358,7 +375,8 @@
 		border: 1px solid var(--line);
 		border-bottom: 0;
 		border-radius: 1.75rem 1.75rem 0 0;
-		background: linear-gradient(160deg, var(--surface), var(--surface-2));
+		background: linear-gradient(160deg, color-mix(in srgb, var(--surface) 82%, transparent), color-mix(in srgb, var(--surface-2) 90%, transparent));
+		backdrop-filter: blur(24px) saturate(1.6);
 		padding: 1.75rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
 		color: var(--ink);
 		overflow-y: auto;
@@ -382,7 +400,8 @@
 		translate: -50%;
 	}
 	.sheet::backdrop {
-		background: rgb(3 6 14 / 0.75);
+		background: var(--veil);
+		backdrop-filter: blur(8px);
 		opacity: 0;
 		transition:
 			opacity 0.35s,
@@ -538,6 +557,23 @@
 	}
 }
 
+/* Court message au-dessus de la barre du bas. */
+.snack {
+	position: fixed;
+	inset: auto 1rem calc(6.25rem + env(safe-area-inset-bottom));
+	z-index: 20;
+	width: fit-content;
+	margin-inline: auto;
+	border-radius: 1rem;
+	background: var(--ink);
+	padding: 0.75rem 1.25rem;
+	color: var(--bg);
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-align: center;
+	animation: enter 0.25s var(--ease);
+}
+
 /* Message posé en bas de l'écran : la page peut défiler assez pour dégager un bouton caché dessous. */
 :root:has(.toast) main {
 	padding-bottom: 18rem;
@@ -658,6 +694,82 @@
 		--out: 0 8rem;
 	}
 }
+/*
+ * Arrivée du contenu : chaque bloc monte juste après le précédent. Par déplacement seulement, donc
+ * toujours lisible. Rien au retour d'un détail (la page est retrouvée telle quelle), ni quand une
+ * carte grandit déjà.
+ */
+@keyframes rise {
+	from {
+		translate: 0 var(--from, 1.75rem);
+	}
+}
+:root:not([data-arrive='back'], [data-morphs]) .page {
+	& > *,
+	& > div > *,
+	& li:nth-child(-n + 7) {
+		animation: rise 0.5s var(--ease) backwards;
+	}
+	& li {
+		--from: 1rem;
+	}
+	& :nth-child(2) {
+		animation-delay: 0.04s;
+	}
+	& :nth-child(3) {
+		animation-delay: 0.08s;
+	}
+	& :nth-child(4) {
+		animation-delay: 0.12s;
+	}
+	& :nth-child(5) {
+		animation-delay: 0.16s;
+	}
+	& :nth-child(n + 6) {
+		animation-delay: 0.2s;
+	}
+}
+
+/* Effets liés au défilement : le téléphone les calcule seul, sans une ligne de JavaScript. */
+@keyframes emerge {
+	from {
+		transform: scale(0.92);
+	}
+}
+@keyframes grow-x {
+	from {
+		transform: scaleX(0);
+	}
+}
+@keyframes shrink {
+	to {
+		transform: translateY(0.75rem) scale(0.8);
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		/* Une carte prend sa place en entrant par le bas. */
+		.page .card:not(.card .card, dialog .card, [data-morph]) {
+			animation: emerge linear backwards;
+			animation-timeline: view();
+			animation-range: entry 0% entry 9rem;
+		}
+		/* Le grand titre rejoint celui de la barre. */
+		.page > h1 {
+			transform-origin: left bottom;
+			animation: shrink linear forwards;
+			animation-timeline: scroll(root);
+			animation-range: 0 4rem;
+		}
+		.page .bars > li > :nth-child(2) {
+			transform-origin: left;
+			animation: grow-x linear backwards;
+			animation-timeline: view();
+			animation-range: entry 0% entry 10rem;
+		}
+	}
+}
+
 /* L'écran répond au doigt même pendant l'animation. */
 ::view-transition {
 	background: var(--bg);
@@ -669,11 +781,13 @@
 ::view-transition-new(root) {
 	animation: page-in 0.32s 0.05s var(--ease) both;
 }
-/* La barre du bas ne bouge pas : seul son repère glisse. */
-::view-transition-old(nav) {
+/* Les barres ne bougent pas : seul le repère de l'onglet glisse. */
+::view-transition-old(nav),
+::view-transition-old(bar) {
 	display: none;
 }
-::view-transition-new(nav) {
+::view-transition-new(nav),
+::view-transition-new(bar) {
 	animation: none;
 }
 ::view-transition-old(nav):only-child {
@@ -683,6 +797,15 @@
 }
 ::view-transition-new(nav):only-child {
 	--in: 0 130%;
+	animation: page-in 0.35s var(--ease) both;
+}
+::view-transition-old(bar):only-child {
+	--out: 0 -100%;
+	display: block;
+	animation: page-out 0.25s ease-in both;
+}
+::view-transition-new(bar):only-child {
+	--in: 0 -100%;
 	animation: page-in 0.35s var(--ease) both;
 }
 /* Vignette vers grande silhouette, carte vers séance : même élément, qui grandit. */

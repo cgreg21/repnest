@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { goto } from '$app/navigation';
 	import { act, flowOf, tally, type Run } from '#lib/engine/player.ts';
 	import { RATINGS, type Rating } from '#lib/engine/program-types.ts';
 	import type { Profile } from '#lib/engine/types.ts';
@@ -8,6 +7,8 @@
 	import { playerText } from '#lib/i18n/player.ts';
 	import { programText } from '#lib/i18n/program.ts';
 	import { pathTo } from '#lib/path.ts';
+	import Cheer from './Cheer.svelte';
+	import { go } from '#lib/shell.svelte.ts';
 	import { player } from '#lib/state/player.svelte.ts';
 	import { plan } from '#lib/state/program.svelte.ts';
 
@@ -43,10 +44,12 @@
 	const save = async (rating?: Rating) => {
 		busy = true;
 		await player.finish(rating);
-		await goto(pathTo('/'), { replaceState: true });
+		await go('/');
 	};
 </script>
 
+<!-- Ni pour un simple échauffement, ni après une douleur. -->
+{#if count.done > 0 && !run.pains.length}<Cheer />{/if}
 <h1 class="mt-4">{mini && !flow ? t.mini : t.title}</h1>
 {#if empty}
 	<p class="mt-4">{t.empty}</p>

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import { addDays, ageOn, weeksSince } from '#lib/engine/dates.ts';
@@ -41,7 +40,7 @@
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { questionText } from '#lib/i18n/questions.ts';
-	import { pathTo } from '#lib/path.ts';
+	import { go, onBack } from '#lib/shell.svelte.ts';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
 
 	const t = $derived({ ...profileText(), ...questionText() });
@@ -157,8 +156,14 @@
 
 	// Chaque réponse est gardée : on reprend au même endroit après une fermeture.
 	$effect(() => {
-		if (draft && !editing && !saving) void profiles.saveDraft($state.snapshot(draft) as Draft, step);
+		if (!draft || editing || saving) return;
+		// Rien à garder tant qu'on n'a pas commencé : le premier écran s'ouvre sans charger la base.
+		if (step === 'avertissement' && !draft.name) return;
+		void profiles.saveDraft($state.snapshot(draft) as Draft, step);
 	});
+
+	// Le bouton retour du téléphone recule d'une question. Sans profil, il n'y a rien derrière.
+	onBack(() => (index > 0 ? () => void back() : editing || profiles.active ? () => void cancel() : 'quitter'));
 
 	interface Choice {
 		value: string | number;
@@ -238,7 +243,7 @@
 		saving = true;
 		try {
 			await profiles.save(ready);
-			await goto(pathTo(editing ? '/profil' : '/'), { replaceState: true });
+			await go(editing ? '/profil' : '/');
 		} catch (cause) {
 			console.warn(cause);
 			saving = false;
@@ -253,7 +258,7 @@
 	async function cancel() {
 		saving = true;
 		if (!editing) await profiles.dropDraft();
-		await goto(pathTo('/profil'), { replaceState: true });
+		await go('/profil');
 	}
 </script>
 
@@ -588,7 +593,7 @@
 		{/key}
 
 		<div
-			class="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-bg pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+			class="glass fixed inset-x-0 bottom-0 z-10 border-t border-line pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
 		>
 			<div class="mx-auto flex max-w-md justify-between gap-3 px-4">
 				{#if index > 0}

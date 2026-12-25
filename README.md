@@ -25,7 +25,7 @@ Le premier lancement des tests navigateur demande `npx playwright install chromi
 - [x] 1. Socle
 - [x] 2. Silhouettes : moteur et 10 exercices
 - [x] 3. Profil et santé : questionnaire par étapes, filtre de santé, plusieurs profils. Les [règles](docs/regles-sante.md) restent à faire relire par un professionnel.
-- [x] 4. Catalogue : 240 exercices (assouplissements, yoga, remise en forme, versions assises, équilibre, vélo elliptique, sorties avec ou sans chien compris) avec poses, consignes, erreurs fréquentes et conseils de morphologie ; recherche, filtres et fiches ([planche](docs/catalogue.png))
+- [x] 4. Catalogue : 240 exercices (assouplissements, yoga, remise en forme, versions assises, équilibre, vélo elliptique, sorties avec ou sans chien compris) avec poses, consignes, erreurs fréquentes et conseils de morphologie ; filtres et fiches ([planche](docs/catalogue.png))
 - [x] 5. Programme : 26 semaines en quatre phases, semaines allégées, bilans, détail de chaque série, progression, reprise après une absence, déplacement et remplacement ([règles et sources](docs/programme.md), à faire relire par un professionnel)
 - [x] 6. Séance : lecteur guidé avec minuteurs et reprise, bouton « J’ai mal », mini-séances maison et travail, 9 séances de yoga et de souplesse ([règles et sources](docs/seance.md), à faire relire par un professionnel)
 - [x] 7. Progrès et sauvegarde : niveaux, muscles travaillés, graphiques, records, bilans, sauvegarde et restauration, rappel mensuel, séances vers l’agenda ([règles et format](docs/progres.md))
@@ -38,7 +38,7 @@ Mesuré le 25 décembre 2026 sur un ordinateur, avec un processeur bridé quatre
 | Objectif | Résultat |
 |---|---|
 | Lighthouse mobile, 95 ou plus | Performance 96 au premier lancement, 100 sur l'accueil et la séance ; accessibilité et bonnes pratiques 100 |
-| JavaScript initial, moins de 100 Ko gzip | 98,4 Ko au premier lancement, 91,9 Ko sur l'accueil avec un profil |
+| JavaScript initial, moins de 100 Ko gzip | 72,2 Ko au premier lancement, 94,8 Ko sur l'accueil avec un profil |
 | Animations à 60 images/s | 60 images/s pendant une série. Entre deux pages, une image en retard au plus sur 25 |
 | Programme de 26 semaines, moins de 500 ms | 242 à 272 ms, affichage compris, pour le profil le plus chargé |
 

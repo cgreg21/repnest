@@ -153,4 +153,38 @@
 		stroke: var(--surface);
 		stroke-width: 2;
 	}
+	/* Les colonnes poussent et la courbe se trace quand le graphique entre dans l'écran. */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			svg {
+				view-timeline: --chart;
+			}
+			.column,
+			.line,
+			.wash {
+				transform-box: fill-box;
+				transform-origin: bottom;
+				animation: grow linear backwards;
+				animation-timeline: --chart;
+				animation-range: entry 20% entry 100%;
+			}
+			.line,
+			.wash {
+				animation-name: trace;
+			}
+		}
+	}
+	@keyframes grow {
+		from {
+			transform: scaleY(0);
+		}
+	}
+	@keyframes trace {
+		from {
+			clip-path: inset(-8px 100% -8px -8px);
+		}
+		to {
+			clip-path: inset(-8px);
+		}
+	}
 </style>

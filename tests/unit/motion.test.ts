@@ -2,8 +2,10 @@ import { expect, test } from 'vitest';
 import { moveOf } from '../../src/lib/motion.ts';
 
 test.each([
-	['/', '/profil', 'right'],
-	['/progres', '/exercices', 'left'],
+	['/', '/exercices', 'right'],
+	['/', '/progres', 'forward'],
+	['/', '/profil', 'forward'],
+	['/exercices', '/programme', 'left'],
 	['/exercices', '/exercices/squat', 'forward'],
 	['/exercices/squat', '/exercices', 'back'],
 	['/programme/w1s1', '/exercices/squat', 'forward'],
@@ -18,7 +20,8 @@ test.each([
 	expect(moveOf(from, to)).toBe(move);
 });
 
-test('le retour du navigateur va en arrière, même vers une autre rubrique', () => {
+test('le bouton retour va en arrière, même vers une autre rubrique', () => {
 	expect(moveOf('/exercices/squat', '/programme/w1s1', true)).toBe('back');
-	expect(moveOf('/profil', '/', true)).toBe('left');
+	expect(moveOf('/profil', '/', true)).toBe('back');
+	expect(moveOf('/exercices', '/', true)).toBe('left');
 });

@@ -1,4 +1,4 @@
-import { db } from '#lib/db/index.ts';
+import { database, hasData } from '#lib/db/open.ts';
 import type { Palette } from '#lib/palettes.ts';
 
 export type Theme = 'auto' | 'light' | 'dark';
@@ -50,7 +50,7 @@ export const settings = {
 	},
 	load(): Promise<void> {
 		loading ??= (async () => {
-			const rows = await db.settings.bulkGet(Object.keys(defaults));
+			const rows = (await hasData()) ? await (await database()).settings.bulkGet(Object.keys(defaults)) : [];
 			for (const row of rows) if (row) Object.assign(current, { [row.key]: row.value });
 			applyTheme();
 		})();
@@ -59,7 +59,7 @@ export const settings = {
 	/** Enregistre, puis affiche : un réglage visible n'est jamais perdu, même si l'application se ferme. */
 	async set<K extends keyof Settings>(key: K, value: Settings[K]) {
 		try {
-			await db.settings.put({ key, value });
+			await (await database()).settings.put({ key, value });
 		} finally {
 			// Stockage plein ou bloqué : le réglage vaut au moins pour cette visite.
 			current[key] = value;

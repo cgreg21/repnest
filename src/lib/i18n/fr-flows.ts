@@ -20,7 +20,6 @@ export const frFlows = {
 	title: 'Yoga et souplesse',
 	lead: 'Choisis une séance : les postures s’enchaînent toutes seules.',
 	kinds: { yoga: 'Yoga', souplesse: 'Souplesse' },
-	back: 'Toutes les séances',
 	unknown: 'Cette séance ne convient pas à ta situation.',
 	time: 'Combien de temps ?',
 	/** Espaces insécables : la durée ne se coupe pas en fin de ligne. */

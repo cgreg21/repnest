@@ -6,7 +6,6 @@
 		progress: 'M4 20V11M10 20V5M16 20v-7M21 20H3',
 		back: 'M19 12H5M11 6l-6 6 6 6',
 		next: 'M9 6l6 6-6 6',
-		search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM16 16l4.5 4.5',
 		profile: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c.6-4 3.700-6 8-6s7.400 2 8 6'
 	};
 	export type IconName = keyof typeof paths;

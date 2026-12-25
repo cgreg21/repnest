@@ -7,9 +7,12 @@ export const fr = {
 		program: 'Programme',
 		exercises: 'Exercices',
 		progress: 'Progrès',
-		profile: 'Profil'
+		profile: 'Profil et réglages',
+		back: 'Retour'
 	},
 	home: { hello: (name: string) => `Salut ${name}`, plan: 'Ton cadre d’entraînement' },
+	/** Premier appui sur le bouton retour du téléphone, depuis l'accueil. */
+	leave: 'Appuie encore une fois sur Retour pour quitter.',
 	update: {
 		ready: 'Une nouvelle version est prête.',
 		apply: 'Mettre à jour',

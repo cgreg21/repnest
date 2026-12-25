@@ -97,7 +97,6 @@ export const frProgram = {
 	restartText: 'Un nouveau programme démarre aujourd’hui. Ce que tu as déjà fait reste dans ton historique.',
 	cancel: 'Annuler',
 	session: {
-		back: 'Programme',
 		unknown: 'Cette séance n’existe pas.',
 		doneOn: (day: string, rating: string) => `Faite le ${day}. Ressenti : ${rating.toLowerCase()}.`,
 		undo: 'Annuler',

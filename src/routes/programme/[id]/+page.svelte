@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import BackLink from '#lib/components/BackLink.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Reasons from '#lib/components/Reasons.svelte';
@@ -22,6 +20,7 @@
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { programText } from '#lib/i18n/program.ts';
 	import { pathTo } from '#lib/path.ts';
+	import { go } from '#lib/shell.svelte.ts';
 	import { unlock } from '#lib/player/cues.ts';
 	import Thumb from '#lib/silhouette/Thumb.svelte';
 	import { player } from '#lib/state/player.svelte.ts';
@@ -97,7 +96,7 @@
 		unlock();
 		const { noMax } = assess(profile, now);
 		await player.startSession(profile, session, { find: findExercise, logs: plan.logs, longest: noMax ? 60 : 180 });
-		await goto(pathTo('/seance'));
+		await go('/seance');
 	};
 	const finish = (rating: Rating) => {
 		if (!session) return;
@@ -172,7 +171,6 @@
 {/snippet}
 
 <svelte:head><title>{session ? home.focuses[session.focus] : home.program} · {i18n.t.app.name}</title></svelte:head>
-<BackLink href={pathTo('/programme')} label={t.session.back} />
 
 {#if profile && blocked}
 	<h1 class="mt-2">{home.program}</h1>

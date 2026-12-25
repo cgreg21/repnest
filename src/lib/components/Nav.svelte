@@ -8,10 +8,14 @@
 	const links = [
 		{ href: '/', key: 'today' },
 		{ href: '/programme', key: 'program' },
-		{ href: '/exercices', key: 'exercises' },
-		{ href: '/progres', key: 'progress' },
-		{ href: '/profil', key: 'profile' }
+		{ href: '/exercices', key: 'exercises' }
 	] as const;
+	/** Onglet déjà ouvert : on remonte en haut, comme dans une application du téléphone. */
+	const toTop = (event: MouseEvent & { currentTarget: HTMLAnchorElement }) => {
+		if (event.currentTarget.pathname !== location.pathname) return;
+		event.preventDefault();
+		scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+	};
 	const active = $derived(
 		links.findIndex(({ href }) => (href === '/' ? page.route.id === '/' : page.route.id?.startsWith(href)))
 	);
@@ -19,7 +23,7 @@
 	/** Espace libre minimal autour d'un nom, en pixels. */
 	const GAP = 6;
 	let list: HTMLUListElement;
-	/** Les cinq noms ne tiennent pas en entier : seul celui de la page ouverte reste affiché. */
+	/** Les trois noms ne tiennent pas en entier : seul celui de la page ouverte reste affiché. */
 	let tight = $state(false);
 	let pill = $state.raw<{ left: number; width: number }>();
 	$effect(() => {
@@ -41,7 +45,7 @@
 
 <nav
 	aria-label={i18n.t.nav.label}
-	class="nav fixed inset-x-3 bottom-3 z-10 mx-auto mb-[env(safe-area-inset-bottom)] max-w-md rounded-[1.75rem] p-1.5"
+	class="nav glass fixed inset-x-3 bottom-3 z-10 mx-auto mb-[env(safe-area-inset-bottom)] max-w-md rounded-[1.75rem] p-1.5"
 >
 	{#if pill}<div class="pill" style:width="{pill.width}px" style:translate="{pill.left}px"></div>{/if}
 	<ul bind:this={list} class={['relative flex', { tight }]}>
@@ -50,6 +54,7 @@
 				<a
 					href={pathTo(link.href)}
 					aria-current={i === active ? 'page' : undefined}
+					onclick={toTop}
 					class="flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[1.375rem] text-[0.6875rem] text-muted transition-colors aria-[current=page]:font-semibold aria-[current=page]:text-ink [&[aria-current=page]_svg]:text-mark"
 				>
 					<Icon name={link.key} size={22} />
@@ -63,9 +68,7 @@
 <style>
 	.nav {
 		border: 1px solid var(--line);
-		background: color-mix(in srgb, var(--control) 90%, transparent);
 		box-shadow: 0 0.75rem 2rem -0.5rem var(--shade);
-		backdrop-filter: blur(16px) saturate(1.5);
 		view-transition-name: nav;
 	}
 	/* Fond de l'onglet ouvert : il glisse d'un onglet à l'autre. */
@@ -77,6 +80,16 @@
 		transition:
 			translate 0.35s var(--ease),
 			width 0.35s var(--ease);
+	}
+	/* L'icône rebondit quand son onglet s'ouvre. */
+	[aria-current] :global(svg) {
+		animation: hop 0.45s var(--ease);
+	}
+	@keyframes hop {
+		40% {
+			scale: 1.2;
+			translate: 0 -0.25rem;
+		}
 	}
 	.tight {
 		& li {

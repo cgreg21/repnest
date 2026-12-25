@@ -10,21 +10,18 @@ test('trouve un exercice, le filtre et ouvre sa fiche', async ({ page }) => {
 	const total = await list.count();
 	expect(total).toBeGreaterThan(40);
 
-	await page.getByRole('searchbox').fill('etirement mollets');
-	// Le nom exact d'abord, puis les autres étirements qui touchent les mollets.
-	await expect(list.first()).toContainText('Étirement des mollets');
-	expect(await list.count()).toBeLessThan(10);
-	await page.getByRole('searchbox').fill('');
+	await expect(page.getByRole('searchbox')).toHaveCount(0);
 	await page.getByText('Filtres', { exact: true }).click();
 	await page.getByLabel('Muscle').selectOption('mollets');
 	expect(await list.count()).toBeLessThan(total);
 	await expect(list.first()).toBeVisible();
 
-	await page.getByRole('searchbox').fill('assis-debout');
 	await page.getByRole('button', { name: 'Effacer les filtres' }).click();
 	await expect(list).toHaveCount(total);
-	await page.getByRole('searchbox').fill('assis-debout');
-	await list.getByRole('link').click();
+	await page.getByText('Renfo', { exact: true }).click();
+	await expect(list).not.toHaveCount(total);
+	const some = await list.count();
+	await list.getByRole('link', { name: /^Assis-debout/ }).first().click();
 	await expect(heading(page)).toHaveText('Assis-debout');
 	await expect(page.getByRole('heading', { name: 'Comment faire' })).toBeVisible();
 	await expect(page.getByRole('img', { name: 'Assis-debout, mouvement complet' })).toBeVisible();
@@ -32,8 +29,9 @@ test('trouve un exercice, le filtre et ouvre sa fiche', async ({ page }) => {
 	await expect(page.getByRole('img', { name: 'Assis-debout, arrivée du mouvement' })).toBeVisible();
 	await noOverflow(page, 'fiche');
 
-	await page.getByRole('link', { name: 'Tous les exercices' }).click();
-	await expect(page.getByRole('searchbox')).toHaveValue('assis-debout');
+	await page.getByRole('button', { name: 'Retour' }).click();
+	await expect(page.getByRole('radio', { name: 'Renfo' })).toBeChecked();
+	await expect(list).toHaveCount(some);
 });
 
 test('la fiche d’un exercice écarté explique pourquoi et propose des remplaçants sûrs', async ({ page }) => {

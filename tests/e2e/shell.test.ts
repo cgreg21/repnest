@@ -2,6 +2,8 @@ import { chromium, expect, test, type Page } from '@playwright/test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { heading, next } from './helpers.ts';
 
 const routes: [string, string][] = [
 	['/', 'Avant de commencer'],
@@ -178,7 +180,7 @@ test('barre du bas : aucun nom coupé, quelles que soient la largeur et la taill
 					const names = [...bar.querySelectorAll('span')].filter((name) => name.clientWidth > 1);
 					const boxes = names.map((name) => name.getBoundingClientRect());
 					return [
-						...(names.length === 5 || names.length === 1 ? [] : [`${names.length} noms`]),
+						...(names.length === 3 || names.length === 1 ? [] : [`${names.length} noms`]),
 						...names.filter((name) => name.scrollWidth > name.clientWidth).map((name) => `${name.textContent} coupé`),
 						...boxes.filter((box, i) => box.right > (boxes[i + 1]?.left ?? right)).map((_, i) => `nom ${i} trop large`)
 					];
@@ -186,7 +188,7 @@ test('barre du bas : aucun nom coupé, quelles que soient la largeur et la taill
 				expect(faults, `${width} px, ${size} %`).toEqual([]);
 			}).toPass({ timeout: 2_000 });
 			// Caché ou non, chaque nom reste lu, et chaque bouton reste assez grand pour le doigt.
-			for (const name of ['Aujourd’hui', 'Programme', 'Exercices', 'Progrès', 'Profil']) {
+			for (const name of ['Aujourd’hui', 'Programme', 'Exercices']) {
 				const box = await nav.getByRole('link', { name, exact: true }).boundingBox();
 				expect(Math.min(box!.width, box!.height), `${name}, ${width} px, ${size} %`).toBeGreaterThanOrEqual(32);
 			}
@@ -194,5 +196,32 @@ test('barre du bas : aucun nom coupé, quelles que soient la largeur et la taill
 	}
 	await page.setViewportSize({ width: 320, height: 740 });
 	await page.evaluate(() => (document.documentElement.style.fontSize = ''));
-	await expect.poll(() => nav.locator('span').evaluateAll((names) => names.filter((name) => name.clientWidth > 1).length)).toBe(5);
+	await expect.poll(() => nav.locator('span').evaluateAll((names) => names.filter((name) => name.clientWidth > 1).length)).toBe(3);
+});
+
+test('premier lancement léger : moins de 80 Ko de JavaScript, base de données chargée au premier pas', async ({ browser, baseURL }) => {
+	const context = await browser.newContext({ baseURL, serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
+	const page = await context.newPage();
+	const sizes: Promise<number>[] = [];
+	let counting = true;
+	page.on('response', (response) => {
+		if (counting && /\.js(\?|$)/.test(response.url())) sizes.push(response.body().then((body) => gzipSync(body).length));
+	});
+	const bases = () => page.evaluate(async () => (await indexedDB.databases()).map(({ name }) => name));
+	await page.goto('/');
+	await expect(heading(page)).toHaveText('Avant de commencer');
+	await page.waitForLoadState('networkidle');
+	counting = false;
+	expect((await Promise.all(sizes)).reduce((sum, size) => sum + size, 0)).toBeLessThan(80_000);
+	expect(await bases()).toEqual([]);
+
+	// La première réponse est gardée, même si on ferme tout de suite après.
+	await next(page);
+	await page.getByLabel('Prénom ou surnom').fill('Lou');
+	await next(page);
+	await expect(page.getByLabel('Année')).toBeVisible();
+	await expect.poll(bases).toEqual(['repnest']);
+	await page.goto('/');
+	await expect(page.getByLabel('Année')).toBeVisible();
+	await context.close();
 });

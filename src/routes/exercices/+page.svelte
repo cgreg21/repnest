@@ -9,7 +9,7 @@
 	import { checkExercise } from '#lib/engine/health.ts';
 	import { isAvailable } from '#lib/engine/select.ts';
 	import { EQUIPMENT, LEVELS, PLACES } from '#lib/engine/types.ts';
-	import { catalogText, exerciseText } from '#lib/i18n/catalog.ts';
+	import { catalogText } from '#lib/i18n/catalog.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { pathTo } from '#lib/path.ts';
@@ -40,22 +40,12 @@
 		!sorted.ok.some((item) => item.pattern === 'tirer' && item.equipment.length > 0)
 	);
 
-	const plain = (text: string) =>
-		text
-			.toLowerCase()
-			.normalize('NFD')
-			.replace(/[\u0300-\u036f]/g, '');
 	const KINDS: readonly Kind[] = [...CATEGORIES, 'yoga', 'assis'];
 	const isKind = (item: Exercise, kind: Kind) =>
 		kind === 'yoga' ? item.yoga === true : kind === 'assis' ? item.posture.startsWith('assis') : item.category === kind;
 	const matches = (item: Exercise) => {
-		const { search, category, muscle, equipment, place, level } = filters.values;
-		const words = plain(search).split(/\s+/).filter(Boolean);
-		const text = plain(
-			[exerciseText(item.id).name, ...item.primary.map((name) => t.muscles[name]), t.patterns[item.pattern], ...KINDS.filter((kind) => isKind(item, kind)).map((kind) => t.words[kind])].join(' ')
-		);
+		const { category, muscle, equipment, place, level } = filters.values;
 		return (
-			words.every((word) => text.includes(word)) &&
 			(!category || isKind(item, category)) &&
 			// Des filtres laissés par l'affichage avancé ne doivent rien cacher en affichage simple.
 			(!settings.advanced ||
@@ -67,9 +57,7 @@
 		);
 	};
 	const group = $derived(settings.advanced ? filters.group : 'ok');
-	/** Un nom qui contient tous les mots passe avant un muscle ou une catégorie. */
-	const named = (item: Exercise) => plain(filters.values.search).split(/\s+/).every((word) => plain(exerciseText(item.id).name).includes(word));
-	const shown = $derived(sorted[group].filter(matches).sort((a, b) => Number(named(b)) - Number(named(a))));
+	const shown = $derived(sorted[group].filter(matches));
 </script>
 
 <svelte:head><title>{i18n.t.nav.exercises} · {i18n.t.app.name}</title></svelte:head>
@@ -81,13 +69,7 @@
 	<div class="mt-6 space-y-4"><HealthSummary person={profile} link /></div>
 {:else if profile}
 	<p class="mt-2 text-muted">{t.lead}</p>
-	<label class="relative mt-5 block">
-		<span class="sr-only">{t.search}</span>
-		<span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-muted"><Icon name="search" size={20} /></span>
-		<input type="search" class="field pl-12" placeholder={t.search} bind:value={filters.values.search} />
-	</label>
-
-	<fieldset class="chips mt-3">
+	<fieldset class="chips mt-5">
 		<legend class="sr-only">{t.category}</legend>
 		{#each ['', ...KINDS] as const as value (value)}
 			<label class="tab">

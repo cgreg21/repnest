@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import { catalog, findExercise } from '#lib/data/catalog.ts';
 	import { assess } from '#lib/engine/assess.ts';
@@ -10,6 +9,7 @@
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { programText } from '#lib/i18n/program.ts';
 	import { pathTo } from '#lib/path.ts';
+	import { go } from '#lib/shell.svelte.ts';
 	import { unlock } from '#lib/player/cues.ts';
 	import Thumb from '#lib/silhouette/Thumb.svelte';
 	import { player } from '#lib/state/player.svelte.ts';
@@ -49,7 +49,7 @@
 		if (!profile || !mini) return;
 		unlock();
 		await player.startMini(profile, mini, { find: findExercise, logs: [], longest: 60 });
-		await goto(pathTo('/seance'));
+		await go('/seance');
 	};
 </script>
 

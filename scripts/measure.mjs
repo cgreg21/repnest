@@ -6,6 +6,7 @@ import { gzipSync } from 'node:zlib';
 const port = 4245;
 const base = `http://127.0.0.1:${port}`;
 const server = spawn('node', [new URL('./serve.mjs', import.meta.url).pathname, String(port)]);
+process.on('exit', () => server.kill());
 await new Promise((resolve) => server.stdout.once('data', resolve));
 const browser = await chromium.launch();
 const open = async () => {
@@ -21,7 +22,7 @@ const weigh = async (page) => {
 	await page.goto(base);
 	await page.waitForTimeout(800);
 	page.off('response', count);
-	return (await Promise.all(sizes)).reduce((sum, size) => sum + size, 0) / 1024;
+	return (await Promise.all(sizes)).reduce((sum, size) => sum + size, 0) / 1000;
 };
 /** Pire profil : tous les lieux, tout le matériel, six séances d'une heure et quart. */
 const addProfile = (page) =>
@@ -64,6 +65,9 @@ const frames = (page) =>
 
 const page = await open();
 console.log(`JavaScript au premier lancement : ${(await weigh(page)).toFixed(1)} Ko gzip`);
+// La base n'existe qu'après le premier écran.
+await page.getByRole('button', { name: 'C’est parti' }).click();
+await page.waitForFunction(async () => (await indexedDB.databases()).some(({ name, version }) => name === 'repnest' && version > 1));
 await addProfile(page);
 console.log(`JavaScript de l'accueil avec un profil : ${(await weigh(page)).toFixed(1)} Ko gzip`);
 await page.goto(`${base}/programme`);

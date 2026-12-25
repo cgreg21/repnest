@@ -211,7 +211,7 @@
 	</div>
 </div>
 
-<div class="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-bg px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+<div class="glass fixed inset-x-0 bottom-0 z-10 border-t border-line px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
 	<div class="keep-cols mx-auto grid max-w-md grid-cols-2 gap-2 short:grid-cols-[1.5fr_1fr_1fr] short:*:px-0">
 		<div class="col-span-2 short:col-span-1">
 			<!-- Un seul bouton pour toutes les phases : le focus du clavier et du lecteur d'écran y reste. -->

@@ -83,7 +83,7 @@ test('les onglets Yoga et Assis, et la recherche par mot courant', async ({ page
 	await expect(list.filter({ hasText: 'Chat-vache assis' })).toHaveCount(1);
 	await expect(list.filter({ hasText: 'Guerrier' })).toHaveCount(0);
 	await page.getByText('Tous', { exact: true }).click();
-	await page.getByRole('searchbox').fill('assouplissement');
+	await page.getByText('Souplesse', { exact: true }).click();
 	await expect(list.first()).toBeVisible();
 	await noOverflow(page, 'liste');
 });

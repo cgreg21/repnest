@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import BackLink from '#lib/components/BackLink.svelte';
 	import ExerciseList from '#lib/components/ExerciseList.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import MoreDetails from '#lib/components/MoreDetails.svelte';
@@ -103,7 +102,6 @@
 </script>
 
 <svelte:head><title>{text?.name ?? i18n.t.nav.exercises} · {i18n.t.app.name}</title></svelte:head>
-<BackLink href={pathTo('/exercices')} label={t.back} />
 
 {#if !exercise || !text}
 	<h1 class="mt-2">{t.unknown}</h1>

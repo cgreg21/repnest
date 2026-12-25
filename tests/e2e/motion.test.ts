@@ -31,7 +31,7 @@ test('la vignette devient la silhouette, et le retour retrouve la liste au même
 	page.on('pageerror', (error) => errors.push(error.message));
 	await start(page);
 	await page.getByRole('link', { name: 'Exercices', exact: true }).click();
-	await expect(page.getByRole('searchbox')).toBeVisible();
+	await expect(page.getByRole('radio', { name: 'Musculation' })).toBeVisible();
 	await still(page);
 	expect(await seen(page)).toContain('right');
 
@@ -52,8 +52,8 @@ test('la vignette devient la silhouette, et le retour retrouve la liste au même
 	await still(page);
 	expect(await seen(page)).toEqual(expect.arrayContaining(['forward', '::view-transition-group(morph-image)']));
 
-	await page.getByRole('link', { name: 'Tous les exercices' }).click();
-	await expect(page.getByRole('searchbox')).toBeVisible();
+	await page.getByRole('button', { name: 'Retour' }).click();
+	await expect(page.getByRole('radio', { name: 'Musculation' })).toBeVisible();
 	await still(page);
 	expect(await seen(page)).toEqual(expect.arrayContaining(['back', '::view-transition-group(morph-image)']));
 	expect(Math.abs((await page.evaluate(() => scrollY)) - place)).toBeLessThan(2);
@@ -82,7 +82,7 @@ test('les pages arrivent déjà dessinées, sans travail pendant l’animation',
 	});
 	const arrival = () => page.evaluate(() => (window as unknown as { arrival: { shown: number; blank: number; charts: number } }).arrival);
 	await page.getByRole('link', { name: 'Exercices', exact: true }).click();
-	await expect(page.getByRole('searchbox')).toBeVisible();
+	await expect(page.getByRole('radio', { name: 'Musculation' })).toBeVisible();
 	await still(page);
 	const list = await arrival();
 	expect(list.shown).toBeGreaterThan(0);
@@ -104,7 +104,7 @@ test('la carte s’ouvre en séance, et le retour garde la semaine choisie', asy
 	await expect(page).toHaveURL(/w3s/);
 	await still(page);
 	expect(await seen(page)).toEqual(expect.arrayContaining(['forward', '::view-transition-group(morph-card)']));
-	await page.getByRole('main').getByRole('link', { name: 'Programme' }).click();
+	await page.getByRole('button', { name: 'Retour' }).click();
 	await expect(page.getByRole('radio', { name: /^Semaine 3(,|$)/ })).toBeChecked();
 	await still(page);
 	expect(await seen(page)).toEqual(expect.arrayContaining(['back', '::view-transition-group(morph-card)']));
@@ -126,7 +126,7 @@ test('le questionnaire avance et recule avec ses animations', async ({ page }) =
 test('ouvert directement, un détail revient quand même à sa liste', async ({ page }) => {
 	await start(page);
 	await page.goto('/exercices/squat');
-	await page.getByRole('link', { name: 'Tous les exercices' }).click();
+	await page.getByRole('button', { name: 'Retour' }).click();
 	await expect(page).toHaveURL(/\/exercices$/);
 });
 
@@ -137,4 +137,15 @@ test('avec « réduire les animations », les pages changent sans mouvement', as
 	await page.getByRole('main').getByRole('listitem').first().getByRole('link').click();
 	await expect(page.getByRole('heading', { name: 'Comment faire' })).toBeVisible();
 	expect(await seen(page)).toEqual([]);
+});
+
+test('cartes et titre suivent le défilement, sauf avec « réduire les animations »', async ({ page }) => {
+	await start(page);
+	const moving = () => page.evaluate(() => document.getAnimations().filter(({ timeline }) => !(timeline instanceof DocumentTimeline)).length);
+	expect(await moving()).toBeGreaterThan(3);
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	expect(await moving()).toBe(0);
+	// Une fois en place, chaque carte a sa vraie taille.
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await expect.poll(() => page.locator('main .card').first().evaluate((card) => card.getBoundingClientRect().width / (card as HTMLElement).offsetWidth)).toBe(1);
 });

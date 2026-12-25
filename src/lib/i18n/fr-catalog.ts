@@ -31,16 +31,6 @@ const categories: Record<Category, string> = {
 	equilibre: 'Équilibre'
 };
 const kinds: Record<Kind, string> = { ...categories, yoga: 'Yoga', assis: 'Assis' };
-/** Mots que les gens tapent dans la recherche, en plus des noms. */
-const words: Record<Kind, string> = {
-	musculation: '',
-	renforcement: 'renforcement remise en forme',
-	cardio: 'souffle remise en forme',
-	mobilite: 'mobilité assouplissement étirement souplesse',
-	equilibre: '',
-	yoga: 'yoga',
-	assis: 'assis fauteuil chaise'
-};
 const patterns: Record<Pattern, string> = {
 	pousser: 'Pousser',
 	tirer: 'Tirer',
@@ -109,7 +99,6 @@ export const frCatalog = {
 	muscles,
 	categories,
 	kinds,
-	words,
 	patterns,
 	props,
 	wheelchair,
@@ -117,7 +106,6 @@ export const frCatalog = {
 	notes,
 	lead: 'Choisis un exercice pour voir le mouvement et les consignes.',
 	flows: 'Suivre une séance de yoga toute prête',
-	search: 'Rechercher un exercice',
 	filters: 'Filtres',
 	all: 'Tous',
 	allMuscles: 'Tous les muscles',
@@ -142,7 +130,6 @@ export const frCatalog = {
 	reset: 'Effacer les filtres',
 	pullTitle: 'Tirer sans matériel',
 	pull: 'Sans élastique ni barre, on ne peut pas vraiment tirer une charge. Les exercices de tirage proposés entretiennent le haut du dos, mais un élastique changerait tout.',
-	back: 'Tous les exercices',
 	unknown: 'Cet exercice n’existe pas.',
 	motion: 'Mouvement',
 	start: 'Départ',

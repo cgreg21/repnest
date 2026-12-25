@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import AlarmScreen from '#lib/components/AlarmScreen.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import Player from '#lib/components/Player.svelte';
@@ -15,6 +14,7 @@
 	import { playerText } from '#lib/i18n/player.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { pathTo } from '#lib/path.ts';
+	import { go } from '#lib/shell.svelte.ts';
 	import { player } from '#lib/state/player.svelte.ts';
 	import { current } from '#lib/state/run.svelte.ts';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
@@ -63,7 +63,7 @@
 		alarm={alarm.kind}
 		onclose={async () => {
 			await player.abandon();
-			await goto(pathTo('/'), { replaceState: true });
+			await go('/');
 		}}
 		onmistake={async () => {
 			await player.restore(profile, alarm!.health);

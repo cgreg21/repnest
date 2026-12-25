@@ -2,7 +2,7 @@ import { db } from '#lib/db/index.ts';
 import type { Backup, BackupRefusal } from '#lib/engine/backup.ts';
 import type { Session } from '#lib/engine/program-types.ts';
 import { saveFile } from '#lib/files.ts';
-import { pathTo } from '#lib/path.ts';
+import { reopen } from '#lib/shell.svelte.ts';
 import { today } from './profiles.svelte.ts';
 import { settings } from './settings.svelte.ts';
 
@@ -69,4 +69,4 @@ export async function eraseAll() {
 	restart();
 }
 /** Recharge pour que plus rien de l'ancien état ne reste en mémoire. */
-const restart = () => location.replace(pathTo('/'));
+const restart = () => reopen('/');
