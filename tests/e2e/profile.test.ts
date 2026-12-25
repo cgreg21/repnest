@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { build, heading, next } from './helpers.ts';
+import { advanced, build, heading, next } from './helpers.ts';
 
 test('le premier lancement ouvre le questionnaire, puis garde le profil', async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 800 });
@@ -66,7 +66,7 @@ test('une douleur dans la poitrine bloque les exercices jusqu’à l’accord m�
 test('écarte les exercices contre-indiqués', async ({ page }) => {
 	await page.goto('/');
 	await build(page, { conditions: ['Genou'] });
-	await page.goto('/exercices');
+	await advanced(page, '/exercices');
 	const list = page.getByRole('main').getByRole('list');
 	await expect(list).toContainText('Assis-debout');
 	await expect(list).not.toContainText('Squat au poids du corps');
@@ -78,7 +78,7 @@ test('écarte les exercices contre-indiqués', async ({ page }) => {
 test('un ado ne voit ni poids, ni corpulence, ni exercice avec charge', async ({ page }) => {
 	await page.goto('/');
 	await build(page, { age: 14 });
-	await page.goto('/exercices');
+	await advanced(page, '/exercices');
 	await page.getByText('Écartés').click();
 	const list = page.getByRole('main').getByRole('list');
 	await expect(list).toContainText('Développé couché');

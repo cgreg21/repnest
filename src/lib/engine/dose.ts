@@ -1,5 +1,5 @@
 import type { Exercise } from '../data/types.ts';
-import type { Assessment } from './health.ts';
+import type { Assessment } from './assess.ts';
 import type { Note } from './health-rules.ts';
 import { phaseOf, type Item, type Phase } from './program-types.ts';
 import { LOADED, type Goal, type Level } from './types.ts';

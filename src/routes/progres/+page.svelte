@@ -1,34 +1,31 @@
 <script lang="ts">
 	import Chart from '#lib/charts/Chart.svelte';
+	import MoreDetails from '#lib/components/MoreDetails.svelte';
 	import { findExercise } from '#lib/data/catalog.ts';
 	import { addDays } from '#lib/engine/dates.ts';
-	import type { Session } from '#lib/engine/program-types.ts';
 	import { curve, levelOf, monday, musclesSince, pointsOf, records, testTracks, tracks, weekly, type Best, type PersonalBest } from '#lib/engine/stats.ts';
 	import type { Day } from '#lib/engine/types.ts';
 	import { catalogText, exerciseText } from '#lib/i18n/catalog.ts';
 	import { dataText } from '#lib/i18n/data.ts';
+	import { formatDay } from '#lib/i18n/day.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
-	import { formatDay, programText } from '#lib/i18n/program.ts';
+	import { profileText } from '#lib/i18n/profile.ts';
+	import { programText } from '#lib/i18n/program.ts';
 	import { progressText } from '#lib/i18n/progress.ts';
 	import { pathTo } from '#lib/path.ts';
 	import MuscleMap from '#lib/silhouette/MuscleMap.svelte';
 	import Thumb from '#lib/silhouette/Thumb.svelte';
-	import { pastSessions } from '#lib/state/data.ts';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
 	import { plan } from '#lib/state/program.svelte.ts';
 	import { current } from '#lib/state/run.svelte.ts';
+	import { settings } from '#lib/state/settings.svelte.ts';
+	import type { PageProps } from './$types';
 
+	let { data }: PageProps = $props();
 	const t = $derived(progressText());
 	const now = today();
 	const profile = $derived(profiles.active);
-	let past = $state.raw<Session[]>();
-	$effect(() => {
-		const person = profile;
-		if (!person) return;
-		void Promise.all([plan.load(person), current.load(person)]).then(async () => {
-			past = await pastSessions(person.id, plan.program?.id);
-		});
-	});
+	const past = $derived(data.past);
 	const ready = $derived(profile && past && plan.ready(profile) && current.ready(profile));
 
 	const sessions = $derived([...(past ?? []), ...plan.sessions].filter((item) => item.done));
@@ -45,10 +42,11 @@
 	const most = $derived(muscles.worked[0]?.sets ?? 1);
 	const highlight = $derived({ primary: muscles.worked.map((item) => item.muscle), secondary: muscles.helped });
 
-	let range = $state<13 | 26>(13);
+	let chosenRange = $state<13 | 26>(13);
+	const range = $derived(settings.advanced ? chosenRange : 13);
 	let measure = $state<'sets' | 'minutes'>('sets');
 	const at = (day: Day) => Date.parse(day);
-	const month = (day: Day) => new Intl.DateTimeFormat(i18n.locale, { month: 'short', timeZone: 'UTC' }).format(at(day));
+	const month = (day: Day) => formatDay(day, 'month');
 	const weeks = $derived(
 		weekly({ sessions, minis, logs }, findExercise, now, range).map((week, i, all) => ({
 			...week,
@@ -134,7 +132,7 @@
 			<div><MuscleMap side="face" sex={profile!.sex} {highlight} label={t.muscles.front} class="-ml-[30%] w-[160%] max-w-none" /></div>
 			<div><MuscleMap side="dos" sex={profile!.sex} {highlight} label={t.muscles.back} class="-ml-[30%] w-[160%] max-w-none" /></div>
 		</div>
-		{#if muscles.worked.length}
+		{#if settings.advanced && muscles.worked.length}
 			<p class="mt-2 text-sm text-muted">{t.muscles.legend}</p>
 			<ul class="bars mt-3 space-y-2 text-sm">
 				{#each muscles.worked as { muscle, sets } (muscle)}
@@ -148,19 +146,19 @@
 		{/if}
 	</section>
 
-	<fieldset class="mt-8">
+	{#if settings.advanced}<fieldset class="mt-8">
 		<legend class="sr-only">{t.range}</legend>
 		<div class="grid grid-cols-2 gap-2">
 			{#each [13, 26] as const as value (value)}
-				<label class="tab"><input type="radio" name="range" class="sr-only" {value} bind:group={range} />{t.ranges[value]}</label>
+				<label class="tab"><input type="radio" name="range" class="sr-only" {value} bind:group={chosenRange} />{t.ranges[value]}</label>
 			{/each}
 		</div>
-	</fieldset>
-	<section class="card mt-3 p-5">
+	</fieldset>{/if}
+	<section class={['card p-5', settings.advanced ? 'mt-3' : 'mt-4']}>
 		<h2>{t.regularity}</h2>
 		<Chart kind="colonnes" title={t.regularity} head={t.week} format={t.activeDays} max={7} points={weeks.map((week) => ({ ...week, value: week.days }))} />
 	</section>
-	<section class="card mt-4 p-5">
+	{#if settings.advanced}<section class="card mt-4 p-5">
 		<h2>{t.volume}</h2>
 		<fieldset class="mt-3">
 			<legend class="sr-only">{t.volumeBy}</legend>
@@ -201,13 +199,13 @@
 			{/key}
 			<p class="text-sm text-muted">{t.exercise.since(lineFormat(line.points[0]!.value))}</p>
 		{:else}<p class="mt-2 text-muted">{t.exercise.none}</p>{/if}
-	</section>
+	</section>{/if}
 
 	<section class="mt-8">
 		<h2>{t.records.title}</h2>
 		{#if won.length}
 			<ul class="mt-3 space-y-3">{#each won.slice(0, 3) as item (keyOf(item))}{@render record(item)}{/each}</ul>
-			{#if won.length > 3}
+			{#if settings.advanced && won.length > 3}
 				<details class="mt-2">
 					<summary class="flex min-h-12 cursor-pointer items-center text-mark">{t.records.more(won.length - 3)}</summary>
 					<ul class="mt-1 space-y-3">{#each won.slice(3) as item (keyOf(item))}{@render record(item)}{/each}</ul>
@@ -216,7 +214,7 @@
 		{:else}<p class="mt-2 text-muted">{t.records.none}</p>{/if}
 	</section>
 
-	<section class="mt-8">
+	{#if settings.advanced}<section class="mt-8">
 		<h2>{t.tests.title}</h2>
 		<p class="mt-1 text-sm text-muted">{tests.length ? t.tests.text : t.tests.none}</p>
 		<ul class="mt-3 space-y-3">
@@ -241,8 +239,9 @@
 				</li>
 			{/each}
 		</ul>
-	</section>
+	</section>{/if}
+	<MoreDetails text={profileText().display.progress} />
 	<a href={pathTo('/profil#donnees')} class="btn btn-quiet mt-8">{dataText().backup}</a>
 {:else if profiles.ready && !profile}
-	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{i18n.t.profile.manage.create}</a>
+	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{profileText().manage.create}</a>
 {/if}

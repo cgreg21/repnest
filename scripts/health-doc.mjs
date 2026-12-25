@@ -1,11 +1,14 @@
 // Écrit docs/regles-sante.md à partir des règles du moteur, pour que les deux ne divergent jamais.
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { EXTRA_RULES, LIMITS, RULES, SOURCES } from '../src/lib/engine/health-rules.ts';
-import { profile as t } from '../src/lib/i18n/fr-profile.ts';
+import { EXTRA_RULES, RULES, SOURCES } from '../src/lib/engine/health-rules.ts';
+import { LIMITS } from '../src/lib/engine/limits.ts';
+import { frProfile } from '../src/lib/i18n/fr-profile.ts';
+import { frHealth } from '../src/lib/i18n/fr-health.ts';
 import { frCatalog } from '../src/lib/i18n/fr-catalog.ts';
 import { frQuestions as q } from '../src/lib/i18n/fr-questions.ts';
 
+const t = { ...frProfile, ...frHealth };
 const EXTRA = {
 	'diabete-complication': 'Diabète avec complication',
 	'osteoporose-fracture': 'Ostéoporose avec fracture',

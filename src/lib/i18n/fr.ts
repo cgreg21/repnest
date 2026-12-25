@@ -1,5 +1,3 @@
-import { profile } from './fr-profile.ts';
-
 export const fr = {
 	app: { name: 'RepNest' },
 	portrait: { title: 'Redresse ton téléphone', text: 'RepNest s’utilise à la verticale. Rien n’est perdu.' },
@@ -11,27 +9,7 @@ export const fr = {
 		progress: 'Progrès',
 		profile: 'Profil'
 	},
-	profile,
 	home: { hello: (name: string) => `Salut ${name}`, plan: 'Ton cadre d’entraînement' },
-	settings: {
-		title: 'Profil et réglages',
-		heading: 'Réglages',
-		theme: 'Thème',
-		themeAuto: 'Auto',
-		themeLight: 'Clair',
-		themeDark: 'Sombre',
-		sound: 'Sons des minuteurs',
-		vibration: 'Vibrations',
-		data: 'Données'
-	},
-	install: {
-		title: 'Installer l’application',
-		why: 'Elle s’ouvrira en plein écran et tes données seront mieux conservées.',
-		button: 'Installer',
-		ios: 'Sur iPhone ou iPad : touche Partager, puis « Sur l’écran d’accueil ».',
-		android: 'Sur Android : ouvre le menu du navigateur, puis « Installer l’application ».',
-		done: 'L’application est installée.'
-	},
 	update: {
 		ready: 'Une nouvelle version est prête.',
 		apply: 'Mettre à jour',
@@ -42,10 +20,6 @@ export const fr = {
 		notFound: 'Cette page n’existe pas.',
 		generic: 'Cette page n’a pas pu s’afficher.',
 		home: 'Revenir à l’accueil'
-	},
-	medical: {
-		title: 'Avertissement santé',
-		text: 'Cette application ne remplace pas un avis médical. Arrête-toi en cas de douleur. Pour une douleur dans la poitrine ou un malaise, appelle le 15 ou le 112.'
 	}
 };
 

@@ -4,8 +4,9 @@
 	import { page } from '$app/state';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import { addDays, ageOn, weeksSince } from '#lib/engine/dates.ts';
-	import { askedConditions, assess, isTeen, settleHealth } from '#lib/engine/health.ts';
-	import { LIMITS } from '#lib/engine/health-rules.ts';
+	import { askedConditions, assess, isTeen } from '#lib/engine/assess.ts';
+	import { settleHealth } from '#lib/engine/health.ts';
+	import { LIMITS } from '#lib/engine/limits.ts';
 	import {
 		allowedEquipment,
 		finish,
@@ -34,12 +35,14 @@
 		type Health,
 		type ScreeningQuestion
 	} from '#lib/engine/types.ts';
+	import { healthText } from '#lib/i18n/health.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
+	import { profileText } from '#lib/i18n/profile.ts';
 	import { questionText } from '#lib/i18n/questions.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
 
-	const t = $derived({ ...i18n.t.profile, ...questionText() });
+	const t = $derived({ ...profileText(), ...questionText() });
 	const day = today();
 	const months = Array.from({ length: 12 }, (_, i) =>
 		new Date(2000, i, 1).toLocaleDateString(i18n.locale, { month: 'long' })
@@ -275,7 +278,7 @@
 					<p class="text-lg">{t.form.introLead}</p>
 					<p>{t.form.introLocal}</p>
 					<div class="card border-mark p-5">
-						<h2>{i18n.t.medical.title}</h2>
+						<h2>{profileText().medical.title}</h2>
 						<p class="mt-2">{t.form.introMedical}</p>
 					</div>
 				{:else if step === 'prenom'}
@@ -307,8 +310,8 @@
 					</div>
 					{#if tooYoung}
 						<div class="card border-danger p-5" role="alert">
-							<h2>{t.blocks['trop-jeune'].title}</h2>
-							<p class="mt-2">{t.blocks['trop-jeune'].text}</p>
+							<h2>{healthText().blocks['trop-jeune'].title}</h2>
+							<p class="mt-2">{healthText().blocks['trop-jeune'].text}</p>
 						</div>
 					{/if}
 				{:else if step === 'silhouette'}
@@ -522,8 +525,8 @@
 				{:else if step === 'accord' && result}
 					{#if result.blocks.includes('urgence-dos')}
 						<div class="card border-danger p-5" role="alert">
-							<h2 class="text-danger">{t.blocks['urgence-dos'].title}</h2>
-							<p class="mt-2">{t.blocks['urgence-dos'].text}</p>
+							<h2 class="text-danger">{healthText().blocks['urgence-dos'].title}</h2>
+							<p class="mt-2">{healthText().blocks['urgence-dos'].text}</p>
 						</div>
 					{/if}
 					<div class="card p-5">

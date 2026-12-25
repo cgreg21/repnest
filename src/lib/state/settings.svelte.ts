@@ -3,7 +3,11 @@ import type { Palette } from '#lib/palettes.ts';
 
 export type Theme = 'auto' | 'light' | 'dark';
 
+/** « simple » : l'essentiel pour s'entraîner. « avance » : tout. */
+export type Display = 'simple' | 'avance';
+
 export interface Settings {
+	display: Display;
 	theme: Theme;
 	palette: Palette;
 	sound: boolean;
@@ -15,8 +19,9 @@ export interface Settings {
 	backupLaterOn: string;
 }
 
-const defaults: Settings = { theme: 'dark', palette: 'turquoise', sound: true, vibration: true, calendarTime: '18:00', backedUpOn: '', backupLaterOn: '' };
+const defaults: Settings = { display: 'simple', theme: 'dark', palette: 'turquoise', sound: true, vibration: true, calendarTime: '18:00', backedUpOn: '', backupLaterOn: '' };
 const current = $state<Settings>({ ...defaults });
+let loading: Promise<void> | undefined;
 
 /** Thème et palette choisis, posés sur la page. Les silhouettes les suivent. */
 export function applyTheme({ theme, palette }: Readonly<Settings> = current) {
@@ -39,10 +44,17 @@ export const settings = {
 	get value(): Readonly<Settings> {
 		return current;
 	},
-	async load() {
-		const rows = await db.settings.bulkGet(Object.keys(defaults));
-		for (const row of rows) if (row) Object.assign(current, { [row.key]: row.value });
-		applyTheme();
+	/** Affichage avancé. Rien de ce qui touche à la santé ne dépend de ce réglage. */
+	get advanced(): boolean {
+		return current.display === 'avance';
+	},
+	load(): Promise<void> {
+		loading ??= (async () => {
+			const rows = await db.settings.bulkGet(Object.keys(defaults));
+			for (const row of rows) if (row) Object.assign(current, { [row.key]: row.value });
+			applyTheme();
+		})();
+		return loading;
 	},
 	async set<K extends keyof Settings>(key: K, value: Settings[K]) {
 		current[key] = value;

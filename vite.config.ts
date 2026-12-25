@@ -10,6 +10,8 @@ import { defineConfig } from 'vitest/config';
 const base = (process.env.BASE_PATH ?? '') as '' | `/${string}`;
 
 export default defineConfig({
+	// La version moderne de Dexie, sans le code ajouté pour les navigateurs d'avant 2020.
+	resolve: { alias: { dexie: 'dexie/dist/modern/dexie.min.mjs' } },
 	define: { __BASE__: JSON.stringify(base) },
 	plugins: [
 		tailwindcss(),

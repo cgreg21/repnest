@@ -16,6 +16,7 @@
 	import { cycleDuration } from '#lib/silhouette/skeleton.ts';
 	import { player } from '#lib/state/player.svelte.ts';
 	import { today } from '#lib/state/profiles.svelte.ts';
+	import { settings } from '#lib/state/settings.svelte.ts';
 	import PainDialog from './PainDialog.svelte';
 	import Reasons from './Reasons.svelte';
 	import Stepper from './Stepper.svelte';
@@ -189,7 +190,7 @@
 				{#if item.most}{isStopwatch(shown.item) ? t.mostTime : isTimed(shown.item) ? t.mostMinute : t.mostReps}
 				{:else if item.ramp}{set.loadRamp}
 				{:else}
-					{#if item.tempo}{set.tempo} : {set.tempoText(item.tempo)}.{/if}
+					{#if item.tempo && settings.advanced}{set.tempo} : {set.tempoText(item.tempo)}.{/if}
 					{#if item.reserve !== undefined && item.unit === 'reps'}{set.reserveText(item.reserve)}
 					{:else if item.effort}{set.effort} : {programText().efforts[item.effort].name.toLowerCase()}. {programText().efforts[item.effort].text}{/if}
 				{/if}

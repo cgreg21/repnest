@@ -1,8 +1,9 @@
 import type { Exercise } from '../data/types.ts';
 import { ageOn, daysBetween } from './dates.ts';
 import { balanceDose, itemSeconds, mobilityDose, strengthDose } from './dose.ts';
-import { assess, safeExercises } from './health.ts';
-import { LIMITS } from './health-rules.ts';
+import { assess } from './assess.ts';
+import { safeExercises } from './health.ts';
+import { LIMITS } from './limits.ts';
 import type { Focus, Item, Session } from './program-types.ts';
 import { draws } from './random.ts';
 import { TRAINS, zoneOf, type Zone } from './split.ts';

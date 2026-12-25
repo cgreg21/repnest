@@ -28,7 +28,11 @@
 	const BOTTOM = 24;
 	const LEFT = 30;
 	const RIGHT = 10;
-	let width = $state(320);
+	/** Mesuré après la mise en page, sans la forcer. D'ici là : la largeur dans une carte, au réglage normal. */
+	let box = $state.raw<DOMRectReadOnly>();
+	const width = $derived(Math.floor(box?.width ?? Math.min(innerWidth, 448) - 74));
+	/** Les nombres ne sont écrits que si on ouvre le volet. */
+	let numbers = $state(false);
 	/** Point lu au-dessus du graphique : le dernier, ou celui touché. */
 	let picked = $state<number>();
 	const index = $derived(picked !== undefined && picked < points.length ? picked : points.length - 1);
@@ -72,7 +76,7 @@
 	<span class="block text-lg font-semibold">{format(point.value)}</span>
 	<span class="text-sm text-muted">{point.label}</span>
 </p>
-<div class="mt-2" bind:clientWidth={width}>
+<div class="mt-2" bind:contentRect={box}>
 	<svg {width} height={HEIGHT} role="img" aria-label="{title}. {point.label} : {format(point.value)}" onpointerdown={pick} onpointermove={pick}>
 		{#each marks as mark (mark)}
 			<line class="grid" x1={LEFT} x2={width - RIGHT} y1={y(mark)} y2={y(mark)} />
@@ -98,12 +102,12 @@
 		{/each}
 	</svg>
 </div>
-<details class="mt-1 text-sm">
+<details class="mt-1 text-sm" bind:open={numbers}>
 	<summary class="flex min-h-12 cursor-pointer items-center text-mark">{t.numbers}</summary>
 	<table class="w-full">
 		<thead class="text-left text-muted"><tr><th class="py-1 font-normal">{head}</th><th class="py-1 text-right font-normal">{t.value}</th></tr></thead>
 		<tbody>
-			{#each points.toReversed() as item (item.at)}
+			{#each numbers ? points.toReversed() : [] as item (item.at)}
 				<tr class="border-t border-line"><td class="py-1.5">{item.label}</td><td class="py-1.5 text-right">{format(item.value)}</td></tr>
 			{/each}
 		</tbody>

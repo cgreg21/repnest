@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { ageOn } from '#lib/engine/dates.ts';
-	import { isTeen } from '#lib/engine/health.ts';
+	import { isTeen } from '#lib/engine/assess.ts';
 	import type { Phase } from '#lib/engine/questionnaire.ts';
 	import type { Profile } from '#lib/engine/types.ts';
-	import { i18n } from '#lib/i18n/index.svelte.ts';
+	import { profileText } from '#lib/i18n/profile.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
 	import HealthSummary from './HealthSummary.svelte';
 
 	let { profile }: { profile: Profile } = $props();
-	const t = $derived(i18n.t.profile);
+	const t = $derived(profileText());
 	const list = (items: string[]) => items.join(', ') || t.manage.none;
 	const rows = $derived<[Phase, string[]][]>([
 		['toi', [profile.name, t.manage.age(ageOn(profile.birth, today()))]],

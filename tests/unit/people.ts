@@ -1,8 +1,5 @@
-import {
-	askedConditions,
-	askedDetails,
-	checkExercise
-} from '../../src/lib/engine/health.ts';
+import { askedConditions, askedDetails } from '../../src/lib/engine/assess.ts';
+import { checkExercise } from '../../src/lib/engine/health.ts';
 import { addDays } from '../../src/lib/engine/dates.ts';
 import {
 	EQUIPMENT,

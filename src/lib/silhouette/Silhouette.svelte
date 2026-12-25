@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { settled } from '../motion.ts';
 	import { drawFigure, frameOf, type Frame, type Highlight } from './render.ts';
 	import { buildSkeleton, poseAt } from './skeleton.ts';
 	import type { Illustration, Sex } from './types.ts';
@@ -61,11 +62,15 @@
 		};
 		const observer = new IntersectionObserver(([entry]) => {
 			visible = entry!.isIntersecting;
-			sync();
+			// Le mouvement commence quand la page a fini d'arriver.
+			const busy = settled();
+			if (busy) void busy.then(sync);
+			else sync();
 		});
 		observer.observe(svg);
 		reduced.addEventListener('change', sync);
 		return () => {
+			visible = false;
 			observer.disconnect();
 			reduced.removeEventListener('change', sync);
 			cancelAnimationFrame(handle);

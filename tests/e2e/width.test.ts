@@ -11,13 +11,13 @@ const sheet = async (page: Page, name: string, label: string) => {
 };
 
 // Le texte agrandi sur le téléphone, sans atteindre la disposition « très grand texte », est le cas le plus serré.
-for (const [width, text] of [[320, 100], [320, 120], [360, 100], [360, 130], [412, 145], [430, 100]] as const) {
-	test(`aucun écran ne défile de côté à ${width} px, texte à ${text} %`, async ({ page }) => {
+for (const [width, text, display] of [[320, 100, 'avance'], [320, 120, 'avance'], [320, 120, 'simple'], [360, 100, 'avance'], [360, 130, 'avance'], [360, 130, 'simple'], [412, 145, 'avance'], [430, 100, 'avance']] as const) {
+	test(`aucun écran ne défile de côté à ${width} px, texte à ${text} %, affichage ${display}`, async ({ page }) => {
 		await page.setViewportSize({ width, height: 740 });
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.addInitScript((size) => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = `${size}%`)), text);
 		await page.goto('/profil');
-		await page.getByLabel('Restaurer un fichier').setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(history(localDay()))) });
+		await page.getByLabel('Restaurer un fichier').setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(history(localDay(), display))) });
 		await page.getByRole('dialog').getByRole('button', { name: 'Remplacer', exact: true }).click();
 		await expect(page.getByRole('heading', { name: 'Ta semaine' })).toBeVisible();
 		for (const path of PAGES) {

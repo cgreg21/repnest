@@ -9,14 +9,18 @@
 	import { catalog, findExercise } from '#lib/data/catalog.ts';
 	import type { Exercise } from '#lib/data/types.ts';
 	import { addDays } from '#lib/engine/dates.ts';
-	import { assess, checkExercise, safeExercises, type Reason } from '#lib/engine/health.ts';
+	import { assess } from '#lib/engine/assess.ts';
+	import { checkExercise, safeExercises, type Reason } from '#lib/engine/health.ts';
 	import { RATINGS, type Item, type Rating } from '#lib/engine/program-types.ts';
 	import { checkMove, nextTarget, type Target } from '#lib/engine/progress.ts';
 	import { alternatives, isAvailable } from '#lib/engine/select.ts';
 	import { catalogText, exerciseText } from '#lib/i18n/catalog.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { dailyText } from '#lib/i18n/daily.ts';
-	import { formatDay, programText } from '#lib/i18n/program.ts';
+	import { formatDay } from '#lib/i18n/day.ts';
+	import { homeText } from '#lib/i18n/home.ts';
+	import { profileText } from '#lib/i18n/profile.ts';
+	import { programText } from '#lib/i18n/program.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { unlock } from '#lib/player/cues.ts';
 	import Thumb from '#lib/silhouette/Thumb.svelte';
@@ -24,9 +28,11 @@
 	import { current } from '#lib/state/run.svelte.ts';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
 	import { plan } from '#lib/state/program.svelte.ts';
+	import { settings } from '#lib/state/settings.svelte.ts';
 
 	const PARTS = ['warmup', 'balance', 'tests', 'main', 'cooldown'] as const;
 	const t = $derived(programText());
+	const home = $derived(homeText());
 	const profile = $derived(profiles.active);
 	const now = today();
 	$effect(() => {
@@ -127,8 +133,9 @@
 					<span class="mt-1 block text-sm text-mark">
 						{t.set.line(item)}{exercise.unilateral ? ` ${t.set.perSide}` : ''}
 					</span>
-					<span class="mt-0.5 block text-sm text-muted">
-						{#if item.ramp}{t.set.ramp}
+					<span class="mt-0.5 block text-sm text-muted empty:hidden">
+						{#if !settings.advanced}{#if item.ramp}{t.set.ramp}{/if}
+						{:else if item.ramp}{t.set.ramp}
 						{:else if item.sets > 1}{t.set.rest} {t.duration(item.rest)}
 						{:else if item.effort}{t.set.effort} {t.efforts[item.effort].name.toLowerCase()}{/if}
 					</span>
@@ -156,23 +163,31 @@
 	</li>
 {/snippet}
 
-<svelte:head><title>{session ? t.focuses[session.focus] : t.title} · {i18n.t.app.name}</title></svelte:head>
+{#snippet list(part: string, rows: (typeof parts)[number]['rows'])}
+	<ul class="mt-3 grid items-start gap-3">
+		{#each rows as { item, exercise, reasons, target }, i (`${part}${i}${exercise.id}`)}
+			{@render row(item, exercise, reasons, target)}
+		{/each}
+	</ul>
+{/snippet}
+
+<svelte:head><title>{session ? home.focuses[session.focus] : home.program} · {i18n.t.app.name}</title></svelte:head>
 <BackLink href={pathTo('/programme')} label={t.session.back} />
 
 {#if profile && blocked}
-	<h1 class="mt-2">{t.title}</h1>
+	<h1 class="mt-2">{home.program}</h1>
 	<div class="mt-6 space-y-4"><HealthSummary person={profile} link /></div>
 {:else if session}
 	<header class="card hero mt-3 p-5" data-morph={session.id}>
-		<h1>{t.focuses[session.focus]}</h1>
+		<h1>{home.focuses[session.focus]}</h1>
 		<p class="mt-2 text-muted first-letter:uppercase">
 			{formatDay(session.date)} · {t.week(session.week)}
 		</p>
 		<p class="mt-3 flex flex-wrap items-center gap-2">
-			<span class="chip">{t.session.minutes(session.minutes)}</span>
-			<span class="chip">{i18n.t.profile.places[session.place]}</span>
-			{#if session.light}<span class="chip">{t.light}</span>{/if}
-			{#if session.tests.length}<span class="chip">{t.test}</span>{/if}
+			<span class="chip">{home.minutes(session.minutes)}</span>
+			<span class="chip">{profileText().places[session.place]}</span>
+			{#if session.light}<span class="chip">{home.light}</span>{/if}
+			{#if session.tests.length}<span class="chip">{home.test}</span>{/if}
 		</p>
 		{#if session.short}<p class="mt-3 text-sm">{t.session.short}</p>{/if}
 		{#if session.done}
@@ -202,17 +217,24 @@
 
 	{#each parts as { part, rows } (part)}
 		<section class="mt-8">
-			<h2>{t.session[part]}</h2>
-			{#if part === 'tests'}<p class="mt-1 text-sm text-muted">{t.testText}</p>{:else if part === 'balance'}<p class="mt-1 text-sm text-muted">{t.session.balanceText}</p>{/if}
-			<ul class="mt-3 grid items-start gap-3">
-				{#each rows as { item, exercise, reasons, target }, i (`${part}${i}${exercise.id}`)}
-					{@render row(item, exercise, reasons, target)}
-				{/each}
-			</ul>
+			{#if !settings.advanced && (part === 'warmup' || part === 'cooldown')}
+				<!-- La séance guidée les montre un par un : ici, un résumé suffit. -->
+				<details class="card p-4">
+					<summary class="cursor-pointer">
+						<span class="min-w-0"><span class="title text-sm">{t.session[part]}</span>
+							<span class="mt-0.5 block text-sm text-muted">{t.session.count(rows.length)}</span></span>
+					</summary>
+					{@render list(part, rows)}
+				</details>
+			{:else}
+				<h2>{t.session[part]}</h2>
+				{#if part === 'tests'}<p class="mt-1 text-sm text-muted">{t.testText}</p>{:else if part === 'balance'}<p class="mt-1 text-sm text-muted">{t.session.balanceText}</p>{/if}
+				{@render list(part, rows)}
+			{/if}
 		</section>
 	{/each}
 
-	{#if !session.done && !running}
+	{#if settings.advanced && !session.done && !running}
 		<details class="card mt-8 p-5">
 			<summary class="cursor-pointer font-semibold">{dailyText().idle.offline}</summary>
 			<p class="mt-2 text-sm text-muted">{t.session.finishText}</p>
@@ -283,6 +305,6 @@
 {:else if loaded}
 	<h1 class="mt-2">{t.session.unknown}</h1>
 {:else if profiles.ready && !profile}
-	<h1 class="mt-2">{t.title}</h1>
-	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{i18n.t.profile.manage.create}</a>
+	<h1 class="mt-2">{home.program}</h1>
+	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{profileText().manage.create}</a>
 {/if}

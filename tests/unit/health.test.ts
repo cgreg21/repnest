@@ -7,13 +7,8 @@ import {
 	addDays,
 	ageOn
 } from '../../src/lib/engine/dates.ts';
-import {
-	askedConditions,
-	assess,
-	checkExercise,
-	safeExercises,
-	settleHealth
-} from '../../src/lib/engine/health.ts';
+import { askedConditions, assess } from '../../src/lib/engine/assess.ts';
+import { checkExercise, safeExercises, settleHealth } from '../../src/lib/engine/health.ts';
 import {
 	EXTRA_RULES,
 	RULES

@@ -3,7 +3,7 @@ import { basisOf } from '#lib/engine/basis.ts';
 import { ageOn } from '#lib/engine/dates.ts';
 import type { Built } from '#lib/engine/program.ts';
 import type { Log, Program, Rating, Session } from '#lib/engine/program-types.ts';
-import { addSwap, shiftProgram } from '#lib/engine/progress.ts';
+import { shiftProgram } from '#lib/engine/absence.ts';
 import type { Day, Profile } from '#lib/engine/types.ts';
 import { today } from './profiles.svelte.ts';
 
@@ -119,6 +119,7 @@ export const plan = {
 	replace: (current: Profile, from: string, to: string) =>
 		enqueue(async () => {
 			if (!program) return;
+			const { addSwap } = await import('#lib/engine/progress.ts');
 			const swaps = addSwap(program.swaps, from, to);
 			await rebuild(plain(current), { program: { ...program, swaps }, sessions });
 		}),

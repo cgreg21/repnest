@@ -3,17 +3,21 @@
 	import BackLink from '#lib/components/BackLink.svelte';
 	import ExerciseList from '#lib/components/ExerciseList.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
+	import MoreDetails from '#lib/components/MoreDetails.svelte';
 	import Reasons from '#lib/components/Reasons.svelte';
 	import SetDetail from '#lib/components/SetDetail.svelte';
 	import { catalog, findExercise } from '#lib/data/catalog.ts';
 	import type { Exercise } from '#lib/data/types.ts';
-	import { assess, checkExercise, safeExercises } from '#lib/engine/health.ts';
+	import { assess } from '#lib/engine/assess.ts';
+	import { checkExercise, safeExercises } from '#lib/engine/health.ts';
 	import { adviceDose } from '#lib/engine/dose.ts';
 	import { nextTarget } from '#lib/engine/progress.ts';
 	import { alternatives, isAvailable, traitsOf } from '#lib/engine/select.ts';
 	import { catalogText, exerciseText } from '#lib/i18n/catalog.ts';
+	import { formatDay } from '#lib/i18n/day.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
-	import { formatDay, programText } from '#lib/i18n/program.ts';
+	import { profileText } from '#lib/i18n/profile.ts';
+	import { programText } from '#lib/i18n/program.ts';
 	import { pathTo } from '#lib/path.ts';
 	import MuscleMap from '#lib/silhouette/MuscleMap.svelte';
 	import Silhouette from '#lib/silhouette/Silhouette.svelte';
@@ -21,12 +25,13 @@
 	import { endPose } from '#lib/silhouette/skeleton.ts';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
 	import { plan } from '#lib/state/program.svelte.ts';
+	import { settings } from '#lib/state/settings.svelte.ts';
 
 	const VIEWS = ['motion', 'start', 'end'] as const;
 	const SIDES = ['face', 'dos'] as const;
 
 	const t = $derived(catalogText());
-	const labels = $derived(i18n.t.profile);
+	const labels = $derived(profileText());
 	const profile = $derived(profiles.active);
 	const exercise = $derived(findExercise(page.params.id));
 	const text = $derived(exercise && exerciseText(exercise.id));
@@ -75,7 +80,8 @@
 		return { item, target, session: next };
 	});
 
-	let view = $state<(typeof VIEWS)[number]>('motion');
+	let chosen = $state<(typeof VIEWS)[number]>('motion');
+	const view = $derived(settings.advanced ? chosen : 'motion');
 	/** Côté où les muscles principaux se voient le mieux. */
 	const bestSide = (item: Exercise) =>
 		item.primary.filter((muscle) => isVisible(muscle, 'dos')).length >
@@ -119,22 +125,22 @@
 					/>
 				{/key}
 			</div>
-			<fieldset class="mt-2 grid grid-cols-3 gap-2">
+			{#if settings.advanced}<fieldset class="mt-2 grid grid-cols-3 gap-2">
 				<legend class="sr-only">{t.view}</legend>
 				{#each VIEWS as value (value)}
 					<label class="tab">
-						<input type="radio" name="view" class="sr-only" {value} bind:group={view} />{t[value]}
+						<input type="radio" name="view" class="sr-only" {value} bind:group={chosen} />{t[value]}
 					</label>
 				{/each}
-			</fieldset>
+			</fieldset>{/if}
 			<h1 class="mt-5">{text.name}</h1>
 			<p class="mt-3 flex flex-wrap gap-2">
 				<span class="chip">{t.categories[exercise.category]}</span>
-				{#if t.patterns[exercise.pattern] !== t.categories[exercise.category]}
+				{#if settings.advanced && t.patterns[exercise.pattern] !== t.categories[exercise.category]}
 					<span class="chip">{t.patterns[exercise.pattern]}</span>
 				{/if}
 				<span class="chip">{t.levels[exercise.level]}</span>
-				{#if exercise.unilateral}<span class="chip">{t.unilateral}</span>{/if}
+				{#if settings.advanced && exercise.unilateral}<span class="chip">{t.unilateral}</span>{/if}
 			</p>
 		</div>
 
@@ -195,7 +201,10 @@
 				<h2>{t.need}</h2>
 				<p class="mt-2">{needs.join(' · ') || t.nothing}</p>
 			</section>
-			<section class="card p-4">
+			{#if !settings.advanced}<section>
+				<h2>{t.targets}</h2>
+				<p class="mt-2">{exercise.primary.map((muscle) => t.muscles[muscle]).join(', ')}</p>
+			</section>{:else}<section class="card p-4">
 				<div class="flex items-center justify-between gap-3">
 					<h2>{t.targets}</h2>
 					<fieldset class="flex gap-1">
@@ -228,11 +237,11 @@
 						{/if}
 					</dl>
 				</div>
-			</section>
+			</section>{/if}
 		</div>
 	</div>
 
-	{#if variants.length && !forbidden}
+	{#if settings.advanced && variants.length && !forbidden}
 		<h2 class="mt-10">{t.variants}</h2>
 		<ul class="mt-3 grid gap-2">
 			{#each variants as { kind, other } (kind)}
@@ -245,8 +254,12 @@
 			{/each}
 		</ul>
 	{/if}
-	<h2 class="mt-10 mb-3">{t.alternatives}</h2>
-	{#if swaps.length}<ExerciseList items={swaps} sex={profile.sex} />{:else}<p>{t.noAlternative}</p>{/if}
+	<!-- Un exercice écarté propose toujours autre chose. -->
+	{#if settings.advanced || forbidden}
+		<h2 class="mt-10 mb-3">{t.alternatives}</h2>
+		{#if swaps.length}<ExerciseList items={swaps} sex={profile.sex} />{:else}<p>{t.noAlternative}</p>{/if}
+	{/if}
+	<MoreDetails text={labels.display.exercise} />
 {:else if profiles.ready}
 	<h1 class="mt-2">{text.name}</h1>
 	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{labels.manage.create}</a>

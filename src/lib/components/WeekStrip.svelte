@@ -2,7 +2,7 @@
 	import { activeDays, streak, weekDays } from '#lib/engine/week.ts';
 	import type { Day } from '#lib/engine/types.ts';
 	import { dailyText } from '#lib/i18n/daily.ts';
-	import { formatDay } from '#lib/i18n/program.ts';
+	import { formatDay } from '#lib/i18n/day.ts';
 	import { current } from '#lib/state/run.svelte.ts';
 	import { plan } from '#lib/state/program.svelte.ts';
 

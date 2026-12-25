@@ -164,3 +164,35 @@ test('les palettes changent toute l’application, silhouettes comprises, et res
 	await expect(page.locator('html')).toHaveAttribute('data-palette', 'vert');
 	await expect(page.getByRole('radio', { name: 'Vert' })).toBeChecked();
 });
+
+test('barre du bas : aucun nom coupé, quelles que soient la largeur et la taille du texte', async ({ page }) => {
+	await page.goto('/programme');
+	const nav = page.getByRole('navigation');
+	for (const width of [320, 360, 390, 430]) {
+		await page.setViewportSize({ width, height: 740 });
+		for (const size of [100, 115, 130, 150, 200]) {
+			await page.evaluate((value) => (document.documentElement.style.fontSize = `${value}%`), size);
+			await expect(async () => {
+				const faults = await nav.evaluate((bar) => {
+					const { right } = bar.getBoundingClientRect();
+					const names = [...bar.querySelectorAll('span')].filter((name) => name.clientWidth > 1);
+					const boxes = names.map((name) => name.getBoundingClientRect());
+					return [
+						...(names.length === 5 || names.length === 1 ? [] : [`${names.length} noms`]),
+						...names.filter((name) => name.scrollWidth > name.clientWidth).map((name) => `${name.textContent} coupé`),
+						...boxes.filter((box, i) => box.right > (boxes[i + 1]?.left ?? right)).map((_, i) => `nom ${i} trop large`)
+					];
+				});
+				expect(faults, `${width} px, ${size} %`).toEqual([]);
+			}).toPass({ timeout: 2_000 });
+			// Caché ou non, chaque nom reste lu, et chaque bouton reste assez grand pour le doigt.
+			for (const name of ['Aujourd’hui', 'Programme', 'Exercices', 'Progrès', 'Profil']) {
+				const box = await nav.getByRole('link', { name, exact: true }).boundingBox();
+				expect(Math.min(box!.width, box!.height), `${name}, ${width} px, ${size} %`).toBeGreaterThanOrEqual(32);
+			}
+		}
+	}
+	await page.setViewportSize({ width: 320, height: 740 });
+	await page.evaluate(() => (document.documentElement.style.fontSize = ''));
+	await expect.poll(() => nav.locator('span').evaluateAll((names) => names.filter((name) => name.clientWidth > 1).length)).toBe(5);
+});

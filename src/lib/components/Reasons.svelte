@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { Reason } from '#lib/engine/health.ts';
 	import { catalogText } from '#lib/i18n/catalog.ts';
-	import { i18n } from '#lib/i18n/index.svelte.ts';
+	import { profileText } from '#lib/i18n/profile.ts';
 
 	/** Explique pourquoi un exercice est écarté ou doit être adapté. */
 	let { reasons }: { reasons: Reason[] } = $props();
-	const t = $derived(i18n.t.profile);
+	const t = $derived(profileText());
 	const origin = (reason: Reason) =>
 		reason.from === 'age' || reason.from === 'limite' ? undefined : t.conditions[reason.from];
 	const text = (reason: Reason) =>

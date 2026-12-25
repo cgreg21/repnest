@@ -6,12 +6,14 @@
 	import RunEnd from '#lib/components/RunEnd.svelte';
 	import SessionCard from '#lib/components/SessionCard.svelte';
 	import { findExercise } from '#lib/data/catalog.ts';
-	import { assess, checkExercise } from '#lib/engine/health.ts';
+	import { assess } from '#lib/engine/assess.ts';
+	import { checkExercise } from '#lib/engine/health.ts';
 	import type { Alarm } from '#lib/engine/pain.ts';
 	import type { Profile } from '#lib/engine/types.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { dailyText } from '#lib/i18n/daily.ts';
 	import { playerText } from '#lib/i18n/player.ts';
+	import { profileText } from '#lib/i18n/profile.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { player } from '#lib/state/player.svelte.ts';
 	import { current } from '#lib/state/run.svelte.ts';
@@ -91,5 +93,5 @@
 	<a href={pathTo('/')} class="btn btn-quiet mt-6">{i18n.t.nav.today}</a>
 {:else if profiles.ready && !profile}
 	<h1>{t.title}</h1>
-	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{i18n.t.profile.manage.create}</a>
+	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{profileText().manage.create}</a>
 {/if}

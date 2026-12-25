@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { build, heading, noOverflow } from './helpers.ts';
+import { advanced, build, heading, noOverflow } from './helpers.ts';
 
 test('trouve un exercice, le filtre et ouvre sa fiche', async ({ page }) => {
 	await page.goto('/');
 	await build(page);
-	await page.goto('/exercices');
+	await advanced(page, '/exercices');
 	const list = page.getByRole('main').getByRole('listitem');
 	await expect(list.first()).toBeVisible();
 	const total = await list.count();

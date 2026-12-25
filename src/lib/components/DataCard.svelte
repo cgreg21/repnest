@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Backup } from '#lib/engine/backup.ts';
 	import { dataText } from '#lib/i18n/data.ts';
-	import { formatDay } from '#lib/i18n/program.ts';
+	import { formatDay } from '#lib/i18n/day.ts';
 	import { eraseAll, exportBackup, readBackup, restoreBackup } from '#lib/state/data.ts';
 	import { profiles } from '#lib/state/profiles.svelte.ts';
 	import { settings } from '#lib/state/settings.svelte.ts';

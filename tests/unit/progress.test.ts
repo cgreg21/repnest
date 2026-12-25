@@ -3,7 +3,8 @@ import { catalog, findExercise } from '../../src/lib/data/catalog.ts';
 import { addDays, daysBetween } from '../../src/lib/engine/dates.ts';
 import { refreshProgram } from '../../src/lib/engine/program.ts';
 import type { Item, Log, Rating, Session } from '../../src/lib/engine/program-types.ts';
-import { absence, addSwap, checkMove, nextTarget, shiftProgram } from '../../src/lib/engine/progress.ts';
+import { absence, shiftProgram } from '../../src/lib/engine/absence.ts';
+import { addSwap, checkMove, nextTarget } from '../../src/lib/engine/progress.ts';
 import { TODAY } from './people.ts';
 import { generate, problems, profileOf } from './program.ts';
 

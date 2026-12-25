@@ -12,8 +12,10 @@ import {
 	WEEKLY_SETS,
 	type DoseContext
 } from './dose.ts';
-import { LIMITS, type Note } from './health-rules.ts';
-import { assess, safeExercises, type Assessment } from './health.ts';
+import { type Note } from './health-rules.ts';
+import { LIMITS } from './limits.ts';
+import { assess, type Assessment } from './assess.ts';
+import { safeExercises } from './health.ts';
 import {
 	isLight,
 	phaseOf,

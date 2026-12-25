@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { absence } from '#lib/engine/progress.ts';
+	import { absence } from '#lib/engine/absence.ts';
 	import type { Profile } from '#lib/engine/types.ts';
-	import { programText } from '#lib/i18n/program.ts';
+	import { homeText } from '#lib/i18n/home.ts';
 	import { today } from '#lib/state/profiles.svelte.ts';
 	import { plan } from '#lib/state/program.svelte.ts';
 
 	/** Propose la bonne reprise après une absence. Rien ne change sans l'accord de la personne. */
 	let { profile }: { profile: Profile } = $props();
 	const away = $derived(absence(plan.sessions, today()));
-	const all = $derived(programText().absences);
+	const all = $derived(homeText().absences);
 	const text = $derived(away.kind === 'aucune' ? undefined : all[away.kind]);
 	let busy = $state(false);
 	const run = async (task: () => Promise<unknown>) => {

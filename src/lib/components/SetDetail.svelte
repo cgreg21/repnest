@@ -4,6 +4,7 @@
 	import type { Item } from '#lib/engine/program-types.ts';
 	import type { Target } from '#lib/engine/progress.ts';
 	import { programText } from '#lib/i18n/program.ts';
+	import { settings } from '#lib/state/settings.svelte.ts';
 
 	interface Props {
 		item: Item;
@@ -37,11 +38,11 @@
 				: target!.step === 'charge' || target!.step === 'baisse' ? t.loadNew(load) : t.loadLast(load);
 			list.push([t.load, text]);
 		} else if (band && item.unit === 'reps') list.push([t.band, t.bandText]);
-		if (item.tempo) list.push([t.tempo, t.tempoText(item.tempo)]);
+		if (item.tempo && settings.advanced) list.push([t.tempo, t.tempoText(item.tempo)]);
 		if (item.reserve !== undefined) {
 			list.push([t.reserve, item.unit === 'reps' || exercise.measure === 'repetitions' ? t.reserveText(item.reserve) : t.reserveTime]);
 		} else if (item.effort) list.push([t.effort, `${all.efforts[item.effort].name}. ${all.efforts[item.effort].text}`]);
-		if (target?.last) {
+		if (target?.last && settings.advanced) {
 			const { sets, rating } = target.last;
 			list.push([t.last, t.lastText(sets.length, value(Math.min(...sets.map((set) => set.amount))), rating)]);
 		}

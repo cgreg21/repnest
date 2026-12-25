@@ -4,15 +4,18 @@
 	import ProfileCard from '#lib/components/ProfileCard.svelte';
 	import { dataText } from '#lib/i18n/data.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
+	import { profileText } from '#lib/i18n/profile.ts';
 	import { PALETTES } from '#lib/palettes.ts';
 	import { pathTo } from '#lib/path.ts';
 	import MuscleMap from '#lib/silhouette/MuscleMap.svelte';
 	import { install, isIos } from '#lib/state/install.svelte.ts';
 	import { profiles } from '#lib/state/profiles.svelte.ts';
-	import { settings, type Theme } from '#lib/state/settings.svelte.ts';
+	import { settings, type Display, type Theme } from '#lib/state/settings.svelte.ts';
 
-	const t = $derived(i18n.t.settings);
+	const t = $derived(profileText().settings);
 	const more = $derived(dataText());
+	const display = $derived(profileText().display);
+	const DISPLAYS: Display[] = ['simple', 'avance'];
 	const themes = $derived<[Theme, string][]>([
 		['dark', t.themeDark],
 		['light', t.themeLight],
@@ -38,12 +41,31 @@
 	{#if profiles.active}
 		{#key profiles.active.id}<ProfileCard profile={profiles.active} />{/key}
 	{:else if profiles.ready}
-		<a href={pathTo('/questionnaire')} class="btn btn-primary">{i18n.t.profile.manage.create}</a>
+		<a href={pathTo('/questionnaire')} class="btn btn-primary">{profileText().manage.create}</a>
 	{/if}
 </div>
 
 <h2 class="mt-10">{t.heading}</h2>
 <div class="card mt-3 divide-y divide-line px-5">
+	<fieldset class="scroll-mt-4 py-5" id="affichage" aria-describedby="affichage-texte">
+		<legend class="float-left mb-3 w-full font-semibold">{display.title}</legend>
+		<div class="clear-both grid grid-cols-2 gap-2">
+			{#each DISPLAYS as value (value)}
+				<label class="tab">
+					<input
+						type="radio"
+						name="display"
+						class="sr-only"
+						{value}
+						checked={settings.value.display === value}
+						onchange={() => settings.set('display', value)}
+					/>
+					{display.names[value]}
+				</label>
+			{/each}
+		</div>
+		<p class="mt-3 text-sm text-muted" id="affichage-texte" aria-live="polite">{display.texts[settings.value.display]}</p>
+	</fieldset>
 	<fieldset class="py-5">
 		<legend class="float-left mb-3 w-full font-semibold">{t.theme}</legend>
 		<div class="clear-both grid grid-cols-3 gap-2">
@@ -120,22 +142,22 @@
 		<div class="mt-5"><DataCard /></div>
 	</section>
 	<section class="py-5">
-		<h2>{i18n.t.install.title}</h2>
+		<h2>{profileText().install.title}</h2>
 		{#if install.installed}
-			<p class="mt-1 text-muted">{i18n.t.install.done}</p>
+			<p class="mt-1 text-muted">{profileText().install.done}</p>
 		{:else}
-			<p class="mt-1 text-muted">{i18n.t.install.why}</p>
+			<p class="mt-1 text-muted">{profileText().install.why}</p>
 			{#if install.canPrompt}
 				<button class="btn btn-primary mt-3" onclick={() => install.prompt()}>
-					{i18n.t.install.button}
+					{profileText().install.button}
 				</button>
 			{:else}
-				<p class="mt-2">{isIos ? i18n.t.install.ios : i18n.t.install.android}</p>
+				<p class="mt-2">{isIos ? profileText().install.ios : profileText().install.android}</p>
 			{/if}
 		{/if}
 	</section>
 	<section class="py-5">
-		<h2>{i18n.t.medical.title}</h2>
-		<p class="mt-1 text-muted">{i18n.t.medical.text}</p>
+		<h2>{profileText().medical.title}</h2>
+		<p class="mt-1 text-muted">{profileText().medical.text}</p>
 	</section>
 </div>

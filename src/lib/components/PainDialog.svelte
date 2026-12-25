@@ -2,13 +2,13 @@
 	import { catalog, findExercise } from '#lib/data/catalog.ts';
 	import type { Exercise } from '#lib/data/types.ts';
 	import { adviceDose } from '#lib/engine/dose.ts';
-	import { assess } from '#lib/engine/health.ts';
+	import { assess } from '#lib/engine/assess.ts';
 	import { ALARMS, painAlternatives, sparesZone, type Alarm } from '#lib/engine/pain.ts';
 	import { current, toRunItem, type Run } from '#lib/engine/player.ts';
 	import { JOINTS, type Joint, type Place, type Profile } from '#lib/engine/types.ts';
 	import { exerciseText } from '#lib/i18n/catalog.ts';
-	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { playerText } from '#lib/i18n/player.ts';
+	import { profileText } from '#lib/i18n/profile.ts';
 	import Thumb from '#lib/silhouette/Thumb.svelte';
 	import { player } from '#lib/state/player.svelte.ts';
 	import { today } from '#lib/state/profiles.svelte.ts';
@@ -23,7 +23,7 @@
 	}
 	let { run, profile, place, week, onalarm }: Props = $props();
 	const t = $derived(playerText().pain);
-	const labels = $derived(i18n.t.profile);
+	const labels = $derived(profileText());
 	let dialog: HTMLDialogElement;
 	let zone = $state<Joint | 'autre'>();
 	const sore = $derived(findExercise(current(run).item.exerciseId)!);

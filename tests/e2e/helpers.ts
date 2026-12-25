@@ -18,6 +18,14 @@ export const noOverflow = async (page: Page, label: string) =>
 		label
 	).toEqual([]);
 
+/** Passe en affichage avancé, puis revient à la page donnée. */
+export async function advanced(page: Page, path = '/') {
+	await page.goto('/profil');
+	await page.getByText('Avancé', { exact: true }).click();
+	await expect(page.getByText('Tout : les 26 semaines')).toBeVisible();
+	await page.goto(path);
+}
+
 interface Options {
 	name?: string;
 	age?: number;

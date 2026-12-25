@@ -9,7 +9,7 @@ import { JOINTS, PLACES, type Profile } from './types.ts';
 
 export const BACKUP_VERSION = 1;
 /** Réglages sauvegardés. Le brouillon du questionnaire et les dates de rappel restent sur l'appareil. */
-export const BACKUP_SETTINGS = ['theme', 'palette', 'sound', 'vibration', 'calendarTime', 'activeProfile'] as const;
+export const BACKUP_SETTINGS = ['display', 'theme', 'palette', 'sound', 'vibration', 'calendarTime', 'activeProfile'] as const;
 
 export interface Backup {
 	app: 'repnest';
@@ -131,6 +131,7 @@ const run: z.ZodMiniType<Run> = z.strictObject({
 });
 const setting = z.union([
 	z.strictObject({ key: z.literal('theme'), value: z.enum(['auto', 'light', 'dark']) }),
+	z.strictObject({ key: z.literal('display'), value: z.enum(['simple', 'avance']) }),
 	z.strictObject({ key: z.literal('palette'), value: z.enum(PALETTES) }),
 	z.strictObject({ key: z.enum(['sound', 'vibration']), value: z.boolean() }),
 	z.strictObject({ key: z.literal('calendarTime'), value: z.string().check(z.regex(/^([01]\d|2[0-3]):[0-5]\d$/)) }),

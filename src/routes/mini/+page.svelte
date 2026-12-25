@@ -2,11 +2,12 @@
 	import { goto } from '$app/navigation';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import { catalog, findExercise } from '#lib/data/catalog.ts';
-	import { assess } from '#lib/engine/health.ts';
+	import { assess } from '#lib/engine/assess.ts';
 	import { MINI_MINUTES, MINI_PLACES, miniSession, type MiniMinutes, type MiniPlace } from '#lib/engine/mini.ts';
 	import { exerciseText } from '#lib/i18n/catalog.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { dailyText } from '#lib/i18n/daily.ts';
+	import { profileText } from '#lib/i18n/profile.ts';
 	import { programText } from '#lib/i18n/program.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { unlock } from '#lib/player/cues.ts';
@@ -104,5 +105,5 @@
 	{:else}<p class="mt-5">{t.none}</p>{/if}
 	{#if place === 'travail'}<p class="mt-6 text-sm text-muted">{t.why}</p>{/if}
 {:else if profiles.ready && !profile}
-	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{i18n.t.profile.manage.create}</a>
+	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{profileText().manage.create}</a>
 {/if}

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { build, heading, noOverflow } from './helpers.ts';
+import { advanced, build, heading, noOverflow } from './helpers.ts';
 
 const cards = (page: Page) => page.getByRole('main').locator('a[href^="/programme/w"]');
 const create = async (page: Page) => {
@@ -17,6 +17,7 @@ const jump = async (page: Page, days: number) => {
 test('crée le programme, montre les 26 semaines et le détail des séries', async ({ page }) => {
 	await page.goto('/');
 	await build(page);
+	await advanced(page);
 	await create(page);
 	await expect(page.getByRole('radio', { name: /^Semaine \d+/ })).toHaveCount(26);
 	await expect(cards(page)).toHaveCount(3);
@@ -62,6 +63,7 @@ test('crée le programme, montre les 26 semaines et le détail des séries', asy
 test('noter une séance, déplacer la suivante et remplacer un exercice', async ({ page }) => {
 	await page.goto('/');
 	await build(page);
+	await advanced(page);
 	await create(page);
 	await page.goto('/');
 	await expect(page.getByRole('heading', { name: 'Séance du jour', exact: true })).toBeVisible();
@@ -160,9 +162,10 @@ test('à 70 ans : équilibre dans la séance et la mini-séance, et sorties avec
 	// Dans la séance guidée, l'équilibre vient juste après l'échauffement.
 	await page.getByRole('button', { name: 'Commencer la séance' }).click();
 	const chip = page.getByRole('main').getByText('Équilibre', { exact: true });
-	for (let i = 0; i < 8 && !(await chip.isVisible()); i++) {
+	for (let i = 1; i < 12; i++) {
+		await expect(page.getByText(`Exercice ${i} sur`)).toBeVisible();
+		if (await chip.isVisible()) break;
 		await page.getByRole('button', { name: 'Passer', exact: true }).click();
-		await page.waitForTimeout(50);
 	}
 	await expect(chip).toBeVisible();
 	await page.goto('/mini');

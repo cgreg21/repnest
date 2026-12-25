@@ -13,6 +13,10 @@ async function audit(page: Page, label: string) {
 async function enlarged(page: Page, label: string) {
 	await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
 	await expect(page.locator('html[data-big]')).toBeAttached();
+	// « Réduire les animations » laisse passer une image avant le résultat final.
+	await page.evaluate(async () => {
+		for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+	});
 	const faults = await page.evaluate(() => {
 		const width = document.documentElement.clientWidth;
 		const shown = (item: Element) => item.checkVisibility() && !item.closest('.sr-only, svg');
@@ -34,10 +38,10 @@ const both = async (page: Page, label: string) => {
 	await audit(page, label);
 	await enlarged(page, label);
 };
-async function restore(page: Page, theme: 'dark' | 'light') {
+async function restore(page: Page, theme: 'dark' | 'light', display: 'simple' | 'avance' = 'avance') {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/profil');
-	const data = { ...history(localDay()), settings: [{ key: 'theme', value: theme }, { key: 'activeProfile', value: 'p' }] };
+	const data = { ...history(localDay()), settings: [{ key: 'display', value: display }, { key: 'theme', value: theme }, { key: 'activeProfile', value: 'p' }] };
 	await page.getByLabel('Restaurer un fichier').setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)) });
 	await page.getByRole('dialog').getByRole('button', { name: 'Remplacer', exact: true }).click();
 	await expect(page.getByRole('heading', { name: 'Ta semaine' })).toBeVisible();
@@ -89,6 +93,17 @@ for (const theme of ['dark', 'light'] as const) {
 		await both(page, 'fin de séance');
 	});
 }
+
+test('accessibilité de l’affichage simple', async ({ page }) => {
+	test.setTimeout(60_000);
+	await restore(page, 'light', 'simple');
+	await both(page, 'accueil');
+	for (const [path, wait] of [['/programme', 'Semaine'], ['/exercices', 'Exercices'], ['/exercices/squat', 'Squat'], ['/progres', 'Records'], ['/programme/w17s1', 'Commencer']] as const) {
+		await page.goto(path);
+		await expect(page.getByText(wait).first()).toBeVisible();
+		await both(page, path);
+	}
+});
 
 test('accessibilité du premier lancement', async ({ page }) => {
 	test.setTimeout(60_000);

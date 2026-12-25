@@ -7,19 +7,26 @@
 	import AbsenceCard from '#lib/components/AbsenceCard.svelte';
 	import CalendarExport from '#lib/components/CalendarExport.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import MoreDetails from '#lib/components/MoreDetails.svelte';
 	import SessionCard from '#lib/components/SessionCard.svelte';
 	import { addDays, weekday } from '#lib/engine/dates.ts';
-	import { assess } from '#lib/engine/health.ts';
+	import { assess } from '#lib/engine/assess.ts';
 	import { isLight, phaseOf, PHASES, TEST_WEEKS, WEEKS } from '#lib/engine/program-types.ts';
+	import { formatDay } from '#lib/i18n/day.ts';
+	import { homeText } from '#lib/i18n/home.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
-	import { formatDay, programText } from '#lib/i18n/program.ts';
+	import { profileText } from '#lib/i18n/profile.ts';
+	import { programText } from '#lib/i18n/program.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { last } from '#lib/motion.ts';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
 	import { plan } from '#lib/state/program.svelte.ts';
+	import { settings } from '#lib/state/settings.svelte.ts';
 
 	const t = $derived(programText());
-	const labels = $derived(i18n.t.profile);
+	const home = $derived(homeText());
+	const labels = $derived(profileText());
 	const profile = $derived(profiles.active);
 	const now = today();
 	const blocked = $derived(profile ? assess(profile, now).blocks.length > 0 : false);
@@ -41,6 +48,8 @@
 	const phase = $derived(phaseOf(selected));
 	const shown = $derived(plan.sessions.filter((item) => item.week === selected));
 	const count = $derived(plan.sessions.filter((item) => item.done).length);
+	/** Plus rien à faire : on peut en commencer un autre, même en affichage simple. */
+	const over = $derived(!plan.sessions.some((item) => !item.done && item.date >= now));
 	/** Avancement de chaque semaine, de 0 à 1. */
 	const filled = $derived(
 		all.map((week) => {
@@ -65,8 +74,8 @@
 	};
 </script>
 
-<svelte:head><title>{t.title} · {i18n.t.app.name}</title></svelte:head>
-<h1>{t.title}</h1>
+<svelte:head><title>{home.program} · {i18n.t.app.name}</title></svelte:head>
+<h1>{home.program}</h1>
 
 {#if profile && blocked}
 	<div class="mt-6 space-y-4"><HealthSummary person={profile} link /></div>
@@ -85,51 +94,60 @@
 		<AbsenceCard {profile} />
 	</div>
 
-	<fieldset class="mt-6">
-		<legend class="sr-only">{t.weeks}</legend>
-		<div class="grid gap-4">
-			{#each byPhase as group (group.phase)}
-				<div>
-					<h2 class="text-xs text-muted">{t.phases[group.phase].name}</h2>
-					<div class="mt-2 grid grid-cols-6 gap-1.5">
-						{#each group.weeks as week (week)}
-							<label
-								class={[
-									'week',
-									{
-										light: isLight(week) || program.weeks[week - 1]?.comeback,
-										test: TEST_WEEKS.includes(week),
-										now: week === current
-									}
-								]}
-								style:--fill={filled[week - 1]}
-							>
-								<input
-									type="radio"
-									name="week"
-									class="sr-only"
-									value={week}
-									bind:group={selected}
-									aria-label={[
-										t.week(week),
-										...(week === current ? [t.current] : []),
-										...(isLight(week) ? [t.light] : []),
-										...(TEST_WEEKS.includes(week) ? [t.test] : [])
-									].join(', ')}
-								/>{week}
-							</label>
-						{/each}
+	{#if settings.advanced}
+		<fieldset class="mt-6">
+			<legend class="sr-only">{t.weeks}</legend>
+			<div class="grid gap-4">
+				{#each byPhase as group (group.phase)}
+					<div>
+						<h2 class="text-xs text-muted">{t.phases[group.phase].name}</h2>
+						<div class="mt-2 grid grid-cols-6 gap-1.5">
+							{#each group.weeks as week (week)}
+								<label
+									class={[
+										'week',
+										{
+											light: isLight(week) || program.weeks[week - 1]?.comeback,
+											test: TEST_WEEKS.includes(week),
+											now: week === current
+										}
+									]}
+									style:--fill={filled[week - 1]}
+								>
+									<input
+										type="radio"
+										name="week"
+										class="sr-only"
+										value={week}
+										bind:group={selected}
+										aria-label={[
+											t.week(week),
+											...(week === current ? [t.current] : []),
+											...(isLight(week) ? [home.light] : []),
+											...(TEST_WEEKS.includes(week) ? [home.test] : [])
+										].join(', ')}
+									/>{week}
+								</label>
+							{/each}
+						</div>
 					</div>
-				</div>
-			{/each}
-		</div>
-		<p class="mt-3 text-sm text-muted" aria-hidden="true">{t.legend}</p>
-	</fieldset>
+				{/each}
+			</div>
+			<p class="mt-3 text-sm text-muted" aria-hidden="true">{t.legend}</p>
+		</fieldset>
+	{/if}
 
 	<section class="mt-8" aria-live="polite">
-		<h2>{t.week(selected)} · {t.phases[phase].name}</h2>
-		<p class="mt-1 text-sm text-muted">
-			{t.phases[phase].text}
+		{#if settings.advanced}<h2>{t.week(selected)} · {t.phases[phase].name}</h2>
+		{:else}
+			<div class="keep-cols grid grid-cols-[3rem_1fr_3rem] items-center gap-2 text-center">
+				<button class="btn btn-quiet rotate-180 px-0 disabled:opacity-40" aria-label={t.before} disabled={selected <= 1} onclick={() => selected--}><Icon name="next" size={20} /></button>
+				<h2>{t.week(selected)}</h2>
+				<button class="btn btn-quiet px-0 disabled:opacity-40" aria-label={t.after} disabled={selected >= WEEKS} onclick={() => selected++}><Icon name="next" size={20} /></button>
+			</div>
+		{/if}
+		<p class="mt-1 text-sm text-muted empty:hidden">
+			{#if settings.advanced}{t.phases[phase].text}{/if}
 			{#if isLight(selected)}{t.lightText}{/if}
 			{#if TEST_WEEKS.includes(selected)}{t.testText}{/if}
 		</p>
@@ -156,8 +174,9 @@
 	{/if}
 	<div class="mt-8 flex flex-col items-start gap-2">
 		<CalendarExport {now} />
-		<button class="btn btn-quiet" onclick={() => dialog?.showModal()}>{t.restart}</button>
+		{#if settings.advanced || over}<button class="btn btn-quiet" onclick={() => dialog?.showModal()}>{t.restart}</button>{/if}
 	</div>
+	<MoreDetails text={labels.display.program} />
 	<dialog
 		bind:this={dialog}
 		aria-labelledby="restart-title"
@@ -178,7 +197,7 @@
 	</dialog>
 {:else if profile && plan.ready(profile)}
 	<section class="card mt-6 p-5">
-		<h2>{t.create.title}</h2>
+		<h2>{home.create}</h2>
 		<p class="mt-2">{t.create.text}</p>
 		<p class="mt-3 flex flex-wrap gap-2">
 			<span class="chip">{labels.goals[profile.goal].label}</span>
@@ -199,7 +218,7 @@
 			{busy ? t.create.busy : t.create.button}
 		</button>
 	</section>
-	<ol class="mt-6 grid gap-3">
+	{#if settings.advanced}<ol class="mt-6 grid gap-3">
 		{#each byPhase as { phase: name, weeks } (name)}
 			<li class="card p-4">
 				<p class="text-sm text-muted">{t.create.weeks(weeks[0]!, weeks.at(-1)!)}</p>
@@ -207,7 +226,7 @@
 				<p class="mt-1 text-sm">{t.phases[name].text}</p>
 			</li>
 		{/each}
-	</ol>
+	</ol>{/if}
 {:else if profiles.ready && !profile}
 	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{labels.manage.create}</a>
 {/if}

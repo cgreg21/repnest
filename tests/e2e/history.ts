@@ -6,7 +6,7 @@ import { random } from '../unit/people.ts';
 import { generate, profileOf } from '../unit/program.ts';
 
 /** Seize semaines d'entraînement plausibles, jusqu'à hier, pour une personne inventée. */
-export function history(today: string): Backup {
+export function history(today: string, display: 'simple' | 'avance' = 'avance'): Backup {
 	const r = random(7);
 	const profile = profileOf({ sex: 'femme', level: 2, minutes: 45, equipment: ['halteres', 'elastiques'] });
 	profile.health.answeredOn = today;
@@ -37,7 +37,7 @@ export function history(today: string): Backup {
 		id: i + 1, profileId: profile.id, date: addDays(today, -days), place: 'travail' as const, minutes: 5, exerciseIds: ['squat', 'pompe-mur'].filter((id) => findExercise(id))
 	}));
 	return {
-		app: 'repnest', version: 1, date: today, settings: [{ key: 'theme', value: 'dark' }, { key: 'activeProfile', value: profile.id }],
+		app: 'repnest', version: 1, date: today, settings: [{ key: 'display', value: display }, { key: 'theme', value: 'dark' }, { key: 'activeProfile', value: profile.id }],
 		profiles: [profile], programs: [built.program], sessions, logs, minis, runs: []
 	};
 }

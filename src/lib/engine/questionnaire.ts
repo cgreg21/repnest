@@ -1,6 +1,6 @@
 import { ageOn } from './dates.ts';
-import { askedDetails, assess, isTeen } from './health.ts';
-import { LIMITS } from './health-rules.ts';
+import { askedDetails, assess, isTeen } from './assess.ts';
+import { LIMITS } from './limits.ts';
 import {
 	LOADED,
 	SCREENING,

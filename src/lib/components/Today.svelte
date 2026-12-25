@@ -4,11 +4,11 @@
 	import SessionCard from '#lib/components/SessionCard.svelte';
 	import WeekStrip from '#lib/components/WeekStrip.svelte';
 	import { backupDue } from '#lib/engine/backup-due.ts';
-	import { assess } from '#lib/engine/health.ts';
+	import { assess } from '#lib/engine/assess.ts';
 	import { activeDays } from '#lib/engine/week.ts';
-	import { programText } from '#lib/i18n/program.ts';
 	import type { Profile } from '#lib/engine/types.ts';
 	import { dailyText } from '#lib/i18n/daily.ts';
+	import { homeText } from '#lib/i18n/home.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { current } from '#lib/state/run.svelte.ts';
 	import { today } from '#lib/state/profiles.svelte.ts';
@@ -17,7 +17,7 @@
 
 	/** Accueil d'une personne qui a déjà un profil. */
 	let { profile }: { profile: Profile } = $props();
-	const t = $derived(programText().today);
+	const t = $derived(homeText().today);
 	const now = today();
 	const blocked = $derived(assess(profile, now).blocks.length > 0);
 	const ready = $derived(!blocked && plan.ready(profile) && current.ready(profile));
@@ -65,12 +65,12 @@
 		{:else if !doneToday}
 			<div class="card p-5">
 				<p>{t.over}</p>
-				<a href={pathTo('/programme')} class="btn btn-primary mt-4">{programText().title}</a>
+				<a href={pathTo('/programme')} class="btn btn-primary mt-4">{homeText().program}</a>
 			</div>
 		{/if}
 	{:else if ready}
 		<div class="card p-5">
-			<h2>{programText().create.title}</h2>
+			<h2>{homeText().create}</h2>
 			<p class="mt-2">{t.none}</p>
 			<a href={pathTo('/programme')} class="btn btn-primary mt-4">{t.create}</a>
 		</div>

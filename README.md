@@ -38,9 +38,9 @@ Mesuré le 25 décembre 2026 sur un ordinateur, avec un processeur bridé quatre
 | Objectif | Résultat |
 |---|---|
 | Lighthouse mobile, 95 ou plus | Performance 96 au premier lancement, 100 sur l'accueil et la séance ; accessibilité et bonnes pratiques 100 |
-| JavaScript initial, moins de 100 Ko gzip | 96,2 Ko au premier lancement, 99,8 Ko sur l'accueil avec un profil |
-| Animations à 60 images/s | 60 images/s pendant une série. Entre deux pages, quelques images en retard à l'ouverture d'une longue liste |
-| Programme de 26 semaines, moins de 500 ms | 246 à 272 ms, affichage compris, pour le profil le plus chargé |
+| JavaScript initial, moins de 100 Ko gzip | 96,8 Ko au premier lancement, 91,5 Ko sur l'accueil avec un profil |
+| Animations à 60 images/s | 60 images/s pendant une série. Entre deux pages, une image en retard au plus sur 25 |
+| Programme de 26 semaines, moins de 500 ms | 242 à 272 ms, affichage compris, pour le profil le plus chargé |
 
 Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:4173 --form-factor=mobile` pendant que `npm run serve` tourne.
 
@@ -57,8 +57,10 @@ Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:
 | Une séance fermée brutalement reprend à la bonne série | `tests/unit/player.test.ts`, `tests/e2e/player.test.ts` |
 | Exporter puis importer rend les mêmes données | `tests/unit/backup.test.ts`, `tests/e2e/progress.test.ts` |
 | Interface à 360 × 640, 360 × 800 et 430 × 932, en portrait | `tests/e2e/shell.test.ts`, `tests/e2e/player.test.ts` |
-| Transitions entre pages, retour au même endroit d'une liste, « réduire les animations » | `tests/unit/motion.test.ts`, `tests/e2e/motion.test.ts` |
+| Transitions entre pages, page déjà dessinée à l'arrivée, retour au même endroit d'une liste, « réduire les animations » | `tests/unit/motion.test.ts`, `tests/e2e/motion.test.ts` |
 | Équilibre à chaque séance dès 65 ans, appui gardé après une chute | `tests/unit/program.test.ts`, `tests/unit/mini.test.ts`, `tests/e2e/program.test.ts` |
+| Barre du bas : aucun nom coupé, de 320 à 430 px et jusqu'à 200 % | `tests/e2e/shell.test.ts` |
+| Affichage simple par défaut, avancé au choix ; consignes de santé dans les deux | `tests/e2e/display.test.ts` |
 | Contrastes des six palettes, en sombre et en clair | `tests/e2e/shell.test.ts` |
 | WCAG 2.2 AA, dans les deux thèmes et avec le texte à 200 % | `tests/e2e/a11y.test.ts`. L'outil automatique ne remplace pas un essai avec TalkBack ou VoiceOver |
 

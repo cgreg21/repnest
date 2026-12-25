@@ -29,6 +29,12 @@ const inView = (key: string) =>
 	});
 
 let running: ViewTransition | undefined;
+/** Fin de l'animation en cours, s'il y en a une. Les dessins qui peuvent attendre attendent. */
+export const settled = (): Promise<unknown> | undefined => running?.finished.catch(() => {});
+
+const early: (() => void)[] = [];
+/** À faire avant la première image d'une nouvelle page, pour ne plus rien calculer pendant l'animation. */
+export const beforeShow = (task: () => void) => void early.push(task);
 
 /** Anime le passage d'une page à l'autre, si le téléphone le permet et si la personne ne l'a pas refusé. */
 export function transition(navigation: OnNavigate): Promise<void> | undefined {
@@ -61,6 +67,7 @@ export function transition(navigation: OnNavigate): Promise<void> | undefined {
 			if (before) before.style.viewTransitionName = '';
 			resolve();
 			await navigation.complete.catch(() => {});
+			for (const task of early) task();
 			after = before && mark();
 		});
 		running = mine;
@@ -68,7 +75,9 @@ export function transition(navigation: OnNavigate): Promise<void> | undefined {
 		mine.ready.catch(() => {});
 		void mine.finished.finally(() => {
 			if (after) after.style.viewTransitionName = '';
-			if (running === mine) delete root.dataset.move;
+			if (running !== mine) return;
+			running = undefined;
+			delete root.dataset.move;
 		});
 	});
 }

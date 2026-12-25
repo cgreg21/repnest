@@ -1,6 +1,6 @@
 import type { Pattern } from '../data/types.ts';
-import type { Absence, MoveRefusal, Step } from '../engine/progress.ts';
-import type { Focus, Item, Phase, Rating } from '../engine/program-types.ts';
+import type { MoveRefusal, Step } from '../engine/progress.ts';
+import type { Item, Phase, Rating } from '../engine/program-types.ts';
 
 const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count > 1 ? many : one}`;
 /** « 45 s », « 1 min 30 », « 12 min ». */
@@ -17,13 +17,6 @@ const phases: Record<Phase, { name: string; text: string }> = {
 	construction: { name: 'Construction', text: 'Le nombre de séries monte petit à petit.' },
 	intensification: { name: 'Intensification', text: 'Les séries deviennent plus difficiles, sans jamais aller à l’échec.' },
 	consolidation: { name: 'Consolidation', text: 'Deux sélections d’exercices alternent pour varier et garder tes progrès.' }
-};
-const focuses: Record<Focus, string> = {
-	corps: 'Corps entier',
-	haut: 'Haut du corps',
-	bas: 'Bas du corps',
-	cardio: 'Cardio',
-	mobilite: 'Mobilité'
 };
 const efforts: Record<NonNullable<Item['effort']>, { name: string; text: string }> = {
 	leger: { name: 'Léger', text: 'Tu pourrais chanter.' },
@@ -60,35 +53,13 @@ const refusals: Record<MoveRefusal, string> = {
 	occupe: 'Déjà une séance',
 	recuperation: 'Moins de 48 h de récupération'
 };
-const absences: Record<Exclude<Absence['kind'], 'aucune'>, { title: string; text: (days: number) => string; action: string }> = {
-	decaler: {
-		title: 'On reprend où tu en étais',
-		text: (days) => `${days} jours sans séance. Décale la suite : tu ne perds rien.`,
-		action: 'Décaler la suite'
-	},
-	alleger: {
-		title: 'Reprise en douceur',
-		text: (days) => `${days} jours sans séance. La suite est décalée, avec une première semaine allégée.`,
-		action: 'Reprendre plus léger'
-	},
-	recommencer: {
-		title: 'Nouveau départ ?',
-		text: (days) => `${days} jours sans séance. Repartir du début est souvent plus sûr. Ton historique est gardé.`,
-		action: 'Recommencer le programme'
-	}
-};
-
 export const frProgram = {
 	phases,
-	focuses,
 	efforts,
 	ratings,
 	refusals,
-	absences,
 	duration,
-	title: 'Programme',
 	create: {
-		title: 'Tes 26 semaines',
 		text: 'Un programme construit avec tes réponses, qui s’adapte si elles changent.',
 		frame: (sessions: number, minutes: number) => `${sessions} séances par semaine, ${minutes} min chacune`,
 		start: 'Quand commencer ?',
@@ -102,10 +73,10 @@ export const frProgram = {
 	week: (index: number) => `Semaine ${index}`,
 	weekOf: (index: number) => `Semaine ${index} sur 26`,
 	weeks: 'Choisir une semaine',
+	before: 'Semaine précédente',
+	after: 'Semaine suivante',
 	current: 'semaine en cours',
-	light: 'Allégée',
 	lightText: 'Environ 40 % de séries en moins, pour récupérer.',
-	test: 'Bilan',
 	testText: 'Trois mesures simples pour suivre tes progrès, sans charge maximale.',
 	doneCount: (done: number, total: number) => `${done} sur ${plural(total, 'séance faite', 'séances faites')}`,
 	noSession: 'Pas de séance cette semaine.',
@@ -128,14 +99,11 @@ export const frProgram = {
 	session: {
 		back: 'Programme',
 		unknown: 'Cette séance n’existe pas.',
-		minutes: (minutes: number) => `${minutes} min`,
-		exercises: (count: number) => plural(count, 'exercice'),
-		done: 'Faite',
-		missed: 'Pas faite',
 		doneOn: (day: string, rating: string) => `Faite le ${day}. Ressenti : ${rating.toLowerCase()}.`,
 		undo: 'Annuler',
 		tests: 'Bilan',
 		warmup: 'Échauffement',
+		count: (count: number) => plural(count, 'exercice'),
 		balance: 'Équilibre',
 		balanceText: 'Garde un appui solide à portée de main. Si tu vacilles, tiens-toi ou repose le pied.',
 		main: 'Séance',
@@ -202,16 +170,6 @@ export const frProgram = {
 		target: 'Objectif',
 		step: (step: Step, amount: string, load?: string) => steps[step](amount, load),
 		repsValue: (count: number) => plural(count, 'répétition')
-	},
-	today: {
-		session: 'Séance du jour',
-		next: 'Prochaine séance',
-		missed: 'Séance à rattraper',
-		done: 'Séance du jour faite. Bien joué !',
-		open: 'Voir la séance',
-		none: 'Ton programme de 26 semaines est prêt à être créé.',
-		create: 'Créer mon programme',
-		over: 'Programme terminé. Tu peux en commencer un nouveau.'
 	}
 };
 export type ProgramMessages = typeof frProgram;

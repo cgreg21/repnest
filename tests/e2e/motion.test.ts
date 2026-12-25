@@ -37,6 +37,14 @@ test('la vignette devient la silhouette, et le retour retrouve la liste au même
 
 	const card = page.getByRole('main').getByRole('listitem').nth(20).getByRole('link');
 	await card.scrollIntoViewIfNeeded();
+	// Les lignes découvertes prennent leur vraie hauteur : on attend que la page ne bouge plus.
+	await page.evaluate(async () => {
+		for (let same = 0, before = scrollY; same < 5; before = scrollY) {
+			await new Promise(requestAnimationFrame);
+			same = scrollY === before ? same + 1 : 0;
+		}
+	});
+	const top = (await card.boundingBox())!.y;
 	const place = await page.evaluate(() => scrollY);
 	expect(place).toBeGreaterThan(500);
 	await card.click();
@@ -50,8 +58,39 @@ test('la vignette devient la silhouette, et le retour retrouve la liste au même
 	expect(await seen(page)).toEqual(expect.arrayContaining(['back', '::view-transition-group(morph-image)']));
 	expect(Math.abs((await page.evaluate(() => scrollY)) - place)).toBeLessThan(2);
 	await expect(card).toBeInViewport();
+	expect(Math.abs((await card.boundingBox())!.y - top)).toBeLessThan(3);
 	expect(await page.locator('[style*="view-transition-name"]').count()).toBe(0);
 	expect(errors).toEqual([]);
+});
+
+test('les pages arrivent déjà dessinées, sans travail pendant l’animation', async ({ page }) => {
+	await start(page);
+	// Au moment où l'animation commence : vignettes visibles encore vides, et contenu présent ou non.
+	await page.evaluate(() => {
+		const native = document.startViewTransition.bind(document);
+		document.startViewTransition = (callback) => {
+			const result = native(callback);
+			void result.ready.then(() => {
+				const shown = [...document.querySelectorAll('main .thumb')].filter((item) => {
+					const { top, bottom } = item.getBoundingClientRect();
+					return top < innerHeight && bottom > 0;
+				});
+				Object.assign(window, { arrival: { shown: shown.length, blank: shown.filter((item) => !item.querySelector('svg')).length, charts: document.querySelectorAll('main svg[role=img]').length } });
+			});
+			return result;
+		};
+	});
+	const arrival = () => page.evaluate(() => (window as unknown as { arrival: { shown: number; blank: number; charts: number } }).arrival);
+	await page.getByRole('link', { name: 'Exercices', exact: true }).click();
+	await expect(page.getByRole('searchbox')).toBeVisible();
+	await still(page);
+	const list = await arrival();
+	expect(list.shown).toBeGreaterThan(0);
+	expect(list.blank).toBe(0);
+	await page.getByRole('link', { name: 'Progrès', exact: true }).click();
+	await expect(page.getByRole('heading', { name: 'Régularité' })).toBeVisible();
+	await still(page);
+	expect((await arrival()).charts).toBeGreaterThanOrEqual(5);
 });
 
 test('la carte s’ouvre en séance, et le retour garde la semaine choisie', async ({ page }) => {

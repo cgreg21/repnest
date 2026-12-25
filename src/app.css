@@ -538,6 +538,11 @@
 	}
 }
 
+/* Message posé en bas de l'écran : la page peut défiler assez pour dégager un bouton caché dessous. */
+:root:has(.toast) main {
+	padding-bottom: 18rem;
+}
+
 /*
  * Texte agrandi par la personne : moins de marges, une seule colonne, et la police de lecture à la
  * place de la police large. `data-big` est posé par LargeText.svelte.
@@ -601,17 +606,6 @@
 	& .field {
 		padding: 0.5rem;
 	}
-	/* Barre du bas : les cinq icônes grandissent, seul le nom de la page ouverte s'affiche. */
-	& nav a:not([aria-current]) span {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-	}
-	& nav li:has([aria-current]) {
-		flex: none;
-	}
 }
 
 /*
@@ -636,28 +630,31 @@
 		translate: var(--in);
 	}
 }
+/* Sur l'animation seulement : posées sur la page, ces valeurs feraient recalculer tout son style. */
 :root {
-	--in: 0 0;
-	--out: 0 0;
+	&::view-transition {
+		--in: 0 0;
+		--out: 0 0;
+	}
 
-	&[data-move='right'] {
+	&[data-move='right']::view-transition {
 		--in: 3.5rem 0;
 		--out: -3.5rem 0;
 	}
-	&[data-move='left'] {
+	&[data-move='left']::view-transition {
 		--in: -3.5rem 0;
 		--out: 3.5rem 0;
 	}
-	&[data-move='forward'] {
+	&[data-move='forward']::view-transition {
 		--in: 0 2rem;
 	}
-	&[data-move='back'] {
+	&[data-move='back']::view-transition {
 		--out: 0 2rem;
 	}
-	&[data-move='open'] {
+	&[data-move='open']::view-transition {
 		--in: 0 8rem;
 	}
-	&[data-move='close'] {
+	&[data-move='close']::view-transition {
 		--out: 0 8rem;
 	}
 }

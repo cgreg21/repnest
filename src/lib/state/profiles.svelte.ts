@@ -1,6 +1,7 @@
 import { db } from '#lib/db/index.ts';
 import type { Draft } from '#lib/engine/questionnaire.ts';
 import type { Profile } from '#lib/engine/types.ts';
+import { settings } from './settings.svelte.ts';
 
 let list = $state<Profile[]>([]);
 let activeId = $state<string>();
@@ -28,7 +29,9 @@ export const profiles = {
 		loading ??= (async () => {
 			const [rows, active] = await Promise.all([
 				db.profiles.orderBy('createdAt').toArray(),
-				db.settings.get('activeProfile')
+				db.settings.get('activeProfile'),
+				// Les pages attendent les profils : elles s'ouvrent ainsi tout de suite dans le bon affichage.
+				settings.load()
 			]);
 			list = rows;
 			activeId = active?.value as string | undefined;

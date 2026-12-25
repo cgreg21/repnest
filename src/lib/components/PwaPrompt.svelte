@@ -19,7 +19,7 @@
 
 <div role="status" class="fixed inset-x-4 bottom-24 z-20 mx-auto max-w-md">
 	{#if !quiet && (needRefresh || offlineReady)}
-		<div class="card p-4 shadow-lg">
+		<div class="toast card p-4 shadow-lg">
 			<p>{needRefresh ? i18n.t.update.ready : i18n.t.offline.ready}</p>
 			<div class="mt-3 flex gap-2">
 				{#if needRefresh}
