@@ -42,7 +42,7 @@
 				{/each}
 			</fieldset>
 		</div>
-		<div class="mt-2 flex gap-2 overflow-x-auto p-1">
+		<div class="mt-2 flex max-h-60 flex-wrap gap-2 overflow-y-auto p-1">
 			{#each samples as sample, i (sample.id)}
 				<button
 					class="stage relative w-16 flex-none cursor-pointer aria-pressed:border-mark"

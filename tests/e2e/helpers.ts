@@ -2,11 +2,21 @@ import { expect, type Page } from '@playwright/test';
 
 export const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 export const next = (page: Page) => page.getByRole('button', { name: /^(C’est parti|Continuer|Terminer|Enregistrer)$/ }).click();
+/** Rien ne défile de côté : ni la page, ni une zone à l'intérieur. */
 export const noOverflow = async (page: Page, label: string) =>
 	expect(
-		await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
+		await page.evaluate(() => {
+			const root = document.documentElement;
+			const zones = [...document.querySelectorAll('body *')].filter(
+				(item) => item.scrollWidth > item.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(item).overflowX) && !item.matches('input, select')
+			);
+			return [
+				...(root.scrollWidth > root.clientWidth ? [`page : ${root.scrollWidth} px au lieu de ${root.clientWidth}`] : []),
+				...zones.map((item) => `${item.tagName} ${item.className}`)
+			];
+		}),
 		label
-	).toBeLessThanOrEqual(0);
+	).toEqual([]);
 
 interface Options {
 	name?: string;

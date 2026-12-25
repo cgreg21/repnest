@@ -54,11 +54,6 @@
 			(!level || item.level === Number(level))
 		);
 	};
-	/** La catégorie choisie peut être hors de l'écran, à droite. */
-	const showChosen = (row: HTMLElement) => {
-		const chosen = row.querySelector<HTMLElement>(':checked')?.parentElement;
-		if (chosen) row.scrollLeft = chosen.offsetLeft - 96;
-	};
 	const shown = $derived(sorted[filters.group].filter(matches));
 </script>
 
@@ -77,7 +72,7 @@
 		<input type="search" class="field pl-12" placeholder={t.search} bind:value={filters.values.search} />
 	</label>
 
-	<fieldset class="chips mt-3" {@attach showChosen}>
+	<fieldset class="chips mt-3">
 		<legend class="sr-only">{t.category}</legend>
 		{#each ['', ...CATEGORIES] as const as value (value)}
 			<label class="tab">
