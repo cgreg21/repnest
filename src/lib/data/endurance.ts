@@ -4,9 +4,10 @@ import { run } from './cardio.ts';
 import type { Exercise } from './types.ts';
 
 /** Vélo elliptique, sorties en extérieur, et sorties avec un chien. */
-const outside = maker({ category: 'cardio', places: ['exterieur'], measure: 'duree' });
+const outside = maker({ category: 'cardio', posture: 'debout', places: ['exterieur'], measure: 'duree' });
 const glide = maker({
 	category: 'cardio',
+	posture: 'debout',
 	places: ['maison', 'salle'],
 	equipment: ['elliptique'],
 	measure: 'duree',

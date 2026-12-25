@@ -13,7 +13,7 @@
 - **`/dev/silhouettes` reste dans l'application livrée**, sans lien vers elle, pour vérifier les poses sur un vrai téléphone.
 - **Proportions et attaches vérifiées sur des mesures publiées** : voir [anatomie.md](anatomie.md). Des tests échouent si le dessin s'en écarte.
 - **La hanche de profil a son propre tracé** (`src/lib/silhouette/hip.ts`), car les fessiers relient deux segments. La fesse s'écrase sur le siège, le banc ou le sol.
-- **Un exercice déclare ses contraintes, les règles de santé portent sur elles** (`src/lib/engine/health-rules.ts`). Écrire une règle par condition pour chacun des 120 exercices multiplierait les oublis. Un exercice peut quand même ajouter sa propre règle, seulement plus stricte.
+- **Un exercice déclare ses contraintes, les règles de santé portent sur elles** (`src/lib/engine/health-rules.ts`). Écrire une règle par condition pour chacun des 223 exercices multiplierait les oublis. Un exercice peut quand même ajouter sa propre règle, seulement plus stricte.
 - **Aucune charge extérieure avant 16 ans.** Le prompt prévoyait des charges légères à modérées dès 13 ans ; la HAS les réserve à l'après-puberté. L'option la plus sûre l'emporte. Entre 16 et 17 ans : charges légères, avec un adulte.
 - **Pas de question sur la corpulence avant 18 ans**, en plus du poids : la morphologie est alors réglée sur « intermédiaire ».
 - **Accord médical** : déclaré par la personne, annulé dès qu'un nouveau risque est coché, et redemandé avec le questionnaire au bout d'un an. Un asthme non contrôlé ou une poussée d'arthrose bloque même avec un accord.
@@ -58,3 +58,11 @@
 - **Deux affichages** (`settings.advanced`, réglage « Affichage » du profil). Simple par défaut : prochaine séance, semaine en cours, exercices possibles, régularité et records. Avancé : tout. Les calculs sont les mêmes ; seul ce qui est montré change. Les blocages, les conseils, les adaptations de santé et le bouton « J’ai mal » ne doivent jamais dépendre de ce réglage. Une page qui cache quelque chose le dit (`MoreDetails.svelte`).
 - **L’équilibre est une partie à part de la séance**, facultative dans les données : les programmes et les sauvegardes d’avant restent valables. Il ne compte ni dans les séries, ni dans les records.
 - **Un chien compte comme du matériel** : les sorties à deux ne sont proposées qu’à ceux qui cochent « Un chien ».
+- **Une aide pour se déplacer** (canne, déambulateur, béquilles, fauteuil roulant) est rangée avec la santé, dans `conditions` : elle passe par les mêmes règles, et les profils et sauvegardes d’avant restent valables. Une seule à la fois. Sans réponse à une question liée, la lecture la plus prudente s’applique.
+- **Chaque exercice déclare la position du corps** (`posture`) : assis, assis avec les jambes, debout en se tenant, debout, au sol. Les règles des aides portent sur elle. Un test compare cette position au dessin.
+- **Avec un déambulateur, des béquilles ou un fauteuil, pas de séance « bas du corps »** : trop peu d’exercices de jambes restent. Le corps entier alterne avec le souffle et la souplesse (`planFocus`).
+- **Les versions assises ou avec appui passent en dernier pour les autres** (`isTooEasy` dans `select.ts`). Dès 65 ans, elles servent aussi, mais l’équilibre se travaille debout.
+- **En fauteuil, la chaise dessinée devient un fauteuil roulant** (`src/lib/silhouette/aid.ts`) : les données de l’exercice ne changent pas.
+- **« Yoga » et « Assis » sont des onglets, pas des catégories** : un exercice garde sa catégorie, qui sert au programme.
+- **« Souplesse » à l’écran, `mobilite` dans le code** : le mot est plus courant, et renommer la donnée casserait les sauvegardes.
+- **Pas encore couverts** : usage d’un seul bras, amputation, hémiplégie. Il faudrait des exercices et des dessins propres à chaque situation.

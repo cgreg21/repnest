@@ -89,11 +89,14 @@
 			? 'dos'
 			: 'face';
 	let side = $derived<(typeof SIDES)[number]>(exercise ? bestSide(exercise) : 'face');
+	/** Assis dans son propre fauteuil : pas besoin de chaise. */
+	const sits = $derived(profile?.health.conditions.includes('fauteuil') && exercise?.posture.startsWith('assis'));
 	const needs = $derived(
 		exercise
 			? [
 					...exercise.equipment.map((item) => labels.equipment[item]),
-					...exercise.props.map((item) => t.props[item])
+					...exercise.props.map((item) => (item === 'chaise' && sits ? t.wheelchair : t.props[item])),
+					...(exercise.aids?.length === 1 ? [labels.conditions[exercise.aids[0]!]] : [])
 				]
 			: []
 	);
@@ -139,6 +142,7 @@
 				{#if settings.advanced && t.patterns[exercise.pattern] !== t.categories[exercise.category]}
 					<span class="chip">{t.patterns[exercise.pattern]}</span>
 				{/if}
+				{#if exercise.yoga}<span class="chip">{t.kinds.yoga}</span>{/if}
 				<span class="chip">{t.levels[exercise.level]}</span>
 				{#if settings.advanced && exercise.unilateral}<span class="chip">{t.unilateral}</span>{/if}
 			</p>

@@ -54,6 +54,8 @@ export interface Exercise extends ExerciseSafety {
 	measure: 'repetitions' | 'duree' | 'distance';
 	/** Se fait un côté après l'autre. */
 	unilateral: boolean;
+	/** Posture de yoga, pour la retrouver dans la liste. */
+	yoga?: true;
 	illustration: Illustration;
 }
 

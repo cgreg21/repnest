@@ -8,6 +8,7 @@ import type { Exercise } from './types.ts';
  */
 const steady = maker({
 	category: 'equilibre',
+	posture: 'appui',
 	places: ['maison', 'salle', 'exterieur', 'travail'],
 	props: ['appui'],
 	intensity: 'legere',

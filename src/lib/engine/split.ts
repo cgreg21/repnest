@@ -47,11 +47,12 @@ export function planDays(preferred: readonly number[], count: number, firstWeekd
 /**
  * Répartit le travail : corps entier jusqu'à 3 séances, haut et bas à 4, équilibre avec cardio ou
  * mobilité à 5 et 6. Deux séances intenses de la même zone sont toujours séparées de 48 h.
+ * Sans séance de jambes possible (`split` faux), le corps entier alterne avec des jours modérés.
  */
-export function planFocus(days: readonly number[], goal: Goal): Focus[] {
+export function planFocus(days: readonly number[], goal: Goal, split = true): Focus[] {
 	const count = days.length;
 	const easy: Focus = goal === 'mobilite' ? 'mobilite' : 'cardio';
-	const options: Focus[] = [...(count <= 3 ? (['corps'] as const) : []), 'haut', 'bas', easy];
+	const options: Focus[] = split ? [...(count <= 3 ? (['corps'] as const) : []), 'haut', 'bas', easy] : ['corps', easy];
 	const between = gaps(days);
 	let best: Focus[] = days.map(() => easy);
 	let bestScore = -Infinity;
@@ -73,6 +74,12 @@ export function planFocus(days: readonly number[], goal: Goal): Focus[] {
 		if (score > bestScore) [best, bestScore] = [plan, score];
 	};
 	visit([]);
+	if (!split) {
+		// Souffle et souplesse à tour de rôle : les bras ne font pas du cardio tous les jours modérés.
+		const calm: Focus[] = goal === 'mobilite' ? ['mobilite', 'cardio'] : ['cardio', 'mobilite'];
+		let turn = 0;
+		return best.map((focus) => (focus === easy ? calm[turn++ % 2]! : focus));
+	}
 	// À 6 séances avec un objectif de mobilité, un des deux jours modérés entretient le souffle.
 	if (goal === 'mobilite' && best.filter((focus) => focus === easy).length > 1) {
 		best = best.with(best.lastIndexOf(easy), 'cardio');

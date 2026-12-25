@@ -8,6 +8,8 @@
 
 Chaque exercice déclare les contraintes qu’il impose au corps (`genou-profond`, `charge`, `impact-eleve`…). Les règles ci-dessous portent sur ces contraintes. Un seul « interdit » suffit à écarter un exercice, quelles que soient les autres conditions. Un exercice peut ajouter une règle plus stricte, jamais en assouplir une.
 
+Il déclare aussi la position du corps : `assis` (les jambes ne servent pas), `assis-jambes` (assis, les jambes travaillent), `appui` (debout en se tenant), `debout` (sans se tenir) ou `sol`. Les règles pour la canne, le déambulateur, les béquilles et le fauteuil roulant portent surtout sur elle. S’y ajoutent `debout-charge` et `debout-equilibre` (debout avec un poids, ou en équilibre), `appui-equilibre` (en équilibre, même en se tenant), `avec-aide` (marcher avec sa propre aide) et `transfert` (quitter son fauteuil pour une machine ou un vélo).
+
 ## Blocage avant tout programme
 
 Inspiré du questionnaire Q-AAP+ et des signes d’alerte du guide de la HAS ([has-guide](#has-guide)). Un seul « oui » bloque tout, jusqu’à la confirmation d’un accord médical :
@@ -19,7 +21,7 @@ Inspiré du questionnaire Q-AAP+ et des signes d’alerte du guide de la HAS ([h
 - As-tu eu une opération ou une hospitalisation récente ? Au cours des 6 derniers mois. Un accouchement est demandé plus loin.
 - Un médecin t’a-t-il déconseillé le sport ? Ou conseillé de n’en faire que sous surveillance médicale.
 
-Un accord médical est aussi exigé pour : une tension mal contrôlée ([has-hta](#has-hta)), une complication du diabète ([has-diabete](#has-diabete)), une fracture liée à l’ostéoporose ([bjsm](#bjsm)), des signes d’alerte du dos ou du cou ([has-lombalgie](#has-lombalgie)), la grossesse et la première année après l’accouchement ([has-grossesse](#has-grossesse), [csep](#csep)).
+Un accord médical est aussi exigé pour : une tension mal contrôlée ([has-hta](#has-hta)), une complication du diabète ([has-diabete](#has-diabete)), une fracture liée à l’ostéoporose ([bjsm](#bjsm)), des signes d’alerte du dos ou du cou ([has-lombalgie](#has-lombalgie)), une lésion haute de la moelle épinière ([moelle](#moelle)), la grossesse et la première année après l’accouchement ([has-grossesse](#has-grossesse), [csep](#csep)).
 
 Deux situations bloquent même avec un accord, tant que la réponse n’a pas changé : un asthme non contrôlé ([has-asthme](#has-asthme)) et une poussée d’arthrose ([has-arthrose](#has-arthrose)).
 
@@ -144,6 +146,30 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 - **À adapter** : `charge` (Souffle pendant l’effort, sans jamais bloquer ta respiration.), `statique` (Tiens moins longtemps, et respire en continu.)
 - **Sources** : [has-grossesse](#has-grossesse), [csep](#csep), [prudence](#prudence)
 
+### Canne
+
+- **Interdit** : `debout-charge`, `debout-equilibre`, `sans-appui`, `suspension`, `impact-eleve`, `impact-moyen`, `chien`
+- **À adapter** : `debout` (Fais-le à côté d’un mur ou d’une chaise stable.), `appui` (Tiens-toi à un appui solide et fixe, jamais seulement sur ta canne ou ton déambulateur.), `sol` (Pose une chaise solide à côté, pour descendre au sol et te relever.)
+- **Sources** : [oms](#oms), [prudence](#prudence)
+
+### Déambulateur
+
+- **Interdit** : `debout`, `appui-equilibre`, `sol`, `sans-appui`, `impact-eleve`, `impact-moyen`
+- **À adapter** : `appui` (Tiens-toi à un appui solide et fixe, jamais seulement sur ta canne ou ton déambulateur.)
+- **Sources** : [oms](#oms), [assis](#assis), [prudence](#prudence)
+
+### Béquilles
+
+- **Interdit** : `debout`, `appui-equilibre`, `sol`, `sans-appui`, `impact-eleve`, `impact-moyen`
+- **À adapter** : `appui` (Tiens-toi à un appui solide et fixe, jamais seulement sur ta canne ou ton déambulateur.)
+- **Sources** : [oms](#oms), [assis](#assis), [prudence](#prudence)
+
+### Fauteuil roulant
+
+- **Interdit** : `debout`, `sol`, `appui-equilibre`, `sans-appui`, `impact-eleve`, `impact-moyen`
+- **À adapter** : `appui` (Freins serrés, ton fauteuil juste derrière toi, et quelqu’un à côté.), `assis` (Dans ton fauteuil : freins serrés sauf pour rouler, dos droit, et ceinture si ton buste manque d’appui.), `assis-jambes` (Dans ton fauteuil : freins serrés sauf pour rouler, dos droit, et ceinture si ton buste manque d’appui.), `transfert` (Il faut quitter ton fauteuil : freins serrés, et quelqu’un à côté si besoin.)
+- **Sources** : [oms](#oms), [moelle](#moelle), [epaules](#epaules), [assis](#assis), [prudence](#prudence)
+
 ## Règles ajoutées par une précision
 
 ### Diabète avec complication
@@ -182,9 +208,29 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 - **À adapter** : rien
 - **Sources** : [has-chutes](#has-chutes), [chiens-chutes](#chiens-chutes), [prudence](#prudence)
 
+### Béquilles, une jambe ne doit pas porter
+
+- **Interdit** : `appui`, `avec-aide`, `assis-jambes`
+- **À adapter** : rien
+- **Sources** : [prudence](#prudence)
+
+### Fauteuil roulant, jambes qui ne bougent pas
+
+- **Interdit** : `assis-jambes`
+- **À adapter** : rien
+- **Sources** : [prudence](#prudence)
+
+### Fauteuil roulant, sans pouvoir tenir debout avec un appui
+
+- **Interdit** : `appui`
+- **À adapter** : rien
+- **Sources** : [prudence](#prudence)
+
 ## À relire en priorité par un professionnel
 
 - Toutes les règles dont la source est `prudence` : cou, épaule, coude, poignet, hanche, genou, cheville, hernie discale. Elles limitent les gestes les plus contraignants, sans recommandation officielle qui le demande mot pour mot.
+- Toutes les règles liées à une aide pour se déplacer. L’OMS recommande la même activité aux personnes en situation de handicap, sans dire quels exercices choisir : le tri par position du corps est un choix de l’application.
+- Les conseils donnés pour une lésion haute de la moelle épinière (dysréflexie autonome, chaleur).
 - L’âge de 16 ans comme repère de l’« après-puberté ».
 - Le choix des exercices autorisés pendant la grossesse et le post-partum.
 - La règle « accord médical déclaré par la personne », que l’application ne peut pas vérifier.
@@ -205,4 +251,8 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 - <a id="has-ado"></a>**has-ado** : [HAS, Activité physique chez l’enfant et l’adolescent, synthèse (2025)](https://www.has-sante.fr/jcms/p_3702017/fr/)
 - <a id="bjsm"></a>**bjsm** : [Strong, steady and straight, consensus britannique sur l’ostéoporose (BJSM, 2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9304091/)
 - <a id="csep"></a>**csep** : [Directive canadienne 2025 sur l’activité physique la première année après l’accouchement](https://pubmed.ncbi.nlm.nih.gov/40139673/)
+- <a id="oms"></a>**oms** : [OMS, Lignes directrices sur l’activité physique et la sédentarité, dont les personnes en situation de handicap (2020)](https://www.who.int/publications/i/item/9789240015128)
+- <a id="moelle"></a>**moelle** : [Martin Ginis et al., activité physique et lésion de la moelle épinière, recommandations internationales (Spinal Cord, 2018)](https://www.nature.com/articles/s41393-017-0017-3)
+- <a id="epaules"></a>**epaules** : [Programme STOMPS, étirer et renforcer les épaules en fauteuil roulant (université de Washington)](https://sci.washington.edu/spasticity/Paraplegic%20shld%20therex%20instructions%20(STOMPS)-%20part%201.pdf)
+- <a id="assis"></a>**assis** : [NHS, Sitting exercises : exercices assis pour les personnes à mobilité réduite](https://www.nhs.uk/live-well/exercise/sitting-exercises/)
 - <a id="prudence"></a>**prudence** : Choix de prudence de l’application, sans source directe

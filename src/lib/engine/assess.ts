@@ -1,6 +1,7 @@
 import { ageOn, daysBetween, weeksSince } from './dates.ts';
 import { LIMITS } from './limits.ts';
 import {
+	AIDS,
 	GENERAL,
 	JOINTS,
 	MATERNITY,
@@ -38,6 +39,7 @@ export type Advice =
 	| 'ado-charge'
 	| 'senior'
 	| 'chute'
+	| 'moelle'
 	| 'reprise';
 
 export interface Assessment {
@@ -45,7 +47,7 @@ export interface Assessment {
 	/** Vide : l'application peut proposer des exercices. */
 	blocks: Block[];
 	/** Réponses qui exigent un accord médical, même s'il a déjà été confirmé. */
-	needsClearance: (ScreeningQuestion | Condition)[];
+	needsClearance: (ScreeningQuestion | Condition | 'moelle')[];
 	maxIntensity: Intensity;
 	/** Répétitions à toujours garder en réserve. */
 	minReserve: number;
@@ -63,7 +65,8 @@ export function askedConditions(person: Pick<Person, 'birth' | 'sex'>, today: Da
 	return [
 		...JOINTS,
 		...GENERAL.filter((item) => item !== 'surpoids' || !isTeen(person, today)),
-		...(person.sex === 'homme' ? [] : MATERNITY)
+		...(person.sex === 'homme' ? [] : MATERNITY),
+		...AIDS
 	];
 }
 
@@ -83,7 +86,12 @@ export function askedDetails(person: Person, today: Day): Detail[] {
 		['accouchement-date', has('post-partum')],
 		['cesarienne', has('post-partum')],
 		['perinee', has('post-partum')],
-		['chute', ageOn(person.birth, today) >= LIMITS.balanceAge]
+		['appui-jambes', has('bequilles')],
+		['jambes-actives', has('fauteuil')],
+		['debout-appui', has('fauteuil') && person.health.details['jambes-actives'] === true],
+		['moelle', has('fauteuil')],
+		// Un fauteuil n'empêche pas de tomber, mais la question porte sur la marche.
+		['chute', ageOn(person.birth, today) >= LIMITS.balanceAge && !has('fauteuil')]
 	];
 	return list.filter(([, asked]) => asked).map(([detail]) => detail);
 }
@@ -100,6 +108,7 @@ export function assess(person: Person, today: Day): Assessment {
 	if (has('hypertension') && !details['hypertension-stable']) needsClearance.push('hypertension');
 	if (has('diabete') && details['diabete-complication']) needsClearance.push('diabete');
 	if (has('osteoporose') && details['osteoporose-fracture']) needsClearance.push('osteoporose');
+	if (has('fauteuil') && details.moelle) needsClearance.push('moelle');
 	for (const item of MATERNITY) if (has(item)) needsClearance.push(item);
 
 	const blocks: Block[] = [];
@@ -144,8 +153,9 @@ export function assess(person: Person, today: Day): Assessment {
 	if (has('diabete') && details['diabete-hypo']) advice.push('diabete-hypo');
 	if (teen) advice.unshift('ado');
 	if (teen && age >= LIMITS.loadAge) advice.push('ado-charge');
-	if (age >= LIMITS.balanceAge) advice.push('senior');
+	if (age >= LIMITS.balanceAge && !has('fauteuil')) advice.push('senior');
 	if (details.chute) advice.push('chute');
+	if (has('fauteuil') && details.moelle) advice.push('moelle');
 	if (needsClearance.length > 0) advice.push('reprise');
 
 	return {

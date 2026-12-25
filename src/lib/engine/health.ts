@@ -9,6 +9,7 @@ import {
 	type Condition,
 	type Day,
 	type Detail,
+	type Equipment,
 	type ExerciseSafety,
 	type Profile
 } from './types.ts';
@@ -32,11 +33,25 @@ function ruleSets(person: Person, age: number, today: Day): [Condition | 'age', 
 	add(has('post-partum') && details.perinee !== true, 'post-partum', 'sans-perinee');
 	add(age >= LIMITS.balanceAge || details.chute === true, 'age', 'equilibre');
 	add(details.chute === true, 'age', 'chute');
+	add(has('bequilles') && details['appui-jambes'] !== true, 'bequilles', 'appui-jambes');
+	add(has('fauteuil') && details['jambes-actives'] !== true, 'fauteuil', 'jambes-actives');
+	add(has('fauteuil') && details['debout-appui'] !== true, 'fauteuil', 'debout-appui');
 	return sets;
 }
 
+const isLoaded = (exercise: ExerciseSafety) =>
+	exercise.strains.includes('charge') || exercise.equipment.some((item) => LOADED.includes(item));
+/** Il faut s'installer dessus. */
+const SEATS: readonly Equipment[] = ['machines', 'velo', 'rameur', 'barre-banc'];
+
 const factorsOf = (exercise: ExerciseSafety): Factor[] => [
 	...exercise.strains,
+	exercise.posture === 'appui' && exercise.aids ? 'avec-aide' : exercise.posture,
+	...(exercise.posture === 'debout' && isLoaded(exercise) ? ['debout-charge' as const] : []),
+	...(exercise.strains.includes('equilibre') && (exercise.posture === 'debout' || (exercise.posture === 'appui' && !exercise.aids))
+		? [`${exercise.posture}-equilibre` as const]
+		: []),
+	...(exercise.posture.startsWith('assis') && exercise.equipment.some((item) => SEATS.includes(item)) ? ['transfert' as const] : []),
 	...(exercise.impact === 'faible' ? [] : [`impact-${exercise.impact}` as const]),
 	...(exercise.intensity === 'legere' ? [] : [`intensite-${exercise.intensity}` as const])
 ];
@@ -77,8 +92,9 @@ function judge(
 	const forbid = (from: Reason['from'], note: Note = 'pas-pour-toi') =>
 		reasons.push({ from, status: 'interdit', note });
 
-	const loaded =
-		exercise.strains.includes('charge') || exercise.equipment.some((item) => LOADED.includes(item));
+	const loaded = isLoaded(exercise);
+	const { aids } = exercise;
+	if (aids && !person.health.conditions.some((item) => (aids as readonly Condition[]).includes(item))) forbid('limite', 'autre-aide');
 	if (result.age < Math.max(exercise.minAge, LIMITS.minAge)) forbid('age');
 	if (loaded && result.loads === 'aucune') forbid('age');
 	if (loaded && result.loads === 'legeres') {

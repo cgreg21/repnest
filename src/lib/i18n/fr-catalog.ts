@@ -1,5 +1,6 @@
 import type { Category, Pattern, Prop } from '../data/types.ts';
 import type { Note } from '../engine/health-rules.ts';
+import type { Kind } from '../state/filters.svelte.ts';
 import type { Level } from '../engine/types.ts';
 import type { Muscle } from '../silhouette/types.ts';
 import { exercises } from './fr-exercises.ts';
@@ -26,8 +27,19 @@ const categories: Record<Category, string> = {
 	musculation: 'Musculation',
 	renforcement: 'Renfo',
 	cardio: 'Cardio',
-	mobilite: 'Mobilité',
+	mobilite: 'Souplesse',
 	equilibre: 'Équilibre'
+};
+const kinds: Record<Kind, string> = { ...categories, yoga: 'Yoga', assis: 'Assis' };
+/** Mots que les gens tapent dans la recherche, en plus des noms. */
+const words: Record<Kind, string> = {
+	musculation: '',
+	renforcement: 'renforcement remise en forme',
+	cardio: 'souffle remise en forme',
+	mobilite: 'mobilité assouplissement étirement souplesse',
+	equilibre: '',
+	yoga: 'yoga',
+	assis: 'assis fauteuil chaise'
 };
 const patterns: Record<Pattern, string> = {
 	pousser: 'Pousser',
@@ -40,7 +52,7 @@ const patterns: Record<Pattern, string> = {
 	porter: 'Porter',
 	isolation: 'Ciblé',
 	cardio: 'Cardio',
-	mobilite: 'Mobilité',
+	mobilite: 'Souplesse',
 	equilibre: 'Équilibre'
 };
 const props: Record<Prop, string> = {
@@ -54,6 +66,7 @@ const props: Record<Prop, string> = {
 	support: 'Banc ou chaise bien calée',
 	appui: 'Appui solide : plan de travail ou mur'
 };
+const wheelchair = 'Ton fauteuil, freins serrés';
 const levels: Record<Level, string> = { 1: 'Débutant', 2: 'Intermédiaire', 3: 'Avancé' };
 
 const notes: Record<Note, string> = {
@@ -79,7 +92,15 @@ const notes: Record<Note, string> = {
 	progressif: 'Échauffe-toi bien et augmente l’effort petit à petit.',
 	'chien-calme': 'Seulement avec un chien calme. Tiens la laisse à la main, sans l’enrouler : s’il tire fort, lâche-la.',
 	'chien-tire': 'Un chien qui tire d’un coup peut te faire tomber.',
-	'garde-appui': 'Garde toujours une main sur un appui : choisis la version avec appui.'
+	'garde-appui': 'Garde toujours une main sur un appui : choisis la version avec appui.',
+	releve: 'Pose une chaise solide à côté, pour descendre au sol et te relever.',
+	'tiens-toi': 'Tiens-toi à un appui solide et fixe, jamais seulement sur ta canne ou ton déambulateur.',
+	'plutot-assis': 'Choisis plutôt une version assise.',
+	jambes: 'Cet exercice demande de te servir de tes jambes.',
+	freins: 'Dans ton fauteuil : freins serrés sauf pour rouler, dos droit, et ceinture si ton buste manque d’appui.',
+	transfert: 'Il faut quitter ton fauteuil : freins serrés, et quelqu’un à côté si besoin.',
+	'fauteuil-derriere': 'Freins serrés, ton fauteuil juste derrière toi, et quelqu’un à côté.',
+	'autre-aide': 'Prévu pour les personnes qui utilisent une aide pour se déplacer.'
 };
 
 /** Textes du catalogue, chargés seulement par les pages qui affichent des exercices. */
@@ -87,8 +108,11 @@ export const frCatalog = {
 	exercises,
 	muscles,
 	categories,
+	kinds,
+	words,
 	patterns,
 	props,
+	wheelchair,
 	levels,
 	notes,
 	lead: 'Choisis un exercice pour voir le mouvement et les consignes.',

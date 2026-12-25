@@ -1,11 +1,23 @@
-import type { Condition, Impact, Intensity, Strain } from './types.ts';
+import type { Condition, Impact, Intensity, Posture, Strain } from './types.ts';
 
 /**
  * Règles de santé. Toute modification doit être reportée dans docs/regles-sante.md avec
  * `npm run docs:sante`, et relue par un professionnel avant une diffusion publique.
  */
 export type Status = 'interdit' | 'adapter';
-export type Factor = Strain | `impact-${Exclude<Impact, 'faible'>}` | `intensite-${Exclude<Intensity, 'legere'>}`;
+/** Ce que la position demande, et ses mélanges à risque pour qui a une aide pour marcher. */
+export type PostureFactor =
+	| Posture
+	/** Debout sans se tenir, avec un poids dans les mains ou en équilibre. */
+	| 'debout-charge'
+	| 'debout-equilibre'
+	/** En équilibre, même en se tenant : pieds en ligne, sur une jambe, à reculons. */
+	| 'appui-equilibre'
+	/** Marcher avec sa propre canne, ses béquilles ou son déambulateur. */
+	| 'avec-aide'
+	/** Assise de machine, de vélo ou de rameur : il faut quitter le fauteuil. */
+	| 'transfert';
+export type Factor = Strain | PostureFactor | `impact-${Exclude<Impact, 'faible'>}` | `intensite-${Exclude<Intensity, 'legere'>}`;
 
 /** Consignes affichées à l'utilisateur. Leur texte est dans i18n. */
 export const NOTES = [
@@ -31,7 +43,15 @@ export const NOTES = [
 	'progressif',
 	'chien-calme',
 	'chien-tire',
-	'garde-appui'
+	'garde-appui',
+	'releve',
+	'tiens-toi',
+	'plutot-assis',
+	'jambes',
+	'freins',
+	'transfert',
+	'fauteuil-derriere',
+	'autre-aide'
 ] as const;
 export type Note = (typeof NOTES)[number];
 
@@ -87,6 +107,22 @@ export const SOURCES = {
 	csep: {
 		title: 'Directive canadienne 2025 sur l’activité physique la première année après l’accouchement',
 		url: 'https://pubmed.ncbi.nlm.nih.gov/40139673/'
+	},
+	oms: {
+		title: 'OMS, Lignes directrices sur l’activité physique et la sédentarité, dont les personnes en situation de handicap (2020)',
+		url: 'https://www.who.int/publications/i/item/9789240015128'
+	},
+	moelle: {
+		title: 'Martin Ginis et al., activité physique et lésion de la moelle épinière, recommandations internationales (Spinal Cord, 2018)',
+		url: 'https://www.nature.com/articles/s41393-017-0017-3'
+	},
+	epaules: {
+		title: 'Programme STOMPS, étirer et renforcer les épaules en fauteuil roulant (université de Washington)',
+		url: 'https://sci.washington.edu/spasticity/Paraplegic%20shld%20therex%20instructions%20(STOMPS)-%20part%201.pdf'
+	},
+	assis: {
+		title: 'NHS, Sitting exercises : exercices assis pour les personnes à mobilité réduite',
+		url: 'https://www.nhs.uk/live-well/exercise/sitting-exercises/'
 	},
 	prudence: {
 		title: 'Choix de prudence de l’application, sans source directe',
@@ -263,6 +299,60 @@ export const RULES: Record<Condition, RuleSet> = {
 			charge: adapt('souffle'),
 			statique: adapt('court')
 		}
+	},
+	canne: {
+		sources: ['oms', 'prudence'],
+		rules: {
+			debout: adapt('appui-proche'),
+			appui: adapt('tiens-toi'),
+			sol: adapt('releve'),
+			'debout-charge': no('plutot-assis'),
+			'debout-equilibre': no('garde-appui'),
+			'sans-appui': no('garde-appui'),
+			suspension: no(),
+			'impact-eleve': no('impact'),
+			'impact-moyen': no('impact'),
+			chien: no('chien-tire')
+		}
+	},
+	deambulateur: {
+		sources: ['oms', 'assis', 'prudence'],
+		rules: {
+			debout: no('garde-appui'),
+			appui: adapt('tiens-toi'),
+			'appui-equilibre': no('plutot-assis'),
+			sol: no('plutot-assis'),
+			'sans-appui': no('garde-appui'),
+			'impact-eleve': no('impact'),
+			'impact-moyen': no('impact')
+		}
+	},
+	bequilles: {
+		sources: ['oms', 'assis', 'prudence'],
+		rules: {
+			debout: no('plutot-assis'),
+			appui: adapt('tiens-toi'),
+			'appui-equilibre': no('plutot-assis'),
+			sol: no('plutot-assis'),
+			'sans-appui': no('garde-appui'),
+			'impact-eleve': no('impact'),
+			'impact-moyen': no('impact')
+		}
+	},
+	fauteuil: {
+		sources: ['oms', 'moelle', 'epaules', 'assis', 'prudence'],
+		rules: {
+			debout: no('plutot-assis'),
+			sol: no('plutot-assis'),
+			appui: adapt('fauteuil-derriere'),
+			'appui-equilibre': no('plutot-assis'),
+			assis: adapt('freins'),
+			'assis-jambes': adapt('freins'),
+			transfert: adapt('transfert'),
+			'sans-appui': no('garde-appui'),
+			'impact-eleve': no('impact'),
+			'impact-moyen': no('impact')
+		}
 	}
 };
 
@@ -315,5 +405,20 @@ export const EXTRA_RULES = {
 	chute: {
 		sources: ['has-chutes', 'chiens-chutes', 'prudence'],
 		rules: { 'sans-appui': no('garde-appui'), chien: no('chien-tire') }
+	},
+	/** Béquilles, une jambe ne doit pas porter. */
+	'appui-jambes': {
+		sources: ['prudence'],
+		rules: { appui: no('jambes'), 'avec-aide': no('jambes'), 'assis-jambes': no('jambes') }
+	},
+	/** Fauteuil, jambes qui ne bougent pas. */
+	'jambes-actives': {
+		sources: ['prudence'],
+		rules: { 'assis-jambes': no('jambes') }
+	},
+	/** Fauteuil, sans pouvoir tenir debout avec un appui. */
+	'debout-appui': {
+		sources: ['prudence'],
+		rules: { appui: no('plutot-assis') }
 	}
 } as const satisfies Record<string, RuleSet>;

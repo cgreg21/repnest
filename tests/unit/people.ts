@@ -2,9 +2,11 @@ import { askedConditions, askedDetails } from '../../src/lib/engine/assess.ts';
 import { checkExercise } from '../../src/lib/engine/health.ts';
 import { addDays } from '../../src/lib/engine/dates.ts';
 import {
+	AIDS,
 	EQUIPMENT,
 	IMPACTS,
 	INTENSITIES,
+	POSTURES,
 	SCREENING,
 	SEXES,
 	STRAINS,
@@ -34,6 +36,7 @@ export const exercise = (extra: Partial<ExerciseSafety> = {}): ExerciseSafety =>
 	impact: 'faible',
 	intensity: 'legere',
 	strains: [],
+	posture: 'debout',
 	maternity: ['grossesse', 'post-partum'],
 	...extra
 });
@@ -56,7 +59,10 @@ export function random(seed: number) {
 export function randomPerson(r: ReturnType<typeof random>) {
 	const age = 13 + Math.floor(r.next() * 75);
 	const base = { birth: born(age), sex: r.pick(SEXES) };
-	const conditions = r.some(askedConditions(base, TODAY), 0.15);
+	const ticked = r.some(askedConditions(base, TODAY), 0.15);
+	// Une seule aide pour se déplacer, comme dans le questionnaire.
+	const isAid = (item: Condition) => (AIDS as readonly Condition[]).includes(item);
+	const conditions = ticked.filter((item) => !isAid(item) || item === ticked.find(isAid));
 	const health: Health = {
 		screening: Object.fromEntries(SCREENING.map((item) => [item, r.next() < 0.06])),
 		answeredOn: TODAY,
@@ -78,5 +84,7 @@ export const randomExercise = (r: ReturnType<typeof random>) =>
 		impact: r.pick(IMPACTS),
 		intensity: r.pick(INTENSITIES),
 		strains: r.some(STRAINS, 0.12),
+		posture: r.pick(POSTURES),
+		aids: r.next() < 0.1 ? r.some(AIDS, 0.5) : undefined,
 		maternity: r.pick([undefined, ['grossesse'], ['post-partum'], ['grossesse', 'post-partum']])
 	});

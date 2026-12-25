@@ -41,6 +41,8 @@ Ces points viennent du cahier des charges ou de la prudence. Aucune des sources 
 ## Limites connues
 
 - **Séances de 15 min** : l’échauffement et le retour au calme en prennent plus de la moitié. Il reste 2 ou 3 exercices.
+- **Canne, déambulateur, béquilles, fauteuil** : aucune source lue ne dit quels exercices choisir pour chaque aide. Le tri par position du corps est une règle de prudence, à faire relire par un professionnel.
+- **Fauteuil ou béquilles sans appui sur une jambe** : une vingtaine d’exercices sans matériel. Les séances se ressemblent donc plus ; un élastique ou des haltères en ajoutent une dizaine. Aucun bilan n’est proposé.
 - **Grossesse avec des séances courtes** : l’échauffement est limité au tiers de la séance, donc sous les 10 min demandées en dessous de 30 min.
 - **Équilibre avec 2 séances par semaine** : le programme n’en donne que 2 fois. Il conseille alors une mini-séance un autre jour, mais ne peut pas vérifier qu’elle est faite.
 - **Lieu et matériel** : une séance se fait à un seul endroit. Une sortie avec un chien n’apparaît donc que si la séance a lieu dehors.

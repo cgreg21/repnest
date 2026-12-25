@@ -515,6 +515,8 @@ export function frameOf(illustration: Illustration): Frame {
 		if (item.type === 'pente') xs.push(-56, 56);
 		if (item.type === 'chien') xs.push(128);
 		if (item.type === 'chaise') xs.push(item.x - 14, item.x + 16);
+		if (item.type === 'fauteuil') xs.push(item.x - 36, item.x + (illustration.view === 'profil' ? 52 : 36));
+		if (item.type === 'deambulateur') xs.push(50);
 	}
 	const pad = 14;
 	const [x0, x1] = [Math.min(...xs) - pad, Math.max(...xs) + pad];

@@ -3,6 +3,7 @@ import type { Exercise } from './types.ts';
 
 const free = maker({
 	category: 'musculation',
+	posture: 'debout',
 	places: ['maison', 'salle'],
 	minAge: 16,
 	strains: ['charge']
@@ -10,11 +11,13 @@ const free = maker({
 /** Sans charge extérieure : élastiques et barre de traction, dès 13 ans. */
 const light = maker({
 	category: 'musculation',
+	posture: 'debout',
 	places: ['maison', 'salle', 'exterieur'],
 	equipment: ['elastiques']
 });
 const gym = maker({
 	category: 'musculation',
+	posture: 'debout',
 	places: ['salle'],
 	equipment: ['machines'],
 	minAge: 16,
@@ -85,6 +88,7 @@ export const musculation: Exercise[] = [
 		)
 	}),
 	free('developpe-sol-halteres', {
+		posture: 'sol',
 		equipment: ['halteres'],
 		props: ['tapis'],
 		pattern: 'pousser',
@@ -132,6 +136,7 @@ export const musculation: Exercise[] = [
 		})
 	}),
 	free('rowing-haltere', {
+		posture: 'appui',
 		equipment: ['halteres'],
 		props: ['support'],
 		pattern: 'tirer',
@@ -377,6 +382,7 @@ export const musculation: Exercise[] = [
 
 	/* Barre et banc */
 	free('developpe-couche', {
+		posture: 'sol',
 		equipment: ['barre-banc'],
 		places: ['salle', 'maison'],
 		pattern: 'pousser',
@@ -395,6 +401,7 @@ export const musculation: Exercise[] = [
 		)
 	}),
 	free('developpe-incline-halteres', {
+		posture: 'assis',
 		equipment: ['barre-banc', 'halteres'],
 		places: ['salle', 'maison'],
 		pattern: 'pousser',
@@ -535,6 +542,7 @@ export const musculation: Exercise[] = [
 		)
 	}),
 	free('hip-thrust', {
+		posture: 'sol',
 		equipment: ['barre-banc'],
 		places: ['salle', 'maison'],
 		pattern: 'charniere',
@@ -669,6 +677,7 @@ export const musculation: Exercise[] = [
 		)
 	}),
 	light('rowing-australien', {
+		posture: 'sol',
 		equipment: ['barre-traction'],
 		pattern: 'tirer',
 		primary: ['dorsaux', 'biceps'],
@@ -699,6 +708,7 @@ export const musculation: Exercise[] = [
 
 	/* Élastiques */
 	light('tirage-elastique-assis', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'tirer',
 		primary: ['dorsaux', 'trapezes'],
@@ -890,6 +900,7 @@ export const musculation: Exercise[] = [
 		)
 	}),
 	light('kickback-elastique', {
+		posture: 'appui',
 		props: ['chaise'],
 		pattern: 'isolation',
 		primary: ['fessiers'],
@@ -945,6 +956,7 @@ export const musculation: Exercise[] = [
 
 	/* Machines */
 	gym('presse-cuisses', {
+		posture: 'assis-jambes',
 		pattern: 'squat',
 		primary: ['quadriceps', 'fessiers'],
 		secondary: ['ischios'],
@@ -962,6 +974,7 @@ export const musculation: Exercise[] = [
 		)
 	}),
 	gym('extension-jambes-machine', {
+		posture: 'assis-jambes',
 		pattern: 'isolation',
 		primary: ['quadriceps'],
 		secondary: [],
@@ -979,6 +992,7 @@ export const musculation: Exercise[] = [
 		)
 	}),
 	gym('flexion-jambes-machine', {
+		posture: 'assis-jambes',
 		pattern: 'isolation',
 		primary: ['ischios'],
 		secondary: ['mollets'],
@@ -996,6 +1010,7 @@ export const musculation: Exercise[] = [
 		)
 	}),
 	gym('tirage-vertical-machine', {
+		posture: 'assis',
 		pattern: 'tirer',
 		primary: ['dorsaux', 'biceps'],
 		secondary: ['trapezes'],
@@ -1013,6 +1028,7 @@ export const musculation: Exercise[] = [
 		)
 	}),
 	gym('tirage-horizontal-machine', {
+		posture: 'assis',
 		pattern: 'tirer',
 		primary: ['dorsaux', 'trapezes'],
 		secondary: ['biceps', 'lombaires'],
@@ -1030,6 +1046,7 @@ export const musculation: Exercise[] = [
 		)
 	}),
 	gym('developpe-machine', {
+		posture: 'assis',
 		pattern: 'pousser',
 		primary: ['pectoraux', 'triceps'],
 		secondary: ['deltoides'],

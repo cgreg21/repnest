@@ -26,7 +26,7 @@ export function seatOf(gear: readonly Gear[], s: Skeleton): number {
 	const heights = gear.map((item) => {
 		if (item.type === 'rameur') return 37;
 		if ((item.type === 'banc' || item.type === 'bloc') && x > item.from && x < item.to) return item.y;
-		if (item.type === 'chaise' && x > item.x - 17 && x < item.x + 21) return item.y;
+		if ((item.type === 'chaise' || item.type === 'fauteuil') && x > item.x - 17 && x < item.x + 21) return item.y;
 		return 0;
 	});
 	return Math.max(0, ...heights);
@@ -79,12 +79,92 @@ export function drawGear(gear: Gear, s: Skeleton): GearShape[] {
 				back(box(gear.from, gear.y - 7, gear.to, gear.y))
 			];
 		case 'chaise':
+			if (s.view !== 'profil') {
+				// Dossier bas : le haut du dos reste visible.
+				const rest = (d: string): GearShape => ({ d, role: 'gear', depth: s.view === 'dos' ? 'front' : 'back' });
+				return [
+					back(box(gear.x - 21, 0, gear.x - 18, gear.y)),
+					back(box(gear.x + 18, 0, gear.x + 21, gear.y)),
+					back(box(gear.x - 23, gear.y - 4, gear.x + 23, gear.y)),
+					rest(box(gear.x - 21, gear.y, gear.x - 18, gear.y + 26)),
+					rest(box(gear.x + 18, gear.y, gear.x + 21, gear.y + 26)),
+					rest(box(gear.x - 21, gear.y + 20, gear.x + 21, gear.y + 27))
+				];
+			}
 			return [
 				back(box(gear.x - 15, 0, gear.x - 12, gear.y)),
 				back(box(gear.x + 16, 0, gear.x + 19, gear.y)),
 				back(box(gear.x - 17, gear.y, gear.x - 13, gear.y + 46)),
 				back(box(gear.x - 17, gear.y - 4, gear.x + 21, gear.y))
 			];
+		case 'fauteuil': {
+			const { x, y } = gear;
+			if (s.view !== 'profil') {
+				const rest = (d: string): GearShape => ({ d, role: 'gear', depth: s.view === 'dos' ? 'front' : 'back' });
+				return [
+					back(box(x - 24, y - 5, x + 24, y)),
+					rest(box(x - 21, y, x - 18, y + 26)),
+					rest(box(x + 18, y, x + 21, y + 26)),
+					rest(box(x - 21, y + 18, x + 21, y + 25)),
+					...[-1, 1].flatMap((side) => [
+						back(box(x + side * 20 - 2, 0, x + side * 20 + 2, 14), 'disc'),
+						front(bar([x + side * 33, 1], [x + side * 28, 60], 5), 'disc'),
+						front(bar([x + side * 37, 7], [x + side * 32, 54], 2))
+					])
+				];
+			}
+			const wheel: Point = [x - 6, 30];
+			return [
+				back(circle([wheel[0] - 3, wheel[1]], 29), 'disc'),
+				back(bar([x - 15, y - 2], [x - 19, y + 41], 4)),
+				back(bar([x - 19, y + 39], [x - 29, y + 41], 3)),
+				back(box(x - 16, y - 5, x + 23, y)),
+				back(bar([x - 14, y + 20], [x + 14, y + 20], 3.4)),
+				back(bar([x + 12, y + 20], [x + 14, y - 3], 2.6)),
+				back(bar([x + 21, y - 3], [x + 36, 5], 3)),
+				back(bar([x + 34, 1], [x + 60, 1], 3)),
+				back(circle([x + 25, 7], 7), 'disc'),
+				front(circle(wheel, 29), 'gear-line'),
+				front(circle(wheel, 25), 'rim'),
+				front(circle(wheel, 4))
+			];
+		}
+		case 'canne': {
+			const { grip } = s.arm;
+			const tip: Point = [grip[0] + gear.tip, 1];
+			return [front(bar(tip, grip, 2.6)), front(bar(add(grip, [-7, 1]), add(grip, [6, 1]), 3.4)), front(box(tip[0] - 2.6, 0, tip[0] + 2.6, 3))];
+		}
+		case 'bequilles': {
+			// Canne anglaise : la poignée dans la main, l'embrasse sous le coude.
+			const one = ({ grip, mid }: Skeleton['arm']) => {
+				const tip: Point = [grip[0] + gear.tip, 1];
+				const dir = angleOf(tip, grip);
+				const cuff = add(grip, polar(angleOf(grip, mid), 24));
+				return [
+					bar(tip, grip, 2.8),
+					bar(grip, cuff, 2.6),
+					bar(add(grip, polar(dir - 90, 1)), add(grip, polar(dir - 90, 9)), 3),
+					bar(add(cuff, [-5, 0]), add(cuff, [5, 0]), 4.5),
+					box(tip[0] - 2.8, 0, tip[0] + 2.8, 3)
+				];
+			};
+			return [...one(s.arm2).map((d) => back(d)), ...one(s.arm).map((d) => front(d))];
+		}
+		case 'deambulateur': {
+			const [x, y] = s.arm.grip;
+			const side = (shift: number) => [
+				bar([x + shift - 7, y], [x + shift + 11, y], 4),
+				bar([x + shift - 6, y], [x + shift - 13, 2], 2.8),
+				bar([x + shift + 9, y], [x + shift + 20, 8], 2.8),
+				bar([x + shift - 9.5, y * 0.46], [x + shift + 15, y * 0.46], 2.4)
+			];
+			return [
+				...side(5).map((d) => back(d, 'disc')),
+				back(circle([x + 25, 6], 6), 'disc'),
+				...side(0).map((d) => front(d)),
+				front(circle([x + 20, 6], 6), 'disc')
+			];
+		}
 		case 'bureau':
 			return [
 				back(box(gear.to - 8, 0, gear.to - 4, gear.y)),

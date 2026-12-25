@@ -57,6 +57,13 @@ const advice: Record<Advice, string> = {
 		'Bois régulièrement et évite la chaleur. Arrête-toi et consulte en cas de saignement, perte de liquide, contractions régulières et douloureuses, vertige, mal de tête, ou mollet gonflé. Douleur dans la poitrine : 15 ou 112.',
 	'post-partum':
 		'Reprends en douceur, après ta consultation postnatale. Arrête-toi et consulte en cas de saignement inhabituel, de douleur au ventre ou à la cicatrice, ou de mollet gonflé.',
+	canne: 'Garde ta canne et un appui solide à portée de main. Pour les bras, installe-toi assis·e.',
+	deambulateur: 'Fais les exercices debout face à un plan de travail, pas en t’appuyant sur le déambulateur seul.',
+	bequilles: 'Respecte l’appui permis par ton médecin ou ton kiné. Au moindre doute, reste assis·e.',
+	fauteuil:
+		'Serre les freins, sauf pour rouler. Tes épaules travaillent toute la journée : étire-les, tire autant que tu pousses, et arrête si elles font mal. Soulage souvent tes points d’appui.',
+	moelle:
+		'Vide ta vessie avant la séance et évite la chaleur. Mal de tête violent, sueurs ou rougeurs au visage : arrête, reste assis·e bien droit et appelle le 15 ou le 112. Règle l’effort à ta parole, pas à ton pouls.',
 	senior: 'Garde un appui stable à portée de main pour les exercices d’équilibre.',
 	chute: 'Parle de ta chute à ton médecin : il peut te proposer un programme encadré. Ici, garde toujours une main sur un appui.',
 	reprise: 'Suis d’abord les consignes de ton médecin : elles passent avant celles de l’application.'

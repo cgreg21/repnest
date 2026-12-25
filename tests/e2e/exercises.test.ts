@@ -11,7 +11,9 @@ test('trouve un exercice, le filtre et ouvre sa fiche', async ({ page }) => {
 	expect(total).toBeGreaterThan(40);
 
 	await page.getByRole('searchbox').fill('etirement mollets');
-	await expect(list).toHaveCount(1);
+	// Le nom exact d'abord, puis les autres étirements qui touchent les mollets.
+	await expect(list.first()).toContainText('Étirement des mollets');
+	expect(await list.count()).toBeLessThan(10);
 	await page.getByRole('searchbox').fill('');
 	await page.getByText('Filtres', { exact: true }).click();
 	await page.getByLabel('Muscle').selectOption('mollets');

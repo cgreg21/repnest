@@ -43,7 +43,19 @@ export const GENERAL = [
 	'osteoporose'
 ] as const;
 export const MATERNITY = ['grossesse', 'post-partum'] as const;
-export const CONDITIONS = [...JOINTS, ...GENERAL, ...MATERNITY] as const;
+/** Aide pour se déplacer, une seule à la fois. Rangée avec la santé : elle décide des exercices sûrs. */
+export const AIDS = ['canne', 'deambulateur', 'bequilles', 'fauteuil'] as const;
+export const CONDITIONS = [...JOINTS, ...GENERAL, ...MATERNITY, ...AIDS] as const;
+
+/**
+ * Position du corps, qui dit à qui l'exercice convient :
+ * - `assis` : les jambes ne servent pas ;
+ * - `assis-jambes` : assis, mais les jambes travaillent ;
+ * - `appui` : debout, en se tenant à quelque chose de solide ;
+ * - `debout` : debout sans se tenir ;
+ * - `sol` : il faut descendre au sol ou s'allonger, puis se relever.
+ */
+export const POSTURES = ['assis', 'assis-jambes', 'appui', 'debout', 'sol'] as const;
 
 /** Questions préalables : un seul « oui » bloque, jusqu'à l'accord d'un médecin. */
 export const SCREENING = ['coeur', 'poitrine', 'malaise', 'souffle', 'operation', 'avis'] as const;
@@ -61,7 +73,13 @@ export const DETAILS = [
 	'accouchement-date',
 	'cesarienne',
 	'perinee',
-	'chute'
+	'chute',
+	/** Béquilles : poids permis sur les deux jambes. */
+	'appui-jambes',
+	/** Fauteuil : jambes qui bougent, puis debout avec un appui, puis lésion haute de la moelle. */
+	'jambes-actives',
+	'debout-appui',
+	'moelle'
 ] as const;
 
 /** Contraintes d'un exercice sur le corps. Les règles de santé portent sur elles. */
@@ -115,6 +133,9 @@ export type Level = (typeof LEVELS)[number];
 export type Goal = (typeof GOALS)[number];
 export type Place = (typeof PLACES)[number];
 export type Equipment = (typeof EQUIPMENT)[number];
+export type Aid = (typeof AIDS)[number];
+export const isAid = (item: Condition): item is Aid => (AIDS as readonly Condition[]).includes(item);
+export type Posture = (typeof POSTURES)[number];
 export type Joint = (typeof JOINTS)[number];
 export type Condition = (typeof CONDITIONS)[number];
 export type ScreeningQuestion = (typeof SCREENING)[number];
@@ -145,6 +166,10 @@ export interface Health {
 		cesarienne?: boolean;
 		perinee?: boolean;
 		chute?: boolean;
+		'appui-jambes'?: boolean;
+		'jambes-actives'?: boolean;
+		'debout-appui'?: boolean;
+		moelle?: boolean;
 	};
 	/** Jour où la personne a confirmé un accord médical pour ses réponses actuelles. */
 	clearedOn?: Day;
@@ -180,6 +205,9 @@ export interface ExerciseSafety {
 	impact: Impact;
 	intensity: Intensity;
 	strains: readonly Strain[];
+	posture: Posture;
+	/** Réservé à ces aides : la même chose existe debout, ou n'a de sens qu'avec elles. */
+	aids?: readonly Aid[];
 	/** Convient à ces périodes. Absent : jamais proposé pendant la grossesse ou le post-partum. */
 	maternity?: readonly (typeof MATERNITY)[number][];
 	/** Règle propre à l'exercice. Elle peut durcir une règle générale, jamais l'assouplir. */

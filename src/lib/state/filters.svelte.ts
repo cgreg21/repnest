@@ -2,9 +2,12 @@ import type { Category } from '#lib/data/types.ts';
 import type { Equipment, Level, Place } from '#lib/engine/types.ts';
 import type { Muscle } from '#lib/silhouette/types.ts';
 
+/** Catégories, plus deux façons de chercher qui les traversent. */
+export type Kind = Category | 'yoga' | 'assis';
+
 const EMPTY = {
 	search: '',
-	category: '' as Category | '',
+	category: '' as Kind | '',
 	muscle: '' as Muscle | '',
 	equipment: '' as Equipment | 'aucun' | '',
 	place: '' as Place | '',

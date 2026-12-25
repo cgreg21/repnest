@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { settled } from '../motion.ts';
+	import { profiles } from '../state/profiles.svelte.ts';
+	import { withAid } from './aid.ts';
 	import { drawFigure, frameOf, type Frame, type Highlight } from './render.ts';
 	import { buildSkeleton, poseAt } from './skeleton.ts';
 	import type { Illustration, Sex } from './types.ts';
@@ -17,7 +19,7 @@
 		class?: string;
 	}
 	let {
-		illustration,
+		illustration: original,
 		label,
 		sex = 'neutre',
 		highlight,
@@ -27,6 +29,7 @@
 		class: className = ''
 	}: Props = $props();
 
+	const illustration = $derived(withAid(original, profiles.active?.health.conditions));
 	const id = $props.id();
 	let svg: SVGSVGElement;
 	let time = $state(0);

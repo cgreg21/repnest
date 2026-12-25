@@ -1,5 +1,6 @@
 import * as z from 'zod/mini';
 import {
+	AIDS,
 	BUILDS,
 	CONDITIONS,
 	EQUIPMENT,
@@ -9,6 +10,7 @@ import {
 	LEVELS,
 	MATERNITY,
 	PLACES,
+	POSTURES,
 	PROPORTIONS,
 	SCREENING,
 	SEXES,
@@ -55,7 +57,11 @@ export const profileSchema: z.ZodMiniType<Profile> = z.object({
 			'accouchement-date': z.optional(day),
 			cesarienne: flag,
 			perinee: flag,
-			chute: flag
+			chute: flag,
+			'appui-jambes': flag,
+			'jambes-actives': flag,
+			'debout-appui': flag,
+			moelle: flag
 		}),
 		clearedOn: z.optional(day)
 	})
@@ -67,6 +73,8 @@ export const safetyShape = {
 	impact: z.enum(IMPACTS),
 	intensity: z.enum(INTENSITIES),
 	strains: z.array(z.enum(STRAINS)),
+	posture: z.enum(POSTURES),
+	aids: z.optional(z.array(z.enum(AIDS)).check(z.minLength(1))),
 	maternity: z.optional(z.array(z.enum(MATERNITY))),
 	health: z.optional(
 		z.partialRecord(

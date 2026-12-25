@@ -2,7 +2,7 @@ import type { LimbPose, Pose } from '../silhouette/types.ts';
 import { dos, face, foot, frontLeg, held, maker, profil, reps, stand, upright } from './build.ts';
 import type { Exercise } from './types.ts';
 
-const body = maker({ category: 'renforcement', places: ['maison', 'salle', 'exterieur'] });
+const body = maker({ category: 'renforcement', posture: 'debout', places: ['maison', 'salle', 'exterieur'] });
 
 const hips: LimbPose = { a: [-118, -38] };
 const palms: LimbPose = { to: [34, 3], end: 0 };
@@ -88,6 +88,8 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('chaise-mur', {
+		// Le dos est tenu, pas les mains : on ne peut pas se rattraper.
+		posture: 'debout',
 		props: ['mur'],
 		pattern: 'squat',
 		primary: ['quadriceps'],
@@ -109,6 +111,7 @@ export const renforcement: Exercise[] = [
 
 	/* Pousser */
 	body('pompe', {
+		posture: 'sol',
 		pattern: 'pousser',
 		primary: ['pectoraux', 'triceps'],
 		secondary: ['deltoides', 'abdominaux'],
@@ -131,6 +134,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('pompe-genoux', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'pousser',
 		primary: ['pectoraux', 'triceps'],
@@ -154,6 +158,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('pompe-mur', {
+		posture: 'appui',
 		props: ['mur'],
 		places: ['maison', 'salle', 'exterieur', 'travail'],
 		pattern: 'pousser',
@@ -174,6 +179,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('pompe-inclinee', {
+		posture: 'appui',
 		props: ['support'],
 		pattern: 'pousser',
 		primary: ['pectoraux', 'triceps'],
@@ -197,6 +203,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('pompe-declinee', {
+		posture: 'sol',
 		props: ['support'],
 		pattern: 'pousser',
 		primary: ['pectoraux', 'deltoides'],
@@ -222,6 +229,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('pompe-pike', {
+		posture: 'sol',
 		pattern: 'pousser',
 		primary: ['deltoides', 'triceps'],
 		secondary: ['trapezes', 'pectoraux'],
@@ -238,6 +246,8 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('dips-chaise', {
+		// Bassin près du sol, sur les bras : difficile de se relever seul.
+		posture: 'sol',
 		props: ['chaise'],
 		pattern: 'pousser',
 		primary: ['triceps'],
@@ -257,6 +267,7 @@ export const renforcement: Exercise[] = [
 
 	/* Tirer, sans charge */
 	body('nageur', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'tirer',
 		primary: ['trapezes', 'dorsaux'],
@@ -319,12 +330,13 @@ export const renforcement: Exercise[] = [
 
 	/* Fentes */
 	body('fente-appui', {
+		posture: 'appui',
 		props: ['chaise'],
 		pattern: 'fente',
 		primary: ['quadriceps', 'fessiers'],
 		secondary: ['ischios', 'mollets'],
 		intensity: 'legere',
-		strains: [],
+		strains: ['equilibre'],
 		maternity: ['grossesse', 'post-partum'],
 		unilateral: true,
 		harderId: 'fente-arriere',
@@ -466,6 +478,7 @@ export const renforcement: Exercise[] = [
 
 	/* Charnière de hanche */
 	body('pont-fessier', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'charniere',
 		primary: ['fessiers'],
@@ -481,6 +494,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('pont-une-jambe', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'charniere',
 		primary: ['fessiers', 'ischios'],
@@ -547,6 +561,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('extension-hanche-sol', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'isolation',
 		primary: ['fessiers'],
@@ -598,6 +613,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('abduction-allongee', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'isolation',
 		primary: ['abducteurs'],
@@ -633,6 +649,7 @@ export const renforcement: Exercise[] = [
 
 	/* Gainage */
 	body('planche-genoux', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'gainage',
 		primary: ['abdominaux'],
@@ -653,6 +670,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('planche', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'gainage',
 		primary: ['abdominaux'],
@@ -672,6 +690,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('planche-laterale-genoux', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'gainage',
 		primary: ['obliques'],
@@ -706,6 +725,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('planche-laterale', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'gainage',
 		primary: ['obliques'],
@@ -739,6 +759,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('planche-epaules', {
+		posture: 'sol',
 		pattern: 'gainage',
 		primary: ['abdominaux', 'obliques'],
 		secondary: ['deltoides', 'triceps'],
@@ -754,6 +775,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('gainage-ours', {
+		posture: 'sol',
 		pattern: 'gainage',
 		primary: ['abdominaux', 'quadriceps'],
 		secondary: ['deltoides', 'obliques'],
@@ -771,6 +793,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('dead-bug', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'gainage',
 		primary: ['abdominaux'],
@@ -790,6 +813,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('bird-dog', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'gainage',
 		primary: ['lombaires', 'fessiers'],
@@ -823,6 +847,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('superman', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'gainage',
 		primary: ['lombaires', 'fessiers'],
@@ -840,6 +865,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('crunch', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'gainage',
 		primary: ['abdominaux'],
@@ -857,6 +883,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('abaisse-jambes', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'gainage',
 		primary: ['abdominaux'],
@@ -875,6 +902,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('gainage-creux', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'gainage',
 		primary: ['abdominaux'],
@@ -929,6 +957,7 @@ export const renforcement: Exercise[] = [
 		)
 	}),
 	body('velo-au-sol', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'rotation',
 		primary: ['obliques', 'abdominaux'],

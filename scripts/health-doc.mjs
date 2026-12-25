@@ -15,7 +15,10 @@ const EXTRA = {
 	'grossesse-24': `Grossesse, à partir de ${LIMITS.supineWeeks} semaines d’aménorrhée`,
 	'sans-perinee': 'Post-partum, rééducation du périnée non terminée',
 	equilibre: `${LIMITS.balanceAge} ans et plus`,
-	chute: 'Chute dans l’année, à partir de ' + LIMITS.balanceAge + ' ans'
+	chute: 'Chute dans l’année, à partir de ' + LIMITS.balanceAge + ' ans',
+	'appui-jambes': 'Béquilles, une jambe ne doit pas porter',
+	'jambes-actives': 'Fauteuil roulant, jambes qui ne bougent pas',
+	'debout-appui': 'Fauteuil roulant, sans pouvoir tenir debout avec un appui'
 };
 const cite = (sources) => sources.map((id) => `[${id}](#${id})`).join(', ');
 const section = (title, { sources, rules }) => {
@@ -37,13 +40,15 @@ export const healthDoc = () => `# Règles de santé
 
 Chaque exercice déclare les contraintes qu’il impose au corps (\`genou-profond\`, \`charge\`, \`impact-eleve\`…). Les règles ci-dessous portent sur ces contraintes. Un seul « interdit » suffit à écarter un exercice, quelles que soient les autres conditions. Un exercice peut ajouter une règle plus stricte, jamais en assouplir une.
 
+Il déclare aussi la position du corps : \`assis\` (les jambes ne servent pas), \`assis-jambes\` (assis, les jambes travaillent), \`appui\` (debout en se tenant), \`debout\` (sans se tenir) ou \`sol\`. Les règles pour la canne, le déambulateur, les béquilles et le fauteuil roulant portent surtout sur elle. S’y ajoutent \`debout-charge\` et \`debout-equilibre\` (debout avec un poids, ou en équilibre), \`appui-equilibre\` (en équilibre, même en se tenant), \`avec-aide\` (marcher avec sa propre aide) et \`transfert\` (quitter son fauteuil pour une machine ou un vélo).
+
 ## Blocage avant tout programme
 
 Inspiré du questionnaire Q-AAP+ et des signes d’alerte du guide de la HAS (${cite(['has-guide'])}). Un seul « oui » bloque tout, jusqu’à la confirmation d’un accord médical :
 
 ${['coeur', 'poitrine', 'malaise', 'souffle', 'operation', 'avis'].map((id) => `- ${q.questions[id].title} ${q.questions[id].help ?? ''}`.trim()).join('\n')}
 
-Un accord médical est aussi exigé pour : une tension mal contrôlée (${cite(['has-hta'])}), une complication du diabète (${cite(['has-diabete'])}), une fracture liée à l’ostéoporose (${cite(['bjsm'])}), des signes d’alerte du dos ou du cou (${cite(['has-lombalgie'])}), la grossesse et la première année après l’accouchement (${cite(['has-grossesse', 'csep'])}).
+Un accord médical est aussi exigé pour : une tension mal contrôlée (${cite(['has-hta'])}), une complication du diabète (${cite(['has-diabete'])}), une fracture liée à l’ostéoporose (${cite(['bjsm'])}), des signes d’alerte du dos ou du cou (${cite(['has-lombalgie'])}), une lésion haute de la moelle épinière (${cite(['moelle'])}), la grossesse et la première année après l’accouchement (${cite(['has-grossesse', 'csep'])}).
 
 Deux situations bloquent même avec un accord, tant que la réponse n’a pas changé : un asthme non contrôlé (${cite(['has-asthme'])}) et une poussée d’arthrose (${cite(['has-arthrose'])}).
 
@@ -77,6 +82,8 @@ ${Object.entries(EXTRA_RULES)
 ## À relire en priorité par un professionnel
 
 - Toutes les règles dont la source est \`prudence\` : cou, épaule, coude, poignet, hanche, genou, cheville, hernie discale. Elles limitent les gestes les plus contraignants, sans recommandation officielle qui le demande mot pour mot.
+- Toutes les règles liées à une aide pour se déplacer. L’OMS recommande la même activité aux personnes en situation de handicap, sans dire quels exercices choisir : le tri par position du corps est un choix de l’application.
+- Les conseils donnés pour une lésion haute de la moelle épinière (dysréflexie autonome, chaleur).
 - L’âge de ${LIMITS.loadAge} ans comme repère de l’« après-puberté ».
 - Le choix des exercices autorisés pendant la grossesse et le post-partum.
 - La règle « accord médical déclaré par la personne », que l’application ne peut pas vérifier.

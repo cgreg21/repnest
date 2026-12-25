@@ -30,9 +30,9 @@ import {
 	type Session
 } from './program-types.ts';
 import { draws } from './random.ts';
-import { alternatives, isAvailable } from './select.ts';
+import { alternatives, isAvailable, isTooEasy } from './select.ts';
 import { clash, fits, planDays, planFocus, TRAINS, zoneOf } from './split.ts';
-import { INTENSITIES, MATERNITY, type Day, type Goal, type Place, type Profile } from './types.ts';
+import { INTENSITIES, isAid, MATERNITY, type Day, type Goal, type Place, type Profile } from './types.ts';
 
 type Slot = Pattern | 'cible-haut' | 'cible-bas';
 /** Ordre des mouvements selon le type de séance : les plus importants d'abord. */
@@ -66,6 +66,8 @@ const TESTS: readonly (readonly string[])[] = [
 	['planche', 'planche-genoux'],
 	['assis-debout']
 ];
+/** À garder pour la fin du retour au calme. */
+const LAST: readonly string[] = ['respiration-ventre', 'savasana'];
 const RAMP = { sets: 1, rest: 45, effort: 'leger', ramp: true } as const;
 
 interface Option {
@@ -135,7 +137,8 @@ function makePlan(
 	const days = planDays(profile.days, profile.sessions, weekday(first));
 	const plan: Plan = {
 		profile, catalog, seed, weeks, swaps, days, limits, pools,
-		focuses: planFocus(days, profile.goal),
+		// Avec un déambulateur, des béquilles ou un fauteuil, il y a trop peu d'exercices de jambes pour une séance entière.
+		focuses: planFocus(days, profile.goal, !profile.health.conditions.some((item) => item !== 'canne' && isAid(item))),
 		tests: []
 	};
 	// Les trois bilans utilisent la même variante, sinon ils ne se comparent pas.
@@ -186,9 +189,10 @@ function pickSession(plan: Plan, week: number, index: number, used: Set<string>)
 	const most = Math.min(3, profile.level + Number(late && !gentle));
 	const aim = profile.level - (phase === 'adaptation' ? 0.5 : 0);
 	const heavy = profile.goal === 'force' || profile.goal === 'muscle';
+	const { age } = plan.limits[week - 1]!;
 	const sorted = (list: Option[], score: (option: Option) => number) =>
 		list
-			.map((option) => ({ option, score: score(option) + jitter.get(option.exercise.id)! }))
+			.map((option) => ({ option, score: score(option) - (isTooEasy(option.exercise, profile, age) ? 4 : 0) + jitter.get(option.exercise.id)! }))
 			.sort((a, b) => b.score - a.score || a.option.exercise.id.localeCompare(b.option.exercise.id))
 			.map(({ option }) => option);
 
@@ -240,7 +244,7 @@ function pickSession(plan: Plan, week: number, index: number, used: Set<string>)
 	// D'abord avec un appui solide, puis plus difficile à chaque phase, jamais à plus d'un niveau du sien.
 	const hardest = Math.min(3, PHASES.indexOf(phase) + 1, profile.level + 1);
 	const steady = sorted(
-		pool.filter(({ exercise }) => exercise.category === 'equilibre' && exercise.level <= hardest),
+		pool.filter(({ exercise }) => exercise.category === 'equilibre' && exercise.level <= hardest && !isTooEasy(exercise, profile, age)),
 		({ exercise }) => 1.2 * exercise.level - (used.has(exercise.id) ? 2 : 0)
 	);
 	// Une position tenue, un mouvement, et ainsi de suite. Une séance sur deux commence par le mouvement.
@@ -436,8 +440,11 @@ function buildWeek(plan: Plan, week: number, programId: string, picks: Picks[]):
 		};
 		const mobility = (budget: number) => {
 			let open = Math.min(budget, left);
+			// Quand il y en a peu, il en reste pour l'échauffement et le retour au calme.
+			const stretches = pick.stretches.slice(0, -3);
+			const moves = pick.mobility.slice(0, -2);
 			// Étirements et mouvements lents en alternance.
-			const mixed = pick.stretches.flatMap((item, i) => [item, ...(i % 3 === 2 ? pick.mobility.slice((i - 2) / 3, (i + 1) / 3) : [])]);
+			const mixed = stretches.flatMap((item, i) => [item, ...(i % 3 === 2 ? moves.slice((i - 2) / 3, (i + 1) / 3) : [])]);
 			for (const { exercise, notes } of mixed) {
 				if (main.filter((item) => known.get(item.exerciseId)!.exercise.category === 'mobilite').length >= 12) return;
 				const item = mobilityDose(exercise, notes, 2);
@@ -448,7 +455,10 @@ function buildWeek(plan: Plan, week: number, programId: string, picks: Picks[]):
 		};
 		const calm = pick.cardio.filter(({ exercise }) => exercise.intensity !== 'elevee');
 		if (focus === 'cardio') cardio(left, pick.cardio);
-		else if (focus === 'mobilite') mobility(left);
+		else if (focus === 'mobilite') {
+			mobility(left);
+			if (left > 600) cardio(left, calm);
+		}
 		else {
 			if (share.cardio > 0) cardio(room * share.cardio + Math.max(0, left - strengthFloor), pick.cardio);
 			if (share.mobility > 0) mobility(room * share.mobility);
@@ -495,6 +505,10 @@ function buildWeek(plan: Plan, week: number, programId: string, picks: Picks[]):
 			cooldown.push(item);
 			spare -= time(item);
 		}
+
+		// Le repos allongé et la respiration terminent toujours la séance.
+		const closing = ({ exerciseId }: Item) => Number(LAST.includes(exerciseId));
+		cooldown.sort((a, b) => closing(a) - closing(b));
 
 		const short = left > Math.max(300, room * 0.3);
 		const all = [...warmup, ...balance, ...testItems, ...cooldown];

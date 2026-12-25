@@ -6,6 +6,7 @@ import { safeExercises } from './health.ts';
 import { LIMITS } from './limits.ts';
 import type { Focus, Item, Session } from './program-types.ts';
 import { draws } from './random.ts';
+import { isTooEasy } from './select.ts';
 import { TRAINS, zoneOf, type Zone } from './split.ts';
 import type { Day, Profile } from './types.ts';
 
@@ -87,11 +88,15 @@ export function miniSession(
 			return days >= 0 && days < 7 && log.exerciseIds.includes(id) ? Math.min(least, days) : least;
 		}, 7);
 	const ranked = pool
-		.map((option) => ({ ...option, score: 10 * rested(option.exercise.id) + draw() }))
+		// Au travail, rester assis est justement ce qu'on cherche.
+		.map((option) => ({
+			...option,
+			score: 10 * rested(option.exercise.id) + draw() - (place === 'maison' && isTooEasy(option.exercise, profile, limits.age) ? 15 : 0)
+		}))
 		.sort((a, b) => b.score - a.score || a.exercise.id.localeCompare(b.exercise.id));
 	const moves = ranked.filter(({ exercise }) => exercise.category === 'mobilite');
 	const work = ranked.filter(({ exercise }) => exercise.category !== 'mobilite' && exercise.category !== 'equilibre');
-	const steady = ranked.filter(({ exercise }) => exercise.category === 'equilibre');
+	const steady = ranked.filter(({ exercise }) => exercise.category === 'equilibre' && !isTooEasy(exercise, profile, limits.age));
 
 	const items: Item[] = [];
 	const used = new Set<string>();

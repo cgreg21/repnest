@@ -119,6 +119,7 @@ export function balanceDose(exercise: Exercise, week: number): Item {
 
 /** Exercices de souffle qui se tiennent plusieurs minutes d'affilée. */
 export const STEADY: readonly string[] = [
+	'propulsion-fauteuil', 'marche-canne', 'marche-deambulateur', 'marche-bequilles',
 	'velo', 'rameur', 'marche-rapide', 'course', 'elliptique', 'marche-nordique', 'marche-cote', 'marche-chien', 'course-chien'
 ];
 

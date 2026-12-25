@@ -1,27 +1,31 @@
 import type { Beat, Illustration, LimbPose, Point, Pose } from '../silhouette/types.ts';
 import type { Exercise } from './types.ts';
 
-type Given = Partial<Exercise> &
-	Pick<Exercise, 'pattern' | 'primary' | 'secondary' | 'illustration'>;
+type Defaults = Pick<Exercise, 'category' | 'places' | 'posture'> & Partial<Exercise>;
+/** Ce qu'il reste à dire : le mouvement aussi, si la famille n'en a pas un commun. */
+type Given<D> = Partial<Exercise> &
+	Pick<Exercise, 'primary' | 'secondary' | 'illustration'> &
+	(D extends { pattern: Exercise['pattern'] } ? unknown : Pick<Exercise, 'pattern'>);
 
 /** Complète un exercice avec les valeurs les plus courantes de sa catégorie. */
 export const maker =
-	(defaults: Pick<Exercise, 'category' | 'places'> & Partial<Exercise>) =>
-	(id: string, given: Given): Exercise => ({
-		equipment: [],
-		props: [],
-		minAge: 13,
-		impact: 'faible',
-		intensity: 'moderee',
-		strains: [],
-		level: 1,
-		discreet: false,
-		measure: 'repetitions',
-		unilateral: false,
-		...defaults,
-		...given,
-		id
-	});
+	<const D extends Defaults>(defaults: D) =>
+	(id: string, given: Given<D>): Exercise =>
+		({
+			equipment: [],
+			props: [],
+			minAge: 13,
+			impact: 'faible',
+			intensity: 'moderee',
+			strains: [],
+			level: 1,
+			discreet: false,
+			measure: 'repetitions',
+			unilateral: false,
+			...defaults,
+			...given,
+			id
+		}) as Exercise;
 
 /** Pied à plat à l'abscisse `x`. */
 export const foot = (x = 0): LimbPose => ({ to: [x, 8], end: 0 });
@@ -51,6 +55,25 @@ export const upright = (arm: LimbPose, more: Partial<Pose> = {}): Pose => ({
 	leg: { to: [12, 8], end: -80 },
 	...more
 });
+
+const sitting: LimbPose = { a: [-3, -90], end: 0 };
+/** Assis de profil, sur une chaise en x = 0 à 43 cm de haut. */
+export const seated = (arm: LimbPose, more: Partial<Pose> = {}): Pose => ({
+	hip: [0, 52],
+	torso: 90,
+	arm,
+	leg: sitting,
+	...more
+});
+/** Assis de face ou de dos : la cuisse vient vers le spectateur, on n'en voit que le bout. */
+export const seatedFront = (arm: LimbPose, more: Partial<Pose> = {}): Pose => ({
+	hip: [0, 52],
+	torso: 90,
+	arm,
+	leg: { to: [14, 8], end: -80, scale: [0.16, 1] },
+	...more
+});
+export const chair = { type: 'chaise', x: 0, y: 43 } as const;
 
 /** Aller de la pose 0 à la pose 1, puis retour. */
 export const reps = (go: number, back: number, holdEnd = 0.4, holdStart = 0.5): Beat[] => [

@@ -6,7 +6,7 @@ const focuses: Record<Focus, string> = {
 	haut: 'Haut du corps',
 	bas: 'Bas du corps',
 	cardio: 'Cardio',
-	mobilite: 'Mobilité'
+	mobilite: 'Souplesse'
 };
 const absences: Record<Exclude<Absence['kind'], 'aucune'>, { title: string; text: (days: number) => string; action: string }> = {
 	decaler: {

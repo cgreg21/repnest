@@ -1,5 +1,6 @@
 import type { Category, Exercise, Trait } from '../data/types.ts';
-import type { Profile } from './types.ts';
+import { LIMITS } from './limits.ts';
+import { isAid, type Profile } from './types.ts';
 
 type Kit = Pick<Profile, 'equipment' | 'places'>;
 
@@ -9,6 +10,17 @@ export const hasEquipment = (exercise: Pick<Exercise, 'equipment'>, { equipment 
 /** Matériel présent, dans un des lieux de la personne. */
 export const isAvailable = (exercise: Pick<Exercise, 'equipment' | 'places'>, kit: Kit) =>
 	hasEquipment(exercise, kit) && exercise.places.some((place) => kit.places.includes(place));
+
+/**
+ * Version assise ou avec appui, trop facile pour cette personne : elle passe après les autres.
+ * Dès 65 ans, elle devient utile, sauf l'équilibre assis, réservé à qui a une aide pour marcher.
+ */
+export function isTooEasy({ category, posture, equipment, props }: Exercise, { health }: Pick<Profile, 'health'>, age: number): boolean {
+	const seated = posture.startsWith('assis') && equipment.length === 0;
+	if (health.conditions.some(isAid)) return false;
+	if (category === 'equilibre') return seated;
+	return age < LIMITS.balanceAge && (seated || props.includes('appui'));
+}
 
 /** Le souffle et l'équilibre ne se remplacent que par eux-mêmes. */
 const APART: readonly Category[] = ['cardio', 'equilibre'];

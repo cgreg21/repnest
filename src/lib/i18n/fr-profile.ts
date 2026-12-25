@@ -42,7 +42,7 @@ const goals: Record<Goal, Option> = {
 	muscle: { label: 'Prise de muscle', hint: 'Développer tes muscles' },
 	endurance: { label: 'Endurance', hint: 'Tenir plus longtemps sans t’essouffler' },
 	forme: { label: 'Remise en forme', hint: 'Un peu de tout, en douceur' },
-	mobilite: { label: 'Mobilité et posture', hint: 'Bouger plus librement, moins de raideurs' }
+	mobilite: { label: 'Souplesse et posture', hint: 'Bouger plus librement, moins de raideurs' }
 };
 const places: Record<Place, string> = {
 	maison: 'Maison',
@@ -81,7 +81,11 @@ const conditions: Record<Condition, string> = {
 	arthrose: 'Arthrose',
 	osteoporose: 'Ostéoporose',
 	grossesse: 'Grossesse',
-	'post-partum': 'Accouchement il y a moins d’un an'
+	'post-partum': 'Accouchement il y a moins d’un an',
+	canne: 'Canne',
+	deambulateur: 'Déambulateur',
+	bequilles: 'Béquilles',
+	fauteuil: 'Fauteuil roulant'
 };
 
 export const frProfile = {

@@ -45,6 +45,7 @@ export const exerciseSchema = z.strictObject({
 	harderId: z.optional(id),
 	measure: z.enum(['repetitions', 'duree', 'distance']),
 	unilateral: z.boolean(),
+	yoga: z.optional(z.literal(true)),
 	illustration: z.strictObject({
 		view: z.enum(['profil', 'face', 'dos']),
 		poses: z.array(pose).check(z.minLength(2), z.maxLength(8)),

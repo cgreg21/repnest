@@ -22,9 +22,11 @@
 		type StepId
 	} from '#lib/engine/questionnaire.ts';
 	import {
+		AIDS,
 		BUILDS,
 		EQUIPMENT,
 		GOALS,
+		isAid,
 		JOINTS,
 		LEVELS,
 		PLACES,
@@ -73,6 +75,7 @@
 		draft?.birth && draft.sex ? { birth: draft.birth, sex: draft.sex, health: draft.health } : undefined
 	);
 	const asked = $derived(person ? askedConditions(person, day) : []);
+	const aid = $derived(draft?.health.conditions.find(isAid));
 	/** Silhouettes chargées après le premier écran, pour un démarrage plus léger. */
 	let maps = $state.raw<{
 		JointMap: typeof import('#lib/silhouette/JointMap.svelte').default;
@@ -124,7 +127,11 @@
 				'osteoporose-fracture',
 				'cesarienne',
 				'perinee',
-				'chute'
+				'chute',
+				'appui-jambes',
+				'jambes-actives',
+				'debout-appui',
+				'moelle'
 			].includes(step)
 	);
 
@@ -465,6 +472,25 @@
 							</button>
 						{/each}
 					</div>
+				{:else if step === 'aide'}
+					<fieldset class="space-y-3">
+						<legend class="sr-only">{t.questions[step].title}</legend>
+						{#each [undefined, ...AIDS] as value (value)}
+							<label class="option">
+								<input
+									type="radio"
+									name="aid"
+									class="sr-only"
+									checked={aid === value}
+									onchange={() => {
+										const others = draft!.health.conditions.filter((item) => !isAid(item));
+										updateHealth({ conditions: value ? [...others, value] : others });
+									}}
+								/>
+								{value ? t.conditions[value] : t.form.noAid}
+							</label>
+						{/each}
+					</fieldset>
 				{:else if step === 'articulations'}
 					<div class="stage mx-auto aspect-square max-w-72">
 						{#if maps}
@@ -478,7 +504,7 @@
 					</div>
 					{@render conditions(asked.filter((item) => (JOINTS as readonly string[]).includes(item)))}
 				{:else if step === 'general'}
-					{@render conditions(asked.filter((item) => !(JOINTS as readonly string[]).includes(item)))}
+					{@render conditions(asked.filter((item) => !(JOINTS as readonly string[]).includes(item) && !isAid(item)))}
 				{:else if step === 'grossesse-semaine'}
 					<label class="block">
 						<span class="mb-2 block font-semibold">{t.form.weeks}</span>

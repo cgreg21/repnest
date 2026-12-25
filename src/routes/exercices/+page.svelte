@@ -14,7 +14,7 @@
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { MUSCLES } from '#lib/silhouette/types.ts';
-	import { filters } from '#lib/state/filters.svelte.ts';
+	import { filters, type Kind } from '#lib/state/filters.svelte.ts';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
 	import { settings } from '#lib/state/settings.svelte.ts';
 
@@ -27,7 +27,10 @@
 	const sorted = $derived.by(() => {
 		const groups: Record<(typeof GROUPS)[number], Exercise[]> = { ok: [], autre: [], ecarte: [] };
 		if (!profile || blocked) return groups;
+		const mine: readonly string[] = profile.health.conditions;
 		for (const exercise of catalog) {
+			// Réservé à une aide que la personne n'utilise pas : ni proposé, ni « écarté ».
+			if (exercise.aids && !exercise.aids.some((aid) => mine.includes(aid))) continue;
 			const forbidden = checkExercise(exercise, profile, today()).status === 'interdit';
 			groups[forbidden ? 'ecarte' : isAvailable(exercise, profile) ? 'ok' : 'autre'].push(exercise);
 		}
@@ -42,15 +45,18 @@
 			.toLowerCase()
 			.normalize('NFD')
 			.replace(/[\u0300-\u036f]/g, '');
+	const KINDS: readonly Kind[] = [...CATEGORIES, 'yoga', 'assis'];
+	const isKind = (item: Exercise, kind: Kind) =>
+		kind === 'yoga' ? item.yoga === true : kind === 'assis' ? item.posture.startsWith('assis') : item.category === kind;
 	const matches = (item: Exercise) => {
 		const { search, category, muscle, equipment, place, level } = filters.values;
 		const words = plain(search).split(/\s+/).filter(Boolean);
 		const text = plain(
-			[exerciseText(item.id).name, ...item.primary.map((name) => t.muscles[name]), t.patterns[item.pattern]].join(' ')
+			[exerciseText(item.id).name, ...item.primary.map((name) => t.muscles[name]), t.patterns[item.pattern], ...KINDS.filter((kind) => isKind(item, kind)).map((kind) => t.words[kind])].join(' ')
 		);
 		return (
 			words.every((word) => text.includes(word)) &&
-			(!category || item.category === category) &&
+			(!category || isKind(item, category)) &&
 			// Des filtres laissés par l'affichage avancé ne doivent rien cacher en affichage simple.
 			(!settings.advanced ||
 				((!muscle || item.primary.includes(muscle) || item.secondary.includes(muscle)) &&
@@ -61,7 +67,9 @@
 		);
 	};
 	const group = $derived(settings.advanced ? filters.group : 'ok');
-	const shown = $derived(sorted[group].filter(matches));
+	/** Un nom qui contient tous les mots passe avant un muscle ou une catégorie. */
+	const named = (item: Exercise) => plain(filters.values.search).split(/\s+/).every((word) => plain(exerciseText(item.id).name).includes(word));
+	const shown = $derived(sorted[group].filter(matches).sort((a, b) => Number(named(b)) - Number(named(a))));
 </script>
 
 <svelte:head><title>{i18n.t.nav.exercises} · {i18n.t.app.name}</title></svelte:head>
@@ -81,10 +89,10 @@
 
 	<fieldset class="chips mt-3">
 		<legend class="sr-only">{t.category}</legend>
-		{#each ['', ...CATEGORIES] as const as value (value)}
+		{#each ['', ...KINDS] as const as value (value)}
 			<label class="tab">
 				<input type="radio" name="category" class="sr-only" {value} bind:group={filters.values.category} />
-				{value ? t.categories[value] : t.all}
+				{value ? t.kinds[value] : t.all}
 			</label>
 		{/each}
 	</fieldset>

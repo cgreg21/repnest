@@ -58,6 +58,26 @@ const questions: Record<StepId, Question> = {
 		title: 'Un médecin t’a-t-il déconseillé le sport ?',
 		help: 'Ou conseillé de n’en faire que sous surveillance médicale.'
 	},
+	aide: {
+		title: 'Utilises-tu une aide pour te déplacer ?',
+		help: 'Choisis celle que tu utilises le plus. Les exercices et les dessins s’y adaptent.'
+	},
+	'appui-jambes': {
+		title: 'Peux-tu poser du poids sur tes deux jambes ?',
+		help: 'Avec l’accord de ton médecin ou de ton kiné. Si tu ne sais pas, réponds non.'
+	},
+	'jambes-actives': {
+		title: 'Peux-tu bouger tes jambes ?',
+		help: 'Tendre un genou ou lever un pied en étant assis·e, même un peu.'
+	},
+	'debout-appui': {
+		title: 'Peux-tu tenir debout avec un appui solide ?',
+		help: 'Au moins 30 secondes, en te tenant à un plan de travail. Si tu ne sais pas, réponds non.'
+	},
+	moelle: {
+		title: 'As-tu une lésion de la moelle épinière au-dessus du milieu du dos ?',
+		help: 'Au niveau T6 ou plus haut, tétraplégie comprise. Si tu ne sais pas, réponds oui.'
+	},
 	articulations: {
 		title: 'As-tu une articulation fragile ou douloureuse ?',
 		help: 'Coche dans la liste ou touche la silhouette. Rien à signaler : continue.'
@@ -158,6 +178,7 @@ export const frQuestions = {
 		invalid: 'Vérifie la valeur saisie.',
 		body: 'Silhouette choisie',
 		joints: 'Articulations cochées sur la silhouette, vue de dos',
+		noAid: 'Aucune aide',
 		saveError: 'Le profil n’a pas pu être enregistré. Vérifie l’espace libre, puis réessaie.'
 	}
 };

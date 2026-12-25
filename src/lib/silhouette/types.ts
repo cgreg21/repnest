@@ -67,6 +67,12 @@ export type Gear =
 	| { type: 'tapis'; from: number; to: number }
 	| { type: 'banc'; from: number; to: number; y: number }
 	| { type: 'chaise'; x: number; y: number }
+	/** Fauteuil roulant, à la place de la chaise. */
+	| { type: 'fauteuil'; x: number; y: number }
+	/** Tenue par la main proche, la pointe au sol en `tip`, mesurée depuis la main. */
+	| { type: 'canne'; tip: number }
+	| { type: 'bequilles'; tip: number }
+	| { type: 'deambulateur' }
 	| { type: 'bureau'; from: number; to: number; y: number }
 	/** Plan de travail : appui solide, à hauteur de hanche. */
 	| { type: 'plan'; from: number; to: number; y: number }

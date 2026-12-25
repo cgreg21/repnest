@@ -4,6 +4,7 @@ import type { Exercise } from './types.ts';
 
 const move = maker({
 	category: 'cardio',
+	posture: 'debout',
 	places: ['maison', 'salle', 'exterieur'],
 	measure: 'duree'
 });
@@ -315,6 +316,7 @@ export const cardio: Exercise[] = [
 		)
 	}),
 	move('grimpeur', {
+		posture: 'sol',
 		pattern: 'cardio',
 		primary: ['abdominaux', 'quadriceps'],
 		secondary: ['deltoides', 'obliques'],
@@ -335,6 +337,7 @@ export const cardio: Exercise[] = [
 		)
 	}),
 	move('burpee', {
+		posture: 'sol',
 		pattern: 'cardio',
 		primary: ['quadriceps', 'pectoraux'],
 		secondary: ['fessiers', 'abdominaux', 'mollets'],
@@ -361,6 +364,7 @@ export const cardio: Exercise[] = [
 		)
 	}),
 	move('velo', {
+		posture: 'assis-jambes',
 		equipment: ['velo'],
 		pattern: 'cardio',
 		primary: ['quadriceps', 'fessiers'],
@@ -389,6 +393,7 @@ export const cardio: Exercise[] = [
 		})
 	}),
 	move('rameur', {
+		posture: 'assis-jambes',
 		equipment: ['rameur'],
 		places: ['maison', 'salle'],
 		pattern: 'cardio',

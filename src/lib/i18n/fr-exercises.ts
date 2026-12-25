@@ -1623,7 +1623,7 @@ export const exercises: Record<string, ExerciseText> = {
 	'pression-paumes': {
 		name: 'Pression des paumes',
 		steps: [
-			'Joins les paumes devant la poitrine, coudes ouverts.',
+			'Assis ou debout, joins les paumes devant la poitrine, coudes ouverts.',
 			'Pousse les mains l’une contre l’autre.',
 			'Tiens sans bloquer ta respiration.',
 			'Relâche doucement.'
@@ -1667,7 +1667,7 @@ export const exercises: Record<string, ExerciseText> = {
 	'etirement-poignets': {
 		name: 'Étirement des poignets',
 		steps: [
-			'Tends un bras devant toi.',
+			'Assis ou debout, tends un bras devant toi.',
 			'Relève la main, doigts vers le plafond, et tiens.',
 			'Baisse la main, doigts vers le sol, et tiens.',
 			'Change de bras.'
@@ -1923,5 +1923,667 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: EVEN,
 		mistakes: ['Attacher la longe à un collier', 'Courir juste après son repas', 'Allonger trop vite les sorties']
+	},
+
+	/* Assis : renforcement */
+	'poussee-haute-assise': {
+		name: 'Poussée vers le haut, assis',
+		steps: [
+			'Assis, dos droit, poings à hauteur d’épaules.',
+			'Pousse les bras vers le plafond, sans creuser le dos.',
+			'Contracte les épaules une seconde en haut.',
+			'Redescends lentement.'
+		],
+		breathing: PUSH,
+		mistakes: ['Creuser le bas du dos', 'Hausser les épaules vers les oreilles']
+	},
+	'rameur-assis': {
+		name: 'Rameur imaginaire, assis',
+		steps: [
+			'Assis, dos droit, bras tendus devant toi, poings fermés.',
+			'Tire les coudes loin derrière toi, près du corps.',
+			'Serre fort les omoplates deux secondes.',
+			'Tends à nouveau les bras, lentement.'
+		],
+		breathing: PULL,
+		mistakes: ['Hausser les épaules', 'Se balancer pour prendre de l’élan']
+	},
+	'recul-assis': {
+		name: 'Recul du buste, assis',
+		steps: [
+			'Assis à l’avant du siège, mains devant la poitrine.',
+			'Serre le ventre et grandis-toi.',
+			'Recule lentement le buste, dos droit, sans toucher le dossier.',
+			'Reviens à la verticale.'
+		],
+		breathing: 'Inspire en reculant, souffle en revenant.',
+		mistakes: ['Arrondir le dos', 'Reculer trop loin', 'Bloquer sa respiration']
+	},
+	'rotation-assise': {
+		name: 'Rotation du buste, assis',
+		steps: [
+			'Assis, dos droit, bras devant toi.',
+			'Tourne doucement le buste d’un côté.',
+			'Garde le bassin immobile sur le siège.',
+			'Reviens au centre, puis tourne de l’autre côté.'
+		],
+		breathing: 'Souffle en tournant, inspire au centre.',
+		mistakes: ['Tourner par à-coups', 'Décoller une fesse du siège']
+	},
+	'poussee-accoudoirs': {
+		name: 'Poussée sur les accoudoirs',
+		steps: [
+			'Serre les freins et pose les mains sur les accoudoirs.',
+			'Abaisse les épaules, loin des oreilles.',
+			'Tends les bras pour soulever les fesses du coussin.',
+			'Redescends lentement, sans te laisser tomber.'
+		],
+		breathing: PUSH,
+		mistakes: ['Hausser les épaules', 'Oublier les freins', 'Continuer malgré une gêne à l’épaule']
+	},
+
+	/* Assis : haltères et élastique */
+	'developpe-epaules-assis': {
+		name: 'Développé épaules assis aux haltères',
+		steps: [
+			'Assis, dos droit, un haltère dans chaque main à hauteur d’épaules.',
+			'Serre le ventre.',
+			'Pousse les haltères vers le plafond.',
+			'Redescends lentement jusqu’aux épaules.'
+		],
+		breathing: PUSH,
+		mistakes: ['Creuser le dos', 'Prendre trop lourd', 'Laisser retomber les bras']
+	},
+	'elevations-assises': {
+		name: 'Élévations latérales assis',
+		steps: [
+			'Assis, un haltère léger dans chaque main, bras de chaque côté.',
+			'Lève les bras sur les côtés, coudes un peu pliés.',
+			'Arrête-toi à hauteur d’épaules.',
+			'Redescends lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Monter plus haut que les épaules', 'Hausser les épaules']
+	},
+	'curl-assis': {
+		name: 'Curl assis aux haltères',
+		steps: [
+			'Assis au bord du siège, un haltère dans chaque main.',
+			'Garde les coudes près du corps.',
+			'Plie les coudes pour monter les haltères.',
+			'Redescends lentement, sans toucher les cuisses ou les roues.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Se balancer', 'Avancer les coudes']
+	},
+	'triceps-assis': {
+		name: 'Extension des triceps assis',
+		steps: [
+			'Assis, tiens un haltère léger à deux mains au-dessus de la tête.',
+			'Garde les coudes près des oreilles.',
+			'Plie les coudes pour descendre l’haltère derrière la tête.',
+			'Tends les bras pour remonter.'
+		],
+		breathing: 'Inspire en pliant, souffle en tendant les bras.',
+		mistakes: ['Écarter les coudes', 'Creuser le dos']
+	},
+	'tirage-assis': {
+		name: 'Tirage vers soi sur un siège, à l’élastique',
+		steps: [
+			'Accroche l’élastique devant toi, à hauteur de poitrine.',
+			'Assis, dos droit, tiens-le bras tendus.',
+			'Tire les coudes vers l’arrière en serrant les omoplates.',
+			'Reviens lentement.'
+		],
+		breathing: PULL,
+		mistakes: ['Hausser les épaules', 'Partir en arrière avec le buste']
+	},
+	'developpe-assis': {
+		name: 'Développé assis à l’élastique',
+		steps: [
+			'Accroche l’élastique derrière toi, à hauteur de poitrine.',
+			'Assis, dos droit, mains près de la poitrine.',
+			'Pousse les mains droit devant toi.',
+			'Reviens lentement, sans te laisser tirer.'
+		],
+		breathing: PUSH,
+		mistakes: ['Se pencher en avant', 'Hausser les épaules']
+	},
+	'tirage-haut-assis': {
+		name: 'Tirage du haut, assis à l’élastique',
+		steps: [
+			'Accroche l’élastique solidement au-dessus de toi.',
+			'Assis, dos droit, tiens-le bras levés.',
+			'Tire les coudes vers les côtes.',
+			'Remonte lentement les bras.'
+		],
+		breathing: PULL,
+		mistakes: ['Tirer derrière la nuque', 'Se pencher en arrière']
+	},
+	'ecarte-assis': {
+		name: 'Écarté assis à l’élastique',
+		steps: [
+			'Assis, tiens l’élastique devant toi à hauteur d’épaules.',
+			'Écarte les bras jusqu’à former un T.',
+			'Serre les omoplates.',
+			'Reviens lentement.'
+		],
+		breathing: PULL,
+		mistakes: ['Hausser les épaules', 'Plier les poignets']
+	},
+	'rotation-epaule-assise': {
+		name: 'Rotation des épaules à l’élastique, assis',
+		steps: [
+			'Assis, coudes pliés collés au corps, élastique entre les mains.',
+			'Écarte les mains sans décoller les coudes.',
+			'Serre les omoplates une seconde.',
+			'Reviens lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Décoller les coudes', 'Prendre un élastique trop dur']
+	},
+
+	/* Assis : souffle */
+	'moulinets-assis': {
+		name: 'Pédalage des bras, assis',
+		steps: [
+			'Assis, dos droit, poings devant la poitrine.',
+			'Fais tourner les mains comme sur un pédalier.',
+			'Garde les épaules basses.',
+			'Change de sens à mi-temps.'
+		],
+		breathing: EVEN,
+		mistakes: ['Hausser les épaules', 'Aller trop vite dès le début']
+	},
+	'boxe-assise': {
+		name: 'Boxe assise',
+		steps: [
+			'Assis, dos droit, poings devant le visage.',
+			'Lance un poing droit devant toi.',
+			'Ramène-le vite en protection.',
+			'Alterne les bras sans verrouiller les coudes.'
+		],
+		breathing: 'Souffle à chaque coup.',
+		mistakes: ['Verrouiller les coudes', 'Arrondir le dos']
+	},
+	'talons-pointes-assis': {
+		name: 'Talons devant, assis',
+		steps: [
+			'Assis au bord du siège, pieds à plat.',
+			'Avance un talon devant toi, pointe levée.',
+			'Ramène le pied à plat.',
+			'Alterne les jambes en rythme.'
+		],
+		breathing: EVEN,
+		mistakes: ['S’affaisser contre le dossier', 'Taper fort du talon']
+	},
+	'pantin-assis': {
+		name: 'Pantin assis',
+		steps: [
+			'Assis au bord du siège, dos droit, pieds joints.',
+			'Écarte les pieds en levant les bras sur les côtés.',
+			'Ramène les pieds et les bras ensemble.',
+			'Trouve un rythme régulier.'
+		],
+		breathing: EVEN,
+		mistakes: ['Creuser le dos en levant les bras', 'Poser les pieds lourdement']
+	},
+	'propulsion-fauteuil': {
+		name: 'Sortie en fauteuil',
+		steps: [
+			'Choisis un sol plat, dégagé et sans danger.',
+			'Pose les mains en arrière sur les mains courantes.',
+			'Pousse longuement vers l’avant, puis lâche.',
+			'Laisse les mains revenir en bas, sans à-coup.',
+			'Garde une allure où tu peux parler.'
+		],
+		breathing: EVEN,
+		mistakes: ['Faire beaucoup de petites poussées sèches', 'Hausser les épaules', 'Oublier de t’hydrater']
+	},
+	'propulsion-intervalles': {
+		name: 'Accélérations en fauteuil',
+		steps: [
+			'Échauffe-toi 5 minutes à allure tranquille.',
+			'Accélère sur un sol plat et dégagé.',
+			'Pousse longuement, sans raccourcir le geste.',
+			'Récupère en roulant doucement.'
+		],
+		breathing: 'Souffle à chaque poussée.',
+		mistakes: ['Démarrer trop fort', 'Accélérer dans une pente ou près de la circulation']
+	},
+
+	/* Assis : équilibre du buste */
+	'atteinte-assise': {
+		name: 'Bras loin devant, assis',
+		steps: [
+			'Assis, dos droit, une main posée sur la cuisse.',
+			'Tends l’autre bras devant toi.',
+			'Avance le buste pour toucher un point imaginaire, plus loin.',
+			'Tiens, puis reviens en contrôlant.'
+		],
+		breathing: CALM,
+		mistakes: ['Aller plus loin que ce que tu contrôles', 'Retenir son souffle']
+	},
+	'inclinaison-equilibre-assise': {
+		name: 'Balancier assis',
+		steps: [
+			'Assis, dos droit, bras un peu écartés.',
+			'Déplace lentement ton poids sur une fesse.',
+			'Garde l’équilibre un instant.',
+			'Reviens au centre, puis passe de l’autre côté.'
+		],
+		breathing: CALM,
+		mistakes: ['Aller trop vite', 'S’écarter d’un appui si ton buste est fragile']
+	},
+
+	/* Assis : souplesse */
+	'torsion-assise': {
+		name: 'Torsion assise',
+		steps: [
+			'Assis, dos bien droit, mains sur les cuisses.',
+			'Pose une main sur le genou opposé, l’autre derrière toi.',
+			'Grandis-toi, puis tourne doucement le buste.',
+			'Tiens et respire, puis change de côté.'
+		],
+		breathing: 'Inspire pour te grandir, souffle pour tourner un peu plus.',
+		mistakes: ['Tirer fort avec les bras', 'Arrondir le dos']
+	},
+	'inclinaison-cote-assise': {
+		name: 'Inclinaison sur le côté, assis',
+		steps: [
+			'Assis, une main posée sur le siège ou la roue.',
+			'Lève l’autre bras au-dessus de la tête.',
+			'Incline-toi doucement du côté de la main posée.',
+			'Reviens lentement, puis change de côté.'
+		],
+		breathing: 'Souffle en t’inclinant, inspire en revenant.',
+		mistakes: ['Décoller une fesse', 'Pencher le buste en avant']
+	},
+	'epaule-croisee': {
+		name: 'Étirement de l’épaule, bras croisé',
+		steps: [
+			'Assis, amène un bras tendu devant la poitrine.',
+			'Avec l’autre bras, ramène-le doucement vers toi.',
+			'Garde l’épaule basse.',
+			'Tiens, puis change de bras.'
+		],
+		breathing: CALM,
+		mistakes: ['Hausser l’épaule', 'Appuyer sur le coude']
+	},
+	'poitrine-assise': {
+		name: 'Ouverture de la poitrine, assis',
+		steps: [
+			'Assis à l’avant du siège, dos droit.',
+			'Passe les bras derrière toi, paumes vers l’avant.',
+			'Recule les mains en ouvrant la poitrine.',
+			'Tiens et respire.'
+		],
+		breathing: CALM,
+		mistakes: ['Creuser le bas du dos', 'Avancer la tête']
+	},
+	'cercles-epaules': {
+		name: 'Cercles des coudes',
+		steps: [
+			'Assis, doigts posés sur les épaules.',
+			'Dessine de grands cercles avec les coudes.',
+			'Ralentis là où c’est raide.',
+			'Change de sens à mi-série.'
+		],
+		breathing: 'Inspire en montant les coudes, souffle en descendant.',
+		mistakes: ['Aller trop vite', 'Forcer si l’épaule pince']
+	},
+	'etreinte-dos': {
+		name: 'Étirement du haut du dos',
+		steps: [
+			'Assis, tends les bras devant toi, mains jointes.',
+			'Pousse les mains loin devant.',
+			'Arrondis le haut du dos et baisse la tête.',
+			'Tiens, puis redresse-toi lentement.'
+		],
+		breathing: CALM,
+		mistakes: ['Hausser les épaules', 'Forcer sur la nuque']
+	},
+	'fessier-assis': {
+		name: 'Étirement du fessier, assis',
+		steps: [
+			'Assis, pose une cheville sur le genou opposé.',
+			'Laisse le genou s’ouvrir vers le côté.',
+			'Penche le buste en avant, dos droit.',
+			'Tiens, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Appuyer fort sur le genou', 'Arrondir le dos']
+	},
+	'ischios-assis': {
+		name: 'Étirement arrière des cuisses, assis',
+		steps: [
+			'Assis au bord du siège, tends une jambe, talon au sol.',
+			'Garde l’autre pied à plat.',
+			'Penche le buste en avant à partir des hanches.',
+			'Tiens dès que ça tire, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Arrondir le dos', 'Donner des à-coups']
+	},
+	'respiration-ventre': {
+		name: 'Respiration par le ventre',
+		steps: [
+			'Assis confortablement, une main sur le ventre.',
+			'Inspire par le nez quatre secondes : le ventre se gonfle.',
+			'Souffle doucement par la bouche six secondes.',
+			'Relâche les épaules et la mâchoire.'
+		],
+		breathing: 'Quatre secondes pour inspirer, six pour souffler.',
+		mistakes: ['Lever les épaules', 'Continuer si la tête tourne']
+	},
+
+	/* Yoga et assouplissements */
+	montagne: {
+		name: 'Posture de la montagne',
+		steps: [
+			'Debout, pieds parallèles, poids réparti sur tout le pied.',
+			'Grandis-toi, épaules basses.',
+			'Lève les bras vers le ciel.',
+			'Tiens et respire calmement.'
+		],
+		breathing: 'Inspire en levant les bras, puis respire lentement.',
+		mistakes: ['Creuser le bas du dos', 'Verrouiller les genoux']
+	},
+	'chaise-yoga': {
+		name: 'Posture de la chaise',
+		steps: [
+			'Debout, pieds à largeur de hanches, bras levés.',
+			'Recule les fesses comme pour t’asseoir.',
+			'Garde les talons au sol et la poitrine ouverte.',
+			'Tiens, puis remonte en poussant dans les pieds.'
+		],
+		breathing: CALM,
+		mistakes: ['Laisser les genoux rentrer', 'Décoller les talons', 'Bloquer sa respiration']
+	},
+	'guerrier-un': {
+		name: 'Guerrier 1',
+		steps: [
+			'Fais un grand pas en avant.',
+			'Plie le genou avant, jambe arrière tendue.',
+			'Lève les bras vers le ciel, bassin vers l’avant.',
+			'Tiens, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Laisser le genou rentrer', 'Creuser le bas du dos']
+	},
+	'guerrier-deux': {
+		name: 'Guerrier 2',
+		steps: [
+			'Écarte largement les pieds, un pied tourné vers l’extérieur.',
+			'Plie ce genou, au-dessus de la cheville.',
+			'Tends les bras sur les côtés, à hauteur d’épaules.',
+			'Regarde au-dessus de la main avant et tiens.',
+			'Change de côté.'
+		],
+		breathing: CALM,
+		mistakes: ['Pencher le buste vers le genou', 'Laisser le genou rentrer']
+	},
+	triangle: {
+		name: 'Posture du triangle',
+		steps: [
+			'Pieds très écartés, bras tendus sur les côtés.',
+			'Allonge le buste vers un côté, à partir de la hanche.',
+			'Pose la main sur le tibia, l’autre bras vers le ciel.',
+			'Tiens, remonte doucement, puis change de côté.'
+		],
+		breathing: 'Souffle en t’inclinant, puis respire lentement.',
+		mistakes: ['Appuyer sur le genou', 'Tomber en avant avec le buste']
+	},
+	arbre: {
+		name: 'Posture de l’arbre',
+		steps: [
+			'Debout près d’un mur, poids sur une jambe.',
+			'Pose l’autre pied sur le mollet ou la cuisse, jamais sur le genou.',
+			'Joins les mains devant la poitrine.',
+			'Fixe un point devant toi, tiens, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Appuyer le pied sur le genou', 'Pousser la hanche sur le côté']
+	},
+	'guerrier-trois': {
+		name: 'Guerrier 3',
+		steps: [
+			'Debout près d’un mur, poids sur une jambe.',
+			'Penche le buste en levant l’autre jambe derrière.',
+			'Allonge les bras devant toi, dos plat.',
+			'Tiens, reviens lentement, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Ouvrir la hanche', 'Arrondir le dos', 'Verrouiller le genou d’appui']
+	},
+	'pince-debout': {
+		name: 'Flexion avant debout',
+		steps: [
+			'Debout, pieds à largeur de hanches, genoux souples.',
+			'Penche-toi à partir des hanches.',
+			'Laisse pendre la tête et les bras.',
+			'Tiens, puis remonte lentement, tête en dernier.'
+		],
+		breathing: 'Souffle en descendant, puis respire lentement.',
+		mistakes: ['Tendre les genoux de force', 'Remonter d’un coup'],
+		tips: { 'jambes-longues': 'Plie davantage les genoux : ton dos se relâchera plus facilement.' }
+	},
+	'salutation-soleil': {
+		name: 'Salutation au soleil',
+		steps: [
+			'Debout, lève les bras, puis penche-toi en avant.',
+			'Pose les mains et recule les pieds en planche.',
+			'Baisse le bassin et ouvre la poitrine.',
+			'Pousse les fesses vers le ciel et tiens trois respirations.',
+			'Avance les pieds et déroule le dos pour te relever.'
+		],
+		breathing: 'Un mouvement par respiration : inspire en ouvrant, souffle en pliant.',
+		mistakes: ['Aller trop vite', 'Laisser tomber le bassin en planche']
+	},
+	sphinx: {
+		name: 'Posture du sphinx',
+		steps: [
+			'Allonge-toi sur le ventre, coudes sous les épaules.',
+			'Pose les avant-bras au sol.',
+			'Soulève doucement la poitrine, bassin au sol.',
+			'Tiens et respire dans le ventre.'
+		],
+		breathing: CALM,
+		mistakes: ['Rentrer la tête dans les épaules', 'Forcer si le bas du dos pince']
+	},
+	papillon: {
+		name: 'Papillon',
+		steps: [
+			'Assis au sol, plantes de pieds l’une contre l’autre.',
+			'Tiens tes chevilles et grandis-toi.',
+			'Laisse descendre les genoux sur les côtés.',
+			'Tiens sans appuyer.'
+		],
+		breathing: CALM,
+		mistakes: ['Rebondir avec les genoux', 'Arrondir le dos']
+	},
+	bateau: {
+		name: 'Posture du bateau',
+		steps: [
+			'Assis au sol, genoux pliés, dos droit.',
+			'Recule un peu le buste en serrant le ventre.',
+			'Décolle les pieds, tibias parallèles au sol.',
+			'Tends les bras devant toi et tiens.'
+		],
+		breathing: 'Respire par petites inspirations régulières, sans bloquer.',
+		mistakes: ['Arrondir le bas du dos', 'Bloquer sa respiration']
+	},
+	'ischios-allonge': {
+		name: 'Étirement arrière de la cuisse, allongé',
+		steps: [
+			'Sur le dos, un pied à plat au sol.',
+			'Lève l’autre jambe et tiens l’arrière de la cuisse.',
+			'Tends doucement le genou vers le plafond.',
+			'Tiens, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Décoller la tête', 'Tirer derrière le genou'],
+		tips: { 'bras-courts': 'Passe une serviette derrière la cuisse pour l’attraper sans décoller la tête.' }
+	},
+	'fente-ouverture': {
+		name: 'Fente avec ouverture du bras',
+		steps: [
+			'En grande fente, une main au sol à côté du pied avant.',
+			'Garde la jambe arrière longue.',
+			'Ouvre l’autre bras vers le ciel et suis-le du regard.',
+			'Repose la main, puis change de côté à la fin.'
+		],
+		breathing: 'Inspire en ouvrant le bras, souffle en revenant.',
+		mistakes: ['Laisser tomber le bassin', 'Tourner par à-coups']
+	},
+	savasana: {
+		name: 'Relaxation allongée',
+		steps: [
+			'Allonge-toi sur le dos, jambes tendues.',
+			'Écarte un peu les bras, paumes vers le ciel.',
+			'Relâche chaque partie du corps, des pieds à la tête.',
+			'Reste immobile et observe ta respiration.',
+			'Pour te relever, passe par le côté.'
+		],
+		breathing: 'Laisse le souffle venir tout seul.',
+		mistakes: ['Se relever d’un coup', 'Avoir froid : couvre-toi']
+	},
+	'pectoraux-mur': {
+		name: 'Étirement de la poitrine au mur',
+		steps: [
+			'Debout dos au mur, un bras en arrière, main posée dessus.',
+			'Garde l’épaule basse.',
+			'Avance doucement la poitrine.',
+			'Tiens, puis change de bras.'
+		],
+		breathing: CALM,
+		mistakes: ['Hausser l’épaule', 'Creuser le bas du dos']
+	},
+	'dos-appui': {
+		name: 'Étirement du dos avec appui',
+		steps: [
+			'Pose les mains sur un plan de travail solide.',
+			'Recule les pieds et les fesses.',
+			'Abaisse la poitrine entre les bras, dos long.',
+			'Tiens, puis avance pour te redresser.'
+		],
+		breathing: CALM,
+		mistakes: ['Arrondir le dos', 'Prendre appui sur un meuble instable']
+	},
+
+	/* Remise en forme, avec un appui */
+	'assis-debout-appui': {
+		name: 'Se lever d’une chaise, avec appui',
+		steps: [
+			'Assis, pose les mains sur un plan de travail solide.',
+			'Avance le buste, pieds bien à plat.',
+			'Pousse dans les jambes pour te lever.',
+			'Rassieds-toi lentement, sans te laisser tomber.'
+		],
+		breathing: 'Souffle en te levant, inspire en t’asseyant.',
+		mistakes: ['Tirer fort sur les bras', 'Se laisser tomber sur la chaise']
+	},
+	'mini-squat-appui': {
+		name: 'Petite flexion avec appui',
+		steps: [
+			'Debout, mains sur un plan de travail solide.',
+			'Pieds à largeur de hanches.',
+			'Recule un peu les fesses en pliant les genoux.',
+			'Remonte en serrant les fessiers.'
+		],
+		breathing: LOWER,
+		mistakes: ['Laisser les genoux rentrer', 'Décoller les talons']
+	},
+	'mollets-appui': {
+		name: 'Montée sur la pointe des pieds, avec appui',
+		steps: [
+			'Debout, mains sur un plan de travail solide.',
+			'Monte lentement sur la pointe des pieds.',
+			'Tiens une seconde.',
+			'Redescends lentement les talons.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Retomber sur les talons', 'Partir en avant']
+	},
+	'hanche-appui': {
+		name: 'Jambe vers l’arrière, avec appui',
+		steps: [
+			'Debout, mains sur un plan de travail solide.',
+			'Serre le ventre et garde le dos droit.',
+			'Recule une jambe en serrant le fessier.',
+			'Reviens lentement, puis change de jambe à la fin.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Creuser le bas du dos', 'Lancer la jambe']
+	},
+	'marche-appui': {
+		name: 'Marche sur place, avec appui',
+		steps: [
+			'Debout, mains sur un plan de travail solide.',
+			'Lève un genou, puis repose le pied sans bruit.',
+			'Alterne les jambes.',
+			'Garde le dos droit et regarde devant toi.'
+		],
+		breathing: EVEN,
+		mistakes: ['Se pencher sur l’appui', 'Taper des pieds']
+	},
+
+	/* Marcher avec son aide */
+	'marche-canne': {
+		name: 'Marche avec une canne',
+		steps: [
+			'Tiens la canne du côté opposé à la jambe la plus faible.',
+			'Avance la canne et la jambe faible en même temps.',
+			'Fais suivre l’autre jambe.',
+			'Regarde devant toi, sur un sol plat et dégagé.'
+		],
+		breathing: EVEN,
+		mistakes: ['Tenir la canne du mauvais côté', 'Faire de trop grands pas', 'Garder un embout usé']
+	},
+	'marche-deambulateur': {
+		name: 'Marche avec un déambulateur',
+		steps: [
+			'Règle les poignées à hauteur de poignets, bras le long du corps.',
+			'Avance un peu le déambulateur.',
+			'Marche entre les poignées, sans rester loin derrière.',
+			'Redresse-toi et regarde devant toi.'
+		],
+		breathing: EVEN,
+		mistakes: ['Pousser le déambulateur trop loin', 'Se pencher en avant', 'S’arrêter sans mettre les freins']
+	},
+	'marche-bequilles': {
+		name: 'Marche avec deux béquilles',
+		steps: [
+			'Appuie-toi sur les mains, coudes un peu pliés.',
+			'Avance une béquille et la jambe opposée.',
+			'Continue avec l’autre béquille et l’autre jambe.',
+			'Fais de petits pas, sur un sol sec et dégagé.'
+		],
+		breathing: EVEN,
+		mistakes: ['Porter le poids sous les aisselles', 'Faire de grands pas', 'Continuer si une épaule ou un poignet fait mal']
+	},
+
+	/* Remise en forme, debout */
+	'coude-genou': {
+		name: 'Coude vers le genou opposé, debout',
+		steps: [
+			'Debout, mains près des tempes, coudes ouverts.',
+			'Lève un genou et amène le coude opposé vers lui.',
+			'Redresse-toi entièrement.',
+			'Alterne en rythme.'
+		],
+		breathing: 'Souffle quand le coude s’approche du genou.',
+		mistakes: ['Tirer sur la nuque', 'Se pencher au lieu de lever le genou']
+	},
+	'squat-bras-leves': {
+		name: 'Petit squat, bras vers le ciel',
+		steps: [
+			'Debout, pieds à largeur d’épaules.',
+			'Descends un peu les fesses en arrière, bras vers l’avant.',
+			'Remonte en levant les bras vers le ciel.',
+			'Enchaîne à un rythme régulier.'
+		],
+		breathing: LOWER,
+		mistakes: ['Laisser les genoux rentrer', 'Creuser le dos bras en l’air']
 	}
 };

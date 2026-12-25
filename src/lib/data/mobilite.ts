@@ -1,15 +1,17 @@
 import type { LimbPose, Pose } from '../silhouette/types.ts';
-import { dos, face, foot, frontLeg, held, maker, profil, reps, stand, upright } from './build.ts';
+import { dos, face, foot, frontLeg, held, maker, profil, reps, seatedFront, stand, upright } from './build.ts';
 import type { Exercise } from './types.ts';
 
 const ease = maker({
 	category: 'mobilite',
+	posture: 'debout',
 	places: ['maison', 'salle', 'exterieur'],
 	intensity: 'legere',
 	maternity: ['grossesse', 'post-partum']
 });
 const office = maker({
 	category: 'mobilite',
+	posture: 'debout',
 	places: ['maison', 'travail'],
 	intensity: 'legere',
 	maternity: ['grossesse', 'post-partum'],
@@ -33,6 +35,7 @@ const seated = (more: Partial<Pose> = {}): Pose => ({
 export const mobilite: Exercise[] = [
 	/* Au sol */
 	ease('chat-vache', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'mobilite',
 		primary: ['lombaires', 'abdominaux'],
@@ -49,6 +52,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	ease('posture-enfant', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'mobilite',
 		primary: ['dorsaux', 'lombaires'],
@@ -72,6 +76,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	ease('cobra', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'mobilite',
 		primary: ['lombaires', 'abdominaux'],
@@ -90,6 +95,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	ease('chien-tete-en-bas', {
+		posture: 'sol',
 		pattern: 'mobilite',
 		primary: ['ischios', 'mollets'],
 		secondary: ['deltoides', 'dorsaux'],
@@ -107,6 +113,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	ease('rotation-thoracique', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'mobilite',
 		primary: ['obliques', 'deltoides'],
@@ -128,6 +135,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	ease('genou-poitrine', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'mobilite',
 		primary: ['fessiers', 'lombaires'],
@@ -146,6 +154,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	ease('bascule-bassin', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'mobilite',
 		primary: ['abdominaux', 'lombaires'],
@@ -162,6 +171,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	ease('etirement-ischios-sol', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'mobilite',
 		primary: ['ischios'],
@@ -179,6 +189,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	ease('etirement-hanche', {
+		posture: 'sol',
 		props: ['tapis'],
 		pattern: 'mobilite',
 		primary: ['quadriceps', 'fessiers'],
@@ -245,6 +256,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	ease('etirement-quadriceps', {
+		posture: 'appui',
 		props: ['chaise'],
 		pattern: 'mobilite',
 		primary: ['quadriceps'],
@@ -264,6 +276,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	ease('etirement-mollets', {
+		posture: 'appui',
 		props: ['mur'],
 		pattern: 'mobilite',
 		primary: ['mollets'],
@@ -282,6 +295,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	ease('mobilite-cheville', {
+		posture: 'appui',
 		props: ['mur'],
 		pattern: 'mobilite',
 		primary: ['mollets'],
@@ -315,6 +329,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	ease('balancement-jambe', {
+		posture: 'appui',
 		props: ['chaise'],
 		pattern: 'mobilite',
 		primary: ['fessiers', 'quadriceps'],
@@ -431,6 +446,7 @@ export const mobilite: Exercise[] = [
 
 	/* Au bureau, en tenue de ville */
 	office('extension-genou-bureau', {
+		posture: 'assis-jambes',
 		props: ['chaise'],
 		category: 'renforcement',
 		pattern: 'isolation',
@@ -449,6 +465,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	office('mollets-assis', {
+		posture: 'assis-jambes',
 		props: ['chaise'],
 		category: 'renforcement',
 		pattern: 'isolation',
@@ -466,6 +483,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	office('marche-assise', {
+		posture: 'assis-jambes',
 		props: ['chaise'],
 		category: 'renforcement',
 		pattern: 'gainage',
@@ -484,6 +502,8 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	office('serrage-omoplates', {
+		posture: 'assis',
+		props: ['chaise'],
 		category: 'renforcement',
 		pattern: 'tirer',
 		primary: ['trapezes', 'dorsaux'],
@@ -491,11 +511,13 @@ export const mobilite: Exercise[] = [
 		strains: [],
 		harderId: 'ecarte-elastique',
 		illustration: dos(
-			[upright({ a: [-20, 112] }), upright({ a: [-64, 66] })],
-			reps(1.2, 1.4, 1.4)
+			[seatedFront({ a: [-20, 112] }), seatedFront({ a: [-64, 66] })],
+			reps(1.2, 1.4, 1.4),
+			{ gear: [chair] }
 		)
 	}),
 	office('pompe-bureau', {
+		posture: 'appui',
 		props: ['bureau'],
 		category: 'renforcement',
 		pattern: 'pousser',
@@ -514,6 +536,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	office('extension-hanche-bureau', {
+		posture: 'appui',
 		props: ['bureau'],
 		category: 'renforcement',
 		pattern: 'charniere',
@@ -533,6 +556,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	office('abduction-bureau', {
+		posture: 'appui',
 		props: ['bureau'],
 		category: 'renforcement',
 		pattern: 'isolation',
@@ -551,6 +575,8 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	office('pression-paumes', {
+		posture: 'assis',
+		props: ['chaise'],
 		category: 'renforcement',
 		pattern: 'pousser',
 		primary: ['pectoraux'],
@@ -561,13 +587,16 @@ export const mobilite: Exercise[] = [
 		harderId: 'pompe-mur',
 		illustration: face(
 			[
-				upright({ to: [10, 106], end: 96, bend: 1, scale: [0.85, 0.8] }),
-				upright({ to: [5, 116], end: 92, bend: 1, scale: [0.95, 0.95] })
+				seatedFront({ to: [10, 65], end: 96, bend: 1, scale: [0.85, 0.8] }),
+				seatedFront({ to: [5, 75], end: 92, bend: 1, scale: [0.95, 0.95] })
 			],
-			held(4)
+			held(4),
+			{ gear: [chair] }
 		)
 	}),
 	office('inclinaison-cou', {
+		posture: 'assis',
+		props: ['chaise'],
 		pattern: 'mobilite',
 		primary: ['trapezes'],
 		secondary: [],
@@ -582,19 +611,21 @@ export const mobilite: Exercise[] = [
 		unilateral: true,
 		illustration: dos(
 			[
-				upright({ a: [-80, -84] }, { head: 24 }),
-				upright({ a: [-80, -84] }, { head: 0 }),
-				upright({ a: [-80, -84] }, { head: -24 })
+				seatedFront({ a: [-80, -84] }, { head: 24 }),
+				seatedFront({ a: [-80, -84] }, { head: 0 }),
+				seatedFront({ a: [-80, -84] }, { head: -24 })
 			],
 			[
 				{ pose: 1, move: 1.2, hold: 0.2 },
 				{ pose: 2, move: 1.2, hold: 2.4 },
 				{ pose: 1, move: 1.2, hold: 0.2 },
 				{ pose: 0, move: 1.2, hold: 2.4 }
-			]
+			],
+			{ gear: [chair] }
 		)
 	}),
 	office('chat-vache-assis', {
+		posture: 'assis',
 		props: ['chaise'],
 		pattern: 'mobilite',
 		primary: ['lombaires', 'abdominaux'],
@@ -611,6 +642,7 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	office('inclinaison-assise', {
+		posture: 'assis',
 		props: ['chaise'],
 		pattern: 'mobilite',
 		primary: ['fessiers', 'lombaires'],
@@ -628,6 +660,8 @@ export const mobilite: Exercise[] = [
 		)
 	}),
 	office('etirement-poignets', {
+		posture: 'assis',
+		props: ['chaise'],
 		pattern: 'mobilite',
 		primary: ['avant-bras'],
 		secondary: ['biceps'],
@@ -636,10 +670,11 @@ export const mobilite: Exercise[] = [
 		unilateral: true,
 		illustration: profil(
 			[
-				stand({ a: [-14, -6], end: 74 }, { arm2: { a: [-88, -84], end: -80 } }),
-				stand({ a: [-14, -6], end: -84 }, { arm2: { a: [-88, -84], end: -80 } })
+				seated({ arm: { a: [-14, -6], end: 74 }, arm2: { to: [30, 62], end: -8 } }),
+				seated({ arm: { a: [-14, -6], end: -84 }, arm2: { to: [30, 62], end: -8 } })
 			],
-			reps(1.6, 1.6, 2.4, 2.4)
+			reps(1.6, 1.6, 2.4, 2.4),
+			{ gear: [chair] }
 		)
 	})
 ];
