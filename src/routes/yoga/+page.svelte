@@ -27,7 +27,7 @@
 </script>
 
 <svelte:head><title>{t.title} · {i18n.t.app.name}</title></svelte:head>
-<h1>{t.title}</h1>
+<h1 data-morph="/yoga">{t.title}</h1>
 {#if profile && blocked}
 	<div class="mt-6 space-y-4"><HealthSummary person={profile} link /></div>
 {:else if profile}

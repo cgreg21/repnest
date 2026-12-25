@@ -1,5 +1,6 @@
 import { assis } from './assis.ts';
 import { cardio } from './cardio.ts';
+import { complements } from './complements.ts';
 import { endurance } from './endurance.ts';
 import { equilibre } from './equilibre.ts';
 import { fauteuil } from './fauteuil.ts';
@@ -11,7 +12,7 @@ import type { Exercise } from './types.ts';
 import { yoga } from './yoga.ts';
 
 /** Tous les exercices. Pour choisir ceux d'une personne, passer par `safeExercises`. */
-export const catalog: readonly Exercise[] = [...musculation, ...renforcement, ...cardio, ...mobilite, ...equilibre, ...endurance, ...assis, ...yoga, ...forme, ...fauteuil];
+export const catalog: readonly Exercise[] = [...musculation, ...renforcement, ...cardio, ...mobilite, ...equilibre, ...endurance, ...assis, ...yoga, ...forme, ...fauteuil, ...complements];
 
 const byId = new Map(catalog.map((exercise) => [exercise.id, exercise]));
 export const findExercise = (id: string | undefined) => (id ? byId.get(id) : undefined);

@@ -491,6 +491,8 @@ export function frameOf(illustration: Illustration): Frame {
 			ys.push(p[1]);
 		}
 		ys.push(s.head[1] + 6);
+		// La boule prolonge le bras : levée, elle dépasse la main.
+		if (illustration.gear?.some(({ type }) => type === 'kettlebell')) ys.push(s.arm.grip[1] + polar(s.arm.dir, 12)[1]);
 	}
 	for (const item of illustration.gear ?? []) {
 		if ('from' in item && item.type !== 'elastique') xs.push(item.from, item.to);

@@ -8,7 +8,7 @@ import { isReturn, visit } from './stack.ts';
  * l'écran affiché, remplacé à chaque changement. Un retour arrive sur la garde ; on revient aussitôt
  * sur l'écran, puis l'application ferme un volet, recule d'un écran, ou propose de quitter.
  */
-type Action = () => void;
+type Action = () => unknown;
 /** `'quitter'` : rien au-dessus de cet écran, même si ce n'est pas l'accueil. */
 type Handler = () => Action | 'quitter' | undefined;
 
@@ -58,7 +58,25 @@ function resolve(): Action | undefined {
 	const own = handlers.at(-1)?.();
 	if (own) return own === 'quitter' ? undefined : own;
 	const before = stack.at(-2);
-	return before === undefined ? undefined : () => void go(before as '/');
+	return before === undefined ? undefined : () => go(before as '/');
+}
+
+/** Remet l'écran à sa hauteur, en attendant au besoin que son contenu arrive. */
+function scrollBack(top: number) {
+	const reach = () => {
+		scrollTo(0, top);
+		return Math.abs(scrollY - top) < 2;
+	};
+	if (reach()) return;
+	const observer = new ResizeObserver(() => reach() && stop());
+	const stop = () => {
+		observer.disconnect();
+		removeEventListener('pointerdown', stop);
+	};
+	observer.observe(document.body);
+	// La personne a pris la main, ou la page est devenue plus courte.
+	addEventListener('pointerdown', stop);
+	setTimeout(stop, 1000);
 }
 
 /** Ouvre un écran. Rien ne s'ajoute à l'historique du navigateur. */
@@ -115,9 +133,8 @@ export function manageBack() {
 		} else {
 			const back = isReturn(stack, path);
 			stack = visit(stack, path);
-			if (back && !to.url.hash) scrollTo(0, tops[path] ?? 0);
+			if (back && !to.url.hash) scrollBack(tops[path] ?? 0);
 		}
-		instant = false;
 		mark();
 		save();
 	});
@@ -144,7 +161,8 @@ export function manageBack() {
 			if (place === 'ecran') {
 				const action = pending;
 				pending = undefined;
-				action?.();
+				// Seul ce retour-ci a déjà été animé par le téléphone, qu'il change d'écran ou non.
+				void Promise.resolve(action?.()).finally(() => (instant = false));
 				return;
 			}
 			if (reopening) return location.replace(reopening);
@@ -164,6 +182,7 @@ export function manageBack() {
 		addEventListener('click', guard, capture);
 		addEventListener('keydown', guard, capture);
 		addEventListener('pointerdown', stay, capture);
+		addEventListener('keydown', stay, capture);
 		addEventListener('pagehide', save);
 		return () => {
 			clearTimeout(timer);
@@ -171,6 +190,7 @@ export function manageBack() {
 			removeEventListener('click', guard, capture);
 			removeEventListener('keydown', guard, capture);
 			removeEventListener('pointerdown', stay, capture);
+			removeEventListener('keydown', stay, capture);
 			removeEventListener('pagehide', save);
 		};
 	});

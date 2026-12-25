@@ -1,9 +1,11 @@
+import { playing } from '#lib/motion.ts';
 import { db } from '#lib/db/index.ts';
 import type { MiniLog } from '#lib/engine/mini.ts';
 import type { Run } from '#lib/engine/player.ts';
 import type { Profile } from '#lib/engine/types.ts';
 
 let run = $state.raw<Run>();
+playing.id = () => run?.items[run.index]?.item.exerciseId;
 /**
  * Même valeur, hors de Svelte. Pendant la fermeture d'un écran, Svelte rend l'ancienne valeur de
  * `run` : s'y fier effacerait la fin de la séance.

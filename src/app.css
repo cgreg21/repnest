@@ -71,7 +71,6 @@
 	/* Silhouettes : la scène, le corps et les muscles suivent la palette et le thème. */
 	--stage-1: oklch(0.218 0.048 var(--hue));
 	--stage-2: color-mix(in srgb, var(--accent-1) 11%, var(--stage-1));
-	--stage-base: color-mix(in srgb, var(--accent-1) 10%, transparent);
 	--body: oklch(0.279 0.047 var(--hue));
 	--body-far: oklch(0.258 0.042 var(--hue));
 	--plate: oklch(0.496 0.046 var(--hue));
@@ -109,7 +108,6 @@
 	--on-danger: #ffffff;
 	--stage-1: oklch(0.905 0.02 var(--hue));
 	--stage-2: color-mix(in srgb, var(--accent-1) 9%, oklch(0.975 0.007 var(--hue)));
-	--stage-base: color-mix(in srgb, var(--deep) 14%, transparent);
 	--body: oklch(0.84 0.022 var(--hue));
 	--body-far: oklch(0.87 0.018 var(--hue));
 	--plate: oklch(0.6 0.04 var(--hue));
@@ -149,10 +147,12 @@
 		color: var(--ink);
 		-webkit-tap-highlight-color: transparent;
 		-webkit-touch-callout: none;
-		/* Ni rebond du navigateur, ni « tirer pour recharger » : l'application gère son écran. */
-		overscroll-behavior: none;
+		/* Le bout de la page reste élastique, sans « tirer pour recharger ». */
+		overscroll-behavior: contain;
 		/* Une ancre s'arrête sous la barre du haut. */
 		scroll-padding-top: calc(4rem + env(safe-area-inset-top));
+		/* Un élément atteint au clavier s'arrête au-dessus des onglets, une fois son fondu fini. */
+		scroll-padding-bottom: 8rem;
 	}
 	body {
 		min-height: 100dvh;
@@ -645,8 +645,8 @@
 }
 
 /*
- * Passage d'une page à l'autre (src/lib/motion.ts pose `data-move`). L'ancienne page s'efface dans
- * un sens, la nouvelle arrive de l'autre.
+ * Passage d'une page à l'autre (src/lib/motion.ts pose `data-move`). Les deux pages restent pleines et
+ * glissent : jamais d'effacement suivi d'une apparition, qui se verrait comme un scintillement.
  */
 @keyframes enter {
 	from {
@@ -656,14 +656,24 @@
 }
 @keyframes page-out {
 	to {
-		opacity: 0;
+		opacity: var(--dim);
 		translate: var(--out);
 	}
 }
 @keyframes page-in {
 	from {
-		opacity: 0;
+		opacity: var(--dim);
 		translate: var(--in);
+	}
+}
+@keyframes fade-out {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes fade-in {
+	from {
+		opacity: 0;
 	}
 }
 /* Sur l'animation seulement : posées sur la page, ces valeurs feraient recalculer tout son style. */
@@ -673,45 +683,52 @@
 		--out: 0 0;
 	}
 
+	/* Onglets : côte à côte, comme des pages qu'on fait défiler. */
 	&[data-move='right']::view-transition {
-		--in: 3.5rem 0;
-		--out: -3.5rem 0;
+		--in: 100% 0;
+		--out: -100% 0;
 	}
 	&[data-move='left']::view-transition {
-		--in: -3.5rem 0;
-		--out: 3.5rem 0;
+		--in: -100% 0;
+		--out: 100% 0;
 	}
+	/* Détail : il recouvre la page, puis se retire. Dessous, elle recule un peu et s'assombrit. */
 	&[data-move='forward']::view-transition {
-		--in: 0 2rem;
+		--in: 100% 0;
+		--out: -25% 0;
 	}
 	&[data-move='back']::view-transition {
-		--out: 0 2rem;
+		--in: -25% 0;
+		--out: 100% 0;
 	}
 	&[data-move='open']::view-transition {
-		--in: 0 8rem;
+		--in: 0 100%;
 	}
 	&[data-move='close']::view-transition {
-		--out: 0 8rem;
+		--out: 0 100%;
+	}
+	&:is([data-move='forward'], [data-move='open'])::view-transition-old(root),
+	&:is([data-move='back'], [data-move='close'])::view-transition-new(root) {
+		--dim: 0.55;
+	}
+	&:is([data-move='back'], [data-move='close'])::view-transition-old(root) {
+		z-index: 1;
 	}
 }
 /*
- * Arrivée du contenu : chaque bloc monte juste après le précédent. Par déplacement seulement, donc
- * toujours lisible. Rien au retour d'un détail (la page est retrouvée telle quelle), ni quand une
- * carte grandit déjà.
+ * À l'ouverture de l'application, chaque bloc monte juste après le précédent. Par déplacement
+ * seulement, donc toujours lisible. Ensuite, c'est le glissement des pages qui montre l'arrivée :
+ * les deux à la fois se gêneraient.
  */
 @keyframes rise {
 	from {
-		translate: 0 var(--from, 1.75rem);
+		translate: 0 1.75rem;
 	}
 }
-:root:not([data-arrive='back'], [data-morphs]) .page {
+:root:not([data-arrive]) .page {
 	& > *,
-	& > div > *,
-	& li:nth-child(-n + 7) {
+	& > div > * {
 		animation: rise 0.5s var(--ease) backwards;
-	}
-	& li {
-		--from: 1rem;
 	}
 	& :nth-child(2) {
 		animation-delay: 0.04s;
@@ -731,9 +748,23 @@
 }
 
 /* Effets liés au défilement : le téléphone les calcule seul, sans une ligne de JavaScript. */
-@keyframes emerge {
+@keyframes spring-in {
 	from {
-		transform: scale(0.92);
+		opacity: 0;
+		transform: translateY(3.5rem) scale(0.86);
+	}
+	62% {
+		opacity: 1;
+		transform: translateY(-0.5rem) scale(1.02);
+	}
+	82% {
+		transform: translateY(0.125rem) scale(0.995);
+	}
+}
+@keyframes sink-out {
+	to {
+		opacity: 0;
+		transform: translateY(1rem) scale(0.9);
 	}
 }
 @keyframes grow-x {
@@ -743,16 +774,34 @@
 }
 @keyframes shrink {
 	to {
+		opacity: 0;
 		transform: translateY(0.75rem) scale(0.8);
 	}
 }
 @media (prefers-reduced-motion: no-preference) {
 	@supports (animation-timeline: view()) {
-		/* Une carte prend sa place en entrant par le bas. */
-		.page .card:not(.card .card, dialog .card, [data-morph]) {
-			animation: emerge linear backwards;
-			animation-timeline: view();
-			animation-range: entry 0% entry 9rem;
+		/*
+		 * Chaque bloc sort des onglets en fondu, dépasse un peu sa place puis s'y pose, et s'efface
+		 * sous la barre du haut. L'effet suit le doigt : même très vite, rien n'arrive en retard. Il
+		 * finit avant la marge du bas de `main`, sinon un dernier bloc resterait pâle.
+		 * Une carte qui s'ouvre en grand (`data-morph`) garde sa place : c'est sa ligne qui bouge.
+		 */
+		.page
+			:is(.card:not([data-morph]), li:has(> .card[data-morph]), h2, section > :is(p, ul, ol, dl)):not(
+				.card *,
+				dialog *,
+				:is(ul, ol):has(.card)
+			) {
+			animation:
+				spring-in linear backwards,
+				sink-out linear forwards;
+			/* Sans cette ligne, l'outil de construction écrit « 0s » : le bloc sauterait au lieu de glisser. */
+			animation-duration: auto;
+			/* Mesuré depuis les bords de l'écran, sans les marges de `scroll-padding`. */
+			animation-timeline: view(0px);
+			animation-range:
+				entry 4rem entry 10rem,
+				exit calc(100% - 7rem) exit calc(100% - 3rem);
 		}
 		/* Le grand titre rejoint celui de la barre. */
 		.page > h1 {
@@ -775,11 +824,28 @@
 	background: var(--bg);
 	pointer-events: none;
 }
-::view-transition-old(root) {
-	animation: page-out 0.12s ease-in both;
+::view-transition-old(root),
+::view-transition-new(root) {
+	--dim: 1;
+	animation: page-out 0.34s var(--ease) both;
+	mix-blend-mode: normal;
 }
 ::view-transition-new(root) {
-	animation: page-in 0.32s 0.05s var(--ease) both;
+	animation-name: page-in;
+}
+/*
+ * Une carte grandit déjà : rien ne glisse. La page du dessous reste pleine, le détail apparaît ou
+ * s'efface par-dessus.
+ */
+:root[data-morphs]::view-transition-old(root),
+:root[data-morphs]::view-transition-new(root) {
+	animation: none;
+}
+:root[data-morphs]:is([data-move='forward'], [data-move='open'])::view-transition-new(root) {
+	animation: fade-in 0.26s ease-out both;
+}
+:root[data-morphs]:is([data-move='back'], [data-move='close'])::view-transition-old(root) {
+	animation: fade-out 0.16s ease-out both;
 }
 /* Les barres ne bougent pas : seul le repère de l'onglet glisse. */
 ::view-transition-old(nav),
@@ -791,22 +857,34 @@
 	animation: none;
 }
 ::view-transition-old(nav):only-child {
+	--dim: 0;
 	--out: 0 130%;
 	display: block;
 	animation: page-out 0.25s ease-in both;
 }
 ::view-transition-new(nav):only-child {
+	--dim: 0;
 	--in: 0 130%;
 	animation: page-in 0.35s var(--ease) both;
 }
 ::view-transition-old(bar):only-child {
+	--dim: 0;
 	--out: 0 -100%;
 	display: block;
 	animation: page-out 0.25s ease-in both;
 }
 ::view-transition-new(bar):only-child {
+	--dim: 0;
 	--in: 0 -100%;
 	animation: page-in 0.35s var(--ease) both;
+}
+/* Titre d'une carte vers celui de sa page : la zone s'arrête au texte, qui change de taille sans se déformer. */
+:is(h1, h2)[data-morph] {
+	width: fit-content;
+}
+::view-transition-group(morph-title) {
+	animation-duration: 0.38s;
+	animation-timing-function: var(--ease);
 }
 /* Vignette vers grande silhouette, carte vers séance : même élément, qui grandit. */
 ::view-transition-group(morph-image),

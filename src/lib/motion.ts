@@ -4,8 +4,14 @@ import { FULL, TABS } from './stack.ts';
 /** Sens du changement de page. Les animations sont dans `app.css`, sous `html[data-move]`. */
 export type Move = 'left' | 'right' | 'forward' | 'back' | 'open' | 'close';
 
-/** Ce qui grandit de la liste vers le détail, marqué par `data-morph` des deux côtés. */
-const MORPHS: Record<string, string> = { '/exercices/[id]': 'morph-image', '/programme/[id]': 'morph-card', '/yoga/[id]': 'morph-card' };
+/** Ce qui se transforme d'un écran à l'autre, marqué par `data-morph` des deux côtés. */
+const MORPHS: Record<string, string> = {
+	'/exercices/[id]': 'morph-image', '/seance': 'morph-image',
+	'/programme/[id]': 'morph-card', '/yoga/[id]': 'morph-card',
+	'/mini': 'morph-title', '/yoga': 'morph-title'
+};
+/** Exercice en cours dans la séance ouverte. Fourni par `run.svelte.ts`, chargé seulement s'il sert. */
+export const playing: { id?: () => string | undefined } = {};
 
 /** D'une page à l'autre, par leurs identifiants de route : l'adresse peut commencer par un sous-dossier. */
 export function moveOf(from: string, to: string, back = false): Move {
@@ -43,15 +49,18 @@ export function transition(navigation: OnNavigate, returns: boolean, instant: bo
 	if (!from || !to || from.url.pathname === to.url.pathname) return;
 	const move = moveOf(from.route.id ?? '', to.route.id ?? '', returns);
 	const root = document.documentElement;
-	/** Sens d'arrivée, gardé jusqu'à la page suivante : le contenu s'anime une seule fois. */
-	const arrive = () => (root.dataset.arrive = instant ? 'back' : move);
+	/** Une page a déjà été changée : l'arrivée en cascade est réservée à l'ouverture. */
+	const arrive = () => (root.dataset.arrive = '');
 	if (instant || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return void arrive();
 	// Page encore vide, au premier lancement : rien à animer.
 	if (!document.querySelector('h1')) return;
 
-	const detail = move === 'back' ? from : to;
-	const name = MORPHS[detail.route.id ?? ''];
-	const key = detail.params?.id;
+	const [detail, other] = move === 'back' || move === 'close' ? [from, to] : [to, from];
+	const route = detail.route.id ?? '';
+	const name = MORPHS[route];
+	const home = other.route.id === '/';
+	// L'accueil montre les titres de ses pages, mais aucune vignette d'exercice.
+	const key = detail.params?.id ?? (route === '/seance' ? (home ? undefined : playing.id?.()) : home ? route : undefined);
 	const mark = () => {
 		const item = name && key ? inView(key) : undefined;
 		if (item) item.style.viewTransitionName = name!;
@@ -70,6 +79,11 @@ export function transition(navigation: OnNavigate, returns: boolean, instant: bo
 			await navigation.complete.catch(() => {});
 			for (const task of early) task();
 			after = before && mark();
+			// La séance relit d'abord ce qui est enregistré : un instant de plus.
+			for (let i = 0; before && !after && i < 5; i++) {
+				await new Promise((next) => setTimeout(next));
+				after = mark();
+			}
 		});
 		running = mine;
 		// Interrompue par une autre navigation : sans conséquence.
@@ -79,6 +93,7 @@ export function transition(navigation: OnNavigate, returns: boolean, instant: bo
 			if (running !== mine) return;
 			running = undefined;
 			delete root.dataset.move;
+			delete root.dataset.morphs;
 		});
 	});
 }

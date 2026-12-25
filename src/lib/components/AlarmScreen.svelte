@@ -1,10 +1,13 @@
 <script lang="ts">
 	import type { Alarm } from '#lib/engine/pain.ts';
 	import { playerText } from '#lib/i18n/player.ts';
+	import { onBack } from '#lib/shell.svelte.ts';
 
 	/** Écran d'urgence : rien d'autre à l'écran que ce qu'il faut faire. */
 	let { alarm, onclose, onmistake }: { alarm: Alarm | 'grossesse'; onclose: () => void; onmistake: () => void } = $props();
 	const t = $derived(playerText().alarm);
+	// Même effet que « Fermer » : la séance arrêtée ne doit pas rester en cours.
+	onBack(() => onclose);
 	const pregnancy = $derived(alarm === 'grossesse');
 </script>
 

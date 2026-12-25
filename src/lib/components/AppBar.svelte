@@ -47,6 +47,8 @@
 	.bar {
 		padding-top: env(safe-area-inset-top);
 		border-bottom: 1px solid transparent;
+		/* Toujours en place : posé au premier défilement, le flou apparaîtrait d'un coup. */
+		backdrop-filter: blur(20px) saturate(1.6);
 		transition:
 			background-color 0.25s,
 			border-color 0.25s;
@@ -56,7 +58,6 @@
 	.scrolled {
 		border-color: var(--line);
 		background: color-mix(in srgb, var(--bg) 60%, transparent);
-		backdrop-filter: blur(20px) saturate(1.6);
 	}
 	.title > span {
 		display: block;

@@ -110,6 +110,48 @@ test('la carte s’ouvre en séance, et le retour garde la semaine choisie', asy
 	expect(await seen(page)).toEqual(expect.arrayContaining(['back', '::view-transition-group(morph-card)']));
 });
 
+test('le titre d’une carte de l’accueil devient celui de sa page', async ({ page }) => {
+	await start(page);
+	for (const [link, title] of [['Choisir ma mini-séance', 'Mini-séance du jour'], ['Choisir une séance', 'Yoga et souplesse']] as const) {
+		await page.getByRole('link', { name: link }).click();
+		await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
+		await still(page);
+		expect(await seen(page)).toEqual(expect.arrayContaining(['forward', '::view-transition-group(morph-title)']));
+		await page.getByRole('button', { name: 'Retour' }).click();
+		await expect(page.getByRole('heading', { name: 'Ta semaine' })).toBeAttached();
+		await still(page);
+		expect(await seen(page)).toEqual(expect.arrayContaining(['back', '::view-transition-group(morph-title)']));
+	}
+});
+
+test('la vignette devient la silhouette de la séance, et y revient', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 1100 });
+	await start(page);
+	await page.goto('/mini');
+	await page.getByRole('main').getByRole('button', { name: /Commencer/ }).click();
+	await expect(page).toHaveURL(/seance/);
+	await expect(page.locator('.player-stage')).toBeVisible();
+	await still(page);
+	const opened = await seen(page);
+	expect(opened).toEqual(expect.arrayContaining(['open', '::view-transition-group(morph-image)', '::view-transition-new(morph-image)']));
+	await page.goBack();
+	await expect(page).toHaveURL(/mini/);
+	await still(page);
+	expect(await seen(page)).toEqual(expect.arrayContaining(['close', '::view-transition-new(morph-image)']));
+
+	// « Quitter » mène à l'accueil, sans vignette : l'écran redescend.
+	await page.getByRole('link', { name: 'Reprendre' }).click();
+	await expect(page.locator('.player-stage')).toBeVisible();
+	await still(page);
+	await seen(page);
+	await page.getByRole('main').getByText('Quitter').click();
+	await expect(page.getByRole('heading', { name: 'Ta semaine' })).toBeAttached();
+	await still(page);
+	const left = await seen(page);
+	expect(left).toContain('close');
+	expect(left.filter((name) => name.includes('morph'))).toEqual([]);
+});
+
 test('le questionnaire avance et recule avec ses animations', async ({ page }) => {
 	await page.goto('/');
 	const title = page.getByRole('heading', { level: 1 });
@@ -145,7 +187,64 @@ test('cartes et titre suivent le défilement, sauf avec « réduire les animatio
 	expect(await moving()).toBeGreaterThan(3);
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	expect(await moving()).toBe(0);
+	// Une carte qui sort des onglets est encore pâle, et devient pleine en montant.
+	const card = page.locator('main .card').last();
+	const opacity = () => card.evaluate((item) => Number(getComputedStyle(item).opacity));
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await card.evaluate((item) => {
+		// `offsetTop` ignore le décalage de l'effet.
+		let top = 0;
+		for (let at = item as HTMLElement | null; at; at = at.offsetParent as HTMLElement | null) top += at.offsetTop;
+		scrollTo(0, top - innerHeight + 100);
+	});
+	await expect.poll(opacity).toBeLessThan(0.9);
+	expect(await opacity()).toBeGreaterThan(0);
+	// Même au bout de la page, le dernier bloc est entièrement visible et à sa place.
+	await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+	await expect.poll(opacity).toBe(1);
+	expect(await card.evaluate((item) => new DOMMatrix(getComputedStyle(item).transform).isIdentity)).toBe(true);
+	await page.evaluate(() => scrollTo(0, 0));
 	// Une fois en place, chaque carte a sa vraie taille.
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	await expect.poll(() => page.locator('main .card').first().evaluate((card) => card.getBoundingClientRect().width / (card as HTMLElement).offsetWidth)).toBe(1);
+});
+
+test('aucun scintillement : pendant le changement, une page pleine reste toujours affichée', async ({ page }) => {
+	await start(page);
+	await page.evaluate(() => {
+		const faint: string[] = [];
+		Object.assign(window, { faint, changes: 0 });
+		const native = document.startViewTransition.bind(document);
+		document.startViewTransition = (callback) => {
+			const result = native(callback);
+			void result.ready.then(() => {
+				(window as unknown as { changes: number }).changes++;
+				const least = (name: string) =>
+					Math.min(1, ...document.getAnimations().flatMap(({ effect }) => {
+						const frames = effect as KeyframeEffect;
+						return frames.pseudoElement === `::view-transition-${name}(root)` ? frames.getKeyframes().map(({ opacity }) => Number(opacity ?? 1)) : [];
+					}));
+				if (Math.max(least('old'), least('new')) < 1) faint.push(document.documentElement.dataset.move!);
+			});
+			return result;
+		};
+	});
+	const arrive = async (name: string) => {
+		await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
+		await still(page);
+	};
+	const back = page.getByRole('button', { name: 'Retour' });
+	await page.getByRole('link', { name: 'Exercices', exact: true }).click();
+	await arrive('Exercices');
+	await page.getByRole('main').getByRole('listitem').first().getByRole('link').click();
+	await arrive('Comment faire');
+	await back.click();
+	await arrive('Exercices');
+	await page.getByRole('link', { name: 'Profil et réglages' }).click();
+	await arrive('Profil et réglages');
+	await back.click();
+	await arrive('Exercices');
+	const { faint, changes } = await page.evaluate(() => ({ faint: (window as unknown as { faint: string[] }).faint, changes: (window as unknown as { changes: number }).changes }));
+	expect(changes).toBe(5);
+	expect(faint).toEqual([]);
 });

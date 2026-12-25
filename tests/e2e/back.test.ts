@@ -178,3 +178,47 @@ test('un volet se ferme en le tirant vers le bas', async ({ page }) => {
 	await drag(400);
 	await expect(dialog).toBeHidden();
 });
+
+test('chaque écran retrouvé avec le retour est à la même hauteur', async ({ page }) => {
+	await start(page);
+	const height = () => page.evaluate(() => Math.round(scrollY));
+	for (const name of ['Aujourd’hui', 'Programme', 'Exercices']) {
+		await tab(page, name);
+		await expect(page.getByRole('heading', { level: 1, name })).toBeAttached();
+		await calm(page);
+		await page.evaluate(() => scrollTo(0, 300));
+		await expect.poll(height, name).toBe(300);
+		await page.getByRole('link', { name: 'Profil et réglages' }).click();
+		await at(page, '/profil');
+		await calm(page);
+		await phoneBack(page);
+		await expect(page.getByRole('heading', { level: 1, name })).toBeAttached();
+		await calm(page);
+		await expect.poll(height, name).toBe(300);
+	}
+});
+
+test('deux retours rapprochés remontent de deux écrans sans quitter', async ({ page }) => {
+	await start(page);
+	await tab(page, 'Exercices');
+	await page.getByRole('main').getByRole('listitem').first().getByRole('link').click();
+	await expect(page.getByRole('heading', { name: 'Comment faire' })).toBeVisible();
+	await calm(page);
+	await phoneBack(page);
+	await page.waitForTimeout(150);
+	await phoneBack(page);
+	await at(page, '/');
+	await expect(page.getByText('Appuie encore une fois sur Retour pour quitter.')).toBeHidden();
+});
+
+test('sur l’écran d’alerte, le retour ferme la séance arrêtée', async ({ page }) => {
+	await start(page);
+	await page.goto('/programme/w17s1');
+	await page.getByRole('button', { name: 'Commencer la séance' }).click();
+	await page.getByRole('button', { name: 'J’ai mal' }).click();
+	await page.getByRole('dialog').getByRole('button', { name: /poitrine/i }).click();
+	await expect(page.getByRole('link', { name: /15/ })).toBeVisible();
+	await phoneBack(page);
+	await at(page, '/');
+	await expect(page.getByRole('heading', { name: 'Séance en cours' })).toHaveCount(0);
+});

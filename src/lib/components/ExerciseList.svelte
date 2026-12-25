@@ -70,5 +70,7 @@
 	.row {
 		content-visibility: auto;
 		contain-intrinsic-height: auto 8.625rem;
+		/* La carte arrive de plus bas que sa ligne : elle ne doit pas y être coupée. */
+		overflow-clip-margin: 4rem;
 	}
 </style>

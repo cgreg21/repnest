@@ -98,9 +98,6 @@
 			<stop class="shade" offset="1" />
 		</linearGradient>
 	</defs>
-	{#if !crop}
-		<ellipse class="base" cx={frame.x + frame.size / 2} rx={frame.size * 0.44} ry={frame.size * 0.035} />
-	{/if}
 	{#each layers as layer, i (i)}
 		<path
 			class={layer.role}
@@ -129,11 +126,6 @@
 	}
 	.shade {
 		stop-color: var(--plate);
-	}
-	.base {
-		fill: var(--stage-base);
-		stroke: var(--mark);
-		stroke-width: 1.4;
 	}
 	.body {
 		fill: var(--body);

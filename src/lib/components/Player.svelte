@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { findExercise } from '#lib/data/catalog.ts';
 	import { isLoaded } from '#lib/engine/dose.ts';
 	import { checkExercise } from '#lib/engine/health.ts';
@@ -31,6 +31,8 @@
 	}
 	let { run, profile, place, week, onalarm }: Props = $props();
 	const t = $derived(playerText());
+	/** Le premier exercice arrive avec la page : sa silhouette n'a pas à apparaître une seconde fois. */
+	const opened = untrack(() => run.index);
 	const set = $derived(programText().set);
 	const duration = $derived(programText().duration);
 
@@ -121,14 +123,14 @@
 </div>
 
 <div class="mt-3 grid gap-3 pb-44 short:gap-2 short:pb-28">
-	<div class="player-stage stage h-[30dvh] short:h-[22dvh]">
+	<div class="player-stage stage h-[30dvh] short:h-[22dvh]" data-morph={exercise.id}>
 		{#key exercise.id}
 			<Silhouette
 				illustration={exercise.illustration}
 				sex={profile.sex}
 				highlight={{ primary: exercise.primary, secondary: exercise.secondary }}
 				{speed}
-				class="enter size-full"
+				class={run.index === opened ? 'size-full' : 'enter size-full'}
 				label={catalogText().animated(text.name)}
 			/>
 		{/key}
