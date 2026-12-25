@@ -14,10 +14,10 @@ const open = async () => {
 	return context.newPage();
 };
 const slow = async (page) => (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
-/** JavaScript reçu à l'ouverture, compressé. */
+/** Code et styles reçus à l'ouverture, compressés : toute l'application. */
 const weigh = async (page) => {
 	const sizes = [];
-	const count = (response) => /\.js(\?|$)/.test(response.url()) && sizes.push(response.body().then((body) => gzipSync(body).length));
+	const count = (response) => /\.(js|css)(\?|$)/.test(response.url()) && sizes.push(response.body().then((body) => gzipSync(body).length));
 	page.on('response', count);
 	await page.goto(base);
 	await page.waitForTimeout(800);
@@ -64,12 +64,11 @@ const frames = (page) =>
 	);
 
 const page = await open();
-console.log(`JavaScript au premier lancement : ${(await weigh(page)).toFixed(1)} Ko gzip`);
+console.log(`Toute l'application, reçue à la première ouverture : ${(await weigh(page)).toFixed(1)} Ko gzip`);
 // La base n'existe qu'après le premier écran.
 await page.getByRole('button', { name: 'C’est parti' }).click();
 await page.waitForFunction(async () => (await indexedDB.databases()).some(({ name, version }) => name === 'repnest' && version > 1));
 await addProfile(page);
-console.log(`JavaScript de l'accueil avec un profil : ${(await weigh(page)).toFixed(1)} Ko gzip`);
 await page.goto(`${base}/programme`);
 const create = page.getByRole('button', { name: 'Créer mon programme' });
 await create.waitFor();

@@ -132,7 +132,7 @@ const questions: Record<StepId, Question> = {
 	bilan: { title: 'Ton profil est prêt' }
 };
 
-/** Textes du questionnaire, chargés seulement par sa page. */
+/** Textes du questionnaire. */
 export const frQuestions = {
 	questions,
 	form: {

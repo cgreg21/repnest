@@ -4,6 +4,7 @@
 </script>
 
 <script lang="ts">
+	import Banner from '#lib/components/Banner.svelte';
 	import AbsenceCard from '#lib/components/AbsenceCard.svelte';
 	import CalendarExport from '#lib/components/CalendarExport.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
@@ -75,7 +76,7 @@
 </script>
 
 <svelte:head><title>{home.program} · {i18n.t.app.name}</title></svelte:head>
-<h1>{home.program}</h1>
+<Banner scene="programme"><h1>{home.program}</h1></Banner>
 
 {#if profile && blocked}
 	<div class="mt-6 space-y-4"><HealthSummary person={profile} link /></div>

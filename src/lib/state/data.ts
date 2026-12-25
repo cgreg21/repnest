@@ -1,5 +1,6 @@
+import { findExercise } from '#lib/data/catalog.ts';
 import { db } from '#lib/db/index.ts';
-import type { Backup, BackupRefusal } from '#lib/engine/backup.ts';
+import { BACKUP_SETTINGS, BACKUP_VERSION, parseBackup, type Backup, type BackupRefusal } from '#lib/engine/backup.ts';
 import type { Session } from '#lib/engine/program-types.ts';
 import { saveFile } from '#lib/files.ts';
 import { reopen } from '#lib/shell.svelte.ts';
@@ -13,7 +14,6 @@ export async function pastSessions(profileId: string, currentProgram?: string): 
 }
 
 async function collect(): Promise<Backup> {
-	const { BACKUP_SETTINGS, BACKUP_VERSION } = await import('#lib/engine/backup.ts');
 	// Une seule transaction : toutes les tables sont lues au même instant.
 	return db.transaction('r', db.tables, async () => {
 		const [rows, profiles, programs, sessions, logs, minis, runs] = await Promise.all([
@@ -39,10 +39,6 @@ export async function exportBackup(): Promise<boolean> {
 export const MAX_SIZE = 30_000_000;
 export async function readBackup(file: File): Promise<Backup | BackupRefusal> {
 	if (file.size > MAX_SIZE) return 'autre';
-	const [{ parseBackup }, { findExercise }] = await Promise.all([
-		import('#lib/engine/backup.ts'),
-		import('#lib/data/catalog.ts')
-	]);
 	return parseBackup(await file.text(), (id) => findExercise(id) !== undefined);
 }
 /** Remplace tout. En cas d'échec, rien n'a changé. L'application repart ensuite de zéro. */

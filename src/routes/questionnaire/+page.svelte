@@ -41,6 +41,9 @@
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { questionText } from '#lib/i18n/questions.ts';
 	import { go, onBack } from '#lib/shell.svelte.ts';
+	import Art from '#lib/silhouette/Art.svelte';
+	import JointMap from '#lib/silhouette/JointMap.svelte';
+	import MuscleMap from '#lib/silhouette/MuscleMap.svelte';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
 
 	const t = $derived({ ...profileText(), ...questionText() });
@@ -75,22 +78,6 @@
 	);
 	const asked = $derived(person ? askedConditions(person, day) : []);
 	const aid = $derived(draft?.health.conditions.find(isAid));
-	/** Silhouettes chargées après le premier écran, pour un démarrage plus léger. */
-	let maps = $state.raw<{
-		JointMap: typeof import('#lib/silhouette/JointMap.svelte').default;
-		MuscleMap: typeof import('#lib/silhouette/MuscleMap.svelte').default;
-	}>();
-	async function loadMaps() {
-		const [joint, muscle] = await Promise.all([
-			import('#lib/silhouette/JointMap.svelte'),
-			import('#lib/silhouette/MuscleMap.svelte')
-		]);
-		maps = { JointMap: joint.default, MuscleMap: muscle.default };
-	}
-	$effect(() => {
-		// Sur grand écran, la silhouette est visible dès l'accueil.
-		if (step !== 'avertissement' || matchMedia('(min-width: 48rem)').matches) void loadMaps();
-	});
 	/** Avancement de chaque partie, de 0 à 1. */
 	const fills = $derived(
 		PHASES.map((item) => {
@@ -287,6 +274,11 @@
 
 			<div class="mt-6 space-y-3">
 				{#if step === 'avertissement'}
+					<div class="stage crew">
+						<Art scene="exercices" seated />
+						<Art scene="progres" seated={false} />
+						<Art scene="yoga" seated={false} />
+					</div>
 					<p class="text-lg">{t.form.introLead}</p>
 					<p>{t.form.introLocal}</p>
 					<div class="card border-mark p-5">
@@ -343,7 +335,7 @@
 									}}
 								/>
 								<span class="block aspect-square" aria-hidden="true">
-									{#if maps}<maps.MuscleMap side="face" sex={value} label="" />{/if}
+									<MuscleMap side="face" sex={value} label="" />
 								</span>
 								<span class="block bg-control px-1 py-3 text-center text-sm font-semibold">
 									{t.sexes[value]}
@@ -498,14 +490,12 @@
 					</fieldset>
 				{:else if step === 'articulations'}
 					<div class="stage mx-auto aspect-square max-w-72">
-						{#if maps}
-							<maps.JointMap
-								sex={draft.sex}
-								selected={draft.health.conditions}
-								label={t.form.joints}
-								inputs="condition-"
-							/>
-						{/if}
+						<JointMap
+							sex={draft.sex}
+							selected={draft.health.conditions}
+							label={t.form.joints}
+							inputs="condition-"
+						/>
 					</div>
 					{@render conditions(asked.filter((item) => (JOINTS as readonly string[]).includes(item)))}
 				{:else if step === 'general'}

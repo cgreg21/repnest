@@ -72,9 +72,11 @@ export const flows: Record<FlowId, FlowPlan> = {
 			step(3, 'arbre', 'balancement-jambe'),
 			step(1, 'salutation-soleil', 'chat-vache'),
 			step(2, 'chien-tete-en-bas', 'rotation-thoracique'),
+			step(3, 'croissant-lune'),
 			step(1, 'cobra', 'sphinx'),
 			step(1, 'posture-enfant', 'papillon'),
 			step(3, 'bateau', 'bascule-bassin'),
+			step(3, 'demi-pont'),
 			step(2, 'papillon', 'etirement-ischios-sol'),
 			step(3, 'ischios-allonge', 'etirement-hanche')
 		],
@@ -106,6 +108,7 @@ export const flows: Record<FlowId, FlowPlan> = {
 			step(3, 'squat-profond-tenu', 'mobilite-cheville'),
 			step(1, 'etirement-hanche'),
 			step(1, 'papillon'),
+			step(3, 'pigeon', 'fessier-allonge'),
 			step(2, 'etirement-ischios-sol'),
 			step(3, 'genou-poitrine'),
 			step(3, 'ischios-allonge')
@@ -124,6 +127,7 @@ export const flows: Record<FlowId, FlowPlan> = {
 			step(2, 'etirement-mollets'),
 			step(3, 'etirement-adducteurs'),
 			step(1, 'etirement-hanche'),
+			step(3, 'demi-grand-ecart'),
 			step(1, 'chat-vache'),
 			step(3, 'posture-enfant'),
 			step(1, 'etirement-ischios-sol', 'ischios-allonge'),
@@ -143,7 +147,9 @@ export const flows: Record<FlowId, FlowPlan> = {
 			step(2, 'etirement-ischios-sol'),
 			step(2, 'ischios-allonge'),
 			step(1, 'genou-poitrine'),
-			step(2, 'bascule-bassin')
+			step(3, 'torsion-allongee'),
+			step(2, 'bascule-bassin'),
+			step(3, 'jambes-au-mur')
 		],
 		close: ['savasana', 'papillon']
 	},

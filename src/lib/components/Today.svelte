@@ -1,8 +1,10 @@
 <script lang="ts">
 	import AbsenceCard from '#lib/components/AbsenceCard.svelte';
+	import BackupReminder from '#lib/components/BackupReminder.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import SessionCard from '#lib/components/SessionCard.svelte';
 	import WeekStrip from '#lib/components/WeekStrip.svelte';
+	import Art from '#lib/silhouette/Art.svelte';
 	import { backupDue } from '#lib/engine/backup-due.ts';
 	import { assess } from '#lib/engine/assess.ts';
 	import { activeDays } from '#lib/engine/week.ts';
@@ -76,18 +78,20 @@
 		</div>
 	{/if}
 	{#if ready}
-		<section class="card p-5">
+		<section class="card with-art p-5">
+			<Art scene="mini" />
 			<h2 data-morph="/mini">{p.daily.title}</h2>
 			<p class="mt-2">{current.minis.some((item) => item.date === now && !item.flow) ? p.daily.done : p.daily.text}</p>
 			<a href={pathTo('/mini')} class="btn btn-quiet mt-4">{p.daily.open}</a>
 		</section>
-		<section class="card p-5">
+		<section class="card with-art p-5">
+			<Art scene="yoga" />
 			<h2 data-morph="/yoga">{p.yoga.title}</h2>
 			<p class="mt-2">{p.yoga.text}</p>
 			<a href={pathTo('/yoga')} class="btn btn-quiet mt-4">{p.yoga.open}</a>
 		</section>
 		<WeekStrip {now} />
-		{#if due}{#await import('#lib/components/BackupReminder.svelte') then { default: BackupReminder }}<BackupReminder />{/await}{/if}
+		{#if due}<BackupReminder />{/if}
 	{/if}
 	<!-- Avec le reste : affichée seule d'abord, elle sauterait vers le bas. -->
 	{#if ready}<HealthSummary person={profile} />{/if}

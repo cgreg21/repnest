@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Banner from '#lib/components/Banner.svelte';
 	import ExerciseList from '#lib/components/ExerciseList.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -61,7 +62,7 @@
 </script>
 
 <svelte:head><title>{i18n.t.nav.exercises} · {i18n.t.app.name}</title></svelte:head>
-<h1>{i18n.t.nav.exercises}</h1>
+<Banner scene="exercices"><h1>{i18n.t.nav.exercises}</h1></Banner>
 
 {#if profiles.ready && !profile}
 	<a href={pathTo('/questionnaire')} class="btn btn-primary mt-6">{labels.manage.create}</a>

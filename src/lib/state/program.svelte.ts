@@ -1,9 +1,11 @@
+import { catalog } from '#lib/data/catalog.ts';
 import { db } from '#lib/db/index.ts';
 import { basisOf } from '#lib/engine/basis.ts';
 import { ageOn } from '#lib/engine/dates.ts';
-import type { Built } from '#lib/engine/program.ts';
+import { generateProgram, refreshProgram, type Built } from '#lib/engine/program.ts';
 import type { Log, Program, Rating, Session } from '#lib/engine/program-types.ts';
 import { shiftProgram } from '#lib/engine/absence.ts';
+import { addSwap } from '#lib/engine/progress.ts';
 import type { Day, Profile } from '#lib/engine/types.ts';
 import { today } from './profiles.svelte.ts';
 
@@ -15,15 +17,6 @@ let owner = $state<string>();
 let adapted = $state(false);
 /** Une seule écriture à la fois, dans l'ordre des demandes. */
 let queue: Promise<unknown> = Promise.resolve();
-
-/** Le générateur et le catalogue ne sont chargés que s'il faut calculer un programme. */
-const engine = async () => {
-	const [builder, { catalog }] = await Promise.all([
-		import('#lib/engine/program.ts'),
-		import('#lib/data/catalog.ts')
-	]);
-	return { ...builder, catalog };
-};
 
 async function store(next: Built) {
 	const { id } = next.program;
@@ -38,7 +31,6 @@ async function store(next: Built) {
 
 /** Recalcule la suite et l'enregistre. Sans effet si le questionnaire de santé bloque le profil. */
 async function rebuild(profile: Profile, base: Built): Promise<boolean> {
-	const { refreshProgram, catalog } = await engine();
 	const next = refreshProgram(base, profile, catalog, today());
 	if (next) await store(next);
 	return next !== undefined;
@@ -100,7 +92,6 @@ export const plan = {
 	create: (current: Profile, start: Day) =>
 		enqueue(async () => {
 			const profile = plain(current);
-			const { generateProgram, catalog } = await engine();
 			const seed = crypto.getRandomValues(new Int32Array(1))[0]!;
 			const next = generateProgram(profile, catalog, {
 				id: crypto.randomUUID(), start, seed, createdAt: Date.now()
@@ -119,7 +110,6 @@ export const plan = {
 	replace: (current: Profile, from: string, to: string) =>
 		enqueue(async () => {
 			if (!program) return;
-			const { addSwap } = await import('#lib/engine/progress.ts');
 			const swaps = addSwap(program.swaps, from, to);
 			await rebuild(plain(current), { program: { ...program, swaps }, sessions });
 		}),

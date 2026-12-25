@@ -10,7 +10,7 @@ const MORPHS: Record<string, string> = {
 	'/programme/[id]': 'morph-card', '/yoga/[id]': 'morph-card',
 	'/mini': 'morph-title', '/yoga': 'morph-title'
 };
-/** Exercice en cours dans la séance ouverte. Fourni par `run.svelte.ts`, chargé seulement s'il sert. */
+/** Exercice en cours dans la séance ouverte. Fourni par `run.svelte.ts`, qui dépend déjà de ce fichier par les écrans. */
 export const playing: { id?: () => string | undefined } = {};
 
 /** D'une page à l'autre, par leurs identifiants de route : l'adresse peut commencer par un sous-dossier. */

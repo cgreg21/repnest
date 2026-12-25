@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Banner from '#lib/components/Banner.svelte';
 	import { onMount } from 'svelte';
 	import DataCard from '#lib/components/DataCard.svelte';
 	import ProfileCard from '#lib/components/ProfileCard.svelte';
@@ -35,7 +36,7 @@
 </script>
 
 <svelte:head><title>{t.title} · {i18n.t.app.name}</title></svelte:head>
-<h1>{t.title}</h1>
+<Banner scene="profil"><h1>{t.title}</h1></Banner>
 
 <div class="mt-6">
 	{#if profiles.active}

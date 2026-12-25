@@ -1,8 +1,30 @@
 @import 'tailwindcss';
 /* Petit téléphone, ou barre du navigateur affichée. */
 @custom-variant short (@media (max-height: 700px));
-@import '@fontsource/michroma/latin-400.css';
-@import '@fontsource-variable/onest/wght.css';
+/*
+ * Polices écrites ici plutôt qu'importées : elles partent dans la feuille de style, et les paquets y
+ * ajouteraient le cyrillique, le vietnamien et des symboles que l'application n'emploie pas.
+ */
+@font-face {
+	font-family: 'Onest Variable';
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('@fontsource-variable/onest/files/onest-latin-wght-normal.woff2') format('woff2-variations');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: 'Onest Variable';
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('@fontsource-variable/onest/files/onest-latin-ext-wght-normal.woff2') format('woff2-variations');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Michroma';
+	font-weight: 400;
+	font-display: swap;
+	src: url('@fontsource/michroma/files/michroma-latin-400-normal.woff2') format('woff2');
+}
 
 /*
  * Une palette ne donne que quatre valeurs : la teinte des gris, deux accents, et l'accent foncé du
@@ -266,6 +288,36 @@
 		background:
 			radial-gradient(18rem 12rem at 100% 0%, var(--tint), transparent),
 			linear-gradient(135deg, var(--surface), var(--surface-2));
+	}
+	/* Petite silhouette dans l'angle d'une carte. Le texte lui laisse la place. */
+	.with-art {
+		position: relative;
+		overflow: hidden;
+
+		& > .art {
+			position: absolute;
+			right: 0.25rem;
+			bottom: 0.25rem;
+			width: min(8rem, 28%);
+		}
+		& > p {
+			padding-right: 28%;
+		}
+		& > .btn {
+			position: relative;
+		}
+	}
+	/* Trois silhouettes côte à côte, la première image de l'application. */
+	.crew {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		align-items: end;
+		padding: 2rem 0.5rem 1rem;
+
+		& > .art:nth-child(2) {
+			scale: 1.2;
+			transform-origin: bottom;
+		}
 	}
 	/* Verre dépoli : la page se devine derrière une barre ou un volet. Réservé à ce qui ne défile pas. */
 	.glass {
@@ -595,6 +647,14 @@
 	}
 	& .thumb {
 		margin: 0.25rem;
+	}
+	& .with-art {
+		& > .art {
+			display: none;
+		}
+		& > p {
+			padding-right: 0;
+		}
 	}
 	& .grid:is(.grid-cols-2, .grid-cols-3):not(.keep-cols) {
 		grid-template-columns: minmax(0, 1fr);

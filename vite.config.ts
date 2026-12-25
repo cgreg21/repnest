@@ -13,6 +13,8 @@ export default defineConfig({
 	// La version moderne de Dexie, sans le code ajouté pour les navigateurs d'avant 2020.
 	resolve: { alias: { dexie: 'dexie/dist/modern/dexie.min.mjs' } },
 	define: { __BASE__: JSON.stringify(base) },
+	// Polices écrites dans la feuille de style : un seul fichier là aussi.
+	build: { assetsInlineLimit: Number.MAX_SAFE_INTEGER },
 	plugins: [
 		tailwindcss(),
 		withPwa(
@@ -23,6 +25,8 @@ export default defineConfig({
 				},
 				paths: { base },
 				adapter: adapter({ fallback: 'index.html' }),
+				// Tout le code dans un seul fichier : la première ouverture reçoit déjà toute l'application.
+				output: { bundleStrategy: 'single' },
 				csp: {
 					mode: 'hash',
 					directives: {
@@ -31,7 +35,7 @@ export default defineConfig({
 						// Les attributs style="" générés par Svelte exigent unsafe-inline.
 						'style-src': ['self', 'unsafe-inline'],
 						'img-src': ['self', 'data:', 'blob:'],
-						'font-src': ['self'],
+						'font-src': ['self', 'data:'],
 						'connect-src': ['self'],
 						'worker-src': ['self'],
 						'manifest-src': ['self'],
@@ -47,7 +51,7 @@ export default defineConfig({
 				// Adresse absolue : sinon l'enregistrement échoue depuis une page imbriquée.
 				base: `${base}/`,
 				scope: `${base}/`,
-				generateSW: { globStrict: false, globPatterns: ['client/**/*.{js,css,html,svg,png,woff2,webmanifest}'] },
+				generateSW: { globStrict: false, globPatterns: ['client/**/*.{js,css,svg,png,webmanifest}'] },
 				kit: { adapterFallback: 'index.html', spa: true },
 				manifest: {
 					id: `${base}/`,

@@ -25,7 +25,7 @@ Le premier lancement des tests navigateur demande `npx playwright install chromi
 - [x] 1. Socle
 - [x] 2. Silhouettes : moteur et 10 exercices
 - [x] 3. Profil et santé : questionnaire par étapes, filtre de santé, plusieurs profils. Les [règles](docs/regles-sante.md) restent à faire relire par un professionnel.
-- [x] 4. Catalogue : 274 exercices (musculation avec et sans matériel, assouplissements, yoga, remise en forme, versions assises, équilibre, vélo elliptique, sorties avec ou sans chien compris) avec poses, consignes, erreurs fréquentes et conseils de morphologie ; filtres et fiches ([planche](docs/catalogue.png))
+- [x] 4. Catalogue : 328 exercices (crunchs et abdominaux, musculation avec et sans matériel, assouplissements, yoga, remise en forme, versions assises, équilibre, vélo elliptique, sorties avec ou sans chien compris) avec poses, consignes, erreurs fréquentes et conseils de morphologie ; filtres et fiches ([planche](docs/catalogue.png))
 - [x] 5. Programme : 26 semaines en quatre phases, semaines allégées, bilans, détail de chaque série, progression, reprise après une absence, déplacement et remplacement ([règles et sources](docs/programme.md), à faire relire par un professionnel)
 - [x] 6. Séance : lecteur guidé avec minuteurs et reprise, bouton « J’ai mal », mini-séances maison et travail, 9 séances de yoga et de souplesse ([règles et sources](docs/seance.md), à faire relire par un professionnel)
 - [x] 7. Progrès et sauvegarde : niveaux, muscles travaillés, graphiques, records, bilans, sauvegarde et restauration, rappel mensuel, séances vers l’agenda ([règles et format](docs/progres.md))
@@ -37,10 +37,10 @@ Mesuré le 25 décembre 2026 sur un ordinateur, avec un processeur bridé quatre
 
 | Objectif | Résultat |
 |---|---|
-| Lighthouse mobile, 95 ou plus | Performance 96 au premier lancement, 100 sur l'accueil et la séance ; accessibilité et bonnes pratiques 100 |
-| JavaScript initial, moins de 100 Ko gzip | 74,8 Ko au premier lancement, 97,5 Ko sur l'accueil avec un profil |
+| Lighthouse mobile, 95 ou plus | Performance 88 au tout premier lancement, qui reçoit toute l'application d'un coup ; ensuite 95 sur l'accueil et 97 sur les exercices. Accessibilité et bonnes pratiques 100 |
+| Toute l'application hors ligne dès la première page | 341 Ko gzip en tout, code, styles et polices compris. La limite de 100 Ko du cahier des charges est levée |
 | Animations à 60 images/s | 60 images/s pendant une série. Entre deux pages, une image en retard au plus sur 25 |
-| Programme de 26 semaines, moins de 500 ms | 303 à 328 ms, affichage compris, pour le profil le plus chargé |
+| Programme de 26 semaines, moins de 500 ms | 238 à 242 ms, affichage compris, pour le profil le plus chargé |
 
 Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:4173 --form-factor=mobile` pendant que `npm run serve` tourne.
 
@@ -48,7 +48,8 @@ Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:
 
 | Critère | Vérifié par |
 |---|---|
-| Tout fonctionne en mode avion, même après redémarrage | `tests/e2e/shell.test.ts` |
+| Tout fonctionne en mode avion, même après redémarrage, et réseau coupé juste après la première page | `tests/e2e/shell.test.ts` |
+| Une image sur chaque écran, en version assise pour une personne en fauteuil | `tests/unit/scenes.test.ts`, `tests/e2e/shell.test.ts` |
 | Le site publié dans un sous-dossier : navigation, installation, hors ligne | `tests/pages/pages.test.ts` |
 | Aucune requête vers un domaine externe | `tests/e2e/shell.test.ts` |
 | Plus de 1 000 programmes au hasard sans exercice interdit, matériel absent ni âge non respecté | `tests/unit/program-sweep-*.test.ts` |

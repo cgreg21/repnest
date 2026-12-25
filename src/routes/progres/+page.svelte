@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Banner from '#lib/components/Banner.svelte';
 	import Chart from '#lib/charts/Chart.svelte';
 	import MoreDetails from '#lib/components/MoreDetails.svelte';
 	import { findExercise } from '#lib/data/catalog.ts';
@@ -80,7 +81,7 @@
 </script>
 
 <svelte:head><title>{i18n.t.nav.progress} · {i18n.t.app.name}</title></svelte:head>
-<h1>{i18n.t.nav.progress}</h1>
+<Banner scene="progres"><h1>{i18n.t.nav.progress}</h1></Banner>
 
 {#snippet picture(id: string)}
 	{const exercise = $derived(findExercise(id)!)}

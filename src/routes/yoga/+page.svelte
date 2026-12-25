@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Banner from '#lib/components/Banner.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { catalog, findExercise } from '#lib/data/catalog.ts';
@@ -27,7 +28,7 @@
 </script>
 
 <svelte:head><title>{t.title} · {i18n.t.app.name}</title></svelte:head>
-<h1 data-morph="/yoga">{t.title}</h1>
+<Banner scene="yoga"><h1 data-morph="/yoga">{t.title}</h1></Banner>
 {#if profile && blocked}
 	<div class="mt-6 space-y-4"><HealthSummary person={profile} link /></div>
 {:else if profile}

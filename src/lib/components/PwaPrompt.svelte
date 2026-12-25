@@ -11,6 +11,8 @@
 
 	onMount(() => {
 		update = registerSW({
+			// Dès l'ouverture, sans attendre la fin du chargement : l'application est vite prête hors ligne.
+			immediate: true,
 			onNeedRefresh: () => (needRefresh = true),
 			onOfflineReady: () => (offlineReady = true)
 		});

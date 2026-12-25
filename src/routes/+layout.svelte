@@ -1,8 +1,3 @@
-<script lang="ts" module>
-	import { warmUp } from '#lib/db/open.ts';
-	void warmUp();
-</script>
-
 <script lang="ts">
 	import '../app.css';
 	import { onMount } from 'svelte';

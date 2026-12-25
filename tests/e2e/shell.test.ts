@@ -2,8 +2,7 @@ import { chromium, expect, test, type Page } from '@playwright/test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { gzipSync } from 'node:zlib';
-import { heading, next } from './helpers.ts';
+import { build, heading, next } from './helpers.ts';
 
 const routes: [string, string][] = [
 	['/', 'Avant de commencer'],
@@ -199,29 +198,65 @@ test('barre du bas : aucun nom coupé, quelles que soient la largeur et la taill
 	await expect.poll(() => nav.locator('span').evaluateAll((names) => names.filter((name) => name.clientWidth > 1).length)).toBe(3);
 });
 
-test('premier lancement léger : moins de 80 Ko de JavaScript, base de données chargée au premier pas', async ({ browser, baseURL }) => {
+test('dès la première page, toute l’application est là : elle marche réseau coupé, sans cache', async ({ browser, baseURL }) => {
+	// Sans service worker : seul ce que la première page a chargé peut servir.
 	const context = await browser.newContext({ baseURL, serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
 	const page = await context.newPage();
-	const sizes: Promise<number>[] = [];
-	let counting = true;
-	page.on('response', (response) => {
-		if (counting && /\.js(\?|$)/.test(response.url())) sizes.push(response.body().then((body) => gzipSync(body).length));
-	});
-	const bases = () => page.evaluate(async () => (await indexedDB.databases()).map(({ name }) => name));
+	const files: string[] = [];
+	const lost: string[] = [];
+	page.on('response', (response) => void files.push(new URL(response.url()).pathname));
+	page.on('requestfailed', (request) => void lost.push(request.url()));
+	page.on('pageerror', (error) => void lost.push(error.message));
 	await page.goto('/');
 	await expect(heading(page)).toHaveText('Avant de commencer');
 	await page.waitForLoadState('networkidle');
-	counting = false;
-	expect((await Promise.all(sizes)).reduce((sum, size) => sum + size, 0)).toBeLessThan(80_000);
-	expect(await bases()).toEqual([]);
+	// Un seul fichier de code et un seul de styles. `theme.js` pose les couleurs avant le premier affichage.
+	expect(files.filter((name) => name.endsWith('.js') && name !== '/theme.js')).toHaveLength(1);
+	expect(files.filter((name) => name.endsWith('.css'))).toHaveLength(1);
+	expect(files.filter((name) => /woff/.test(name))).toEqual([]);
 
-	// La première réponse est gardée, même si on ferme tout de suite après.
+	await context.setOffline(true);
+	await build(page);
+	await page.getByRole('navigation').getByRole('link', { name: 'Programme' }).click();
+	await page.getByRole('button', { name: 'Créer mon programme' }).click();
+	await expect(page.getByText('Semaine 1 sur 26')).toBeVisible();
+	await page.getByRole('main').getByRole('listitem').getByRole('link').first().click();
+	await page.getByRole('button', { name: 'Commencer la séance' }).click();
+	await expect(page.locator('.player-stage svg')).toBeVisible();
+	await page.getByRole('main').getByText('Quitter').click();
+	await page.getByRole('navigation').getByRole('link', { name: 'Exercices' }).click();
+	await page.getByRole('main').getByRole('listitem').first().getByRole('link').click();
+	await expect(page.getByRole('heading', { name: 'Comment faire' })).toBeVisible();
+	await page.getByRole('link', { name: 'Progrès', exact: true }).click();
+	await expect(page.getByRole('heading', { level: 1, name: 'Progrès' })).toBeVisible();
+	await page.getByRole('link', { name: 'Profil et réglages' }).click();
+	const saved = page.waitForEvent('download');
+	await page.getByRole('button', { name: /sauvegarde/i }).first().click();
+	expect((await saved).suggestedFilename()).toContain('repnest-sauvegarde');
+	expect(lost.filter((item) => !/\/icons\/|manifest/.test(item))).toEqual([]);
+	await context.close();
+});
+
+test('la première réponse est gardée, même si on ferme tout de suite après', async ({ page }) => {
+	await page.goto('/');
 	await next(page);
 	await page.getByLabel('Prénom ou surnom').fill('Lou');
 	await next(page);
 	await expect(page.getByLabel('Année')).toBeVisible();
-	await expect.poll(bases).toEqual(['repnest']);
 	await page.goto('/');
 	await expect(page.getByLabel('Année')).toBeVisible();
-	await context.close();
+});
+
+test('chaque écran principal a son image, cachée aux lecteurs d’écran', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('.crew svg').first()).toBeVisible();
+	const images = new Set<string>();
+	for (const path of ['/programme', '/exercices', '/mini', '/yoga', '/progres', '/profil']) {
+		await page.goto(path);
+		const banner = page.locator('main .banner');
+		await expect(banner.getByRole('heading', { level: 1 })).toBeVisible();
+		await expect(banner.locator('[aria-hidden=true] svg').last()).toBeVisible();
+		images.add(await banner.locator('svg').last().evaluate((svg) => [...svg.querySelectorAll('path')].map((part) => part.getAttribute('d')).join()));
+	}
+	expect(images.size).toBe(6);
 });

@@ -4,6 +4,6 @@ type Page = Exclude<RouteId, `${string}[${string}`> | `/exercices/${string}` | `
 
 /**
  * Adresse d'une page, avec le sous-dossier où l'application est servie (voir `vite.config.ts`).
- * Fait la même chose que `resolve()` de SvelteKit, en plus léger : l'accueil doit rester sous 100 Ko.
+ * Fait la même chose que `resolve()` de SvelteKit en une ligne.
  */
 export const pathTo = (page: Page | `${Page}?${string}` | `${Page}#${string}`): string => __BASE__ + page;

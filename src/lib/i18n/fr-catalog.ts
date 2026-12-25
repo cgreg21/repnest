@@ -93,7 +93,7 @@ const notes: Record<Note, string> = {
 	'autre-aide': 'Prévu pour les personnes qui utilisent une aide pour se déplacer.'
 };
 
-/** Textes du catalogue, chargés seulement par les pages qui affichent des exercices. */
+/** Textes du catalogue. */
 export const frCatalog = {
 	exercises,
 	muscles,

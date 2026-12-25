@@ -1,8 +1,8 @@
 import type { LimbPose, Point, Pose } from '../silhouette/types.ts';
-import { face, foot, frontLeg, loop, maker, profil, reps, stand, upright } from './build.ts';
+import { chair, dos, face, foot, frontLeg, loop, maker, profil, reps, stand, upright } from './build.ts';
 import type { Exercise } from './types.ts';
 
-/** Compléments : salle, kettlebell, gainage en rotation, exercices difficiles et équilibre. */
+/** Compléments : salle, haltères, kettlebell, poids du corps, cardio et équilibre. */
 const free = maker({ category: 'musculation', posture: 'debout', places: ['maison', 'salle'], minAge: 16, strains: ['charge'] });
 const light = maker({ category: 'musculation', posture: 'debout', places: ['maison', 'salle', 'exterieur'], equipment: ['elastiques'] });
 const gym = maker({ category: 'musculation', posture: 'debout', places: ['salle'], equipment: ['machines'], minAge: 16, strains: ['charge'] });
@@ -701,6 +701,450 @@ export const complements: Exercise[] = [
 			],
 			reps(1.4, 1.6, 1, 0.4),
 			{ gear: [beside] }
+		)
+	}),
+
+	/* Suite : haltères et barre de traction */
+	free('developpe-crush', {
+		posture: 'sol',
+		equipment: ['halteres'],
+		props: ['tapis'],
+		pattern: 'pousser',
+		primary: ['pectoraux', 'triceps'],
+		secondary: ['deltoides'],
+		strains: ['charge', 'coude', 'sur-le-dos'],
+		level: 2,
+		easierId: 'developpe-sol-halteres',
+		harderId: 'developpe-couche-halteres',
+		illustration: profil(
+			[
+				{ hip: [0, 10], torso: 180, arm: { to: [-44, 72] }, leg: foot(42) },
+				{ hip: [0, 10], torso: 180, arm: { to: [-30, 43], scale: [0.9, 0.9] }, leg: foot(42) }
+			],
+			reps(2, 1.4, 0.4),
+			{ gear: [{ type: 'tapis', from: -84, to: 74 }, bells] }
+		)
+	}),
+	free('barre-front-halteres', {
+		posture: 'sol',
+		equipment: ['halteres'],
+		props: ['tapis'],
+		pattern: 'isolation',
+		primary: ['triceps'],
+		secondary: ['avant-bras'],
+		strains: ['charge', 'coude', 'sur-le-dos'],
+		level: 2,
+		easierId: 'extension-triceps-elastique',
+		harderId: 'developpe-serre',
+		illustration: profil(
+			[
+				{ hip: [0, 10], torso: 180, arm: { a: [94, 92] }, leg: foot(42) },
+				{ hip: [0, 10], torso: 180, arm: { a: [100, 186] }, leg: foot(42) }
+			],
+			reps(2, 1.2, 0.3),
+			{ gear: [{ type: 'tapis', from: -84, to: 74 }, { type: 'halteres', axis: 'bout' }] }
+		)
+	}),
+	free('oiseau-halteres', {
+		equipment: ['halteres'],
+		pattern: 'tirer',
+		primary: ['deltoides', 'trapezes'],
+		secondary: ['lombaires'],
+		intensity: 'legere',
+		strains: ['charge', 'buste-penche', 'bras-horizontaux'],
+		level: 2,
+		easierId: 'ecarte-elastique',
+		illustration: profil(
+			[
+				{ hip: [-24, 85], torso: 24, head: 10, arm: { to: [18, 42] }, leg: foot() },
+				{ hip: [-24, 85], torso: 24, head: 10, arm: { to: [21, 92], scale: [0.4, 0.4] }, leg: foot() }
+			],
+			reps(1.2, 1.8, 0.4),
+			{ gear: [{ type: 'halteres', axis: 'bout' }] }
+		)
+	}),
+	free('elevations-frontales', {
+		equipment: ['halteres'],
+		pattern: 'isolation',
+		primary: ['deltoides'],
+		secondary: ['pectoraux', 'trapezes'],
+		intensity: 'legere',
+		strains: ['charge', 'bras-horizontaux', 'debout-immobile'],
+		maternity: ['post-partum'],
+		easierId: 'elevations-assises',
+		harderId: 'developpe-epaules-halteres',
+		illustration: profil([stand({ a: [-84, -80] }), stand({ a: [0, 3] })], reps(1.3, 2, 0.4), { gear: [{ type: 'halteres', axis: 'bout' }] })
+	}),
+	free('rowing-penche-halteres', {
+		equipment: ['halteres'],
+		pattern: 'tirer',
+		primary: ['dorsaux', 'trapezes'],
+		secondary: ['biceps', 'lombaires'],
+		strains: ['charge', 'buste-penche', 'coude'],
+		level: 2,
+		easierId: 'rowing-haltere',
+		harderId: 'rowing-barre',
+		illustration: profil(
+			[
+				{ hip: [-26, 84], torso: 26, head: 10, arm: { a: [-90, -88] }, leg: foot() },
+				{ hip: [-26, 84], torso: 26, head: 10, arm: { a: [-164, -86] }, leg: foot() }
+			],
+			reps(1.2, 1.9),
+			{ gear: [bells] }
+		)
+	}),
+	free('squat-sumo-haltere', {
+		equipment: ['halteres'],
+		pattern: 'squat',
+		primary: ['adducteurs', 'quadriceps'],
+		secondary: ['fessiers', 'avant-bras'],
+		strains: ['charge', 'genou-profond', 'hanche-profonde'],
+		maternity: ['post-partum'],
+		easierId: 'squat-sumo',
+		harderId: 'squat-barre',
+		illustration: face(
+			[
+				{ hip: [0, 85], torso: 90, arm: { to: [3, 76] }, leg: frontLeg([0, 85], [36, 8], 1, 1.03) },
+				{ hip: [0, 56], torso: 90, arm: { to: [3, 46] }, leg: { to: [36, 8], end: -64, scale: [0.72, 0.95] } }
+			],
+			reps(2, 1.2, 0.4),
+			{ gear: [{ type: 'halteres', axis: 'bout', single: true }] }
+		)
+	}),
+	free('pont-fessier-haltere', {
+		posture: 'sol',
+		equipment: ['halteres'],
+		props: ['tapis'],
+		pattern: 'charniere',
+		primary: ['fessiers', 'ischios'],
+		secondary: ['lombaires', 'abdominaux'],
+		strains: ['charge', 'sur-le-dos'],
+		maternity: ['post-partum'],
+		easierId: 'pont-fessier',
+		harderId: 'hip-thrust',
+		illustration: profil(
+			[
+				{ hip: [0, 10], torso: 180, arm: { to: [2, 26], scale: [0.85, 0.85] }, leg: foot(42) },
+				{ hip: [-8.3, 37], torso: 216, head: -34, arm: { to: [-4, 54] }, leg: foot(42) }
+			],
+			reps(1.2, 1.8, 0.8, 0.4),
+			{ gear: [{ type: 'tapis', from: -78, to: 74 }, { type: 'halteres', axis: 'bout', single: true }] }
+		)
+	}),
+	free('curl-concentre', {
+		posture: 'assis',
+		equipment: ['halteres'],
+		props: ['chaise'],
+		pattern: 'isolation',
+		primary: ['biceps'],
+		secondary: ['avant-bras'],
+		intensity: 'legere',
+		strains: ['charge', 'coude'],
+		maternity: ['post-partum'],
+		unilateral: true,
+		easierId: 'curl-assis',
+		harderId: 'curl-barre',
+		illustration: profil(
+			[
+				{ hip: [0, 52], torso: 60, head: 4, arm: { a: [-80, -78] }, arm2: { a: [-104, -20] }, leg: foot(42) },
+				{ hip: [0, 52], torso: 60, head: 4, arm: { a: [-80, 70] }, arm2: { a: [-104, -20] }, leg: foot(42) }
+			],
+			reps(1.3, 2.2, 0.4),
+			{ gear: [chair, { type: 'halteres', axis: 'bout', single: true }] }
+		)
+	}),
+	light('traction-negative', {
+		equipment: ['barre-traction'],
+		props: ['marche'],
+		pattern: 'tirer',
+		primary: ['dorsaux', 'biceps'],
+		secondary: ['trapezes', 'avant-bras'],
+		strains: ['suspension', 'bras-leves', 'coude'],
+		level: 2,
+		easierId: 'suspension-active',
+		harderId: 'traction',
+		illustration: dos(
+			[
+				{ hip: [0, 163], torso: 90, arm: { to: [28, 220] }, leg: { a: [-88, -92], end: -88 } },
+				{ hip: [0, 112], torso: 90, arm: { to: [28, 220] }, leg: { a: [-88, -92], end: -88 } }
+			],
+			reps(4, 0.9, 0.4, 0.8),
+			{ gear: [{ type: 'barre-fixe', from: -62, to: 62, y: 220 }] }
+		)
+	}),
+
+	/* Suite : poids du corps */
+	body('mollets-une-jambe', {
+		posture: 'appui',
+		props: ['appui'],
+		places: ['maison', 'salle', 'exterieur', 'travail'],
+		pattern: 'isolation',
+		primary: ['mollets'],
+		secondary: ['abducteurs'],
+		strains: ['equilibre', 'cheville'],
+		level: 2,
+		unilateral: true,
+		easierId: 'mollets-appui',
+		illustration: profil(
+			[
+				stand(loose, { arm2: hand, leg: foot(-1), leg2: { a: [-78, -150], end: -60 } }),
+				stand(loose, { hip: [2, 99], arm2: hand, leg: { to: [-3, 16.5], end: -36 }, leg2: { a: [-78, -150], end: -60 } })
+			],
+			reps(1.1, 1.9, 0.6),
+			{ gear: [beside] }
+		)
+	}),
+	body('squat-cosaque', {
+		pattern: 'fente',
+		primary: ['adducteurs', 'quadriceps'],
+		secondary: ['fessiers', 'ischios'],
+		strains: ['genou-profond', 'hanche-profonde', 'cheville', 'equilibre'],
+		level: 3,
+		unilateral: true,
+		easierId: 'fente-laterale',
+		illustration: face(
+			[
+				{ hip: [-8, 77], torso: 90, arm: { a: [-52, -132] }, leg: { to: [42, 8], end: -56 }, leg2: { to: [-58, 8], end: -124 } },
+				{ hip: [22, 44], torso: 82, arm: { a: [-52, -132] }, leg: { to: [42, 8], end: -56, scale: [0.6, 0.95] }, leg2: { to: [-58, 8], end: -150 } }
+			],
+			reps(1.9, 1.4, 0.4)
+		)
+	}),
+	body('fente-croisee', {
+		pattern: 'fente',
+		primary: ['fessiers', 'quadriceps'],
+		secondary: ['abducteurs', 'adducteurs'],
+		strains: ['genou-profond', 'hanche-profonde', 'equilibre'],
+		level: 2,
+		unilateral: true,
+		easierId: 'fente-arriere',
+		illustration: face(
+			[
+				upright({ a: [-52, -132] }, { leg: frontLeg([0, 92.6], [10, 8]), leg2: frontLeg([0, 92.6], [-10, 8], -1) }),
+				{ hip: [-2, 66], torso: 88, arm: { a: [-52, -132] }, leg: { to: [10, 8], end: -80, scale: [0.66, 0.95] }, leg2: { to: [38, 17], end: -96, bend: -1, scale: [0.82, 0.82] } }
+			],
+			reps(1.6, 1.2, 0.3)
+		)
+	}),
+	body('pont-marche', {
+		posture: 'sol',
+		props: ['tapis'],
+		pattern: 'charniere',
+		primary: ['fessiers', 'ischios'],
+		secondary: ['abdominaux', 'lombaires'],
+		strains: ['sur-le-dos', 'statique'],
+		level: 2,
+		easierId: 'pont-fessier',
+		harderId: 'pont-une-jambe',
+		illustration: profil(
+			(
+				[
+					[42, 8, 42, 8],
+					[32, 54, 42, 8],
+					[42, 8, 32, 54]
+				] as const
+			).map(([x, y, x2, y2]) => ({
+				hip: [-8.3, 37] as const,
+				torso: 216,
+				head: -34,
+				arm: { a: [-2, -4] as const, end: 0 },
+				leg: { to: [x, y] as const, end: y > 8 ? 30 : 0 },
+				leg2: { to: [x2, y2] as const, end: y2 > 8 ? 30 : 0 }
+			})),
+			[
+				{ pose: 1, move: 0.7, hold: 0.3 },
+				{ pose: 0, move: 0.7, hold: 0.2 },
+				{ pose: 2, move: 0.7, hold: 0.3 },
+				{ pose: 0, move: 0.7, hold: 0.2 }
+			],
+			{ gear: [{ type: 'tapis', from: -78, to: 74 }] }
+		)
+	}),
+	body('adduction-allongee', {
+		posture: 'sol',
+		props: ['tapis'],
+		pattern: 'isolation',
+		primary: ['adducteurs'],
+		secondary: ['obliques'],
+		intensity: 'legere',
+		strains: [],
+		maternity: ['grossesse', 'post-partum'],
+		unilateral: true,
+		harderId: 'squat-sumo',
+		illustration: face(
+			[-178, -194].map((dir) => ({
+				hip: [0, 20] as const,
+				torso: 0,
+				arm: { a: [4, 4] as const },
+				arm2: { to: [40, 5] as const, end: 0, scale: [0.6, 0.6] as const },
+				leg: { a: [dir, dir] as const, end: dir + 2 },
+				leg2: { to: [-30, 8] as const, end: -100, bend: 1, scale: [0.62, 0.95] as const }
+			})),
+			reps(1.1, 1.7, 0.6),
+			{ gear: [{ type: 'tapis', from: -92, to: 108 }] }
+		)
+	}),
+	body('ischios-nordique', {
+		posture: 'sol',
+		props: ['tapis', 'support'],
+		pattern: 'charniere',
+		primary: ['ischios'],
+		secondary: ['fessiers', 'lombaires', 'mollets'],
+		intensity: 'elevee',
+		strains: ['appui-genoux', 'statique'],
+		level: 3,
+		easierId: 'pont-une-jambe',
+		illustration: profil(
+			[
+				{ hip: [0, 49.5], torso: 90, arm: { a: [-70, 40] }, leg: { a: [-90, -179], end: -180 } },
+				{ hip: [22.8, 43.2], torso: 58, arm: { a: [-62, 24] }, leg: { a: [-122, -179], end: -180 } }
+			],
+			reps(3, 1.4, 0.2),
+			{ gear: [{ type: 'tapis', from: -30, to: 96 }, { type: 'banc', from: -82, to: -34, y: 26 }] }
+		)
+	}),
+	body('marche-ours', {
+		category: 'cardio',
+		posture: 'sol',
+		pattern: 'cardio',
+		primary: ['abdominaux', 'deltoides'],
+		secondary: ['quadriceps', 'triceps', 'obliques'],
+		intensity: 'elevee',
+		strains: ['appui-mains', 'genou-profond', 'statique'],
+		level: 2,
+		measure: 'duree',
+		easierId: 'gainage-ours',
+		harderId: 'grimpeur',
+		illustration: profil(
+			[
+				{ hip: [0, 56], torso: 0, arm: { to: [54, 3], end: 0 }, arm2: { to: [38, 3], end: 0 }, leg: { to: [-42, 20], end: -72 }, leg2: { to: [-22, 20], end: -66 } },
+				{ hip: [0, 58], torso: -2, arm: { to: [46, 3], end: 0 }, arm2: { to: [46, 13], end: 0 }, leg: { to: [-32, 30], end: -72 }, leg2: { to: [-32, 20], end: -70 } },
+				{ hip: [0, 56], torso: 0, arm: { to: [38, 3], end: 0 }, arm2: { to: [54, 3], end: 0 }, leg: { to: [-22, 20], end: -66 }, leg2: { to: [-42, 20], end: -72 } },
+				{ hip: [0, 58], torso: -2, arm: { to: [46, 13], end: 0 }, arm2: { to: [46, 3], end: 0 }, leg: { to: [-32, 20], end: -70 }, leg2: { to: [-32, 30], end: -72 } }
+			],
+			loop(4, 0.36),
+			{ flow: true }
+		)
+	}),
+
+	/* Suite : cardio */
+	move('talons-avant', {
+		primary: ['quadriceps', 'mollets'],
+		secondary: ['ischios', 'biceps'],
+		intensity: 'legere',
+		strains: [],
+		maternity: ['grossesse', 'post-partum'],
+		easierId: 'marche-sur-place',
+		harderId: 'coups-de-pied',
+		illustration: profil(
+			[
+				stand({ a: [-92, -70] }, { leg: foot(), leg2: foot() }),
+				{ hip: [-4, 85], torso: 90, arm: { a: [-76, 60] }, leg: { to: [28, 11], end: 32 }, leg2: foot() },
+				{ hip: [-4, 85], torso: 90, arm: { a: [-76, 60] }, leg: foot(), leg2: { to: [28, 11], end: 32 } }
+			],
+			[
+				{ pose: 1, move: 0.38, hold: 0.08 },
+				{ pose: 0, move: 0.38 },
+				{ pose: 2, move: 0.38, hold: 0.08 },
+				{ pose: 0, move: 0.38 }
+			]
+		)
+	}),
+	move('jack-sans-saut', {
+		primary: ['deltoides', 'abducteurs'],
+		secondary: ['mollets', 'adducteurs'],
+		strains: ['bras-leves'],
+		maternity: ['grossesse', 'post-partum'],
+		easierId: 'pas-lateral',
+		harderId: 'jumping-jack',
+		illustration: face(
+			(
+				[
+					[0, 9, -9, -74, -80],
+					[8, 36, -9, 58, 80],
+					[-8, 9, -36, 58, 80]
+				] as const
+			).map(([x, right, left, up, low]) => {
+				const hip: Point = [x, x ? 89 : 92.6];
+				return upright({ a: [up, low] }, { hip, leg: frontLeg(hip, [right, 8]), leg2: frontLeg(hip, [left, 8], -1) });
+			}),
+			[
+				{ pose: 1, move: 0.45, hold: 0.08 },
+				{ pose: 0, move: 0.45 },
+				{ pose: 2, move: 0.45, hold: 0.08 },
+				{ pose: 0, move: 0.45 }
+			]
+		)
+	}),
+	move('coups-de-pied', {
+		primary: ['quadriceps', 'abdominaux'],
+		secondary: ['fessiers', 'mollets'],
+		strains: ['equilibre'],
+		level: 2,
+		easierId: 'boxe',
+		harderId: 'montees-genoux',
+		illustration: profil(
+			[
+				stand({ a: [-62, 66] }, { leg: { a: [-88, -92], end: 0 }, leg2: { a: [-88, -92], end: 0 } }),
+				stand({ a: [-62, 66] }, { torso: 92, leg: { a: [14, -84], end: 10 }, leg2: { a: [-88, -92], end: 0 } }),
+				stand({ a: [-70, 60] }, { torso: 98, leg: { a: [8, 2], end: 84 }, leg2: { a: [-88, -92], end: 0 } }),
+				stand({ a: [-62, 66] }, { torso: 92, leg2: { a: [14, -84], end: 10 }, leg: { a: [-88, -92], end: 0 } }),
+				stand({ a: [-70, 60] }, { torso: 98, leg2: { a: [8, 2], end: 84 }, leg: { a: [-88, -92], end: 0 } })
+			],
+			[
+				{ pose: 1, move: 0.34 },
+				{ pose: 2, move: 0.24, hold: 0.06 },
+				{ pose: 1, move: 0.24 },
+				{ pose: 0, move: 0.32, hold: 0.1 },
+				{ pose: 3, move: 0.34 },
+				{ pose: 4, move: 0.24, hold: 0.06 },
+				{ pose: 3, move: 0.24 },
+				{ pose: 0, move: 0.32, hold: 0.1 }
+			]
+		)
+	}),
+	move('burpee-marche', {
+		posture: 'sol',
+		primary: ['quadriceps', 'abdominaux'],
+		secondary: ['deltoides', 'fessiers', 'triceps'],
+		strains: ['appui-mains', 'genou-profond', 'hanche-profonde', 'sur-le-ventre'],
+		level: 2,
+		easierId: 'planche',
+		harderId: 'burpee',
+		illustration: profil(
+			[
+				{ hip: [-9, 92], torso: 88, arm: { to: [20, 104], end: -60 }, leg: foot(-8), leg2: foot(-8) },
+				{ hip: [-26, 54], torso: -2, head: 16, arm: { to: [34, 3], end: 0 }, leg: { to: [-8, 17], end: -32 }, leg2: { to: [-8, 17], end: -32 } },
+				{ hip: [-14, 56], torso: 0, head: 10, arm: { to: [34, 3], end: 0 }, leg: { to: [-85, 21.6], end: -68 }, leg2: { to: [-8, 17], end: -32 } },
+				{ hip: [-5.7, 43.6], torso: 18.2, arm: { to: [34, 3], end: 0 }, leg: { to: [-85, 21.6], end: -68 }, leg2: { to: [-85, 21.6], end: -68 } }
+			],
+			[
+				{ pose: 1, move: 0.9 },
+				{ pose: 2, move: 0.6 },
+				{ pose: 3, move: 0.6, hold: 0.4 },
+				{ pose: 2, move: 0.6 },
+				{ pose: 1, move: 0.6 },
+				{ pose: 0, move: 0.9, hold: 0.3 }
+			]
+		)
+	}),
+	move('saut-etoile', {
+		primary: ['quadriceps', 'fessiers'],
+		secondary: ['deltoides', 'mollets', 'abducteurs'],
+		impact: 'eleve',
+		intensity: 'elevee',
+		strains: ['genou-profond', 'hanche-profonde', 'cheville', 'bras-leves'],
+		level: 3,
+		easierId: 'jumping-jack',
+		illustration: face(
+			[
+				{ hip: [0, 60], torso: 90, arm: { a: [-70, -110] }, leg: { to: [14, 8], end: -78, scale: [0.72, 0.92] } },
+				{ hip: [0, 112], torso: 90, arm: { a: [46, 50] }, leg: { to: [46, 37], end: -60 } }
+			],
+			[
+				{ pose: 1, move: 0.34, hold: 0.06 },
+				{ pose: 0, move: 0.4, hold: 0.3 }
+			]
 		)
 	})
 ];
