@@ -90,6 +90,14 @@ describe('déroulé d’une séance', () => {
 		// Un bilan ne change pas le dosage des séances suivantes.
 		expect(nextTarget(reps('pompe-genoux'), findExercise('pompe-genoux')!, logs)).toMatchObject({ step: 'debut' });
 	});
+	test('bilan compté : propose le résultat précédent, jamais la durée du test', () => {
+		const tests = [timed('assis-debout', { sets: 1, amount: [60, 60], most: true }), reps('pompe-genoux', { sets: 1, amount: [5, 25], most: true })];
+		const first = make({ tests });
+		expect(first.items.map(({ guess }) => guess)).toEqual([10, 10]);
+		const done = play(first, [0, go], [5, 'tick'], [65, 'tick'], [70, ok(22)], [71, skip], [90, ok()], [95, ok(14)]);
+		expect(done.phase).toBe('fin');
+		expect(make({ tests }, toLogs(done, 'bien', TODAY)).items.map(({ guess }) => guess)).toEqual([22, 14]);
+	});
 	test('corriger, charger, prolonger et passer', () => {
 		let run = make({ main: [reps('squat-goblet'), reps('pompe')] });
 		run = play(run, [1, { type: 'charge', load: 12 }], [30, ok(10)], [31, { type: 'corriger', amount: 11 }], [32, { type: 'plus-de-repos' }]);

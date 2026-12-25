@@ -13,7 +13,7 @@
 - **`/dev/silhouettes` reste dans l'application livrée**, sans lien vers elle, pour vérifier les poses sur un vrai téléphone.
 - **Proportions et attaches vérifiées sur des mesures publiées** : voir [anatomie.md](anatomie.md). Des tests échouent si le dessin s'en écarte.
 - **La hanche de profil a son propre tracé** (`src/lib/silhouette/hip.ts`), car les fessiers relient deux segments. La fesse s'écrase sur le siège, le banc ou le sol.
-- **Un exercice déclare ses contraintes, les règles de santé portent sur elles** (`src/lib/engine/health-rules.ts`). Écrire une règle par condition pour chacun des 223 exercices multiplierait les oublis. Un exercice peut quand même ajouter sa propre règle, seulement plus stricte.
+- **Un exercice déclare ses contraintes, les règles de santé portent sur elles** (`src/lib/engine/health-rules.ts`). Écrire une règle par condition pour chacun des 240 exercices multiplierait les oublis. Un exercice peut quand même ajouter sa propre règle, seulement plus stricte.
 - **Aucune charge extérieure avant 16 ans.** Le prompt prévoyait des charges légères à modérées dès 13 ans ; la HAS les réserve à l'après-puberté. L'option la plus sûre l'emporte. Entre 16 et 17 ans : charges légères, avec un adulte.
 - **Pas de question sur la corpulence avant 18 ans**, en plus du poids : la morphologie est alors réglée sur « intermédiaire ».
 - **Accord médical** : déclaré par la personne, annulé dès qu'un nouveau risque est coché, et redemandé avec le questionnaire au bout d'un an. Un asthme non contrôlé ou une poussée d'arthrose bloque même avec un accord.
@@ -62,6 +62,8 @@
 - **Chaque exercice déclare la position du corps** (`posture`) : assis, assis avec les jambes, debout en se tenant, debout, au sol. Les règles des aides portent sur elle. Un test compare cette position au dessin.
 - **Avec un déambulateur, des béquilles ou un fauteuil, pas de séance « bas du corps »** : trop peu d’exercices de jambes restent. Le corps entier alterne avec le souffle et la souplesse (`planFocus`).
 - **Les versions assises ou avec appui passent en dernier pour les autres** (`isTooEasy` dans `select.ts`). Dès 65 ans, elles servent aussi, mais l’équilibre se travaille debout.
+- **Bilan assis pour qui a une aide** (`SEATED_TESTS` dans `program.ts`) : il ne remplace une mesure que si aucune version classique n’est possible. En fauteuil, tout se fait assis.
+- **Le renforcement assis sans matériel** (`src/lib/data/fauteuil.ts`) est réservé au déambulateur, aux béquilles et au fauteuil : avec une canne, les exercices debout avec appui sont plus utiles.
 - **En fauteuil, la chaise dessinée devient un fauteuil roulant** (`src/lib/silhouette/aid.ts`) : les données de l’exercice ne changent pas.
 - **« Yoga » et « Assis » sont des onglets, pas des catégories** : un exercice garde sa catégorie, qui sert au programme.
 - **« Souplesse » à l’écran, `mobilite` dans le code** : le mot est plus courant, et renommer la donnée casserait les sauvegardes.

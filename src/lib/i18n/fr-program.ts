@@ -3,12 +3,12 @@ import type { MoveRefusal, Step } from '../engine/progress.ts';
 import type { Item, Phase, Rating } from '../engine/program-types.ts';
 
 const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count > 1 ? many : one}`;
-/** « 45 s », « 1 min 30 », « 12 min ». */
+/** « 45 s », « 1 min 30 », « 12 min », avec des espaces insécables : la valeur ne se coupe pas en fin de ligne. */
 const duration = (seconds: number) => {
 	const minutes = Math.floor(seconds / 60);
 	const rest = Math.round(seconds % 60);
-	if (minutes === 0) return `${rest} s`;
-	return rest === 0 ? `${minutes} min` : `${minutes} min ${String(rest).padStart(2, '0')}`;
+	if (minutes === 0) return `${rest}\u00a0s`;
+	return rest === 0 ? `${minutes}\u00a0min` : `${minutes}\u00a0min\u00a0${String(rest).padStart(2, '0')}`;
 };
 const between = ([min, max]: Item['amount']) => (min === max ? `${min}` : `${min} à ${max}`);
 

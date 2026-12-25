@@ -29,6 +29,10 @@ test('en fauteuil : questions adaptées, exercices assis et silhouette dans un f
 	await page.goto('/programme');
 	await page.getByRole('button', { name: 'Créer mon programme' }).click();
 	await expect(page.getByText('Semaine 1 sur 26')).toBeVisible();
+	await page.goto('/programme/w1s1');
+	await expect(page.getByRole('heading', { name: 'Bilan', exact: true })).toBeVisible();
+	await expect(page.getByText('Le plus de répétitions en').first()).toBeVisible();
+	await noOverflow(page, 'bilan en fauteuil');
 	await page.goto('/programme/w3s1');
 	const names = page.getByRole('main').getByRole('listitem');
 	await expect(names.filter({ hasText: /assis|fauteuil|omoplates/i }).first()).toBeVisible();

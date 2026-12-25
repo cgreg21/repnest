@@ -287,7 +287,7 @@ describe('changements en cours de route', () => {
 	});
 	test('remplacer un exercice partout, puis revenir en arrière', () => {
 		const from = lived.sessions.find((item) => item.date >= now)!.main[0]!.exerciseId;
-		const pool = catalog.filter((item) => item.places.includes('salle') && item.equipment.every((name) => gym.equipment.includes(name)));
+		const pool = catalog.filter((item) => !item.aids && item.places.includes('salle') && item.equipment.every((name) => gym.equipment.includes(name)));
 		const to = alternatives(findExercise(from)!, pool)[0]!.id;
 		const swapped = refreshProgram({ ...lived, program: { ...lived.program, swaps: addSwap({}, from, to) } }, gym, catalog, now)!;
 		const later = swapped.sessions.filter((item) => item.date >= now);

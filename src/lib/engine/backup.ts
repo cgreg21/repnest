@@ -115,6 +115,7 @@ const run: z.ZodMiniType<Run> = z.strictObject({
 			item,
 			sides: side,
 			goal: count,
+			guess: z.optional(count),
 			load: z.optional(kilos),
 			left: z.optional(z.enum(['douleur', 'passe']))
 		})

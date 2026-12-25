@@ -4,7 +4,7 @@
 	import { isLoaded } from '#lib/engine/dose.ts';
 	import { checkExercise } from '#lib/engine/health.ts';
 	import type { Alarm } from '#lib/engine/pain.ts';
-	import { clock, countsReps, current, isRecorded, isStopwatch, isTimed, upcoming, type Run } from '#lib/engine/player.ts';
+	import { clock, countsReps, current, FIRST_GUESS, isRecorded, isStopwatch, isTimed, upcoming, type Run } from '#lib/engine/player.ts';
 	import type { Place, Profile } from '#lib/engine/types.ts';
 	import { exerciseText } from '#lib/i18n/catalog.ts';
 	import { playerText } from '#lib/i18n/player.ts';
@@ -56,7 +56,7 @@
 
 	/** Répétitions saisies avant de valider la série. */
 	let made = $derived(shown.item.goal);
-	let counted = $derived(run.phase === 'saisie' ? shown.item.goal : 0);
+	let counted = $derived(run.phase === 'saisie' ? (shown.item.guess ?? FIRST_GUESS) : 0);
 	let pain: PainDialog;
 
 	onMount(() => {

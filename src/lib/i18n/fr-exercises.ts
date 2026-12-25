@@ -2585,5 +2585,194 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: LOWER,
 		mistakes: ['Laisser les genoux rentrer', 'Creuser le dos bras en l’air']
+	},
+
+	/* Assis, sans matériel et sans les jambes */
+	'ecarte-bras-assis': {
+		name: 'Bras en T, assis',
+		steps: [
+			'Assis, bras tendus devant toi, paumes face à face.',
+			'Ouvre les bras sur les côtés, à hauteur d’épaule.',
+			'Serre les omoplates une seconde.',
+			'Reviens lentement devant toi.'
+		],
+		breathing: PULL,
+		mistakes: ['Hausser les épaules', 'Creuser le dos']
+	},
+	'bras-en-y-assis': {
+		name: 'Bras en Y, assis',
+		steps: [
+			'Assis, bras le long du corps, pouces vers le haut.',
+			'Monte les bras en diagonale pour former un Y.',
+			'Garde les épaules loin des oreilles.',
+			'Redescends lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Hausser les épaules', 'Continuer si l’épaule pince']
+	},
+	'mains-crochetees-assis': {
+		name: 'Mains crochetées, assis',
+		steps: [
+			'Assis, accroche les doigts d’une main à ceux de l’autre, devant la poitrine.',
+			'Tire les coudes vers l’extérieur, sans lâcher.',
+			'Sens le haut du dos travailler.',
+			'Relâche doucement.'
+		],
+		breathing: CALM,
+		mistakes: ['Bloquer sa respiration', 'Hausser les épaules']
+	},
+	'rotation-externe-assise': {
+		name: 'Rotation des épaules, assis',
+		steps: [
+			'Assis, coudes pliés, collés au corps.',
+			'Écarte les mains sans décoller les coudes.',
+			'Serre les omoplates une seconde.',
+			'Reviens lentement.'
+		],
+		breathing: PULL,
+		mistakes: ['Décoller les coudes', 'Tourner les poignets à la place des épaules']
+	},
+	'flexion-contre-main': {
+		name: 'Flexion du bras contre ta main',
+		steps: [
+			'Assis, un coude plié, paume vers le haut.',
+			'Pose l’autre main dessus et appuie vers le bas.',
+			'Monte le bras malgré cette résistance.',
+			'Redescends en freinant, puis change de bras.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Appuyer trop fort', 'Décoller le coude du corps']
+	},
+	'mains-contre-cuisses': {
+		name: 'Mains contre cuisses, assis',
+		steps: [
+			'Assis, dos droit, mains posées sur les cuisses.',
+			'Appuie les mains vers le bas.',
+			'Rentre le ventre et arrondis un peu le bas du dos.',
+			'Tiens sans bloquer ta respiration, puis relâche.'
+		],
+		breathing: CALM,
+		mistakes: ['Bloquer sa respiration', 'Hausser les épaules']
+	},
+	'buste-avant-assis': {
+		name: 'Buste vers l’avant, assis',
+		steps: [
+			'Assis, dos droit, mains sur les cuisses.',
+			'Penche le buste depuis les hanches, sans arrondir le dos.',
+			'Fais glisser les mains : elles te retiennent.',
+			'Reviens droit avec les muscles du dos.'
+		],
+		breathing: 'Souffle en te penchant, inspire en revenant.',
+		mistakes: ['Se pencher plus loin que ce que tu contrôles', 'Lâcher l’appui des mains']
+	},
+	'flexion-cote-assise': {
+		name: 'Buste d’un côté à l’autre, assis',
+		steps: [
+			'Assis, dos droit, bras le long du corps.',
+			'Descends une main vers le sol, sur le côté.',
+			'Remonte avec les muscles de la taille.',
+			'Change de côté.'
+		],
+		breathing: 'Souffle en remontant, inspire en descendant.',
+		mistakes: ['Pencher le buste en avant', 'Descendre plus bas que ce que tu contrôles']
+	},
+	'bucheron-assis': {
+		name: 'Diagonale du bûcheron, assis',
+		steps: [
+			'Assis, mains jointes près d’une hanche.',
+			'Monte les mains en diagonale, vers l’épaule opposée.',
+			'Suis-les du regard, le buste tourne un peu.',
+			'Redescends en freinant, puis change de côté.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['Prendre de l’élan', 'Forcer la rotation du dos']
+	},
+	'pantin-bras-assis': {
+		name: 'Pantin des bras, assis',
+		steps: [
+			'Assis, dos droit, bras le long du corps.',
+			'Monte les bras sur les côtés, au-dessus de la tête.',
+			'Redescends-les tout de suite.',
+			'Garde un rythme régulier.'
+		],
+		breathing: EVEN,
+		mistakes: ['Hausser les épaules', 'Creuser le dos']
+	},
+	'crawl-assis': {
+		name: 'Crawl, assis',
+		steps: [
+			'Assis, buste un peu penché vers l’avant.',
+			'Tends un bras loin devant toi.',
+			'Tire-le vers la hanche, comme dans l’eau.',
+			'Alterne les bras, sans t’arrêter.'
+		],
+		breathing: EVEN,
+		mistakes: ['Hausser les épaules', 'Balancer tout le buste']
+	},
+	'uppercuts-assis': {
+		name: 'Uppercuts, assis',
+		steps: [
+			'Assis, dos droit, poings devant toi, coudes pliés.',
+			'Monte un poing vers le haut, à hauteur du menton.',
+			'Redescends-le pendant que l’autre monte.',
+			'Garde les coudes pliés.'
+		],
+		breathing: 'Souffle à chaque coup.',
+		mistakes: ['Creuser le dos', 'Tendre le bras d’un coup']
+	},
+	'buste-sans-dossier': {
+		name: 'Buste droit sans dossier',
+		steps: [
+			'Assis, dos décollé du dossier, mains sur les cuisses.',
+			'Grandis-toi, regard loin devant.',
+			'Lève les bras devant toi, si tu restes stable.',
+			'Tiens, puis repose les mains.'
+		],
+		breathing: CALM,
+		mistakes: ['S’éloigner trop du dossier', 'Bloquer sa respiration']
+	},
+	'triceps-etire-assis': {
+		name: 'Étirement de l’arrière du bras, assis',
+		steps: [
+			'Assis, lève un bras et plie le coude, main dans le dos.',
+			'De l’autre main, tire doucement le coude vers toi.',
+			'Tiens sans à-coup.',
+			'Change de bras.'
+		],
+		breathing: CALM,
+		mistakes: ['Pousser la tête en avant', 'Tirer fort sur le coude']
+	},
+	'bras-au-ciel-assis': {
+		name: 'Bras au ciel, assis',
+		steps: [
+			'Assis, croise les doigts devant toi.',
+			'Tourne les paumes et monte les bras au-dessus de la tête.',
+			'Grandis-toi, comme pour toucher le plafond.',
+			'Tiens, puis redescends.'
+		],
+		breathing: CALM,
+		mistakes: ['Hausser les épaules', 'Creuser le dos']
+	},
+	'cercles-poignets': {
+		name: 'Cercles des poignets',
+		steps: [
+			'Assis ou debout, avant-bras devant toi, poings souples.',
+			'Dessine de grands cercles avec les mains.',
+			'Change de sens à la moitié.',
+			'Ouvre et ferme les doigts pour finir.'
+		],
+		breathing: CALM,
+		mistakes: ['Aller trop vite', 'Bouger les coudes']
+	},
+	'demi-tour-bras-assis': {
+		name: 'Ouverture des bras, assis',
+		steps: [
+			'Assis, mains sur les cuisses, paumes vers le bas.',
+			'Ouvre les bras sur les côtés, en bas.',
+			'Tourne les paumes vers le haut.',
+			'Reviens lentement, paumes vers le bas.'
+		],
+		breathing: 'Inspire en ouvrant, souffle en revenant.',
+		mistakes: ['Hausser les épaules', 'Forcer en fin de mouvement']
 	}
 };

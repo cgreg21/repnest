@@ -16,6 +16,8 @@ export interface RunItem {
 	sides: 1 | 2;
 	/** Répétitions ou secondes visées à chaque série. Pour un chronomètre : durée maximale. */
 	goal: number;
+	/** Bilan compté : résultat proposé à la saisie, celui du bilan précédent s'il existe. */
+	guess?: number;
 	/** Charge en kilos, reprise d'une série à l'autre. */
 	load?: number;
 	/** Exercice quitté avant la fin. */
@@ -75,11 +77,18 @@ export interface RunContext {
 	longest: number;
 }
 
+/** Répétitions proposées à la saisie d'un premier bilan. */
+export const FIRST_GUESS = 10;
+
 const middle = ([min, max]: Item['amount']) => Math.round((min + max) / 2);
 export function toRunItem(part: Part, item: Item, exercise: Exercise, context: RunContext, light = false): RunItem {
 	const base = { part, item, sides: exercise.unilateral && item.unit === 'secondes' ? (2 as const) : (1 as const) };
 	if (item.most) {
-		return { ...base, goal: item.unit === 'reps' ? 10 : item.amount[0] === item.amount[1] ? item.amount[1] : context.longest };
+		const minute = item.unit === 'secondes' && item.amount[0] === item.amount[1];
+		const goal = item.unit === 'reps' ? FIRST_GUESS : minute ? item.amount[1] : context.longest;
+		// Jamais la durée du test : « 60 » serait enregistré comme un vrai score.
+		const last = context.logs.find((log) => log.test && log.exerciseId === item.exerciseId && log.unit === 'reps')?.sets[0];
+		return { ...base, goal, ...(item.unit === 'reps' || minute ? { guess: last?.amount ?? FIRST_GUESS } : {}) };
 	}
 	if (part !== 'main' || exercise.category === 'mobilite' || item.amount[0] === item.amount[1]) {
 		return { ...base, goal: middle(item.amount) };

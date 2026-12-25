@@ -144,6 +144,29 @@ describe.each(CASES)('programme : %s', (_, aid, details) => {
 		}
 	});
 
+	test('un bilan complet, avec les mêmes trois mesures aux semaines 1, 13 et 26', () => {
+		for (const [age, more] of [[16, []], [30, []], [30, ['epaule']], [72, ['poignet', 'coude']]] as const) {
+			const who1 = who(aid, details, age);
+			const profile = profileOf({ ...who1, health: { ...who1.health, conditions: [aid, ...more] }, sessions: 2, minutes: 20 });
+			const { sessions, program } = generate(profile)!;
+			const [first, ...others] = [1, 13, 26].map((week) => sessions.filter((item) => item.week === week).flatMap((item) => item.tests));
+			expect(first).toHaveLength(3);
+			for (const other of others) expect(other.map((item) => item.exerciseId).sort()).toEqual(first!.map((item) => item.exerciseId).sort());
+			expect(program.notices.map((item) => item.code)).not.toContain('bilan-partiel');
+			for (const item of first!) {
+				const { posture } = findExercise(item.exerciseId)!;
+				if (aid === 'fauteuil') expect(posture).toBe('assis');
+				// Les mesures assises se comptent pendant une minute.
+				if (posture === 'assis') expect([item.unit, item.amount]).toEqual(['secondes', [60, 60]]);
+			}
+		}
+	});
+
+	test('assez d’exercices sans matériel pour varier', () => {
+		const profile = profileOf(who(aid, details));
+		expect(safeExercises(catalog, profile, TODAY).filter(({ exercise }) => isAvailable(exercise, profile)).length).toBeGreaterThanOrEqual(36);
+	});
+
 	test('une mini-séance chaque jour, à la maison et au travail', () => {
 		for (const place of ['maison', 'travail'] as const) {
 			const profile = profileOf(who(aid, details));

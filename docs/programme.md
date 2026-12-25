@@ -42,7 +42,8 @@ Ces points viennent du cahier des charges ou de la prudence. Aucune des sources 
 
 - **Séances de 15 min** : l’échauffement et le retour au calme en prennent plus de la moitié. Il reste 2 ou 3 exercices.
 - **Canne, déambulateur, béquilles, fauteuil** : aucune source lue ne dit quels exercices choisir pour chaque aide. Le tri par position du corps est une règle de prudence, à faire relire par un professionnel.
-- **Fauteuil ou béquilles sans appui sur une jambe** : une vingtaine d’exercices sans matériel. Les séances se ressemblent donc plus ; un élastique ou des haltères en ajoutent une dizaine. Aucun bilan n’est proposé.
+- **Fauteuil ou béquilles sans appui sur une jambe** : une quarantaine d’exercices sans matériel, neuf de plus avec un élastique et des haltères.
+- **Bilan assis** : trois mesures d’une minute (bras, buste, souffle), à comparer seulement à soi-même. Ce ne sont pas des tests médicaux validés, et une plus grande vitesse peut améliorer le chiffre. Le test assis le mieux étudié mesure jusqu’où l’on se penche vers l’avant ([fiabilité de 0,78 à 0,99][mfrt]) ; il est écarté, car le faire seul peut faire tomber du fauteuil. En fauteuil, aucune mesure ne demande de se lever.
 - **Grossesse avec des séances courtes** : l’échauffement est limité au tiers de la séance, donc sous les 10 min demandées en dessous de 30 min.
 - **Équilibre avec 2 séances par semaine** : le programme n’en donne que 2 fois. Il conseille alors une mini-séance un autre jour, mais ne peut pas vérifier qu’elle est faite.
 - **Lieu et matériel** : une séance se fait à un seul endroit. Une sortie avec un chien n’apparaît donc que si la séance a lieu dehors.
@@ -53,6 +54,7 @@ Ces points viennent du cahier des charges ou de la prudence. Aucune des sources 
 
 `tests/unit/program-sweep-*.test.ts` construit plus de 1 000 programmes pour des profils tirés au hasard. Il échoue si un programme contient un exercice interdit, sans le bon matériel ou sous l’âge minimum, une séance trop longue, moins de 48 h de récupération, trop de séries, ou pas assez de réserve. Un autre test plante ces fautes exprès, pour vérifier qu’elles sont bien repérées.
 
+[mfrt]: https://doaj.org/article/5cb3a0cde5404771922c24f0fed689d0
 [acsm26]: https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823
 [acsm02]: https://sfu.ca/~ryand/kin343/ACSMresistance.pdf
 [singer]: https://www.frontiersin.org/articles/10.3389/fspor.2024.1429789/full

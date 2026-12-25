@@ -66,6 +66,17 @@ const TESTS: readonly (readonly string[])[] = [
 	['planche', 'planche-genoux'],
 	['assis-debout']
 ];
+/**
+ * Ce qui remplace chaque bilan pour qui a une aide pour se déplacer : les bras, le buste, puis le
+ * souffle. Toujours une minute à compter, sans matériel, sur un geste que la chute ne menace pas.
+ */
+const SEATED_TESTS: readonly (readonly string[])[] = [
+	['poussee-haute-assise', 'rameur-assis', 'rotation-externe-assise'],
+	['recul-assis', 'rotation-assise', 'flexion-cote-assise'],
+	['assis-debout-appui', 'boxe-assise', 'uppercuts-assis', 'moulinets-assis']
+];
+/** Bilans où l'on compte les répétitions faites en une minute. */
+const MINUTE_TESTS: readonly string[] = ['assis-debout', ...SEATED_TESTS.flat()];
 /** À garder pour la fin du retour au calme. */
 const LAST: readonly string[] = ['respiration-ventre', 'savasana'];
 const RAMP = { sets: 1, rest: 45, effort: 'leger', ramp: true } as const;
@@ -144,12 +155,14 @@ function makePlan(
 	// Les trois bilans utilisent la même variante, sinon ils ne se comparent pas.
 	const place = placeFor(profile, 'corps');
 	const open = TEST_WEEKS.filter((week) => limits[week - 1]).map((week) => pools.get(phaseOf(week))!);
-	for (const variants of TESTS) {
-		const found = variants
-			.slice(variants.length > 1 && profile.level === 1 ? 1 : 0)
+	const aided = profile.health.conditions.some(isAid);
+	// En fauteuil, tout le bilan se fait assis : se lever le plus de fois possible, seul, est trop risqué.
+	const wheelchair = profile.health.conditions.includes('fauteuil');
+	for (const [index, variants] of TESTS.entries()) {
+		const found = [...variants.slice(variants.length > 1 && profile.level === 1 ? 1 : 0), ...(aided ? SEATED_TESTS[index]! : [])]
 			.find((id) => open.length > 0 && open.every((pool) => {
 				const option = pool.get(id);
-				return option && usable(option.exercise, profile, place);
+				return option && usable(option.exercise, profile, place) && (!wheelchair || option.exercise.posture === 'assis');
 			}));
 		if (found) plan.tests.push({ exercise: catalog.find((item) => item.id === found)! });
 	}
@@ -361,7 +374,7 @@ function buildWeek(plan: Plan, week: number, programId: string, picks: Picks[]):
 		const testItems: Item[] = [];
 		for (const test of [...tests]) {
 			if (!fits(test.exercise, focus)) continue;
-			const timed = test.exercise.id === 'assis-debout';
+			const timed = MINUTE_TESTS.includes(test.exercise.id);
 			const item: Item = {
 				exerciseId: test.exercise.id,
 				sets: 1,

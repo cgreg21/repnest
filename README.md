@@ -25,7 +25,7 @@ Le premier lancement des tests navigateur demande `npx playwright install chromi
 - [x] 1. Socle
 - [x] 2. Silhouettes : moteur et 10 exercices
 - [x] 3. Profil et santé : questionnaire par étapes, filtre de santé, plusieurs profils. Les [règles](docs/regles-sante.md) restent à faire relire par un professionnel.
-- [x] 4. Catalogue : 223 exercices (assouplissements, yoga, remise en forme, versions assises, équilibre, vélo elliptique, sorties avec ou sans chien compris) avec poses, consignes, erreurs fréquentes et conseils de morphologie ; recherche, filtres et fiches ([planche](docs/catalogue.png))
+- [x] 4. Catalogue : 240 exercices (assouplissements, yoga, remise en forme, versions assises, équilibre, vélo elliptique, sorties avec ou sans chien compris) avec poses, consignes, erreurs fréquentes et conseils de morphologie ; recherche, filtres et fiches ([planche](docs/catalogue.png))
 - [x] 5. Programme : 26 semaines en quatre phases, semaines allégées, bilans, détail de chaque série, progression, reprise après une absence, déplacement et remplacement ([règles et sources](docs/programme.md), à faire relire par un professionnel)
 - [x] 6. Séance : lecteur guidé avec minuteurs et reprise, bouton « J’ai mal », mini-séances maison et travail ([règles et sources](docs/seance.md), à faire relire par un professionnel)
 - [x] 7. Progrès et sauvegarde : niveaux, muscles travaillés, graphiques, records, bilans, sauvegarde et restauration, rappel mensuel, séances vers l’agenda ([règles et format](docs/progres.md))
