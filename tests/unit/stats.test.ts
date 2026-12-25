@@ -69,6 +69,8 @@ describe('progrès', () => {
 	});
 	test('niveaux : s’entraîner deux fois le même jour ne rapporte rien de plus', () => {
 		expect(pointsOf([done(1), done(1), done(2), {}], [mini(1), mini(1)])).toBe(23);
+		// Une séance de yoga vaut une séance, une fois par jour.
+		expect(pointsOf([done(1)], [{ ...mini(1), flow: 'dos' }, { ...mini(2), flow: 'dos' }, mini(2)])).toBe(23);
 		expect(levelOf(0)).toEqual({ level: 1, from: 0, to: 20 });
 		for (let points = 0; points < 1_200; points++) {
 			const { level, from, to } = levelOf(points);

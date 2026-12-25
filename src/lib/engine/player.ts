@@ -1,3 +1,4 @@
+import type { FlowId } from '../data/flows.ts';
 import type { Exercise } from '../data/types.ts';
 import type { Item, Log, Rating, Session } from './program-types.ts';
 import { nextTarget } from './progress.ts';
@@ -32,7 +33,8 @@ export interface SetResult {
 }
 export type RunSource =
 	| { kind: 'seance'; programId: string; sessionId: string }
-	| { kind: 'mini'; place: Place; date: Day; minutes: number };
+	/** `flow` : enchaînement de yoga ou de souplesse. Les postures se suivent sans toucher le téléphone. */
+	| { kind: 'mini'; place: Place; date: Day; minutes: number; flow?: FlowId };
 
 /** Séance en cours. Tout est enregistré après chaque action, donc une fermeture ne perd rien. */
 export interface Run {
@@ -55,10 +57,13 @@ export interface Run {
 }
 
 const COUNTDOWN = 5_000;
-const SWITCH_SIDE = 6;
+/** Le temps de poser le téléphone et de s'installer. */
+const FLOW_COUNTDOWN = 10_000;
+export const SWITCH_SIDE = 6;
 /** Au-delà, l'application dormait : on n'enchaîne pas une série que personne n'a commencée. */
 const ASLEEP = 3_000;
 
+export const flowOf = ({ source }: Pick<Run, 'source'>) => (source.kind === 'mini' ? source.flow : undefined);
 export const current = (run: Run) => run.items[run.index]!;
 /** Bilan tenu le plus longtemps possible : le chronomètre monte. */
 export const isStopwatch = ({ item }: RunItem) =>
@@ -146,10 +151,16 @@ const begin = (run: Run, now: Now): Run => {
 		? { ...still(run), phase: 'effort', since: now }
 		: { ...still(run), phase: 'effort', endsAt: now + item.goal * 1000 };
 };
+const countdown = (run: Run, now: Now): Run => ({
+	...still(run), phase: 'decompte', endsAt: now + (flowOf(run) ? FLOW_COUNTDOWN : COUNTDOWN)
+});
 /** Fin du repos. Une série chronométrée s'enchaîne, sauf si l'application dormait. */
 function afterRest(run: Run, at: Now, now: Now): Run {
 	const after = following(run);
-	if (!after) return nextItem(run);
+	if (!after) {
+		const next = nextItem(run);
+		return flowOf(run) && next.phase === 'pret' && isTimed(current(next)) && now - at <= ASLEEP ? begin(next, at) : next;
+	}
 	const next: Run = { ...still(run), ...after, phase: 'pret' };
 	return isTimed(current(run)) && now - at <= ASLEEP ? begin(next, at) : next;
 }
@@ -213,9 +224,7 @@ export type Action =
 export function act(run: Run, action: Action, now: Now): Run {
 	switch (action.type) {
 		case 'demarrer':
-			return run.phase === 'pret' && isTimed(current(run))
-				? { ...still(run), phase: 'decompte', endsAt: now + COUNTDOWN }
-				: run;
+			return run.phase === 'pret' && isTimed(current(run)) ? countdown(run, now) : run;
 		case 'fait': {
 			if (run.phase === 'decompte') return { ...still(run), phase: 'pret' };
 			if (run.phase === 'effort') {
@@ -243,10 +252,13 @@ export function act(run: Run, action: Action, now: Now): Run {
 			return run.phase === 'repos' && run.endsAt !== undefined ? { ...run, endsAt: Math.max(run.endsAt, now) + 15_000 } : run;
 		case 'fin-repos':
 			return run.phase === 'repos' ? afterRest(run, now, now) : run;
-		case 'passer':
+		case 'passer': {
 			if (run.phase === 'fin') return run;
 			// Pendant le repos, l'exercice fini l'est déjà : c'est le suivant qu'on attend.
-			return run.phase === 'repos' && !following(run) ? nextItem(run) : nextItem(leave(run, 'passe'));
+			const next = run.phase === 'repos' && !following(run) ? nextItem(run) : nextItem(leave(run, 'passe'));
+			// Un enchaînement déjà lancé continue seul.
+			return flowOf(run) && run.phase !== 'pret' && next.phase === 'pret' && isTimed(current(next)) ? countdown(next, now) : next;
+		}
 		case 'pause': {
 			if (run.paused !== undefined) return run;
 			if (run.since !== undefined) return { ...run, paused: now - run.since };

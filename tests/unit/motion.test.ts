@@ -10,6 +10,8 @@ test.each([
 	['/', '/programme/w1s1', 'forward'],
 	['/', '/mini', 'forward'],
 	['/mini', '/seance', 'open'],
+	['/yoga', '/yoga/dos', 'forward'],
+	['/yoga/dos', '/yoga', 'back'],
 	['/seance', '/', 'close'],
 	['/questionnaire', '/profil', 'close']
 ])('de %s à %s : %s', (from, to, move) => {

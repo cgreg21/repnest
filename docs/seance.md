@@ -1,6 +1,6 @@
-# Séance guidée et mini-séances
+# Séance guidée, mini-séances, yoga et souplesse
 
-Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pain.ts` (douleur), `mini.ts` (mini-séances) et `week.ts` (jours actifs).
+Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pain.ts` (douleur), `mini.ts` (mini-séances), `flow.ts` (yoga et souplesse) et `week.ts` (jours actifs).
 
 **Les consignes de santé n’ont pas été relues par un professionnel de santé.** Cette relecture reste nécessaire avant une diffusion publique.
 
@@ -11,6 +11,8 @@ Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pa
 | Signes d’alerte à l’effort | Douleur dans la poitrine, malaise, vertige, palpitations, essoufflement anormal | [HAS][has] |
 | Conduite à tenir | Se mettre au repos et appeler les secours | [Fédération Française de Cardiologie et pompiers][ffc] |
 | Signes propres à la grossesse | Saignement, perte de liquide, contractions douloureuses, mal de tête, vertige, faiblesse, douleur au mollet | [HAS, grossesse][has-g] |
+| Durée des étirements | De 30 à 60 s par posture, une ou deux fois | [Consensus d’experts de 2025, résumé par l’ACE][etirements] : 2 ou 3 fois 30 à 120 s par muscle, chaque jour, pour gagner durablement en souplesse |
+| Ordre d’une séance de yoga | Mise en route, debout, au sol, puis détente | [Everyday Yoga][yoga], qui précise qu’il n’y a pas d’ordre unique |
 | Bouger au travail | Marcher 5 minutes toutes les 30 minutes | [Anses][anses] |
 
 ## Ce qui est un choix de l’application
@@ -21,6 +23,13 @@ Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pa
 - **Rien ne se compte tout seul.** Après une mise en veille, la série suivante attend. Une série chronométrée quittée en cours est à refaire.
 - **Chaque action est enregistrée aussitôt.** La séance reprend à la même série après une fermeture.
 - **Mini-séances** : sans matériel ni bruit ; au travail, jamais au sol. Elles évitent les zones des séances voisines et les gestes des jours précédents. Dès 65 ans, elles commencent par un exercice d’équilibre avec appui.
+- **Yoga et souplesse** : 9 enchaînements dans `src/lib/data/flows.ts`, en 10, 20 ou 30 minutes. On ne revient jamais à une position quittée.
+  - Une posture interdite par la santé est remplacée par une plus facile dans la même position, ou retirée. Si plus de la moitié change, l’enchaînement n’est pas proposé.
+  - Le temps en plus sert d’abord à ajouter des postures, puis à tenir plus longtemps, puis à refaire les essentielles. Une durée remplie à moins de 85 % n’est pas proposée.
+  - Une posture qui demande un effort se tient 30 s au plus. Avec certains problèmes de santé, c’est 15 s.
+  - Les postures s’enchaînent seules, avec 10 s pour s’installer et 20 s pour passer au sol ; 5 s de plus dès 65 ans ou avec une aide pour marcher.
+  - L’application ne promet ni moins de blessures ni une meilleure récupération : le même consensus [déconseille les étirements dans ce but][bayreuth].
+  - La durée de la détente finale (1, 2 ou 3 minutes) est un choix de l’application.
 - **Jours actifs** : la série s’affiche à partir de deux jours et sa fin n’est jamais signalée.
 
 ## Limites
@@ -33,4 +42,7 @@ Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pa
 [has]: https://www.has-sante.fr/jcms/c_2876894/fr/
 [has-g]: https://www.has-sante.fr/jcms/p_3360251/fr/
 [ffc]: https://www.pompiers.fr/sites/default/files/publications/file/zzzoups_-_depliant_-_malaise_cardiaque_-_2017_2.pdf
+[etirements]: https://www.acefitness.org/continuing-education/certified/april-2026/9104/new-expert-guidance-on-stretching-what-belongs-in-your-programs/
+[bayreuth]: https://www.uni-bayreuth.de/en/press-release/scientific-recommendations-stretching
+[yoga]: https://www.everydayyoga.com/blogs/guides/an-introduction-to-yoga-sequences
 [anses]: https://www.anses.fr/fr/actualite/marcher-regulierement-5-minutes-preserver-sa-sante

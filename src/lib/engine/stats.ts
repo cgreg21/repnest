@@ -141,10 +141,11 @@ export function curve({ points }: Pick<Track, 'points'>): { metric: 'charge' | '
 }
 
 export const POINTS = { session: 10, mini: 3 } as const;
-/** Une séance et une mini-séance au plus comptent par jour : s'entraîner deux fois ne rapporte rien. */
-export function pointsOf(sessions: readonly Pick<Session, 'done'>[], minis: readonly Pick<MiniLog, 'date'>[]): number {
-	const days = new Set(sessions.flatMap(({ done }) => (done ? [done.date] : [])));
-	return days.size * POINTS.session + new Set(minis.map(({ date }) => date)).size * POINTS.mini;
+/** Une séance, yoga compris, et une mini-séance au plus comptent par jour : s'entraîner deux fois ne rapporte rien. */
+export function pointsOf(sessions: readonly Pick<Session, 'done'>[], minis: readonly Pick<MiniLog, 'date' | 'flow'>[]): number {
+	const flows = minis.filter(({ flow }) => flow);
+	const days = new Set([...sessions.flatMap(({ done }) => (done ? [done.date] : [])), ...flows.map(({ date }) => date)]);
+	return days.size * POINTS.session + new Set(minis.filter(({ flow }) => !flow).map(({ date }) => date)).size * POINTS.mini;
 }
 /** Points nécessaires pour atteindre un niveau : 0, 20, 60, 120, 200… */
 export const threshold = (level: number) => 10 * level * (level - 1);

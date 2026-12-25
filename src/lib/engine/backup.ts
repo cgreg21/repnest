@@ -1,4 +1,5 @@
 import * as z from 'zod/mini';
+import { FLOWS } from '../data/flows.ts';
 import { PATTERNS } from '../data/types.ts';
 import { PALETTES } from '../palettes.ts';
 import { MINI_PLACES, type MiniLog } from './mini.ts';
@@ -98,14 +99,15 @@ const mini: z.ZodMiniType<MiniLog> = z.strictObject({
 	date: day,
 	place: z.enum(MINI_PLACES),
 	minutes: count,
-	exerciseIds: z.array(text)
+	exerciseIds: z.array(text),
+	flow: z.optional(z.enum(FLOWS))
 });
 const side = z.union([z.literal(1), z.literal(2)]);
 const run: z.ZodMiniType<Run> = z.strictObject({
 	profileId: text,
 	source: z.union([
 		z.strictObject({ kind: z.literal('seance'), programId: text, sessionId: text }),
-		z.strictObject({ kind: z.literal('mini'), place: z.enum(PLACES), date: day, minutes: count })
+		z.strictObject({ kind: z.literal('mini'), place: z.enum(PLACES), date: day, minutes: count, flow: z.optional(z.enum(FLOWS)) })
 	]),
 	startedOn: day,
 	startedAt: z.number(),

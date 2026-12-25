@@ -32,7 +32,7 @@ function sample(seed: number): Backup | undefined {
 		profiles: [profile], programs: [built.program],
 		sessions: built.sessions.map((item, i) => (i === 0 ? { ...item, done: { date: TODAY, rating: 'bien', minutes: 31 } } : item)),
 		logs: toLogs(run, 'bien', TODAY).map((row, i) => ({ id: i + 1, ...row })),
-		minis: [{ id: 4, profileId: profile.id, date: TODAY, place: 'travail', minutes: 3, exerciseIds: ['squat'] }],
+		minis: [{ id: 4, profileId: profile.id, date: TODAY, place: 'travail', minutes: 3, exerciseIds: ['squat'] }, { id: 5, profileId: profile.id, date: TODAY, place: 'maison', minutes: 21, exerciseIds: ['montagne'], flow: 'yoga-complet' }],
 		runs: [going]
 	};
 }
@@ -70,6 +70,7 @@ describe('sauvegarde', () => {
 		['historique sans profil', (data) => (data.logs[0].profileId = 'personne')],
 		['exercice inconnu', (data) => (data.logs[0].exerciseId = 'salto')],
 		['exercice inconnu dans une mini-séance', (data) => (data.minis[0].exerciseIds = ['salto'])],
+		['enchaînement inconnu', (data) => (data.minis[1].flow = 'salto')],
 		['doublon', (data) => data.sessions.push(data.sessions[0])],
 		['nombre remplacé par du texte', (data) => (data.logs[0].sets[0].amount = '9')],
 		['champ inconnu', (data) => (data.sessions[0].script = 'x')],

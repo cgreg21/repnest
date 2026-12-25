@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { act, tally, type Run } from '#lib/engine/player.ts';
+	import { act, flowOf, tally, type Run } from '#lib/engine/player.ts';
 	import { RATINGS, type Rating } from '#lib/engine/program-types.ts';
 	import type { Profile } from '#lib/engine/types.ts';
 	import { exerciseText } from '#lib/i18n/catalog.ts';
@@ -15,6 +15,7 @@
 	const all = $derived(playerText());
 	const t = $derived(all.end);
 	const mini = $derived(run.source.kind === 'mini');
+	const flow = $derived(flowOf(run));
 	const count = $derived(tally(run));
 	const ended = Date.now();
 	const minutes = $derived(Math.max(1, Math.round((ended - run.startedAt) / 60_000)));
@@ -46,14 +47,14 @@
 	};
 </script>
 
-<h1 class="mt-4">{mini ? t.mini : t.title}</h1>
+<h1 class="mt-4">{mini && !flow ? t.mini : t.title}</h1>
 {#if empty}
 	<p class="mt-4">{t.empty}</p>
 	<button class="btn btn-primary mt-5 min-h-14" disabled={busy} onclick={() => save()}>{t.leave}</button>
 {:else}
 	<dl class="card mt-5 grid grid-cols-2 divide-x divide-line py-5 text-center">
 		<div class="flex flex-col-reverse gap-1">
-			<dt class="text-sm text-muted">{t.sets}</dt>
+			<dt class="text-sm text-muted">{flow ? t.poses : t.sets}</dt>
 			<dd class="font-display text-2xl">{count.done}<span class="text-base text-muted">{` / ${count.total}`}</span></dd>
 		</div>
 		<div class="flex flex-col-reverse gap-1">

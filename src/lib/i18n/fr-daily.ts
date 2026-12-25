@@ -32,6 +32,11 @@ export const frDaily = {
 		none: 'Aucun exercice discret ne convient à ta situation. Essaie l’autre lieu.',
 		listLabel: 'Exercices de la mini-séance'
 	},
+	yoga: {
+		title: 'Yoga et souplesse',
+		text: 'Des séances prêtes à suivre, debout, au sol ou assis.',
+		open: 'Choisir une séance'
+	},
 	week: {
 		title: 'Ta semaine',
 		sessions: (done: number, total: number) => `${done} sur ${plural(total, 'séance')}`,

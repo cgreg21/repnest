@@ -4,9 +4,10 @@
 	import { isLoaded } from '#lib/engine/dose.ts';
 	import { checkExercise } from '#lib/engine/health.ts';
 	import type { Alarm } from '#lib/engine/pain.ts';
-	import { clock, countsReps, current, FIRST_GUESS, isRecorded, isStopwatch, isTimed, upcoming, type Run } from '#lib/engine/player.ts';
+	import { clock, countsReps, current, FIRST_GUESS, flowOf, isRecorded, isStopwatch, isTimed, upcoming, type Run } from '#lib/engine/player.ts';
 	import type { Place, Profile } from '#lib/engine/types.ts';
 	import { exerciseText } from '#lib/i18n/catalog.ts';
+	import { flowsText } from '#lib/i18n/flows.ts';
 	import { playerText } from '#lib/i18n/player.ts';
 	import { programText } from '#lib/i18n/program.ts';
 	import { catalogText } from '#lib/i18n/catalog.ts';
@@ -33,6 +34,8 @@
 	const set = $derived(programText().set);
 	const duration = $derived(programText().duration);
 
+	/** Enchaînement de yoga ou de souplesse. */
+	const flow = $derived(flowOf(run));
 	const resting = $derived(run.phase === 'repos');
 	/** Ce qu'on montre : l'exercice en cours, ou le prochain pendant le repos. */
 	const shown = $derived(resting ? upcoming(run)! : { item: current(run), set: run.set, side: run.side });
@@ -133,7 +136,7 @@
 
 	<div class="min-w-0">
 		<p class="flex flex-wrap gap-2 text-sm">
-			<span class="chip border-mark text-mark">{resting ? t.after : run.source.kind === 'mini' ? t.mini : t.parts[shown.item.part]}</span>
+			<span class="chip border-mark text-mark">{resting ? t.after : flow ? flowsText().names[flow].name : run.source.kind === 'mini' ? t.mini : t.parts[shown.item.part]}</span>
 			{#if item.ramp}<span class="chip">{t.ramp}</span>
 			{:else if item.sets > 1}<span class="chip">{t.set(shown.set, item.sets)}</span>{/if}
 			{#if shown.item.sides === 2}<span class="chip">{t.side(shown.side)}</span>{/if}
@@ -147,7 +150,7 @@
 		{#if running}
 			<div class={['card mt-3 p-4 text-center', { 'border-mark': run.phase === 'effort' }]}>
 				<p class="text-muted">
-					{run.phase === 'decompte' ? t.ready : run.phase === 'effort' ? (item.most ? t.most : t.work) : run.side < current(run).sides ? t.switchSide : t.rest}
+					{run.phase === 'decompte' ? t.ready : run.phase === 'effort' ? (item.most ? t.most : flow ? t.breathe : t.work) : run.side < current(run).sides ? t.switchSide : flow ? t.settle : t.rest}
 				</p>
 				<p class="font-display text-6xl leading-tight tabular-nums" role="timer" aria-label={t.timer(duration(time ?? 0))}>
 					{(time ?? 0) >= 60 ? `${Math.floor(time! / 60)}:${String(time! % 60).padStart(2, '0')}` : time}
@@ -198,7 +201,7 @@
 		{/if}
 
 		{#if reasons.length}<div class="mt-4 text-sm"><Reasons {reasons} /></div>{/if}
-		<details class="card mt-4 p-4">
+		<details class="card mt-4 p-4" open={flow !== undefined}>
 			<summary class="cursor-pointer font-semibold">{t.how}</summary>
 			<ol class="mt-3 list-decimal space-y-2 pl-5 text-sm marker:text-mark">
 				{#each text.steps as step (step)}<li>{step}</li>{/each}

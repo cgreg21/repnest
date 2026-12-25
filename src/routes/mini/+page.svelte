@@ -34,15 +34,17 @@
 	);
 	let minutes = $state<MiniMinutes>(5);
 	let attempt = $state(0);
+	/** Sans les séances de yoga et de souplesse, qui se choisissent à part. */
+	const minis = $derived(current.minis.filter((item) => !item.flow));
 	const mini = $derived(
 		profile && ready && !blocked
 			? miniSession(profile, catalog, {
-					place, minutes, attempt, day: now, seed: Math.floor(profile.createdAt) | 0, recent: current.minis, sessions: plan.sessions
+					place, minutes, attempt, day: now, seed: Math.floor(profile.createdAt) | 0, recent: minis, sessions: plan.sessions
 				})
 			: undefined
 	);
 	const rows = $derived(mini?.items.map((item) => ({ item, exercise: findExercise(item.exerciseId)! })) ?? []);
-	const doneToday = $derived(current.minis.some((item) => item.date === now));
+	const doneToday = $derived(minis.some((item) => item.date === now));
 	const start = async () => {
 		if (!profile || !mini) return;
 		unlock();

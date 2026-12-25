@@ -149,6 +149,9 @@
 			{/each}
 		</fieldset>
 	{/if}
+	{#if filters.values.category === 'yoga'}
+		<a href={pathTo('/yoga')} class="card mt-3 flex min-h-14 items-center justify-between gap-3 px-4 py-3">{t.flows}<span class="text-mark"><Icon name="next" size={20} /></span></a>
+	{/if}
 	<p class="mt-3 text-sm text-muted">{t.leads[group]}</p>
 	<p class="sr-only" role="status">{t.count(shown.length)}</p>
 

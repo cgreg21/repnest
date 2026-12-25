@@ -65,6 +65,7 @@
 - **Bilan assis pour qui a une aide** (`SEATED_TESTS` dans `program.ts`) : il ne remplace une mesure que si aucune version classique n’est possible. En fauteuil, tout se fait assis.
 - **Le renforcement assis sans matériel** (`src/lib/data/fauteuil.ts`) est réservé au déambulateur, aux béquilles et au fauteuil : avec une canne, les exercices debout avec appui sont plus utiles.
 - **En fauteuil, la chaise dessinée devient un fauteuil roulant** (`src/lib/silhouette/aid.ts`) : les données de l’exercice ne changent pas.
+- **Une séance de yoga ou de souplesse s’enregistre avec les mini-séances** (`flow` dans `MiniLog`) : elle ne touche pas au programme et ne demande pas de nouvelle table. Elle compte pourtant comme une séance dans les progrès.
 - **« Yoga » et « Assis » sont des onglets, pas des catégories** : un exercice garde sa catégorie, qui sert au programme.
 - **« Souplesse » à l’écran, `mobilite` dans le code** : le mot est plus courant, et renommer la donnée casserait les sauvegardes.
 - **Pas encore couverts** : usage d’un seul bras, amputation, hémiplégie. Il faudrait des exercices et des dessins propres à chaque situation.

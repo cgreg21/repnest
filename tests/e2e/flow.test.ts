@@ -1,0 +1,69 @@
+import { expect, test, type Page } from '@playwright/test';
+import { build, heading, noOverflow } from './helpers.ts';
+
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+const stored = (page: Page, table: string) =>
+	page.evaluate(async (name) => {
+		const open = indexedDB.open('repnest');
+		const db = await new Promise<IDBDatabase>((resolve) => (open.onsuccess = () => resolve(open.result)));
+		const rows = db.transaction(name).objectStore(name).getAll();
+		return new Promise<any[]>((resolve) => (rows.onsuccess = () => (db.close(), resolve(rows.result))));
+	}, table);
+
+test('séance de yoga : du choix à la fin, sans toucher le téléphone', async ({ page }) => {
+	test.setTimeout(60_000);
+	await page.clock.install();
+	await page.goto('/');
+	await build(page);
+	await page.getByRole('link', { name: 'Choisir une séance' }).click();
+	await expect(heading(page)).toHaveText('Yoga et souplesse');
+	await page.getByRole('link', { name: /Yoga complet/ }).click();
+	await expect(heading(page)).toHaveText('Yoga complet');
+	const list = page.getByRole('list', { name: 'Postures de la séance' });
+	const twenty = await list.getByRole('listitem').count();
+	await page.getByText('10 min', { exact: true }).click();
+	await expect(list.getByRole('listitem')).not.toHaveCount(twenty);
+	await expect(page.getByText('Adaptée à ta santé')).toHaveCount(0);
+	const poses = await list.getByRole('listitem').count();
+
+	await button(page, 'Commencer').click();
+	await expect(page.getByRole('main').getByText('Yoga complet', { exact: true })).toBeVisible();
+	await button(page, 'Démarrer').click();
+	const end = page.getByRole('heading', { name: 'Séance terminée' });
+	// Sauts d'une seconde : au-delà de trois, l'application croit à une mise en veille et attend.
+	for (let i = 0; i < 700 && !(await end.isVisible()); i++) {
+		await page.clock.fastForward(1_000);
+		if (i === 20) {
+			await expect(page.getByText('Tiens et respire', { exact: true })).toBeVisible();
+			await noOverflow(page, 'posture');
+		}
+	}
+	await expect(end).toBeVisible();
+	await expect(page.getByText('Postures faites')).toBeVisible();
+	await button(page, 'Enregistrer').click();
+	await expect(heading(page)).toHaveText('Aujourd’hui');
+	// La mini-séance du jour reste à faire : ce n'en est pas une.
+	await expect(page.getByText('Déjà faite aujourd’hui')).toHaveCount(0);
+	const [done] = await stored(page, 'minis');
+	expect(done).toMatchObject({ flow: 'yoga-complet', place: 'maison' });
+	expect(done.exerciseIds).toHaveLength(poses);
+	await page.goto('/progres');
+	await expect(page.locator('dl div').filter({ hasText: /^\s*1\s*Séances|Séances\s*1/ })).toBeVisible();
+});
+
+test('en fauteuil : seulement des séances assises, dans son fauteuil', async ({ page }) => {
+	await page.goto('/');
+	await build(page, { aid: 'Fauteuil roulant', details: [[/bouger tes jambes/, 'Non'], [/moelle/, 'Non']] });
+	await page.goto('/yoga');
+	await expect(page.getByRole('link', { name: /Yoga assis/ })).toBeVisible();
+	await expect(page.getByRole('main').getByText(/Au sol|Debout/)).toHaveCount(0);
+	await noOverflow(page, 'liste');
+	await page.getByRole('link', { name: /Yoga assis/ }).click();
+	await expect(page.getByText('Adaptée à ta santé')).toBeVisible();
+	await expect(page.getByText('Ton fauteuil, freins serrés')).toBeVisible();
+	await noOverflow(page, 'détail');
+	// Une adresse gardée d'un autre profil ne doit rien proposer de dangereux.
+	await page.goto('/yoga/hanches');
+	await expect(page.getByText('Cette séance ne convient pas')).toBeVisible();
+	await expect(button(page, 'Commencer')).toHaveCount(0);
+});

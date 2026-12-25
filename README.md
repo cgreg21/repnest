@@ -27,7 +27,7 @@ Le premier lancement des tests navigateur demande `npx playwright install chromi
 - [x] 3. Profil et santé : questionnaire par étapes, filtre de santé, plusieurs profils. Les [règles](docs/regles-sante.md) restent à faire relire par un professionnel.
 - [x] 4. Catalogue : 240 exercices (assouplissements, yoga, remise en forme, versions assises, équilibre, vélo elliptique, sorties avec ou sans chien compris) avec poses, consignes, erreurs fréquentes et conseils de morphologie ; recherche, filtres et fiches ([planche](docs/catalogue.png))
 - [x] 5. Programme : 26 semaines en quatre phases, semaines allégées, bilans, détail de chaque série, progression, reprise après une absence, déplacement et remplacement ([règles et sources](docs/programme.md), à faire relire par un professionnel)
-- [x] 6. Séance : lecteur guidé avec minuteurs et reprise, bouton « J’ai mal », mini-séances maison et travail ([règles et sources](docs/seance.md), à faire relire par un professionnel)
+- [x] 6. Séance : lecteur guidé avec minuteurs et reprise, bouton « J’ai mal », mini-séances maison et travail, 9 séances de yoga et de souplesse ([règles et sources](docs/seance.md), à faire relire par un professionnel)
 - [x] 7. Progrès et sauvegarde : niveaux, muscles travaillés, graphiques, records, bilans, sauvegarde et restauration, rappel mensuel, séances vers l’agenda ([règles et format](docs/progres.md))
 - [x] 8. Finition : accessibilité vérifiée écran par écran, texte à 200 %, mesures ci-dessous
 
@@ -59,6 +59,7 @@ Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:
 | Exporter puis importer rend les mêmes données | `tests/unit/backup.test.ts`, `tests/e2e/progress.test.ts` |
 | Interface à 360 × 640, 360 × 800 et 430 × 932, en portrait | `tests/e2e/shell.test.ts`, `tests/e2e/player.test.ts` |
 | Transitions entre pages, page déjà dessinée à l'arrivée, retour au même endroit d'une liste, « réduire les animations » | `tests/unit/motion.test.ts`, `tests/e2e/motion.test.ts` |
+| Yoga et souplesse : enchaînements sûrs, à la durée annoncée, sans toucher le téléphone | `tests/unit/flow.test.ts`, `tests/e2e/flow.test.ts` |
 | Équilibre à chaque séance dès 65 ans, appui gardé après une chute | `tests/unit/program.test.ts`, `tests/unit/mini.test.ts`, `tests/e2e/program.test.ts` |
 | Barre du bas : aucun nom coupé, de 320 à 430 px et jusqu'à 200 % | `tests/e2e/shell.test.ts` |
 | Affichage simple par défaut, avancé au choix ; consignes de santé dans les deux | `tests/e2e/display.test.ts` |

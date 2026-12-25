@@ -1,3 +1,4 @@
+import type { FlowId } from '#lib/data/flows.ts';
 import type { MiniLog, MiniPlace } from '#lib/engine/mini.ts';
 import type { Alarm } from '#lib/engine/pain.ts';
 import { act, painStop, reopen, startRun, tick, toLogs, type Action, type Run, type RunContext } from '#lib/engine/player.ts';
@@ -16,9 +17,14 @@ export const player = {
 		state.set(startRun(profile.id, source, $state.snapshot(session), context, today(), Date.now()));
 		await state.saved();
 	},
-	async startMini(profile: Profile, mini: { place: MiniPlace; minutes: number; items: Session['main'] }, context: RunContext) {
+	/** `flow` : enchaînement de yoga ou de souplesse, dont les postures se suivent seules. */
+	async startMini(
+		profile: Profile,
+		mini: { place: MiniPlace; minutes: number; items: Session['main']; flow?: FlowId },
+		context: RunContext
+	) {
 		await state.load(profile);
-		const source = { kind: 'mini', place: mini.place, date: today(), minutes: mini.minutes } as const;
+		const source = { kind: 'mini', place: mini.place, date: today(), minutes: mini.minutes, ...(mini.flow ? { flow: mini.flow } : {}) } as const;
 		// Sans saisie ni progression : ces gestes suivent les mêmes règles qu'un échauffement.
 		const content = { warmup: $state.snapshot(mini.items), tests: [], main: [], cooldown: [] };
 		state.set(startRun(profile.id, source, content, context, today(), Date.now()));
@@ -56,7 +62,8 @@ export const player = {
 			if (done.results.length > 0) {
 				const row: MiniLog = {
 					profileId: done.profileId, date: today(), place: done.source.place as MiniPlace, minutes: minutesOf(done),
-					exerciseIds: [...new Set(done.results.map((result) => done.items[result.index]!.item.exerciseId))]
+					exerciseIds: [...new Set(done.results.map((result) => done.items[result.index]!.item.exerciseId))],
+					...(done.source.flow ? { flow: done.source.flow } : {})
 				};
 				await state.addMini(row);
 			}

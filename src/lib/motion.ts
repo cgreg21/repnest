@@ -8,7 +8,7 @@ const TABS = ['/', '/programme', '/exercices', '/progres', '/profil'];
 /** Pages plein écran, sans la barre du bas. */
 const FULL = ['/seance', '/questionnaire'];
 /** Ce qui grandit de la liste vers le détail, marqué par `data-morph` des deux côtés. */
-const MORPHS: Record<string, string> = { '/exercices/[id]': 'morph-image', '/programme/[id]': 'morph-card' };
+const MORPHS: Record<string, string> = { '/exercices/[id]': 'morph-image', '/programme/[id]': 'morph-card', '/yoga/[id]': 'morph-card' };
 
 /** D'une page à l'autre, par leurs identifiants de route : l'adresse peut commencer par un sous-dossier. */
 export function moveOf(from: string, to: string, back = false): Move {

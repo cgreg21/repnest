@@ -78,8 +78,13 @@
 	{#if ready}
 		<section class="card p-5">
 			<h2>{p.daily.title}</h2>
-			<p class="mt-2">{current.minis.some((item) => item.date === now) ? p.daily.done : p.daily.text}</p>
+			<p class="mt-2">{current.minis.some((item) => item.date === now && !item.flow) ? p.daily.done : p.daily.text}</p>
 			<a href={pathTo('/mini')} class="btn btn-quiet mt-4">{p.daily.open}</a>
+		</section>
+		<section class="card p-5">
+			<h2>{p.yoga.title}</h2>
+			<p class="mt-2">{p.yoga.text}</p>
+			<a href={pathTo('/yoga')} class="btn btn-quiet mt-4">{p.yoga.open}</a>
 		</section>
 		<WeekStrip {now} />
 		{#if due}{#await import('#lib/components/BackupReminder.svelte') then { default: BackupReminder }}<BackupReminder />{/await}{/if}

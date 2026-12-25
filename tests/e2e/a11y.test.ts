@@ -53,7 +53,7 @@ for (const theme of ['dark', 'light'] as const) {
 		test.setTimeout(60_000);
 		await restore(page, theme);
 		await both(page, 'accueil');
-		for (const [path, wait] of [['/programme', 'Semaine'], ['/exercices', 'Exercices'], ['/exercices/squat', 'Squat'], ['/progres', 'Bilans'], ['/profil', 'Sauvegarde'], ['/mini', 'Commencer'], ['/programme/w17s1', 'Commencer']] as const) {
+		for (const [path, wait] of [['/programme', 'Semaine'], ['/exercices', 'Exercices'], ['/exercices/squat', 'Squat'], ['/progres', 'Bilans'], ['/profil', 'Sauvegarde'], ['/mini', 'Commencer'], ['/yoga', 'Yoga complet'], ['/yoga/yoga-complet', 'Commencer'], ['/programme/w17s1', 'Commencer']] as const) {
 			await page.goto(path);
 			await expect(page.getByText(wait).first()).toBeVisible();
 			await both(page, path);

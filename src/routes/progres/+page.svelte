@@ -30,6 +30,8 @@
 
 	const sessions = $derived([...(past ?? []), ...plan.sessions].filter((item) => item.done));
 	const minis = $derived(current.minis);
+	/** Les séances de yoga et de souplesse comptent avec les séances. */
+	const flows = $derived(minis.filter((item) => item.flow).length);
 	const logs = $derived(plan.logs.filter((log) => findExercise(log.exerciseId)));
 	const empty = $derived(sessions.length + minis.length + logs.length === 0);
 
@@ -115,7 +117,7 @@
 		</div>
 		<p class="mt-3 text-sm text-muted">{t.levelText}</p>
 		<dl class="mt-4 grid grid-cols-3 divide-x divide-line border-t border-line pt-4 text-center">
-			{#each [[t.totals.sessions, sessions.length], [t.totals.minis, minis.length], [t.totals.hours, t.number(minutes / 60)]] as [label, value] (label)}
+			{#each [[t.totals.sessions, sessions.length + flows], [t.totals.minis, minis.length - flows], [t.totals.hours, t.number(minutes / 60)]] as [label, value] (label)}
 				<div class="flex flex-col-reverse px-1">
 					<dt class="text-xs text-muted">{label}</dt>
 					<dd class="text-2xl font-semibold">{value}</dd>

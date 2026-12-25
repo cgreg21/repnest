@@ -116,6 +116,7 @@ export const frCatalog = {
 	levels,
 	notes,
 	lead: 'Choisis un exercice pour voir le mouvement et les consignes.',
+	flows: 'Suivre une séance de yoga toute prête',
 	search: 'Rechercher un exercice',
 	filters: 'Filtres',
 	all: 'Tous',

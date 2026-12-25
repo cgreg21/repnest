@@ -1,3 +1,4 @@
+import type { FlowId } from '../data/flows.ts';
 import type { Exercise } from '../data/types.ts';
 import { ageOn, daysBetween } from './dates.ts';
 import { balanceDose, itemSeconds, mobilityDose, strengthDose } from './dose.ts';
@@ -23,6 +24,8 @@ export interface MiniLog {
 	place: MiniPlace;
 	minutes: number;
 	exerciseIds: string[];
+	/** Enchaînement de yoga ou de souplesse, et non une mini-séance. */
+	flow?: FlowId;
 }
 
 const dayOf = (session: Pick<Session, 'date' | 'done'>) => session.done?.date ?? session.date;
