@@ -5,7 +5,7 @@ import type { Note } from './health-rules.ts';
 import { safeExercises, type Reason } from './health.ts';
 import { margins, RAMP } from './program.ts';
 import type { Item, Session } from './program-types.ts';
-import { isAvailable, isDuo, isTooEasy } from './select.ts';
+import { isAvailable, isCrafted, isDuo, isTooEasy } from './select.ts';
 import { fill, suited, workOf } from './suit.ts';
 import type { Day, Profile } from './types.ts';
 
@@ -117,7 +117,7 @@ function surround(rows: readonly CustomRow[], options: ReturnType<typeof safeExe
 	const all = new Map(rows.map(({ exercise }) => [exercise.id, exercise]));
 	const worked = workOf(rows.map(({ item }) => item), (id) => all.get(id)!);
 	const open = options
-		.filter(({ exercise }) => !taken.has(exercise.id) && !exercise.variantOf && !isDuo(exercise) && exercise.level <= profile.level && isAvailable(exercise, profile))
+		.filter(({ exercise }) => !taken.has(exercise.id) && !exercise.variantOf && !isDuo(exercise) && !isCrafted(exercise) && exercise.level <= profile.level && isAvailable(exercise, profile))
 		.sort((a, b) => a.exercise.level - b.exercise.level || a.exercise.id.localeCompare(b.exercise.id));
 	const isEasy = (exercise: Exercise) => isTooEasy(exercise, profile, limits.age);
 	const calm = (measure: 'repetitions' | 'duree') =>

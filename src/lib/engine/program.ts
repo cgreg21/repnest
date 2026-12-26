@@ -30,7 +30,7 @@ import {
 	type Session
 } from './program-types.ts';
 import { draws } from './random.ts';
-import { alternatives, isAvailable, isDuo, isMakeshift, isTooEasy } from './select.ts';
+import { alternatives, isAvailable, isCrafted, isDuo, isMakeshift, isTooEasy } from './select.ts';
 import { fill, REST, suited, workOf } from './suit.ts';
 import { clash, fits, planDays, planFocus, TRAINS, zoneOf } from './split.ts';
 import { ADAPTED, INTENSITIES, LOADED, MATERNITY, type Day, type Goal, type Place, type Profile } from './types.ts';
@@ -175,6 +175,7 @@ const placeFor = (profile: Profile, focus: Focus): Place =>
 		: PLACE_ORDER.find((place) => profile.places.includes(place))!;
 const usable = (exercise: Exercise, profile: Profile, place: Place) =>
 	!isDuo(exercise) &&
+	!isCrafted(exercise) &&
 	isAvailable(exercise, { equipment: profile.equipment, places: [place] }) &&
 	// Avec de vrais poids, ou après des années de pratique, des bouteilles seraient trop légères.
 	!(isMakeshift(exercise) && (profile.equipment.some((item) => LOADED.includes(item)) || (profile.level === 3 && exercise.props.includes('bouteilles'))));

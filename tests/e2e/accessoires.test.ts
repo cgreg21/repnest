@@ -46,7 +46,7 @@ test('avant 16 ans : aucun accessoire qui sert de poids', async ({ page }) => {
 	const main = page.getByRole('main');
 	await expect(main.getByRole('note')).toContainText('16 ans');
 	await expect(main.getByRole('link', { name: /Patins glissants/ })).toBeVisible();
-	await expect(main.getByRole('link', { name: /Haltères|Bidon|lest|Sacs de courses/ })).toHaveCount(0);
+	await expect(main.getByRole('link', { name: /Haltères|Bidon|lest|Sacs de courses|Boudin|Enrouleur/ })).toHaveCount(0);
 	await expect(main.getByRole('heading', { name: 'Combien ça pèse ?' })).toHaveCount(0);
 	await page.goto('/accessoires/sac');
 	await expect(main.getByRole('note')).toContainText('16 ans');

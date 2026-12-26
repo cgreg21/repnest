@@ -1,7 +1,7 @@
 import type { Exercise, Prop } from './types.ts';
 
 /** Accessoires à fabriquer chez soi, du plus au moins utile. */
-export const ACCESSORY_IDS = ['bouteilles', 'bidon', 'sac', 'lest', 'cabas', 'baton', 'glisseurs', 'coussin', 'serviette', 'corde', 'ligne', 'tapis'] as const;
+export const ACCESSORY_IDS = ['bouteilles', 'bidon', 'sac', 'lest', 'cabas', 'baton', 'glisseurs', 'coussin', 'serviette', 'corde', 'ligne', 'tapis', 'boudin', 'chevilleres', 'balle', 'echelle', 'obstacles', 'carre', 'sangle', 'brique', 'enrouleur'] as const;
 export type AccessoryId = (typeof ACCESSORY_IDS)[number];
 
 interface Accessory {
@@ -26,7 +26,16 @@ export const ACCESSORIES: Record<AccessoryId, Accessory> = {
 	serviette: { minutes: 2, exercises: ['tirage-serviette', 'tirage-serviette-assis', 'passage-serviette', 'essorage-serviette'] },
 	corde: { minutes: 15, exercises: ['corde-imaginaire', 'corde-assise'] },
 	ligne: { minutes: 5, exercises: ['marche-ligne', 'marche-arriere', 'pieds-ligne-appui', 'pieds-ligne', 'pas-cotes', 'marche-pointes', 'marche-talons', 'etoile-equilibre', 'pas-avant-arriere'] },
-	tapis: { minutes: 5, props: ['tapis'] }
+	tapis: { minutes: 5, props: ['tapis'] },
+	boudin: { minutes: 20, loaded: true, props: ['boudin'] },
+	chevilleres: { minutes: 15, loaded: true, props: ['chevilleres'] },
+	balle: { minutes: 5, props: ['balle'] },
+	echelle: { minutes: 15, props: ['echelle'] },
+	obstacles: { minutes: 10, props: ['obstacles'], exercises: ['pas-obstacle'] },
+	carre: { minutes: 5, props: ['carre'] },
+	sangle: { minutes: 5, props: ['sangle'], exercises: ['ischios-allonge', 'quadriceps-ventre'] },
+	brique: { minutes: 10, props: ['brique'], exercises: ['triangle', 'demi-pince-debout', 'pince-debout'] },
+	enrouleur: { minutes: 15, loaded: true, props: ['enrouleur'] }
 };
 export const findAccessory = (id: string | undefined) => ACCESSORY_IDS.find((item) => item === id);
 

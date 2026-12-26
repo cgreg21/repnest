@@ -23,6 +23,8 @@ export const NO_HANDS = list(`
 	squat-pulse squat-mollets fente-statique squat-une-jambe-chaise descente-marche chaise-une-jambe glisse-ischios
 	pont-banc pont-coussin cercles-jambe-sol abduction-elastique adduction-elastique mollets-presse
 	talons-fesses-marches genoux-marches montee-escalier fartlek genou-leve-assis chevilles-assises fente-haute deesse
+	massage-pied-balle massage-dos-balle echelle-un-pied echelle-genoux echelle-cote echelle-croisee echelle-dedans-dehors
+	obstacles-cote obstacles-saut
 `);
 
 /** Se fait aussi avec un seul bras : un seul poids, un seul côté, ou une seule main sur l'appui. */
@@ -58,6 +60,7 @@ export const ONE_HAND = list(`
 	oiseau-bouteilles rowing-penche-bouteilles kickback-bouteilles curl-poignets-bouteilles fente-arriere-bouteilles curl-assis-bouteilles
 	elevations-assises-bouteilles developpe-epaules-assis-bouteilles rowing-bidon porter-bidon marche-cabas haussement-cabas mollets-cabas
 	guerrier-inverse demi-pince-debout danseur baton deroule-colonne etirement-soleaire balancement-lateral-jambe anges-mur
+	serrage-balle obstacles-genoux pieds-ligne-carre une-jambe-carre genou-leve-carre mini-squat-carre triangle-brique
 `);
 
 /** Au sol ou assis, avec une seule jambe : elle travaille seule, ou le buste et les bras font tout. */
@@ -70,6 +73,7 @@ export const ONE_LEG = list(`
 	double-crunch crunch-haltere releve-buste abaisse-jambes dead-bug gainage-creux portefeuille rotation-russe
 	genou-poitrine bascule-bassin etirement-ischios-sol tete-genou ischios-allonge jambes-au-mur torsion-allongee savasana
 	mollets-presse extension-dos-sol cercles-jambe-sol baton chevilles-assises
+	extension-genou-lestee abduction-lestee marche-assise-lestee massage-pied-balle developpe-sol-boudin ischios-sangle quadriceps-sangle
 `);
 
 /** Debout sur une seule jambe : possible quand l'autre fait mal. */

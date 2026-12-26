@@ -38,7 +38,10 @@ const holds: Record<Hold, (load: string) => string> = {
 	bouteille: (load) => `una botella llena, unos ${load}`,
 	bouteilles: (load) => `dos botellas llenas, unos ${load} cada una`,
 	bidon: (load) => `una garrafa con unos ${load}`,
-	cabas: (load) => `dos bolsas de la compra, ${load} cada una`
+	cabas: (load) => `dos bolsas de la compra, ${load} cada una`,
+	boudin: (load) => `un saco de arena de ${load}`,
+	chevilleres: (load) => `unos ${load} en el tobillo`,
+	enrouleur: (load) => `una botella de unos ${load} en la cuerda`
 };
 const steps: ProgramMessages['set']['step'] = (step, amount, load) =>
 	({

@@ -34,7 +34,7 @@ const step = (load: number, factor: number) => {
 };
 
 /** Ce qu'un objet de la maison peut peser au plus, en kilos : au-delà, on change d'exercice. */
-const HEAVIEST: Partial<Record<Prop, number>> = { bouteilles: 2, bidon: 10, cabas: 12, sac: 20 };
+const HEAVIEST: Partial<Record<Prop, number>> = { bouteilles: 2, bidon: 10, cabas: 12, sac: 20, boudin: 15, chevilleres: 2, enrouleur: 2 };
 const most = ({ props }: Exercise) => Math.min(...props.map((item) => HEAVIEST[item] ?? Infinity));
 
 /**

@@ -107,6 +107,69 @@ export const esAccessories: AccessoriesMessages = {
 			materials: ['2 mantas gruesas', '1 malla antideslizante, como la que va bajo las alfombras', '1 sábana o 1 toalla grande'],
 			steps: ['Pon la malla antideslizante sobre un suelo seco.', 'Dobla cada manta a tu altura y ponlas una sobre otra.', 'Cúbrelas con la sábana y mete los bordes debajo.', 'Túmbate: no debes notar el suelo bajo la cadera.'],
 			check: ['Empuja con las manos: la esterilla no debe deslizarse.', 'Nada de saltos ni equilibrio de pie encima: es demasiado blanda.']
+		},
+		boudin: {
+			name: 'Saco de arena',
+			use: 'Un peso blando para abrazar, para piernas, espalda y abdomen.',
+			materials: ['1 pernera vieja de vaquero resistente', 'Arena seca', '3 o 4 bolsas de congelación gruesas', 'Cordel resistente', 'Cinta adhesiva ancha'],
+			steps: ['Llena las bolsas de arena sin apretar y saca el aire.', 'Cierra cada bolsa, ponla dentro de otra y envuélvela con cinta.', 'Ata un extremo de la pernera con el cordel, muy apretado.', 'Mete las bolsas dentro, una tras otra.', 'Ata el otro extremo. Deja 15 cm de tela a cada lado: son las asas.', 'Pésate con el saco y sin él: la diferencia es su peso.'],
+			check: ['Sacúdelo sobre un plástico: no debe salir ni un grano.', 'Tira fuerte de las dos asas: los nudos deben aguantar.', 'Empieza con 3 o 4 kilos.']
+		},
+		chevilleres: {
+			name: 'Tobilleras lastradas',
+			use: 'Un pequeño peso en los tobillos, para muslos y glúteos.',
+			materials: ['1 par de calcetines altos gruesos', 'De 500 g a 1 kg de arroz por calcetín', '2 bolsas de congelación', 'Cordel', '2 tiras de velcro o 2 pañuelos'],
+			steps: ['Pesa la misma cantidad de arroz en dos bolsas y ciérralas.', 'Mete cada bolsa en el centro de un calcetín y aplástala.', 'Haz un nudo a cada lado de la bolsa.', 'Enróllalo encima del tobillo, sobre otro calcetín.', 'Sujétalo con la tira o el pañuelo, sin apretar demasiado.'],
+			check: ['Debe caber un dedo por debajo.', 'Camina por la habitación: no debe girar ni bajarse.', 'No corras ni saltes con ellas: el impacto castiga las rodillas.']
+		},
+		balle: {
+			name: 'Pelota de calcetines',
+			use: 'Para apretar, o para rodar bajo el pie o contra la pared.',
+			materials: ['3 o 4 calcetines viejos', '1 goma elástica ancha'],
+			steps: ['Enrolla un calcetín muy apretado, en forma de bola.', 'Enrolla el siguiente alrededor, en el otro sentido.', 'Sigue hasta el tamaño de una pelota de tenis.', 'Mételo todo en el último calcetín y dale la vuelta dos veces.', 'Para un masaje más firme, usa una pelota de tenis.'],
+			check: ['Apriétala: debe resistir y recuperar su forma.', 'Guárdala después: es fácil resbalar con ella.']
+		},
+		echelle: {
+			name: 'Escalera en el suelo',
+			use: 'Casillas para dar pasos rápidos y precisos.',
+			materials: ['Cinta de pintor', 'Una cinta métrica'],
+			steps: ['Elige un suelo plano y seco, con 1 metro libre alrededor.', 'Pega dos líneas de 3 metros, a 45 centímetros una de otra.', 'Únelas con una tira de cinta cada 45 centímetros.', 'Aprieta bien todos los bordes.', 'Al aire libre, dibuja la misma escalera con tiza.'],
+			check: ['Ponte zapatillas: con calcetines se resbala.', 'Vuelve a pegar la cinta que se levante: puede hacerte tropezar.']
+		},
+		obstacles: {
+			name: 'Pequeños obstáculos',
+			use: 'Para pasar levantando las rodillas: marcha y equilibrio.',
+			materials: ['Tubos vacíos de papel de cocina', '2 cajas de cartón bajas por obstáculo', 'Tijeras'],
+			steps: ['Elige cajas de unos 10 centímetros de alto.', 'Corta una pequeña muesca en la parte de arriba de cada caja.', 'Apoya el tubo en las dos muescas, sin fijarlo.', 'Coloca los obstáculos a dos pies de distancia.'],
+			check: ['Empuja el tubo con el pie: debe caer solo.', 'Ten un apoyo a mano la primera vez.', 'No uses nunca una caja de madera, cristal o metal.']
+		},
+		carre: {
+			name: 'Cuadrado de equilibrio',
+			use: 'Un suelo algo blando para trabajar los tobillos.',
+			materials: ['1 toalla de baño grande', '1 trozo de malla antideslizante', '2 gomas anchas o cordel'],
+			steps: ['Dobla la toalla varias veces, hasta un cuadrado de 40 cm.', 'Debe tener unos 5 centímetros de grosor.', 'Sujétala con las gomas, cerca de los bordes.', 'Ponla sobre la malla antideslizante, junto a un apoyo sólido.'],
+			check: ['Empújala con el pie: no debe resbalar.', 'Mantén siempre una mano en el apoyo.', 'Descalzo o con zapatillas, nunca con calcetines.']
+		},
+		sangle: {
+			name: 'Cinta para estirar',
+			use: 'Alarga tus brazos: te estiras sin redondear la espalda.',
+			materials: ['1 cinturón de tela o 1 bufanda larga y resistente', '2 pinzas de la ropa'],
+			steps: ['Elige una tela que no se estire, de al menos 1,80 metros.', 'Dobla 15 centímetros en cada extremo.', 'Haz un nudo para formar un lazo donde quepa la mano.', 'Marca el centro con las pinzas: ahí va el pie. Quítalas antes de estirarte.'],
+			check: ['Tira fuerte de los dos lazos: los nudos deben aguantar.', 'Sin hebilla de metal contra la piel.', 'No te la pases nunca alrededor del cuello.']
+		},
+		brique: {
+			name: 'Bloque de libros',
+			use: 'Acerca el suelo, para el yoga y los estiramientos.',
+			materials: ['3 o 4 libros gruesos del mismo tamaño', 'Cordel resistente o cinta adhesiva ancha', '1 calcetín alto viejo o un trozo de tela'],
+			steps: ['Apila los libros: la pila debe tener unos 10 centímetros.', 'Alinea bien los bordes.', 'Ata la pila en los dos sentidos, muy apretada.', 'Cúbrela con la tela y mete lo que sobre.'],
+			check: ['Intenta torcerlo: ningún libro debe moverse.', 'De pie, es un apoyo ligero para la mano, no para todo tu peso.', 'Tumbado, puede sostener tu cadera.']
+		},
+		enrouleur: {
+			name: 'Rodillo de muñecas',
+			use: 'Subes una botella girando un palo, para los antebrazos.',
+			materials: ['1 palo de madera resistente de 40 centímetros', '1 metro de cuerda resistente', '1 botella de plástico de 50 cl o 1 litro', 'Cinta adhesiva ancha'],
+			steps: ['Lija el palo y marca el centro.', 'Ata la cuerda en el centro y cubre el nudo con cinta.', 'Ata el otro extremo al cuello de la botella, con doble nudo.', 'Llena la botella de agua y ciérrala bien.'],
+			check: ['Levanta el palo de golpe, con la botella cerca del suelo: nada debe soltarse.', 'Separa los pies para que la botella no caiga encima.']
 		}
 	},
 	fillings: { eau: 'Agua', riz: 'Arroz', sable: 'Arena seca' },

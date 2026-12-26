@@ -4872,5 +4872,412 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: CALM,
 		mistakes: ['Se pencher en avant', 'Pousser la hanche trop loin']
+	},
+	'squat-boudin': {
+		name: 'Squat avec un boudin de sable',
+		steps: [
+			'Serre le boudin contre ta poitrine, à deux bras.',
+			'Écarte les pieds à la largeur des épaules.',
+			'Descends les fesses en arrière, comme pour t’asseoir.',
+			'Pousse dans tout le pied pour remonter.'
+		],
+		breathing: LOWER,
+		mistakes: ['Laisser le boudin tirer le buste vers l’avant', 'Décoller les talons']
+	},
+	'souleve-roumain-boudin': {
+		name: 'Soulevé roumain avec un boudin de sable',
+		steps: [
+			'Debout, tiens le boudin par ses deux poignées, bras tendus.',
+			'Recule les fesses, dos droit, genoux à peine pliés.',
+			'Descends le boudin le long des cuisses, jusque sous les genoux.',
+			'Serre les fesses pour te redresser.'
+		],
+		breathing: LOWER,
+		mistakes: ['Arrondir le dos', 'Éloigner le boudin des jambes']
+	},
+	'rowing-boudin': {
+		name: 'Rowing penché avec un boudin de sable',
+		steps: [
+			'Tiens le boudin par ses poignées et penche-toi, dos droit.',
+			'Laisse-le pendre sous tes épaules.',
+			'Tire-le vers ton nombril, coudes près du corps.',
+			'Redescends lentement, sans arrondir le dos.'
+		],
+		breathing: PULL,
+		mistakes: ['Se redresser à chaque traction', 'Monter les épaules vers les oreilles']
+	},
+	'porter-boudin': {
+		name: 'Marche avec un boudin de sable',
+		steps: [
+			'Plie les genoux pour ramasser le boudin, dos droit.',
+			'Serre-le contre ta poitrine, à deux bras.',
+			'Tiens-toi grand, ventre serré.',
+			'Marche lentement, sur place ou en avançant.'
+		],
+		breathing: EVEN,
+		mistakes: ['Se pencher en arrière', 'Ramasser le boudin le dos rond']
+	},
+	'developpe-sol-boudin': {
+		name: 'Développé au sol avec un boudin de sable',
+		steps: [
+			'Allongé, genoux pliés, tiens le boudin par ses poignées.',
+			'Pose l’arrière des bras au sol, boudin au-dessus de la poitrine.',
+			'Pousse-le vers le plafond, bras presque tendus.',
+			'Redescends jusqu’à toucher le sol avec les coudes.'
+		],
+		breathing: PUSH,
+		mistakes: ['Passer le boudin au-dessus du visage', 'Laisser tomber les coudes']
+	},
+	'pont-boudin': {
+		name: 'Pont fessier avec un boudin de sable',
+		steps: [
+			'Allongé, genoux pliés, pose le boudin en travers des hanches.',
+			'Tiens-le des deux mains pour qu’il ne roule pas.',
+			'Monte le bassin en serrant les fesses.',
+			'Redescends lentement, dos après dos.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Creuser le bas du dos', 'Laisser rouler le boudin vers le ventre']
+	},
+	'fente-arriere-boudin': {
+		name: 'Fente arrière avec un boudin de sable',
+		steps: [
+			'Debout, serre le boudin contre ta poitrine.',
+			'Recule un pied et pose l’avant du pied au sol.',
+			'Plie les deux genoux, buste droit.',
+			'Pousse dans le talon avant pour revenir.'
+		],
+		breathing: LOWER,
+		mistakes: ['Faire un pas trop court', 'Pencher le buste sous le poids']
+	},
+	'extension-genou-lestee': {
+		name: 'Extension de jambe avec une chevillère',
+		steps: [
+			'Assis, dos droit, attache la chevillère au-dessus de la cheville.',
+			'Tends la jambe devant toi, sans la lancer.',
+			'Tiens une seconde, pointe vers toi.',
+			'Redescends en trois secondes, puis change de jambe.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Lancer la jambe', 'Décoller la cuisse de la chaise']
+	},
+	'abduction-lestee': {
+		name: 'Levée de jambe sur le côté avec une chevillère',
+		steps: [
+			'Allongé sur le côté, attache la chevillère à la jambe du dessus.',
+			'Aligne tête, bassin et pieds.',
+			'Monte la jambe du dessus, pied à l’horizontale.',
+			'Redescends lentement, puis change de côté.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Rouler le bassin vers l’arrière', 'Monter trop haut']
+	},
+	'adduction-lestee': {
+		name: 'Levée de la jambe du dessous avec une chevillère',
+		steps: [
+			'Allongé sur le côté, attache la chevillère à la jambe du dessous.',
+			'Pose le pied du dessus au sol, devant toi.',
+			'Monte la jambe du dessous, tendue, de quelques centimètres.',
+			'Redescends lentement, puis change de côté.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Basculer le buste en avant', 'Plier la jambe qui travaille']
+	},
+	'extension-hanche-lestee': {
+		name: 'Extension de hanche au sol avec une chevillère',
+		steps: [
+			'À quatre pattes, attache la chevillère à une jambe.',
+			'Serre le ventre, dos plat.',
+			'Pousse le talon vers le plafond, genou plié.',
+			'Redescends lentement, puis change de jambe.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Creuser le dos', 'Donner un élan à la jambe']
+	},
+	'hanche-appui-lestee': {
+		name: 'Jambe en arrière avec appui et chevillère',
+		steps: [
+			'Debout face à un plan de travail, attache une chevillère.',
+			'Pose les deux mains sur l’appui.',
+			'Recule la jambe tendue, sans pencher le buste.',
+			'Reviens lentement, puis change de jambe.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Cambrer pour monter plus haut', 'Lâcher l’appui']
+	},
+	'flexion-jambe-lestee': {
+		name: 'Flexion de jambe debout avec une chevillère',
+		steps: [
+			'Debout derrière une chaise stable, tiens le dossier.',
+			'Attache la chevillère et garde les genoux côte à côte.',
+			'Monte le talon vers la fesse.',
+			'Redescends en trois secondes, puis change de jambe.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Avancer le genou', 'Se pencher sur la chaise']
+	},
+	'marche-assise-lestee': {
+		name: 'Marche assise avec chevillères',
+		steps: [
+			'Assis au milieu de la chaise, une chevillère à chaque jambe.',
+			'Tiens-toi grand, sans t’appuyer au dossier.',
+			'Monte un genou, repose le pied sans bruit.',
+			'Continue avec l’autre jambe, au même rythme.'
+		],
+		breathing: EVEN,
+		mistakes: ['Se pencher en arrière', 'Laisser tomber le pied']
+	},
+	'serrage-balle': {
+		name: 'Serrage de la balle',
+		steps: [
+			'Assis, avant-bras posé sur la cuisse, balle dans la main.',
+			'Serre la balle avec tous les doigts, pouce compris.',
+			'Tiens deux secondes, sans bloquer ton souffle.',
+			'Relâche complètement, puis change de main.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Serrer jusqu’à la douleur', 'Monter l’épaule']
+	},
+	'massage-pied-balle': {
+		name: 'Massage du pied avec une balle',
+		steps: [
+			'Assis, pose la balle sous la voûte d’un pied nu.',
+			'Fais-la rouler du talon vers les orteils, sans te presser.',
+			'Appuie un peu plus là où c’est agréable.',
+			'Change de pied à la moitié du temps.'
+		],
+		breathing: CALM,
+		mistakes: ['Appuyer jusqu’à la douleur', 'Le faire debout, sans se tenir']
+	},
+	'massage-dos-balle': {
+		name: 'Massage du haut du dos contre un mur',
+		steps: [
+			'Dos au mur, place la balle à côté de la colonne, jamais dessus.',
+			'Avance les pieds et appuie-toi doucement sur la balle.',
+			'Plie et tends un peu les genoux pour la faire rouler.',
+			'Change de côté à la moitié du temps.'
+		],
+		breathing: CALM,
+		mistakes: ['Rouler sur la colonne ou sur le cou', 'Appuyer jusqu’à la douleur']
+	},
+	'balle-des-yeux': {
+		name: 'Équilibre, balle suivie des yeux',
+		steps: [
+			'Debout à côté d’un appui, un pied juste devant l’autre.',
+			'Pose une main sur l’appui et prends la balle dans l’autre.',
+			'Monte la balle lentement et suis-la des yeux et de la tête.',
+			'Redescends-la, toujours sans la quitter du regard.'
+		],
+		breathing: CALM,
+		mistakes: ['Bouger la tête trop vite', 'Lâcher l’appui en cas de vertige']
+	},
+	'echelle-un-pied': {
+		name: 'Échelle au sol, un pied par case',
+		steps: [
+			'Place-toi au bout de l’échelle, regard devant.',
+			'Pose un seul pied par case, sur l’avant du pied.',
+			'Balance les bras au rythme des pas.',
+			'Au bout, reviens en marchant et recommence.'
+		],
+		breathing: EVEN,
+		mistakes: ['Regarder ses pieds tout le temps', 'Poser le pied sur le ruban']
+	},
+	'echelle-genoux': {
+		name: 'Échelle au sol, montées de genoux',
+		steps: [
+			'Place-toi au bout de l’échelle, buste droit.',
+			'Avance en montant les genoux à hauteur de hanche.',
+			'Pose les deux pieds dans chaque case, l’un après l’autre.',
+			'Au bout, reviens en marchant et recommence.'
+		],
+		breathing: EVEN,
+		mistakes: ['Se pencher en arrière', 'Retomber sur les talons']
+	},
+	'echelle-cote': {
+		name: 'Échelle au sol, pas de côté',
+		steps: [
+			'Place-toi de côté, au bout de l’échelle, genoux souples.',
+			'Pose le premier pied dans la case, puis l’autre à côté.',
+			'Avance de case en case, buste face à toi.',
+			'Repars dans l’autre sens au bout de l’échelle.'
+		],
+		breathing: EVEN,
+		mistakes: ['Croiser les pieds', 'Sauter au lieu de glisser d’une case à l’autre']
+	},
+	'echelle-croisee': {
+		name: 'Échelle au sol, pas croisés',
+		steps: [
+			'Place-toi de côté, au bout de l’échelle.',
+			'Croise un pied devant l’autre pour entrer dans la case.',
+			'Décroise dans la case suivante, sans te presser.',
+			'Accélère seulement quand le geste est sûr.'
+		],
+		breathing: EVEN,
+		mistakes: ['Aller vite avant de connaître le pas', 'Tourner tout le corps']
+	},
+	'echelle-dedans-dehors': {
+		name: 'Échelle au sol, dedans dehors',
+		steps: [
+			'Debout, les deux pieds dans une case.',
+			'Sors un pied à gauche, puis l’autre à droite.',
+			'Rentre le premier pied, puis le second.',
+			'Continue au même rythme, ou avance d’une case à chaque tour.'
+		],
+		breathing: EVEN,
+		mistakes: ['Garder les jambes raides', 'Poser le pied sur le ruban']
+	},
+	'obstacles-genoux': {
+		name: 'Passage d’obstacle, genou haut',
+		steps: [
+			'Debout à côté d’un appui, un petit obstacle devant toi.',
+			'Monte le genou et passe le pied au-dessus.',
+			'Pose le talon, puis tout le pied.',
+			'Fais suivre l’autre pied, puis reviens de la même façon.'
+		],
+		breathing: CALM,
+		mistakes: ['Passer le pied sur le côté', 'Regarder seulement par terre']
+	},
+	'obstacles-cote': {
+		name: 'Passage d’obstacle sur le côté',
+		steps: [
+			'Debout, l’obstacle juste à côté de ton pied.',
+			'Monte le genou et passe un pied de l’autre côté.',
+			'Fais suivre l’autre pied, genou haut aussi.',
+			'Reviens dans l’autre sens, sans toucher l’obstacle.'
+		],
+		breathing: EVEN,
+		mistakes: ['Croiser les pieds', 'Pencher le buste pour passer']
+	},
+	'obstacles-saut': {
+		name: 'Saut par-dessus un petit obstacle',
+		steps: [
+			'Debout devant l’obstacle, pieds à la largeur du bassin.',
+			'Plie les genoux et lance les bras vers l’avant.',
+			'Saute par-dessus et retombe sur tout le pied, genoux pliés.',
+			'Tiens la réception, puis reviens en marchant.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Retomber jambes tendues', 'Laisser les genoux rentrer vers l’intérieur']
+	},
+	'pieds-ligne-carre': {
+		name: 'Pieds en ligne sur une serviette pliée',
+		steps: [
+			'Pose la serviette pliée à côté d’un appui solide.',
+			'Monte dessus en te tenant, un pied juste devant l’autre.',
+			'Tiens la position, une main sur l’appui.',
+			'Change le pied de devant à la moitié du temps.'
+		],
+		breathing: CALM,
+		mistakes: ['Fixer ses pieds', 'S’éloigner de l’appui']
+	},
+	'une-jambe-carre': {
+		name: 'Une jambe sur une serviette pliée',
+		steps: [
+			'Pose la serviette pliée à côté d’un appui solide.',
+			'Monte dessus en te tenant.',
+			'Décolle un pied de quelques centimètres, une main sur l’appui.',
+			'Repose le pied, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Bloquer le genou en arrière', 'Lâcher l’appui trop tôt']
+	},
+	'genou-leve-carre': {
+		name: 'Genou levé sur une serviette pliée',
+		steps: [
+			'Monte sur la serviette pliée, une main sur l’appui.',
+			'Monte un genou jusqu’à la hauteur de la hanche.',
+			'Tiens, bassin droit et regard devant.',
+			'Redescends lentement, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['S’écrouler sur la hanche d’appui', 'Se pencher vers l’appui']
+	},
+	'mini-squat-carre': {
+		name: 'Mini-squat sur une serviette pliée',
+		steps: [
+			'Monte sur la serviette pliée, face à un plan de travail.',
+			'Pose les deux mains sur l’appui.',
+			'Plie un peu les genoux, fesses en arrière.',
+			'Remonte lentement, tout le pied au sol.'
+		],
+		breathing: LOWER,
+		mistakes: ['Se balancer sur les orteils', 'Descendre trop bas']
+	},
+	'ischios-sangle': {
+		name: 'Étirement des ischios avec une sangle',
+		steps: [
+			'Allongé, passe la sangle sous un pied et tiens les deux bouts.',
+			'Tends la jambe vers le plafond, genou un peu souple.',
+			'Rapproche-la doucement en tirant sur la sangle.',
+			'Tiens, épaules au sol, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Tirer par à-coups', 'Décoller la tête et les épaules']
+	},
+	'quadriceps-sangle': {
+		name: 'Étirement de la cuisse avec une sangle',
+		steps: [
+			'Allongé sur le ventre, passe la sangle autour d’un pied.',
+			'Plie le genou et tiens les bouts d’une main.',
+			'Tire doucement le talon vers la fesse.',
+			'Tiens, bassin au sol, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Décoller le bassin', 'Forcer sur le genou']
+	},
+	'mollets-sangle': {
+		name: 'Étirement des mollets avec une sangle',
+		steps: [
+			'Assis au sol, jambes devant toi, sangle sous l’avant des pieds.',
+			'Tiens-toi grand, genoux un peu souples.',
+			'Tire la sangle pour ramener les orteils vers toi.',
+			'Tiens sans à-coup, puis relâche lentement.'
+		],
+		breathing: CALM,
+		mistakes: ['Arrondir le dos', 'Tirer avec les épaules hautes']
+	},
+	'triangle-brique': {
+		name: 'Triangle, main sur une brique',
+		steps: [
+			'Écarte les pieds, brique debout contre le pied avant.',
+			'Tends les bras à l’horizontale.',
+			'Penche-toi sur le côté et pose la main sur la brique.',
+			'Ouvre la poitrine, tiens, puis change de côté.'
+		],
+		breathing: CALM,
+		mistakes: ['Mettre tout son poids sur la brique', 'Pencher le buste en avant']
+	},
+	'pince-brique': {
+		name: 'Pince debout, mains sur une brique',
+		steps: [
+			'Debout, brique posée devant tes pieds.',
+			'Plie un peu les genoux et penche-toi à partir des hanches.',
+			'Pose les mains sur la brique, nuque relâchée.',
+			'Tiens, puis remonte lentement.'
+		],
+		breathing: CALM,
+		mistakes: ['Tendre les genoux de force', 'Remonter d’un coup']
+	},
+	'pont-brique': {
+		name: 'Pont posé sur une brique',
+		steps: [
+			'Allongé, genoux pliés, monte un peu le bassin.',
+			'Glisse la brique à plat sous l’os plat en bas du dos.',
+			'Pose le bassin dessus et relâche les fesses.',
+			'Pour finir, monte le bassin, retire la brique, puis redescends.'
+		],
+		breathing: CALM,
+		mistakes: ['Placer la brique sous la taille', 'Tourner la tête pendant la pose']
+	},
+	'enroule-poignets': {
+		name: 'Enrouleur de poignets',
+		steps: [
+			'Debout, tiens le bâton devant toi, bouteille en bas.',
+			'Tourne le bâton d’une main puis de l’autre pour la monter.',
+			'Redescends-la de la même façon, en freinant.',
+			'Pose la bouteille au sol pour te reposer.'
+		],
+		breathing: EVEN,
+		mistakes: ['Laisser la corde se dérouler d’un coup', 'Monter les épaules']
 	}
 };

@@ -63,7 +63,16 @@ export const esCatalog: CatalogMessages = {
 		bidon: 'Garrafa de agua de 5 litros, con asa',
 		cabas: 'Dos bolsas de la compra resistentes',
 		balai: 'Palo de escoba',
-		livre: 'Libro grueso'
+		livre: 'Libro grueso',
+		boudin: 'Saco de arena casero',
+		chevilleres: 'Tobilleras lastradas caseras',
+		balle: 'Pelota de calcetines o de tenis',
+		echelle: 'Escalera en el suelo, con cinta de pintor',
+		obstacles: 'Pequeño obstáculo que cae al menor roce',
+		carre: 'Toalla doblada en cuadrado, que no resbale',
+		sangle: 'Correa, cinturón o bufanda larga',
+		brique: 'Bloque de libros bien atados',
+		enrouleur: 'Rodillo: palo, cuerda y botella'
 	},
 	wheelchair: 'Tu silla de ruedas, con los frenos puestos',
 	levels: { 1: 'Principiante', 2: 'Intermedio', 3: 'Avanzado' },

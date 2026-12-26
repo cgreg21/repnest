@@ -107,6 +107,69 @@ export const enAccessories: AccessoriesMessages = {
 			materials: ['2 thick blankets', '1 non-slip net, like the ones used under rugs', '1 sheet or 1 large towel'],
 			steps: ['Lay the non-slip net on a dry floor.', 'Fold each blanket to your height and stack them.', 'Cover them with the sheet and tuck the edges under.', 'Lie down: you should not feel the floor under your hips.'],
 			check: ['Push with your hands: the mat should not slide.', 'No jumping or standing balance on it: it is too soft.']
+		},
+		boudin: {
+			name: 'Sandbag',
+			use: 'A soft weight to hug, for your legs, back and core.',
+			materials: ['1 old, sturdy jeans leg', 'Dry sand', '3 or 4 thick freezer bags', 'Strong string', 'Wide tape'],
+			steps: ['Fill the bags with sand without packing it, and push the air out.', 'Close each bag, then double-bag it and wrap it in tape.', 'Tie one end of the jeans leg with string, very tightly.', 'Slide the bags in, end to end.', 'Tie the other end. Leave 15 cm of fabric on each side as handles.', 'Weigh yourself with and without the sandbag: the difference is its weight.'],
+			check: ['Shake it over a sheet: not a grain should come out.', 'Pull hard on both handles: the knots must hold.', 'Start at 3 or 4 kilos.']
+		},
+		chevilleres: {
+			name: 'Ankle weights',
+			use: 'A small weight at your ankles, for your thighs and glutes.',
+			materials: ['1 pair of thick knee socks', '500 g to 1 kg of rice per sock', '2 freezer bags', 'String', '2 hook-and-loop straps or 2 scarves'],
+			steps: ['Weigh the same amount of rice into two bags, then close them.', 'Slide each bag into the middle of a sock and flatten it.', 'Tie a knot on each side of the bag.', 'Wrap it above your ankle, over a sock.', 'Fasten with the strap or scarf, not too tight.'],
+			check: ['You should be able to slip a finger underneath.', 'Walk around the room: it must not turn or slide down.', 'Do not run or jump with them: the impact strains your knees.']
+		},
+		balle: {
+			name: 'Sock ball',
+			use: 'To squeeze, or to roll under your foot or against a wall.',
+			materials: ['3 or 4 old socks', '1 wide rubber band'],
+			steps: ['Roll one sock very tightly into a ball.', 'Wrap the next one around it, the other way.', 'Keep going until it is the size of a tennis ball.', 'Slip it all into the last sock and turn the cuff over it twice.', 'For a firmer massage, use a real tennis ball.'],
+			check: ['Squeeze it: it should resist, then spring back.', 'Put it away afterward: it is easy to slip on.']
+		},
+		echelle: {
+			name: 'Floor ladder',
+			use: 'Squares to follow for quick, precise steps.',
+			materials: ['Painter’s tape', 'A tape measure'],
+			steps: ['Choose a flat, dry floor with 1 meter clear all around.', 'Stick down two 3-meter lines, 45 centimeters apart.', 'Join them with a strip of tape every 45 centimeters.', 'Press down all the edges.', 'Outdoors, draw the same ladder with chalk.'],
+			check: ['Wear shoes: socks slip.', 'Stick down any tape that lifts: it can trip you.']
+		},
+		obstacles: {
+			name: 'Mini hurdles',
+			use: 'To step over with high knees, for walking and balance.',
+			materials: ['Empty paper towel tubes', '2 low cardboard boxes per hurdle', 'Scissors'],
+			steps: ['Choose boxes about 10 centimeters high.', 'Cut a small notch in the top of each box.', 'Rest the tube in the two notches without fixing it.', 'Set the hurdles two foot-lengths apart.'],
+			check: ['Nudge the tube with your foot: it must fall off by itself.', 'Keep a support within reach the first time.', 'Never use a wooden, glass or metal box.']
+		},
+		carre: {
+			name: 'Balance pad',
+			use: 'A slightly soft surface to work your ankles.',
+			materials: ['1 large bath towel', '1 piece of non-slip mesh', '2 wide rubber bands or some string'],
+			steps: ['Fold the towel in half, then again, into a 40 cm square.', 'It should be about 5 centimeters thick.', 'Fasten it with the rubber bands, near the edges.', 'Place it on the non-slip mesh, beside a solid support.'],
+			check: ['Push it with your foot: it must not slide.', 'Always keep one hand on the support.', 'Barefoot or in shoes, never in socks.']
+		},
+		sangle: {
+			name: 'Stretching strap',
+			use: 'It makes your arms longer: you stretch without rounding your back.',
+			materials: ['1 fabric belt or 1 long, strong scarf', '2 clothespins'],
+			steps: ['Choose a fabric that does not stretch, at least 1.80 meters long.', 'Fold back 15 centimeters at each end.', 'Tie a knot to make a loop your hand fits through.', 'Mark the middle with the clothespins: your foot goes there. Take them off before you stretch.'],
+			check: ['Pull hard on both loops: the knots must hold.', 'No metal buckle against your skin.', 'Never put it around your neck.']
+		},
+		brique: {
+			name: 'Book brick',
+			use: 'It brings the floor closer, for yoga and stretching.',
+			materials: ['3 or 4 thick books of the same size', 'Strong string or wide tape', '1 old knee sock or some fabric'],
+			steps: ['Stack the books: the pile should be about 10 centimeters thick.', 'Line up the edges.', 'Tie the pile both ways, very tightly.', 'Cover it with the fabric and tuck in the ends.'],
+			check: ['Try to twist it: no book should move.', 'Standing upright, it is a light support for your hand, not for all your weight.', 'Lying flat, it can support your hips.']
+		},
+		enrouleur: {
+			name: 'Wrist roller',
+			use: 'You wind up a bottle by turning a stick, for your forearms.',
+			materials: ['1 sturdy 40-centimeter wooden stick', '1 meter of strong cord', '1 plastic bottle, 50 cl or 1 liter', 'Wide tape'],
+			steps: ['Sand the stick, then mark the middle.', 'Tie the cord to the middle and cover the knot with tape.', 'Tie the other end to the neck of the bottle with a double knot.', 'Fill the bottle with water and close it tightly.'],
+			check: ['Jerk the stick up with the bottle close to the floor: nothing should slip.', 'Keep your feet apart so the bottle cannot fall on them.']
 		}
 	},
 	fillings: { eau: 'Water', riz: 'Rice', sable: 'Dry sand' },

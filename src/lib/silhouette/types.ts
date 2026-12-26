@@ -103,6 +103,23 @@ export type Gear =
 	| { type: 'cabas' }
 	| { type: 'balai'; at?: 'mains' | 'epaules' }
 	| { type: 'livre' }
+	/** Boudin de sable vu par le bout : serré contre la poitrine, ou tenu dans les mains. */
+	| { type: 'boudin'; at?: 'mains' }
+	/** Aux deux chevilles, ou à une seule jambe. */
+	| { type: 'chevilleres'; legs?: 'proche' | 'loin' }
+	/** Dans la main, sous le pied, ou entre le haut du dos et un mur. */
+	| { type: 'balle'; at: 'main' | 'pied' | 'dos' }
+	/** Rubans collés au sol. */
+	| { type: 'echelle'; from: number; to: number }
+	| { type: 'obstacles'; at: number[]; y: number }
+	/** Serviette pliée sous les pieds. */
+	| { type: 'carre'; from: number; to: number }
+	/** Du pied aux mains. */
+	| { type: 'sangle' }
+	/** Livres attachés, debout ou à plat. */
+	| { type: 'brique'; x: number; y: number; flat?: true }
+	/** Bâton tenu devant soi, une bouteille au bout de la corde. */
+	| { type: 'enrouleur' }
 	/** Pédales sur une ellipse couchée, poignées mobiles. */
 	| { type: 'elliptique'; center: Point; wide: number; high: number }
 	| { type: 'batons' }

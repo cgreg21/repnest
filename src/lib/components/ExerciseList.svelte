@@ -26,6 +26,7 @@
 	import type { Sex } from '#lib/engine/types.ts';
 	import { catalogText, exerciseText } from '#lib/i18n/catalog.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
+	import { craftedOf } from '#lib/engine/select.ts';
 	import { beforeShow } from '#lib/motion.ts';
 	import Icon from './Icon.svelte';
 	import { pathTo } from '#lib/path.ts';
@@ -66,6 +67,7 @@
 <ul bind:this={list} class="-my-1.5">
 	{#each rows as item (item.id)}
 		{const height = $derived(heights.get(item.id))}
+		{const craft = $derived(craftedOf(item))}
 		<li class="row -mx-2 px-2 py-1.5" style:contain-intrinsic-height={height && `auto ${height}px`}>
 			{#snippet content()}
 				<span class="thumb w-28" data-morph={item.id}>
@@ -81,7 +83,7 @@
 						{item.primary.map((muscle) => t.muscles[muscle]).join(', ')}
 					</span>
 					<span class="mt-1 block text-sm text-muted">
-						{item.equipment.map((name) => profileText().equipment[name]).join(', ') || t.noEquipment}
+						{item.equipment.map((name) => profileText().equipment[name]).join(', ') || (craft ? t.props[craft] : t.noEquipment)}
 					</span>
 				</span>
 			{/snippet}

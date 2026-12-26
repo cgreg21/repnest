@@ -367,6 +367,68 @@ export function drawGear(gear: Gear, s: Skeleton): GearShape[] {
 				{ d: polygon([at(0, -9.5), at(0, 9.5), at(3, 9.5), at(3, -9.5)]), role: 'disc', depth: 'under-arm' }
 			];
 		}
+		case 'boudin': {
+			const c = gear.at ? s.arm.grip : add(s.waist, add(polar(s.upperDir, 9), polar(s.upperDir - 90, 17)));
+			return [
+				{ d: circle(c, 9.5), role: 'gear', depth: 'under-arm' },
+				{ d: circle(c, 6), role: 'disc', depth: 'under-arm' },
+				{ d: circle(c, 2), role: 'gear', depth: 'under-arm' }
+			];
+		}
+		case 'chevilleres': {
+			const one = ({ mid, end }: Skeleton['leg']): [string, GearRole][] => {
+				const dir = angleOf(end, mid);
+				const at = (along: number) => bar(add(end, add(polar(dir, along), polar(dir + 90, 6))), add(end, add(polar(dir, along), polar(dir - 90, 6))), 4.4);
+				return [[at(4.5), 'gear'], [at(9), 'disc'], [at(13.5), 'gear']];
+			};
+			return [
+				...(gear.legs === 'proche' ? [] : one(s.leg2).map(([d, role]) => (s.view === 'profil' ? back(d, role) : front(d, role)))),
+				...(gear.legs === 'loin' ? [] : one(s.leg).map(([d, role]) => front(d, role)))
+			];
+		}
+		case 'balle': {
+			const { grip } = s.arm;
+			const c =
+				gear.at === 'main'
+					? add(grip, polar(s.arm.dir, 2.5))
+					: gear.at === 'pied'
+						? add(s.leg.end, add(polar(s.leg.dir, 6), polar(s.leg.dir - 90, 11)))
+						: add(s.neck, add(polar(s.upperDir, -13), polar(s.upperDir + 90, 14.5)));
+			return [front(circle(c, 4.4)), front(circle(c, 1.7), 'disc')];
+		}
+		case 'echelle': {
+			const count = Math.max(1, Math.round((gear.to - gear.from) / 45));
+			const width = (gear.to - gear.from) / count;
+			return [
+				back(box(gear.from, -3, gear.to, -1), 'disc'),
+				...Array.from({ length: count + 1 }, (_, i) => back(box(gear.from + i * width - 2.2, -3.6, gear.from + i * width + 2.2, 0.6)))
+			];
+		}
+		case 'obstacles':
+			return gear.at.flatMap((x) => [back(box(x - 4.5, 0, x + 4.5, gear.y - 3), 'disc'), back(circle([x, gear.y - 1.5], 3))]);
+		case 'carre':
+			return [back(box(gear.from, -6, gear.to, 0)), back(box(gear.from, -3.6, gear.to, -2.4), 'disc')];
+		case 'sangle': {
+			const sole = add(s.leg.end, add(polar(s.leg.dir, 8), polar(s.leg.dir - 90, 7)));
+			return [front(bar(sole, s.arm.grip, 2.2)), front(bar(add(sole, polar(s.leg.dir, -4)), add(sole, polar(s.leg.dir, 5)), 3))];
+		}
+		case 'brique': {
+			const part = gear.y / 3;
+			const half = gear.flat ? 13 : 8;
+			return [0, 1, 2].map((i) => back(box(gear.x - half + (i % 2), i * part, gear.x + half - (i % 2), (i + 1) * part), i % 2 ? 'disc' : 'gear'));
+		}
+		case 'enrouleur': {
+			// Le poignet monte, la corde s'enroule.
+			const { grip, dir } = s.arm;
+			const low: Point = [grip[0], grip[1] - 44 + dir * 0.45];
+			const at = (down: number, x: number): Point => [low[0] + x, low[1] - down];
+			return [
+				front(bar(grip, low, 1.5)),
+				front(circle(grip, 3.4), 'disc'),
+				front(polygon([at(0, -1.8), at(0, 1.8), at(3, 1.8), at(7, 4.2), at(23, 4.2), at(23, -4.2), at(7, -4.2), at(3, -1.8)])),
+				front(box(low[0] - 4.2, low[1] - 19, low[0] + 4.2, low[1] - 13), 'disc')
+			];
+		}
 		case 'elliptique': {
 			const wheel: Point = [-58, 32];
 			const pivot: Point = [50, 86];

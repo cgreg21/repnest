@@ -1,4 +1,4 @@
-import type { Category, Exercise, Trait } from '../data/types.ts';
+import { CRAFTED, type Category, type Crafted, type Exercise, type Trait } from '../data/types.ts';
 import { LIMITS } from './limits.ts';
 import { needsSeat, type Profile } from './types.ts';
 
@@ -9,11 +9,15 @@ export const hasEquipment = (exercise: Pick<Exercise, 'equipment'>, { equipment 
 
 /** À faire à deux. Jamais choisi d'office : rien ne dit que l'autre personne sera là ce jour-là. */
 export const isDuo = ({ equipment }: Pick<Exercise, 'equipment'>) => equipment.includes('partenaire');
-/** Rien à acheter ni à sortir. */
-export const isBare = ({ equipment }: Pick<Exercise, 'equipment'>) => equipment.every((item) => item === 'partenaire');
+/** L'accessoire à fabriquer avant l'exercice, s'il en faut un. */
+export const craftedOf = ({ props }: Pick<Exercise, 'props'>) => props.find((item): item is Crafted => (CRAFTED as readonly string[]).includes(item));
+/** Jamais choisi d'office non plus : rien ne dit que l'accessoire est déjà fabriqué. */
+export const isCrafted = (exercise: Pick<Exercise, 'props'>) => craftedOf(exercise) !== undefined;
+/** Rien à acheter, à fabriquer ni à sortir. */
+export const isBare = ({ equipment, props }: Pick<Exercise, 'equipment' | 'props'>) => equipment.every((item) => item === 'partenaire') && !isCrafted({ props });
 
-/** Poids de fortune : un sac à dos, des bouteilles d'eau, un bidon, des sacs de courses. */
-const MAKESHIFT: readonly string[] = ['sac', 'bouteilles', 'bidon', 'cabas'];
+/** Poids de fortune : un sac à dos, des bouteilles d'eau, un bidon, des sacs de courses, ou un poids fabriqué. */
+const MAKESHIFT: readonly string[] = ['sac', 'bouteilles', 'bidon', 'cabas', 'boudin', 'chevilleres', 'enrouleur'];
 export const isMakeshift = ({ props }: Pick<Exercise, 'props'>) => props.some((item) => MAKESHIFT.includes(item));
 
 /** Matériel présent, dans un des lieux de la personne. */
@@ -47,6 +51,7 @@ export function alternatives(exercise: Exercise, pool: readonly Exercise[], coun
 				other.id !== exercise.id &&
 				// Un exercice à faire seul ne devient jamais un exercice à deux.
 				(!isDuo(other) || isDuo(exercise)) &&
+				(!isCrafted(other) || craftedOf(other) === craftedOf(exercise)) &&
 				APART.every((category) => (other.category === category) === (exercise.category === category))
 		)
 		.map((other) => ({

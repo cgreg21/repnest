@@ -93,6 +93,69 @@ const items: Record<AccessoryId, AccessoryText> = {
 		materials: ['2 couvertures épaisses', '1 filet antidérapant, comme sous un tapis de salon', '1 drap ou 1 grande serviette'],
 		steps: ['Pose le filet antidérapant sur un sol sec.', 'Plie chaque couverture à ta taille et pose-les l’une sur l’autre.', 'Couvre avec le drap et rentre les bords dessous.', 'Allonge-toi : tu ne dois pas sentir le sol sous tes hanches.'],
 		check: ['Pousse avec les mains : le tapis ne doit pas glisser.', 'Pas de saut ni d’équilibre debout dessus : il est trop mou.']
+	},
+	boudin: {
+		name: 'Boudin de sable',
+		use: 'Un poids souple à serrer contre soi, pour les jambes, le dos et le gainage.',
+		materials: ['1 vieille jambe de jean solide', 'Du sable sec', '3 ou 4 sacs de congélation épais', 'De la ficelle solide', 'Du ruban adhésif large'],
+		steps: ['Remplis les sacs de sable, sans les tasser, et chasse l’air.', 'Ferme chaque sac, puis double-le et entoure-le de ruban.', 'Noue un bout de la jambe de jean avec la ficelle, très serré.', 'Glisse les sacs dedans, bout à bout.', 'Noue l’autre bout. Laisse 15 cm de tissu de chaque côté : ce sont les poignées.', 'Pèse-toi avec le boudin, puis sans : la différence est son poids.'],
+		check: ['Secoue-le au-dessus d’une bâche : pas un grain ne doit sortir.', 'Tire fort sur les deux poignées : les nœuds doivent tenir.', 'Commence à 3 ou 4 kilos.']
+	},
+	chevilleres: {
+		name: 'Chevillères lestées',
+		use: 'Un petit poids aux chevilles, pour les cuisses et les fessiers.',
+		materials: ['1 paire de chaussettes hautes épaisses', '500 g à 1 kg de riz par chaussette', '2 sachets de congélation', 'De la ficelle', '2 bandes auto-agrippantes ou 2 foulards'],
+		steps: ['Pèse le même poids de riz dans deux sachets, puis ferme-les.', 'Glisse chaque sachet au milieu d’une chaussette et aplatis-le.', 'Noue la chaussette de chaque côté du sachet.', 'Enroule-la au-dessus de la cheville, par-dessus une chaussette.', 'Attache avec la bande ou le foulard, sans serrer trop fort.'],
+		check: ['Tu dois pouvoir glisser un doigt dessous.', 'Marche dans la pièce : elle ne doit ni tourner ni descendre.', 'Ne cours pas et ne saute pas avec : le choc fatigue les genoux.']
+	},
+	balle: {
+		name: 'Balle de chaussettes',
+		use: 'À serrer, à faire rouler sous le pied ou contre un mur.',
+		materials: ['3 ou 4 vieilles chaussettes', '1 élastique large'],
+		steps: ['Roule une chaussette très serré, en boule.', 'Enroule la suivante autour, dans l’autre sens.', 'Continue jusqu’à la taille d’une balle de tennis.', 'Glisse le tout dans la dernière chaussette et retourne-la deux fois.', 'Pour un massage plus ferme, prends une vraie balle de tennis.'],
+		check: ['Serre-la : elle doit résister, puis reprendre sa forme.', 'Range-la après usage : on glisse facilement dessus.']
+	},
+	echelle: {
+		name: 'Échelle au sol',
+		use: 'Des cases à suivre pour des pas rapides et précis.',
+		materials: ['Du ruban de peintre', 'Un mètre'],
+		steps: ['Choisis un sol plat et sec, avec 1 mètre libre autour.', 'Colle deux lignes de 3 mètres, à 45 centimètres l’une de l’autre.', 'Relie-les par un ruban tous les 45 centimètres.', 'Appuie sur tous les bords.', 'Dehors, trace la même échelle à la craie.'],
+		check: ['Mets des chaussures : en chaussettes, on glisse.', 'Recolle un ruban qui se lève : il fait trébucher.']
+	},
+	obstacles: {
+		name: 'Petits obstacles',
+		use: 'À passer en levant les genoux, pour la marche et l’équilibre.',
+		materials: ['Des rouleaux vides de papier absorbant', '2 boîtes en carton basses par obstacle', 'Des ciseaux'],
+		steps: ['Choisis des boîtes de 10 centimètres de haut environ.', 'Coupe une petite encoche en haut de chaque boîte.', 'Pose le rouleau dans les deux encoches, sans le fixer.', 'Place les obstacles à deux pieds de distance.'],
+		check: ['Pousse le rouleau du pied : il doit tomber tout seul.', 'Garde un appui à portée de main la première fois.', 'N’utilise jamais une boîte en bois, en verre ou en métal.']
+	},
+	carre: {
+		name: 'Carré d’équilibre',
+		use: 'Un sol un peu mou, pour faire travailler les chevilles.',
+		materials: ['1 grande serviette de bain', '1 morceau de filet antidérapant', '2 élastiques larges ou de la ficelle'],
+		steps: ['Plie la serviette en deux, puis encore, jusqu’à un carré de 40 cm.', 'Elle doit faire environ 5 centimètres d’épaisseur.', 'Attache-la avec les élastiques, près des bords.', 'Pose-la sur le filet antidérapant, à côté d’un appui solide.'],
+		check: ['Pousse-la du pied : elle ne doit pas glisser.', 'Garde toujours une main sur l’appui.', 'Pieds nus ou en chaussures, jamais en chaussettes.']
+	},
+	sangle: {
+		name: 'Sangle d’étirement',
+		use: 'Elle rallonge tes bras : tu t’étires sans arrondir le dos.',
+		materials: ['1 ceinture en tissu, ou 1 longue écharpe solide', '2 pinces à linge'],
+		steps: ['Choisis un tissu qui ne s’étire pas, d’au moins 1,80 mètre.', 'Plie chaque bout sur 15 centimètres.', 'Fais un nœud pour former une boucle où passe la main.', 'Marque le milieu avec les pinces : c’est là que va le pied. Enlève-les avant de t’étirer.'],
+		check: ['Tire fort sur les deux boucles : les nœuds doivent tenir.', 'Pas de boucle en métal contre la peau.', 'Ne la passe jamais autour du cou.']
+	},
+	brique: {
+		name: 'Brique de livres',
+		use: 'Elle rapproche le sol, pour le yoga et les étirements.',
+		materials: ['3 ou 4 gros livres de même taille', 'De la ficelle solide ou du ruban adhésif large', '1 vieille chaussette haute ou du tissu'],
+		steps: ['Empile les livres : la pile doit faire environ 10 centimètres.', 'Aligne bien les bords.', 'Attache la pile dans les deux sens, très serré.', 'Couvre-la avec le tissu et rentre ce qui dépasse.'],
+		check: ['Essaie de la tordre : aucun livre ne doit bouger.', 'Debout, elle sert d’appui léger pour la main, pas pour tout ton poids.', 'À plat, elle peut porter ton bassin.']
+	},
+	enrouleur: {
+		name: 'Enrouleur de poignets',
+		use: 'Il fait monter une bouteille en tournant un bâton, pour les avant-bras.',
+		materials: ['1 bâton de bois solide de 40 centimètres', '1 cordelette solide de 1 mètre', '1 bouteille en plastique de 50 cl ou 1 litre', 'Du ruban adhésif large'],
+		steps: ['Ponce le bâton, puis marque son milieu.', 'Noue la cordelette au milieu et couvre le nœud de ruban.', 'Attache l’autre bout au col de la bouteille, avec un double nœud.', 'Remplis la bouteille d’eau et ferme-la bien.'],
+		check: ['Soulève le bâton d’un coup sec, bouteille près du sol : rien ne doit glisser.', 'Garde les pieds écartés : la bouteille ne doit pas tomber dessus.']
 	}
 };
 const fillings: Record<Filling, string> = { eau: 'Eau', riz: 'Riz', sable: 'Sable sec' };

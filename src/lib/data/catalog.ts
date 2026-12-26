@@ -6,6 +6,7 @@ import { duo } from './duo.ts';
 import { endurance } from './endurance.ts';
 import { adaptes } from './adaptes.ts';
 import { equilibre } from './equilibre.ts';
+import { buildCrafted } from './fabrique.ts';
 import { fauteuil } from './fauteuil.ts';
 import { forme } from './forme.ts';
 import { NO_HANDS, ONE_HAND, ONE_LEG, STAND_ONE_LEG } from './membres.ts';
@@ -19,7 +20,8 @@ import type { Exercise } from './types.ts';
 import { buildVariants } from './variantes.ts';
 import { yoga } from './yoga.ts';
 
-const all: Exercise[] = [...musculation, ...renforcement, ...cardio, ...mobilite, ...equilibre, ...endurance, ...assis, ...yoga, ...forme, ...fauteuil, ...complements, ...abdos, ...souplesse, ...adaptes, ...duo, ...nouveautes, ...quotidien];
+const ready: Exercise[] = [...musculation, ...renforcement, ...cardio, ...mobilite, ...equilibre, ...endurance, ...assis, ...yoga, ...forme, ...fauteuil, ...complements, ...abdos, ...souplesse, ...adaptes, ...duo, ...nouveautes, ...quotidien];
+const all = [...ready, ...buildCrafted((id) => ready.find((exercise) => exercise.id === id)!)];
 /** Exercices de base, sans leurs variantes : c'est là que le programme et les remplacements choisissent. */
 export const core: readonly Exercise[] = all.map((exercise) => ({
 	hands: NO_HANDS.has(exercise.id) ? 0 : ONE_HAND.has(exercise.id) ? 1 : 2,

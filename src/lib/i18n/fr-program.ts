@@ -49,7 +49,10 @@ const holds: Record<Hold, (load: string) => string> = {
 	bouteille: (load) => `une bouteille pleine, environ ${load}`,
 	bouteilles: (load) => `deux bouteilles pleines, environ ${load} chacune`,
 	bidon: (load) => `un bidon rempli à environ ${load}`,
-	cabas: (load) => `deux sacs de courses, ${load} chacun`
+	cabas: (load) => `deux sacs de courses, ${load} chacun`,
+	boudin: (load) => `un boudin de ${load}`,
+	chevilleres: (load) => `environ ${load} à la cheville`,
+	enrouleur: (load) => `une bouteille d’environ ${load} au bout de la corde`
 };
 const steps: Record<Step, (amount: string, load?: string) => string> = {
 	debut: (amount) => `Première fois : vise ${amount}.`,

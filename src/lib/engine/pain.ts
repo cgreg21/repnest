@@ -1,6 +1,6 @@
 import type { Exercise } from '../data/types.ts';
 import { checkExercise, ONLY_NOTES } from './health.ts';
-import { alternatives, isAvailable, isDuo } from './select.ts';
+import { alternatives, craftedOf, isAvailable, isCrafted, isDuo } from './select.ts';
 import { isPaired, type Day, type Joint, type Place, type Profile, type Side } from './types.ts';
 
 /** Douleurs qui imposent d'arrêter et d'appeler les secours. Mêmes clés que le questionnaire. */
@@ -55,6 +55,7 @@ export function painAlternatives(
 	const pool = catalog.filter(
 		(item) =>
 			(!isDuo(item) || isDuo(sore)) &&
+			(!isCrafted(item) || craftedOf(item) === craftedOf(sore)) &&
 			item.id !== sore.id && !taken.includes(item.id) &&
 			(item.category === 'mobilite') === (sore.category === 'mobilite') &&
 			(item.category === 'cardio') === (sore.category === 'cardio') &&

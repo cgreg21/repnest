@@ -38,7 +38,10 @@ const holds: Record<Hold, (load: string) => string> = {
 	bouteille: (load) => `one full bottle, about ${load}`,
 	bouteilles: (load) => `two full bottles, about ${load} each`,
 	bidon: (load) => `a jug filled to about ${load}`,
-	cabas: (load) => `two shopping bags, ${load} each`
+	cabas: (load) => `two shopping bags, ${load} each`,
+	boudin: (load) => `a sandbag of ${load}`,
+	chevilleres: (load) => `about ${load} at the ankle`,
+	enrouleur: (load) => `a bottle of about ${load} on the cord`
 };
 const steps: ProgramMessages['set']['step'] = (step, amount, load) =>
 	({

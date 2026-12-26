@@ -5231,5 +5231,412 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: CALM,
 		mistakes: ['Leaning forward', 'Pushing your hip out too far']
+	},
+	'squat-boudin': {
+		name: 'Sandbag squat',
+		steps: [
+			'Hug the sandbag to your chest with both arms.',
+			'Place your feet shoulder-width apart.',
+			'Send your hips back and down, as if to sit.',
+			'Push through your whole foot to stand up.'
+		],
+		breathing: LOWER,
+		mistakes: ['Letting the sandbag pull your chest forward', 'Lifting your heels']
+	},
+	'souleve-roumain-boudin': {
+		name: 'Sandbag Romanian deadlift',
+		steps: [
+			'Stand holding the sandbag by both handles, arms straight.',
+			'Send your hips back, back straight, knees slightly bent.',
+			'Lower the bag along your thighs to just below your knees.',
+			'Squeeze your glutes to stand back up.'
+		],
+		breathing: LOWER,
+		mistakes: ['Rounding your back', 'Letting the bag drift away from your legs']
+	},
+	'rowing-boudin': {
+		name: 'Bent-over sandbag row',
+		steps: [
+			'Hold the sandbag by its handles and bend forward, back straight.',
+			'Let it hang below your shoulders.',
+			'Pull it toward your belly button, elbows close to your body.',
+			'Lower slowly without rounding your back.'
+		],
+		breathing: PULL,
+		mistakes: ['Standing up with each pull', 'Shrugging your shoulders toward your ears']
+	},
+	'porter-boudin': {
+		name: 'Sandbag bear-hug walk',
+		steps: [
+			'Bend your knees to pick up the sandbag, back straight.',
+			'Hug it to your chest with both arms.',
+			'Stand tall, belly tight.',
+			'Walk slowly, on the spot or moving forward.'
+		],
+		breathing: EVEN,
+		mistakes: ['Leaning back', 'Picking up the sandbag with a rounded back']
+	},
+	'developpe-sol-boudin': {
+		name: 'Sandbag floor press',
+		steps: [
+			'Lie down with knees bent, holding the sandbag by its handles.',
+			'Rest your upper arms on the floor, bag above your chest.',
+			'Push it toward the ceiling until your arms are almost straight.',
+			'Lower until your elbows touch the floor.'
+		],
+		breathing: PUSH,
+		mistakes: ['Moving the sandbag over your face', 'Dropping your elbows']
+	},
+	'pont-boudin': {
+		name: 'Sandbag glute bridge',
+		steps: [
+			'Lie down with knees bent, sandbag across your hips.',
+			'Hold it with both hands so it cannot roll.',
+			'Lift your hips by squeezing your glutes.',
+			'Lower slowly, one part of your back at a time.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arching your lower back', 'Letting the sandbag roll onto your belly']
+	},
+	'fente-arriere-boudin': {
+		name: 'Sandbag reverse lunge',
+		steps: [
+			'Stand and hug the sandbag to your chest.',
+			'Step one foot back onto the ball of your foot.',
+			'Bend both knees, chest upright.',
+			'Push through your front heel to come back.'
+		],
+		breathing: LOWER,
+		mistakes: ['Taking too short a step', 'Leaning forward under the weight']
+	},
+	'extension-genou-lestee': {
+		name: 'Ankle-weight leg extension',
+		steps: [
+			'Sit with your back straight, ankle weight fastened above your ankle.',
+			'Straighten your leg in front of you without kicking.',
+			'Hold for one second, toes toward you.',
+			'Lower over three seconds, then switch legs.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Kicking your leg up', 'Lifting your thigh off the chair']
+	},
+	'abduction-lestee': {
+		name: 'Side-lying leg raise with ankle weight',
+		steps: [
+			'Lie on your side with the ankle weight on your top leg.',
+			'Line up your head, hips and feet.',
+			'Raise your top leg, foot level.',
+			'Lower slowly, then switch sides.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Rolling your hips backward', 'Lifting too high']
+	},
+	'adduction-lestee': {
+		name: 'Inner-thigh raise with ankle weight',
+		steps: [
+			'Lie on your side with the ankle weight on your bottom leg.',
+			'Place your top foot on the floor in front of you.',
+			'Raise your straight bottom leg a few centimeters.',
+			'Lower slowly, then switch sides.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Tipping your chest forward', 'Bending the working leg']
+	},
+	'extension-hanche-lestee': {
+		name: 'Kneeling hip extension with ankle weight',
+		steps: [
+			'On hands and knees, fasten the ankle weight to one leg.',
+			'Tighten your belly, back flat.',
+			'Push your heel toward the ceiling, knee bent.',
+			'Lower slowly, then switch legs.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arching your back', 'Swinging your leg']
+	},
+	'hanche-appui-lestee': {
+		name: 'Supported back leg raise with ankle weight',
+		steps: [
+			'Stand facing a countertop with one ankle weight on.',
+			'Rest both hands on the support.',
+			'Move your straight leg back without leaning forward.',
+			'Return slowly, then switch legs.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arching your back to go higher', 'Letting go of the support']
+	},
+	'flexion-jambe-lestee': {
+		name: 'Standing leg curl with ankle weight',
+		steps: [
+			'Stand behind a sturdy chair and hold the backrest.',
+			'Fasten the ankle weight and keep your knees side by side.',
+			'Bring your heel up toward your glutes.',
+			'Lower over three seconds, then switch legs.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Moving your knee forward', 'Leaning on the chair']
+	},
+	'marche-assise-lestee': {
+		name: 'Seated march with ankle weights',
+		steps: [
+			'Sit in the middle of the chair with a weight on each ankle.',
+			'Sit tall without leaning on the backrest.',
+			'Lift one knee, then set your foot down quietly.',
+			'Carry on with the other leg at the same pace.'
+		],
+		breathing: EVEN,
+		mistakes: ['Leaning back', 'Letting your foot drop']
+	},
+	'serrage-balle': {
+		name: 'Ball squeeze',
+		steps: [
+			'Sit with your forearm on your thigh and the ball in your hand.',
+			'Squeeze the ball with all your fingers, thumb included.',
+			'Hold for two seconds without holding your breath.',
+			'Release fully, then switch hands.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Squeezing until it hurts', 'Raising your shoulder']
+	},
+	'massage-pied-balle': {
+		name: 'Foot massage with a ball',
+		steps: [
+			'Sit and place the ball under the arch of one bare foot.',
+			'Roll it from heel to toes, taking your time.',
+			'Press a little more where it feels good.',
+			'Switch feet halfway through.'
+		],
+		breathing: CALM,
+		mistakes: ['Pressing until it hurts', 'Doing it standing with nothing to hold']
+	},
+	'massage-dos-balle': {
+		name: 'Upper back massage against a wall',
+		steps: [
+			'Back to the wall, place the ball beside your spine, never on it.',
+			'Move your feet forward and lean gently into the ball.',
+			'Bend and straighten your knees a little to roll it.',
+			'Switch sides halfway through.'
+		],
+		breathing: CALM,
+		mistakes: ['Rolling over your spine or neck', 'Pressing until it hurts']
+	},
+	'balle-des-yeux': {
+		name: 'Balance, eyes on the ball',
+		steps: [
+			'Stand beside a support with one foot right in front of the other.',
+			'Rest one hand on the support and hold the ball in the other.',
+			'Raise the ball slowly, following it with your eyes and head.',
+			'Lower it again without taking your eyes off it.'
+		],
+		breathing: CALM,
+		mistakes: ['Moving your head too fast', 'Letting go of the support when dizzy']
+	},
+	'echelle-un-pied': {
+		name: 'Floor ladder, one foot per square',
+		steps: [
+			'Stand at the end of the ladder, eyes forward.',
+			'Place one foot in each square, on the ball of your foot.',
+			'Swing your arms in time with your steps.',
+			'At the end, walk back and start again.'
+		],
+		breathing: EVEN,
+		mistakes: ['Staring at your feet the whole time', 'Stepping on the tape']
+	},
+	'echelle-genoux': {
+		name: 'Floor ladder high knees',
+		steps: [
+			'Stand at the end of the ladder, chest upright.',
+			'Move forward, bringing your knees up to hip height.',
+			'Place both feet in each square, one after the other.',
+			'At the end, walk back and start again.'
+		],
+		breathing: EVEN,
+		mistakes: ['Leaning back', 'Landing on your heels']
+	},
+	'echelle-cote': {
+		name: 'Floor ladder side steps',
+		steps: [
+			'Stand sideways at the end of the ladder, knees soft.',
+			'Place your first foot in the square, then the other beside it.',
+			'Move from square to square, chest facing forward.',
+			'Go back the other way at the end of the ladder.'
+		],
+		breathing: EVEN,
+		mistakes: ['Crossing your feet', 'Jumping instead of stepping across']
+	},
+	'echelle-croisee': {
+		name: 'Floor ladder crossover steps',
+		steps: [
+			'Stand sideways at the end of the ladder.',
+			'Cross one foot in front of the other to enter the square.',
+			'Uncross into the next square, taking your time.',
+			'Speed up only once the step feels safe.'
+		],
+		breathing: EVEN,
+		mistakes: ['Going fast before you know the step', 'Turning your whole body']
+	},
+	'echelle-dedans-dehors': {
+		name: 'Floor ladder in and out',
+		steps: [
+			'Stand with both feet inside one square.',
+			'Step one foot out to the left, then the other to the right.',
+			'Bring the first foot back in, then the second.',
+			'Keep the same pace, or move up one square each round.'
+		],
+		breathing: EVEN,
+		mistakes: ['Keeping your legs stiff', 'Stepping on the tape']
+	},
+	'obstacles-genoux': {
+		name: 'High-knee hurdle step',
+		steps: [
+			'Stand beside a support with a small hurdle in front of you.',
+			'Lift your knee and pass your foot over it.',
+			'Set down your heel, then your whole foot.',
+			'Bring the other foot over, then come back the same way.'
+		],
+		breathing: CALM,
+		mistakes: ['Swinging your foot around the side', 'Looking only at the floor']
+	},
+	'obstacles-cote': {
+		name: 'Lateral hurdle step',
+		steps: [
+			'Stand with the hurdle right beside your foot.',
+			'Lift your knee and pass one foot over to the other side.',
+			'Follow with the other foot, knee high too.',
+			'Come back the other way without touching the hurdle.'
+		],
+		breathing: EVEN,
+		mistakes: ['Crossing your feet', 'Leaning your chest to get over']
+	},
+	'obstacles-saut': {
+		name: 'Small hurdle jump',
+		steps: [
+			'Stand in front of the hurdle, feet hip-width apart.',
+			'Bend your knees and swing your arms forward.',
+			'Jump over and land on your whole foot, knees bent.',
+			'Hold the landing, then walk back.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Landing with straight legs', 'Letting your knees cave in']
+	},
+	'pieds-ligne-carre': {
+		name: 'Heel-to-toe stand on a folded towel',
+		steps: [
+			'Place the folded towel beside a solid support.',
+			'Hold on and step up, one foot right in front of the other.',
+			'Hold the position with one hand on the support.',
+			'Switch your front foot halfway through.'
+		],
+		breathing: CALM,
+		mistakes: ['Staring at your feet', 'Moving away from the support']
+	},
+	'une-jambe-carre': {
+		name: 'One-leg stand on a folded towel',
+		steps: [
+			'Place the folded towel beside a solid support.',
+			'Hold on and step onto it.',
+			'Lift one foot a few centimeters, one hand on the support.',
+			'Put your foot down, then switch legs.'
+		],
+		breathing: CALM,
+		mistakes: ['Locking your knee back', 'Letting go of the support too soon']
+	},
+	'genou-leve-carre': {
+		name: 'Knee lift on a folded towel',
+		steps: [
+			'Step onto the folded towel, one hand on the support.',
+			'Lift one knee to hip height.',
+			'Hold with your hips level and eyes forward.',
+			'Lower slowly, then switch legs.'
+		],
+		breathing: CALM,
+		mistakes: ['Sinking into your standing hip', 'Leaning toward the support']
+	},
+	'mini-squat-carre': {
+		name: 'Mini squat on a folded towel',
+		steps: [
+			'Step onto the folded towel, facing a countertop.',
+			'Rest both hands on the support.',
+			'Bend your knees a little, hips back.',
+			'Come up slowly, whole foot down.'
+		],
+		breathing: LOWER,
+		mistakes: ['Rocking onto your toes', 'Going too low']
+	},
+	'ischios-sangle': {
+		name: 'Hamstring stretch with a strap',
+		steps: [
+			'Lie down, loop the strap under one foot and hold both ends.',
+			'Straighten your leg toward the ceiling, knee slightly soft.',
+			'Bring it closer by pulling gently on the strap.',
+			'Hold with your shoulders down, then switch legs.'
+		],
+		breathing: CALM,
+		mistakes: ['Pulling in jerks', 'Lifting your head and shoulders']
+	},
+	'quadriceps-sangle': {
+		name: 'Thigh stretch with a strap',
+		steps: [
+			'Lie on your stomach and loop the strap around one foot.',
+			'Bend your knee and hold the ends in one hand.',
+			'Gently pull your heel toward your glutes.',
+			'Hold with your hips down, then switch legs.'
+		],
+		breathing: CALM,
+		mistakes: ['Lifting your hips', 'Forcing your knee']
+	},
+	'mollets-sangle': {
+		name: 'Calf stretch with a strap',
+		steps: [
+			'Sit on the floor, legs in front of you, strap under the balls of your feet.',
+			'Sit tall, knees slightly soft.',
+			'Pull the strap to bring your toes toward you.',
+			'Hold steadily, then release slowly.'
+		],
+		breathing: CALM,
+		mistakes: ['Rounding your back', 'Pulling with raised shoulders']
+	},
+	'triangle-brique': {
+		name: 'Triangle, hand on a brick',
+		steps: [
+			'Step your feet wide, brick upright beside your front foot.',
+			'Stretch your arms out level.',
+			'Lean to the side and rest your hand on the brick.',
+			'Open your chest, hold, then switch sides.'
+		],
+		breathing: CALM,
+		mistakes: ['Putting all your weight on the brick', 'Tipping your chest forward']
+	},
+	'pince-brique': {
+		name: 'Standing forward fold, hands on a brick',
+		steps: [
+			'Stand with the brick in front of your feet.',
+			'Bend your knees slightly and fold from your hips.',
+			'Rest your hands on the brick, neck relaxed.',
+			'Hold, then come up slowly.'
+		],
+		breathing: CALM,
+		mistakes: ['Forcing your knees straight', 'Coming up suddenly']
+	},
+	'pont-brique': {
+		name: 'Supported bridge on a brick',
+		steps: [
+			'Lie down with knees bent and lift your hips a little.',
+			'Slide the brick flat under the bony plate below your lower back.',
+			'Rest your hips on it and relax your glutes.',
+			'To finish, lift your hips, take the brick out, then lower.'
+		],
+		breathing: CALM,
+		mistakes: ['Placing the brick under your waist', 'Turning your head during the pose']
+	},
+	'enroule-poignets': {
+		name: 'Wrist roller',
+		steps: [
+			'Stand holding the stick in front of you, bottle at the bottom.',
+			'Turn the stick one hand at a time to wind the bottle up.',
+			'Lower it the same way, keeping it under control.',
+			'Rest the bottle on the floor for a break.'
+		],
+		breathing: EVEN,
+		mistakes: ['Letting the cord unwind all at once', 'Raising your shoulders']
 	}
 };

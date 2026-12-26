@@ -74,6 +74,8 @@ describe.each([...catalog])('$id', ({ id, pattern, illustration, primary, second
 		pattern === 'gainage' ||
 		(pattern === 'equilibre' && unilateral) ||
 		strains.includes('statique') ||
+		// La tête et le bras bougent, les jambes tiennent l'équilibre.
+		id === 'balle-des-yeux' ||
 		// Demi-amplitude d'un exercice déjà vérifié en entier.
 		id.endsWith('-demi') ||
 		// Rotation de l'humérus sur lui-même : invisible de face.
@@ -81,7 +83,7 @@ describe.each([...catalog])('$id', ({ id, pattern, illustration, primary, second
 		// Petit geste par nature : la cuisse décolle à peine, le coussin s'écrase sans que les genoux bougent,
 		// ou bien tout se passe dans les poignets ou les épaules, que le dessin ne déforme pas.
 		['extension-hanche-ventre', 'serrage-coussin', 'genou-leve-assis'].includes(variantOf ?? id) ||
-		['curl-poignets-halteres', 'essorage-serviette', 'corde-assise', 'haussement-epaules-halteres', 'curl-poignets-bouteilles', 'haussement-cabas'].includes(variantOf ?? id);
+		['curl-poignets-halteres', 'essorage-serviette', 'corde-assise', 'haussement-epaules-halteres', 'curl-poignets-bouteilles', 'haussement-cabas', 'serrage-balle', 'enroule-poignets'].includes(variantOf ?? id);
 	it.skipIf(still)('contracte et étire au moins un muscle principal', () => {
 		const ranges = primary.map((muscle) => {
 			const range = (side: 1 | 2) => {

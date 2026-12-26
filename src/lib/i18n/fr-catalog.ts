@@ -62,7 +62,16 @@ const props: Record<Prop, string> = {
 	bidon: 'Bidon d’eau de 5 litres, avec poignée',
 	cabas: 'Deux sacs de courses solides',
 	balai: 'Manche à balai',
-	livre: 'Gros livre'
+	livre: 'Gros livre',
+	boudin: 'Boudin de sable fait maison',
+	chevilleres: 'Chevillères lestées faites maison',
+	balle: 'Balle de chaussettes ou de tennis',
+	echelle: 'Échelle au sol, en ruban de peintre',
+	obstacles: 'Petit obstacle qui tombe au moindre choc',
+	carre: 'Serviette pliée en carré, qui ne glisse pas',
+	sangle: 'Sangle, ceinture ou longue écharpe',
+	brique: 'Brique de livres bien attachés',
+	enrouleur: 'Enrouleur : bâton, corde et bouteille'
 };
 const wheelchair = 'Ton fauteuil, freins serrés';
 const levels: Record<Level, string> = { 1: 'Débutant', 2: 'Intermédiaire', 3: 'Avancé' };

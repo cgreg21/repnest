@@ -9,7 +9,7 @@ import type { Item } from './program-types.ts';
 import type { Day, Level, Profile } from './types.ts';
 
 /** Comment tenir la charge : `deux` = deux haltères de ce poids, `barre` = barre comprise. */
-export type Hold = 'un' | 'deux' | 'kettlebell' | 'barre' | 'machine' | 'sac' | 'bouteille' | 'bouteilles' | 'bidon' | 'cabas';
+export type Hold = 'un' | 'deux' | 'kettlebell' | 'barre' | 'machine' | 'sac' | 'bouteille' | 'bouteilles' | 'bidon' | 'cabas' | 'boudin' | 'chevilleres' | 'enrouleur';
 export interface Suggestion {
 	/** En kilos, un poids qui existe dans le matériel courant. */
 	load: number;
@@ -122,6 +122,23 @@ export const LOADS: Record<string, [reference: keyof typeof REFERENCES, share: n
 	'extension-triceps-sac': ['dbPress', 0.7, 'sac'],
 	'developpe-sol-sac': ['dbBench', 1.2, 'sac'],
 
+	'squat-boudin': ['goblet', 0.8, 'boudin'],
+	'souleve-roumain-boudin': ['dbHinge', 1, 'boudin'],
+	'rowing-boudin': ['dbRow', 1, 'boudin'],
+	'porter-boudin': ['dbHinge', 0.6, 'boudin'],
+	'developpe-sol-boudin': ['dbBench', 1.2, 'boudin'],
+	'pont-boudin': ['goblet', 1, 'boudin'],
+	'fente-arriere-boudin': ['goblet', 0.6, 'boudin'],
+	// Au bout d'une jambe tendue, un kilo compte déjà beaucoup.
+	'extension-genou-lestee': ['legExtension', 0.06, 'chevilleres'],
+	'flexion-jambe-lestee': ['legExtension', 0.05, 'chevilleres'],
+	'abduction-lestee': ['legExtension', 0.04, 'chevilleres'],
+	'adduction-lestee': ['legExtension', 0.04, 'chevilleres'],
+	'extension-hanche-lestee': ['legExtension', 0.05, 'chevilleres'],
+	'hanche-appui-lestee': ['legExtension', 0.04, 'chevilleres'],
+	'marche-assise-lestee': ['legExtension', 0.05, 'chevilleres'],
+	'enroule-poignets': ['dbCurl', 0.3, 'enrouleur'],
+
 	'squat-kettlebell': ['goblet', 1, 'kettlebell'],
 	'souleve-kettlebell': ['goblet', 1.3, 'kettlebell'],
 	'swing-kettlebell': ['goblet', 1, 'kettlebell'],
@@ -200,7 +217,10 @@ const SIZES: Record<Units, Record<'haltere' | 'bouteille' | Exclude<Hold, 'un' |
 		sac: upTo(1, 20, 1),
 		bouteille: [0.5, 1, 1.5, 2],
 		bidon: upTo(1, 10, 1),
-		cabas: upTo(1, 12, 1)
+		cabas: upTo(1, 12, 1),
+		boudin: upTo(2, 15, 1),
+		chevilleres: [0.5, 1, 1.5, 2],
+		enrouleur: [0.5, 1, 1.5, 2]
 	},
 	imperial: {
 		haltere: [3, 5, 8, ...upTo(10, 120, 5)],
@@ -210,7 +230,10 @@ const SIZES: Record<Units, Record<'haltere' | 'bouteille' | Exclude<Hold, 'un' |
 		sac: upTo(2, 44, 2),
 		bouteille: [1, 2, 3, 4],
 		bidon: upTo(2, 22, 2),
-		cabas: upTo(2, 26, 2)
+		cabas: upTo(2, 26, 2),
+		boudin: upTo(4, 34, 2),
+		chevilleres: [1, 2, 3, 4],
+		enrouleur: [1, 2, 3, 4]
 	}
 };
 

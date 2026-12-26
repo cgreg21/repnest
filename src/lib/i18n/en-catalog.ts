@@ -63,7 +63,16 @@ export const enCatalog: CatalogMessages = {
 		bidon: '5-liter water jug with a handle',
 		cabas: 'Two sturdy shopping bags',
 		balai: 'Broom handle',
-		livre: 'Thick book'
+		livre: 'Thick book',
+		boudin: 'Homemade sandbag',
+		chevilleres: 'Homemade ankle weights',
+		balle: 'Sock ball or tennis ball',
+		echelle: 'Floor ladder made of painter’s tape',
+		obstacles: 'Small hurdle that falls at the slightest touch',
+		carre: 'Towel folded into a square, non-slip',
+		sangle: 'Strap, belt or long scarf',
+		brique: 'Brick of tightly tied books',
+		enrouleur: 'Wrist roller: stick, cord and bottle'
 	},
 	wheelchair: 'Your wheelchair, brakes on',
 	levels: { 1: 'Beginner', 2: 'Intermediate', 3: 'Advanced' },
