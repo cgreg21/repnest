@@ -75,8 +75,9 @@
 			last = 0;
 			if (visible && !reduced.matches) handle = requestAnimationFrame(tick);
 		};
-		const observer = new IntersectionObserver(([entry]) => {
-			visible = entry!.isIntersecting;
+		const observer = new IntersectionObserver((entries) => {
+			// Plusieurs états livrés d'un coup : le dernier compte.
+			visible = entries.at(-1)!.isIntersecting;
 			// Le mouvement commence quand la page a fini d'arriver.
 			const busy = settled();
 			if (busy) void busy.then(sync);

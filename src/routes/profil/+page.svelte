@@ -5,6 +5,7 @@
 	import LanguageChoice from '#lib/components/LanguageChoice.svelte';
 	import ProfileCard from '#lib/components/ProfileCard.svelte';
 	import UnitsChoice from '#lib/components/UnitsChoice.svelte';
+	import { accessoriesText } from '#lib/i18n/accessories.ts';
 	import { dataText } from '#lib/i18n/data.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
@@ -181,6 +182,11 @@
 				<p class="mt-2">{isIos ? profileText().install.ios : profileText().install.android}</p>
 			{/if}
 		{/if}
+	</section>
+	<section class="py-5">
+		<h2>{accessoriesText().title}</h2>
+		<p class="mt-1 text-muted">{accessoriesText().intro}</p>
+		<a href={pathTo('/accessoires')} class="btn btn-quiet mt-3">{accessoriesText().open}</a>
 	</section>
 	<section class="py-5">
 		<h2>{sourcesText().title}</h2>

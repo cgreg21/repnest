@@ -7,8 +7,8 @@ export type Move = 'left' | 'right' | 'forward' | 'back' | 'open' | 'close';
 /** Ce qui se transforme d'un écran à l'autre, marqué par `data-morph` des deux côtés. */
 const MORPHS: Record<string, string> = {
 	'/exercices/[id]': 'morph-image', '/seance': 'morph-image',
-	'/programme/[id]': 'morph-card', '/yoga/[id]': 'morph-card', '/perso/[id]': 'morph-card',
-	'/mini': 'morph-title', '/yoga': 'morph-title', '/perso': 'morph-title'
+	'/programme/[id]': 'morph-card', '/yoga/[id]': 'morph-card', '/perso/[id]': 'morph-card', '/accessoires/[id]': 'morph-card',
+	'/mini': 'morph-title', '/yoga': 'morph-title', '/perso': 'morph-title', '/accessoires': 'morph-title'
 };
 /** Exercice en cours dans la séance ouverte. Fourni par `run.svelte.ts`, qui dépend déjà de ce fichier par les écrans. */
 export const playing: { id?: () => string | undefined } = {};

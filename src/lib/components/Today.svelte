@@ -13,6 +13,7 @@
 	import { isSession, MINI_MINUTES } from '#lib/engine/mini.ts';
 	import { activeDays } from '#lib/engine/week.ts';
 	import type { Profile } from '#lib/engine/types.ts';
+	import { accessoriesText } from '#lib/i18n/accessories.ts';
 	import { dailyText } from '#lib/i18n/daily.ts';
 	import { homeText } from '#lib/i18n/home.ts';
 	import { pathTo } from '#lib/path.ts';
@@ -106,6 +107,11 @@
 				</a>
 			</div>
 		</section>
+		<a href={pathTo('/accessoires')} class="card tile wide">
+			<Art scene="accessoires" />
+			<h3 data-morph="/accessoires">{accessoriesText().title}</h3>
+			<span class="text-sm text-muted">{accessoriesText().home}</span>
+		</a>
 		<WeekStrip {now} />
 		{#if due}<BackupReminder />{/if}
 	{/if}

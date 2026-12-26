@@ -62,9 +62,11 @@
 		};
 		blank.set(draw, box);
 		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (!entry!.isIntersecting) return;
-				const { top, bottom } = entry!.boundingClientRect;
+			(entries) => {
+				// Plusieurs états livrés d'un coup : le dernier compte.
+				const entry = entries.at(-1)!;
+				if (!entry.isIntersecting) return;
+				const { top, bottom } = entry.boundingClientRect;
 				cancel = queue(draw, top < innerHeight && bottom > 0);
 				observer.disconnect();
 			},

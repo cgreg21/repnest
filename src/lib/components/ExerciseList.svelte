@@ -45,9 +45,9 @@
 	let list: HTMLUListElement;
 	let limit = $state(reached.get(location.pathname) ?? PART);
 	const rows = $derived(items.slice(0, limit));
-	/** Bien avant d'arriver en bas, la suite se prépare. */
+	/** Bien avant d'arriver en bas, la suite se prépare. Un appareil lent livre plusieurs états d'un coup : le dernier compte. */
 	const more: Attachment = (end) => {
-		const observer = new IntersectionObserver(([entry]) => entry!.isIntersecting && (limit += PART), { rootMargin: '1500px' });
+		const observer = new IntersectionObserver((entries) => entries.at(-1)!.isIntersecting && (limit += PART), { rootMargin: '1500px' });
 		observer.observe(end);
 		return () => observer.disconnect();
 	};

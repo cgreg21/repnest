@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import AccessoryArt from '#lib/components/AccessoryArt.svelte';
 	import Describe from '#lib/components/Describe.svelte';
 	import ExerciseList from '#lib/components/ExerciseList.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
@@ -8,6 +9,7 @@
 	import Reasons from '#lib/components/Reasons.svelte';
 	import Tempo from '#lib/components/Tempo.svelte';
 	import SetDetail from '#lib/components/SetDetail.svelte';
+	import { ACCESSORIES, accessoriesFor } from '#lib/data/accessories.ts';
 	import { core, findExercise, variantsOf } from '#lib/data/catalog.ts';
 	import type { Exercise } from '#lib/data/types.ts';
 	import { assess } from '#lib/engine/assess.ts';
@@ -17,6 +19,7 @@
 	import { nextTarget } from '#lib/engine/progress.ts';
 	import { atTempo, paceOf, stepAt } from '#lib/engine/tempo.ts';
 	import { alternatives, isAvailable, isDuo, traitsOf } from '#lib/engine/select.ts';
+	import { accessoriesText } from '#lib/i18n/accessories.ts';
 	import { catalogText, exerciseText } from '#lib/i18n/catalog.ts';
 	import { formatDay } from '#lib/i18n/day.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
@@ -237,6 +240,14 @@
 			<section>
 				<h2>{t.need}</h2>
 				<p class="mt-2">{needs.join(' · ') || t.nothing}</p>
+				{#if !forbidden}
+					{#each accessoriesFor(exercise) as id (id)}
+						<a href={pathTo(`/accessoires/${id}`)} class="card mt-3 flex min-h-14 items-center gap-3 px-3 py-2">
+							<AccessoryArt {id} class="size-12 flex-none" />
+							<span class="min-w-0 flex-1"><span class="block text-sm text-muted">{accessoriesText().make} · {accessoriesText().minutes(ACCESSORIES[id].minutes)}</span><strong>{accessoriesText().items[id].name}</strong></span>
+						</a>
+					{/each}
+				{/if}
 			</section>
 			{#if !settings.advanced}<section>
 				<h2>{t.targets}</h2>

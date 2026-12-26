@@ -5,6 +5,7 @@ export const SCENES = {
 	mini: ['inclinaison-laterale', 'inclinaison-assise'],
 	yoga: ['guerrier-deux', 'torsion-assise'],
 	perso: ['curl-halteres', 'curl-assis'],
+	accessoires: ['marche-cabas', 'curl-assis-bouteilles'],
 	progres: ['course', 'propulsion-intervalles'],
 	profil: ['boxe', 'boxe-assise']
 } as const;

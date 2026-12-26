@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { advanced, announced, build, counter, exercises, heading, noOverflow } from './helpers.ts';
+import { advanced, announced, build, counter, exercises, heading, noOverflow, wholeList } from './helpers.ts';
 
 test('trouve un exercice, le filtre et ouvre sa fiche', async ({ page }) => {
 	await page.goto('/');
@@ -49,4 +49,27 @@ test('la fiche d’un exercice écarté explique pourquoi et propose des rempla�
 	await expect(swaps).not.toContainText('Squat sauté');
 	await page.goto('/exercices/inconnu');
 	await expect(heading(page)).toHaveText('Cet exercice n’existe pas.');
+});
+
+test('téléphone lent : la liste et ses dessins arrivent même si le navigateur regroupe ses annonces', async ({ page }) => {
+	// Des centaines d'exercices à faire défiler.
+	test.setTimeout(60_000);
+	// « Pas encore visible », puis « visible », livrés ensemble : seul le dernier état compte.
+	await page.addInitScript(() => {
+		const Native = window.IntersectionObserver;
+		window.IntersectionObserver = class extends Native {
+			constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+				super((entries, observer) => {
+					const last = entries.at(-1)!;
+					const before = { isIntersecting: false, boundingClientRect: last.boundingClientRect, target: last.target };
+					callback([before as IntersectionObserverEntry, ...entries], observer);
+				}, options);
+			}
+		};
+	});
+	await page.goto('/');
+	await build(page);
+	await advanced(page, '/exercices');
+	await expect(page.getByRole('main').getByRole('listitem').first().locator('.thumb svg')).toBeVisible();
+	await wholeList(page);
 });

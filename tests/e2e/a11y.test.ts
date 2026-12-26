@@ -56,7 +56,7 @@ for (const theme of ['dark', 'light'] as const) {
 		test.setTimeout(90_000);
 		await restore(page, theme);
 		await both(page, 'accueil');
-		for (const [path, wait] of [['/programme', 'Semaine'], ['/exercices', 'Exercices'], ['/exercices/squat', 'Squat'], ['/progres', 'Bilans'], ['/profil', 'Sauvegarde'], ['/profil/sources', 'Santé et sécurité'], ['/mini', 'Commencer'], ['/yoga', 'Haut du corps'], ['/yoga/yoga-complet', 'Commencer'], ['/perso', 'Force 1'], ['/perso/force', 'Commencer'], ['/perso/force/ajouter', 'C’est bon'], ['/programme/w17s1', 'Commencer']] as const) {
+		for (const [path, wait] of [['/programme', 'Semaine'], ['/exercices', 'Exercices'], ['/exercices/squat', 'Squat'], ['/progres', 'Bilans'], ['/profil', 'Sauvegarde'], ['/profil/sources', 'Santé et sécurité'], ['/accessoires', 'Sac à dos lesté'], ['/accessoires/bidon', 'Fabrication'], ['/mini', 'Commencer'], ['/yoga', 'Haut du corps'], ['/yoga/yoga-complet', 'Commencer'], ['/perso', 'Force 1'], ['/perso/force', 'Commencer'], ['/perso/force/ajouter', 'C’est bon'], ['/programme/w17s1', 'Commencer']] as const) {
 			await page.goto(path);
 			await expect(page.getByText(wait).first()).toBeVisible();
 			await both(page, path);
@@ -117,7 +117,7 @@ for (const language of ['English', 'Español']) {
 		await page.goto('/profil');
 		await page.locator('#langue').getByText(language, { exact: true }).click();
 		await expect(page.locator('html')).toHaveAttribute('lang', language === 'English' ? 'en' : 'es');
-		for (const path of ['/', '/programme', '/programme/w17s1', '/exercices', '/exercices/squat', '/progres', '/profil', '/profil/sources', '/mini', '/yoga', '/yoga/yoga-complet', '/perso', '/perso/force', '/perso/force/ajouter']) {
+		for (const path of ['/', '/programme', '/programme/w17s1', '/exercices', '/exercices/squat', '/progres', '/profil', '/profil/sources', '/accessoires', '/accessoires/bidon', '/mini', '/yoga', '/yoga/yoga-complet', '/perso', '/perso/force', '/perso/force/ajouter']) {
 			await page.goto(path);
 			await expect(page.locator('main .card').first()).toBeVisible();
 			await both(page, path);
