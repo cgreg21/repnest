@@ -192,12 +192,22 @@ export function drawGear(gear: Gear, s: Skeleton): GearShape[] {
 			if (to === 'genoux') return [front(strap(ends[1]!, ends[0]!))];
 			if (to === 'cheville' && typeof gear.from === 'string') return [back(strap(ends[1]!, ends[0]!))];
 			if (gear.from === 'mains') return [front(strap(ends[1]!, ends[0]!))];
+			// Un seul bras tire : rien ne part de l'autre main.
+			const one = gear.single && to === 'mains';
 			if (gear.from === 'pieds') {
 				const sole = (limb: Skeleton['leg']) =>
 					add(limb.end, add(polar(limb.dir, 6), polar(limb.dir + 90, s.view === 'profil' ? -7 : 0)));
-				return [back(strap(sole(s.leg2), ends[1]!)), front(strap(sole(s.leg), ends[0]!))];
+				return [...(one ? [] : [back(strap(sole(s.leg2), ends[1]!))]), front(strap(sole(s.leg), ends[0]!))];
 			}
-			return [back(strap(gear.from, ends[1]!)), front(strap(gear.from, ends[0]!)), back(circle(gear.from, 3))];
+			return [...(one ? [] : [back(strap(gear.from, ends[1]!))]), front(strap(gear.from, ends[0]!)), back(circle(gear.from, 3))];
+		}
+		case 'coussin': {
+			const [a, b] = [s.leg2.mid, s.leg.mid];
+			const [x, y] = gear.at === 'genoux' ? add(middle(a, b), [0, -6]) : gear.at;
+			const wide = gear.at === 'genoux' ? Math.max(3, Math.abs(b[0] - a[0]) / 2 - 2) : gear.size[0];
+			const high = gear.size[1];
+			const d = blob([[x - wide, y + high * 0.8], [x, y + high], [x + wide, y + high * 0.8], [x + wide, y - high * 0.8], [x, y - high], [x - wide, y - high * 0.8]], 0.6);
+			return [back(d)];
 		}
 		case 'kettlebell': {
 			const one = (limb: Skeleton['arm']): string[] => {

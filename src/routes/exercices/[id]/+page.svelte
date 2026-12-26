@@ -9,6 +9,7 @@
 	import type { Exercise } from '#lib/data/types.ts';
 	import { assess } from '#lib/engine/assess.ts';
 	import { checkExercise, safeExercises } from '#lib/engine/health.ts';
+	import { isAid } from '#lib/engine/types.ts';
 	import { adviceDose } from '#lib/engine/dose.ts';
 	import { nextTarget } from '#lib/engine/progress.ts';
 	import { alternatives, isAvailable, traitsOf } from '#lib/engine/select.ts';
@@ -95,7 +96,7 @@
 			? [
 					...exercise.equipment.map((item) => labels.equipment[item]),
 					...exercise.props.map((item) => (item === 'chaise' && sits ? t.wheelchair : t.props[item])),
-					...(exercise.aids?.length === 1 ? [labels.conditions[exercise.aids[0]!]] : [])
+					...(exercise.aids?.length === 1 && isAid(exercise.aids[0]!) ? [labels.conditions[exercise.aids[0]!]] : [])
 				]
 			: []
 	);

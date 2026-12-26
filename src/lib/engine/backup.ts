@@ -1,6 +1,7 @@
 import * as z from 'zod/mini';
 import { FLOWS } from '../data/flows.ts';
 import { PATTERNS } from '../data/types.ts';
+import { LANGUAGE_CHOICES } from '../languages.ts';
 import { PALETTES } from '../palettes.ts';
 import { MINI_PLACES, type MiniLog } from './mini.ts';
 import { PARTS, type Run } from './player.ts';
@@ -10,7 +11,7 @@ import { JOINTS, PLACES, type Profile } from './types.ts';
 
 export const BACKUP_VERSION = 1;
 /** Réglages sauvegardés. Le brouillon du questionnaire et les dates de rappel restent sur l'appareil. */
-export const BACKUP_SETTINGS = ['display', 'theme', 'palette', 'sound', 'vibration', 'calendarTime', 'activeProfile'] as const;
+export const BACKUP_SETTINGS = ['display', 'language', 'theme', 'palette', 'sound', 'vibration', 'calendarTime', 'activeProfile'] as const;
 
 export interface Backup {
 	app: 'repnest';
@@ -135,6 +136,7 @@ const run: z.ZodMiniType<Run> = z.strictObject({
 const setting = z.union([
 	z.strictObject({ key: z.literal('theme'), value: z.enum(['auto', 'light', 'dark']) }),
 	z.strictObject({ key: z.literal('display'), value: z.enum(['simple', 'avance']) }),
+	z.strictObject({ key: z.literal('language'), value: z.enum(LANGUAGE_CHOICES) }),
 	z.strictObject({ key: z.literal('palette'), value: z.enum(PALETTES) }),
 	z.strictObject({ key: z.enum(['sound', 'vibration']), value: z.boolean() }),
 	z.strictObject({ key: z.literal('calendarTime'), value: z.string().check(z.regex(/^([01]\d|2[0-3]):[0-5]\d$/)) }),

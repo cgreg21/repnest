@@ -50,6 +50,49 @@ test('en fauteuil : questions adaptées, exercices assis et silhouette dans un f
 	await expect(page.getByText(/assis/i).first()).toBeVisible();
 });
 
+test('un seul bras : questions, exercices et dessins adaptés', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 640 });
+	const seen: string[] = [];
+	await page.goto('/');
+	await build(page, {
+		limbs: ['Un seul bras valide'],
+		equipment: ['Haltères'],
+		onScreen: async (title) => {
+			seen.push(title);
+		}
+	});
+	expect(seen).toContain('As-tu un bras, une jambe ou un côté qui ne sert pas ?');
+	expect(seen).not.toContain('Marches-tu avec une prothèse de jambe ?');
+
+	await advanced(page, '/exercices');
+	const list = page.getByRole('main').getByRole('list');
+	await expect(list).toContainText('Flexion des bras aux haltères');
+	await expect(list).not.toContainText('Pompe contre un mur');
+	await page.goto('/exercices/curl-halteres');
+	await expect(page.getByText(/avec ton bras valide/)).toBeVisible();
+	await expect(page.locator('svg .faint').first()).toBeAttached();
+	await noOverflow(page, 'fiche, un bras');
+	await page.goto('/exercices/pompe');
+	await expect(page.getByText('Cet exercice demande deux mains').first()).toBeVisible();
+});
+
+test('hémiplégie : la prothèse n’est pas demandée, l’accord d’un médecin oui', async ({ page }) => {
+	const seen: string[] = [];
+	await page.goto('/');
+	await build(page, {
+		limbs: ['Un côté faible ou paralysé (hémiplégie)'],
+		details: [[/tenir debout avec un appui/, 'Oui'], [/main faible/, 'Non']],
+		cleared: true,
+		onScreen: async (title) => {
+			seen.push(title);
+		}
+	});
+	expect(seen).toEqual(expect.arrayContaining(['Peux-tu tenir debout avec un appui solide ?', 'Il te faut l’accord d’un médecin']));
+	await page.goto('/exercices/bras-joints-leves');
+	await expect(heading(page)).toHaveText('Bras joints levés, assis');
+	await expect(page.getByText('Cet exercice n’est pas pour toi')).toHaveCount(0);
+});
+
 test('une seule aide à la fois, et revenir à « Aucune aide » retire ses questions', async ({ page }) => {
 	const seen: string[] = [];
 	await page.goto('/');

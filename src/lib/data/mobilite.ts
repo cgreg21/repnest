@@ -120,8 +120,8 @@ export const mobilite: Exercise[] = [
 		secondary: ['trapezes', 'lombaires'],
 		strains: ['appui-mains', 'appui-genoux'],
 		health: {
-			osteoporose: { status: 'adapter', note: 'Tourne peu et lentement, sans jamais forcer.' },
-			hernie: { status: 'adapter', note: 'Tourne peu et lentement, sans jamais forcer.' }
+			osteoporose: { status: 'adapter', note: 'tourne-sans-forcer' },
+			hernie: { status: 'adapter', note: 'tourne-sans-forcer' }
 		},
 		unilateral: true,
 		easierId: 'rotation-debout',
@@ -393,7 +393,7 @@ export const mobilite: Exercise[] = [
 		secondary: ['abdominaux'],
 		strains: ['bras-leves'],
 		health: {
-			osteoporose: { status: 'adapter', note: 'Incline-toi peu et lentement, sans élan.' }
+			osteoporose: { status: 'adapter', note: 'incline-peu' }
 		},
 		unilateral: true,
 		easierId: 'inclinaison-assise',
@@ -604,7 +604,7 @@ export const mobilite: Exercise[] = [
 		health: {
 			cervicales: {
 				status: 'adapter',
-				note: 'Reste dans un petit mouvement. Arrête si tu sens des fourmis dans un bras.'
+				note: 'fourmis'
 			}
 		},
 		measure: 'duree',

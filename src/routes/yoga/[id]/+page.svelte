@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import { catalog, findExercise } from '#lib/data/catalog.ts';
-	import { flows } from '#lib/data/flows.ts';
+	import { flows, isEffortFlow } from '#lib/data/flows.ts';
 	import { assess } from '#lib/engine/assess.ts';
 	import { flowsFor, type FlowMinutes } from '#lib/engine/flow.ts';
 	import { catalogText, exerciseText } from '#lib/i18n/catalog.ts';
@@ -58,7 +58,7 @@
 		<p class="mt-2 text-muted">{text.text}</p>
 		<p class="mt-3 flex flex-wrap gap-2">
 			{#each flows[choice.id].positions as item (item)}<span class="chip">{t.positions[item]}</span>{/each}
-			<span class="chip">{t.poses(flow.items.length)}</span>
+			<span class="chip">{isEffortFlow(choice.id) ? t.exercises(flow.items.length) : t.poses(flow.items.length)}</span>
 		</p>
 		{#if choice.versions.length > 1}
 			<fieldset class="mt-4">
@@ -88,7 +88,7 @@
 	<details class="card mt-5 p-4">
 		<summary class="cursor-pointer font-semibold">{t.how}</summary>
 		<ul class="mt-3 list-disc space-y-2 pl-5 text-sm marker:text-mark">
-			{#each t.howText as line (line)}<li>{line}</li>{/each}
+			{#each isEffortFlow(choice.id) ? t.howEffort : t.howText as line (line)}<li>{line}</li>{/each}
 		</ul>
 	</details>
 

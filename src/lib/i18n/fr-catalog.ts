@@ -54,7 +54,8 @@ const props: Record<Prop, string> = {
 	serviette: 'Serviette',
 	sac: 'Sac à dos',
 	support: 'Banc ou chaise bien calée',
-	appui: 'Appui solide : plan de travail ou mur'
+	appui: 'Appui solide : plan de travail ou mur',
+	coussin: 'Coussin ferme ou serviette roulée'
 };
 const wheelchair = 'Ton fauteuil, freins serrés';
 const levels: Record<Level, string> = { 1: 'Débutant', 2: 'Intermédiaire', 3: 'Avancé' };
@@ -90,7 +91,27 @@ const notes: Record<Note, string> = {
 	freins: 'Dans ton fauteuil : freins serrés sauf pour rouler, dos droit, et ceinture si ton buste manque d’appui.',
 	transfert: 'Il faut quitter ton fauteuil : freins serrés, et quelqu’un à côté si besoin.',
 	'fauteuil-derriere': 'Freins serrés, ton fauteuil juste derrière toi, et quelqu’un à côté.',
-	'autre-aide': 'Prévu pour les personnes qui utilisent une aide pour se déplacer.'
+	'autre-aide': 'Version prévue pour une autre situation : aide pour marcher, bras ou jambe en moins, côté faible.',
+	'deux-bras': 'Cet exercice demande deux mains qui tiennent ou poussent.',
+	'bras-valide': 'Fais-le avec ton bras valide, et un seul poids. Si un côté doit suivre l’autre, ne fais que celui-là.',
+	'cote-faible': 'Fais travailler aussi ton côté faible, doucement et sans douleur. L’autre main peut l’aider.',
+	'bras-aide': 'Ne lève pas le bras faible plus haut que l’épaule, et ne le laisse jamais tirer par une corde ou un poids.',
+	'deux-jambes': 'Cet exercice demande de te servir de tes deux jambes.',
+	'jambe-valide': 'Fais-le avec ta jambe valide. L’autre travaille aussi si elle bouge sans douleur.',
+	'installe-toi': 'Installe-toi lentement, avec quelqu’un à côté si besoin.',
+	'tourne-sans-elan': 'Tourne peu et lentement, sans élan.',
+	'tourne-sans-forcer': 'Tourne peu et lentement, sans jamais forcer.',
+	'incline-peu': 'Incline-toi peu et lentement, sans élan.',
+	'main-tabouret': 'Pose la main sur un tabouret et tourne peu le buste.',
+	fourmis: 'Reste dans un petit mouvement. Arrête si tu sens des fourmis dans un bras.',
+	'coussin-dessous': 'Pose un coussin sous les genoux et descends moins bas.',
+	'regard-devant': 'Regarde devant toi, sans renverser la tête.',
+	'creuse-fragile': 'Cette posture creuse trop le dos pour des vertèbres fragiles.',
+	'creuse-bas': 'Cette posture creuse beaucoup le bas du dos.',
+	'appuie-disques': 'Cette position appuie sur les disques du bas du dos.',
+	'pieds-au-sol': 'Garde les pieds au sol et le dos long.',
+	'monte-peu': 'Monte peu et garde les fessiers serrés, sans pincement dans le dos.',
+	'resistance-faible': 'Résistance faible et petits mouvements. Arrête-toi si ton genou fait mal.'
 };
 
 /** Textes du catalogue. */
@@ -105,7 +126,7 @@ export const frCatalog = {
 	levels,
 	notes,
 	lead: 'Choisis un exercice pour voir le mouvement et les consignes.',
-	flows: 'Suivre une séance de yoga toute prête',
+	flows: 'Suivre une séance toute prête',
 	filters: 'Filtres',
 	all: 'Tous',
 	allMuscles: 'Tous les muscles',

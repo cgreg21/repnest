@@ -3,6 +3,7 @@
 	import { isTeen } from '#lib/engine/assess.ts';
 	import type { Phase } from '#lib/engine/questionnaire.ts';
 	import type { Profile } from '#lib/engine/types.ts';
+	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
@@ -59,7 +60,7 @@
 				<a
 					href={pathTo(`/questionnaire?partie=${phase}`)}
 					class="btn btn-quiet flex-none"
-					aria-label="{t.manage.edit} : {t.phases[phase]}">{t.manage.edit}</a
+					aria-label="{t.manage.edit}{i18n.t.colon} {t.phases[phase]}">{t.manage.edit}</a
 				>
 			</li>
 		{/each}

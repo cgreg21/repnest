@@ -33,7 +33,7 @@ export interface SetResult {
 }
 export type RunSource =
 	| { kind: 'seance'; programId: string; sessionId: string }
-	/** `flow` : enchaînement de yoga ou de souplesse. Les postures se suivent sans toucher le téléphone. */
+	/** `flow` : séance guidée. Les exercices se suivent sans toucher le téléphone. */
 	| { kind: 'mini'; place: Place; date: Day; minutes: number; flow?: FlowId };
 
 /** Séance en cours. Tout est enregistré après chaque action, donc une fermeture ne perd rien. */

@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest';
 import { catalog, findExercise } from '../../src/lib/data/catalog.ts';
-import { FLOWS, flows } from '../../src/lib/data/flows.ts';
+import { FLOWS, flows, isEffortFlow } from '../../src/lib/data/flows.ts';
 import { assess } from '../../src/lib/engine/assess.ts';
 import { flowsFor, positionOf, type Flow } from '../../src/lib/engine/flow.ts';
 import { checkExercise } from '../../src/lib/engine/health.ts';
 import { act, clock, current, startRun, tally, tick, toLogs, type Run } from '../../src/lib/engine/player.ts';
-import { AIDS } from '../../src/lib/engine/types.ts';
+import { ADAPTED } from '../../src/lib/engine/types.ts';
 import { person, random, TODAY } from './people.ts';
 import { profileOf, randomProfile } from './program.ts';
 
@@ -84,15 +84,39 @@ describe('enchaînements proposés', () => {
 	test('en fauteuil, sans les jambes : seulement assis, jusqu’à 30 minutes', () => {
 		const profile = profileOf(person(40, ['fauteuil'], { 'jambes-actives': false, moelle: false }, { clearedOn: TODAY }));
 		const choices = flowsFor(profile, catalog, TODAY);
-		expect(choices.map(({ id }) => id)).toEqual(['yoga-chaise', 'epaules']);
+		expect(choices.map(({ id }) => id)).toEqual(['yoga-chaise', 'epaules', 'renfo-assis', 'cardio-assis']);
 		for (const { versions } of choices) {
 			expect(versions).toHaveLength(3);
 			for (const { exerciseId } of versions.flatMap(({ items }) => items)) expect(get(exerciseId).posture, exerciseId).toBe('assis');
 		}
 	});
-	test.each(AIDS)('%s : au moins deux séances possibles', (aid) => {
-		const profile = profileOf(person(70, [aid], { chute: false, 'appui-jambes': false, 'jambes-actives': false, moelle: false }, { clearedOn: TODAY }));
-		expect(flowsFor(profile, catalog, TODAY).length).toBeGreaterThanOrEqual(2);
+	test.each(ADAPTED)('%s : au moins quatre séances possibles, dont du renfo et du cardio', (aid) => {
+		const profile = profileOf(person(70, [aid], { chute: false, 'appui-jambes': false, 'jambes-actives': false, moelle: false, 'prothese-jambe': false, 'debout-appui': false, 'main-active': false }, { clearedOn: TODAY }));
+		const kinds = flowsFor(profile, catalog, TODAY).map(({ id }) => flows[id].kind);
+		expect(kinds.length).toBeGreaterThanOrEqual(4);
+		expect(kinds).toEqual(expect.arrayContaining(['renfo', 'cardio']));
+	});
+	test('renfo et cardio : mise en route, efforts en séries avec du repos, puis retour au calme', () => {
+		for (const level of [1, 2, 3] as const) {
+			for (const { id, versions } of flowsFor(profileOf({ level }), catalog, TODAY).filter((item) => isEffortFlow(item.id))) {
+				for (const { minutes, items } of versions) {
+					const label = `${id} ${minutes} niveau ${level}`;
+					const planned = new Set(flows[id].steps.filter((step) => step.effort).flatMap((step) => step.ids));
+					const calm = new Set(flows[id].steps.filter((step) => !step.effort).flatMap((step) => step.ids));
+					const efforts = items.filter(({ rest }) => rest >= 20);
+					expect(efforts.length, label).toBeGreaterThanOrEqual(5);
+					expect(calm.has(items[0]!.exerciseId), label).toBe(true);
+					expect(flows[id].close, label).toContain(items.at(-1)!.exerciseId);
+					for (const { exerciseId, sets, amount } of items) {
+						expect(sets, label).toBeLessThanOrEqual(planned.has(exerciseId) ? 3 : 1);
+						if (planned.has(exerciseId)) expect([30, 40], label).toContain(amount[0]);
+						if (flows[id].kind === 'cardio') expect(get(exerciseId).impact, label).toBe('faible');
+					}
+				}
+			}
+		}
+		const long = versionOf('abdos', 30).items;
+		expect(Math.max(...long.map(({ sets }) => sets))).toBe(3);
 	});
 	test('plus de temps pour changer de posture dès 65 ans, et pour aller au sol', () => {
 		const rests = (age: number) => {
@@ -106,7 +130,7 @@ describe('enchaînements proposés', () => {
 
 describe('déroulé', () => {
 	test('tout se suit sans toucher le téléphone, dans la durée annoncée', () => {
-		for (const [id, minutes] of [['souplesse', 10], ['dos', 20]] as const) {
+		for (const [id, minutes] of [['souplesse', 10], ['dos', 20], ['abdos', 20], ['cardio-doux', 10]] as const) {
 			const flow = versionOf(id, minutes);
 			let run = act(start(flow), { type: 'demarrer' }, T);
 			let second = 0;

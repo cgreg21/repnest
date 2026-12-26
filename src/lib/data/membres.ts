@@ -1,0 +1,60 @@
+/**
+ * Ce qu'un exercice demande aux bras et aux jambes, relu à la main. Un exercice absent de ces listes
+ * demande deux mains, et deux jambes : un oubli écarte l'exercice, il ne met personne en danger.
+ */
+const list = (text: string): ReadonlySet<string> => new Set(text.trim().split(/\s+/));
+
+/** Les bras restent libres ou posés. */
+export const NO_HANDS = list(`
+	assis-debout squat squat-sumo chaise-mur fente-arriere fente-avant fente-laterale squat-bulgare montee-marche
+	pont-fessier pont-une-jambe charniere-hanche souleve-une-jambe mollets-debout abduction-allongee
+	abaisse-jambes velo-au-sol rotation-debout marche-gainee marche-sur-place marche-rapide course montees-genoux
+	talons-fesses pas-lateral patineur corde-imaginaire step squat-saute bascule-bassin
+	etirement-ischios-sol etirement-hanche etirement-adducteurs etirement-ischios-debout squat-profond-tenu
+	extension-dos-debout pas-lateral-elastique presse-cuisses extension-jambes-machine flexion-jambes-machine
+	extension-genou-bureau mollets-assis marche-assise inclinaison-cou chat-vache-assis inclinaison-assise
+	marche-cote course-fractionnee course-cote foulees-bondissantes pas-chasses
+	recul-assis talons-pointes-assis fessier-assis ischios-assis respiration-ventre buste-avant-assis
+	flexion-cote-assise buste-sans-dossier crunch-assis
+	pince-debout papillon bateau savasana coquille fente-sautee saut-groupe pas-croises squat-cosaque fente-croisee
+	pont-marche adduction-allongee talons-avant coups-de-pied
+	crunch crunch-jambes-levees crunch-inverse double-crunch releve-buste battements-jambes
+	demi-pont sauterelle tete-genou jambes-au-mur
+`);
+
+/** Se fait aussi avec un seul bras : un seul poids, un seul côté, ou une seule main sur l'appui. */
+export const ONE_HAND = list(`
+	fente-arriere-halteres souleve-roumain-halteres developpe-sol-halteres developpe-epaules-halteres
+	elevations-laterales curl-halteres marche-fermier mollets-halteres squat-bulgare-halteres
+	rowing-kettlebell porter-valise curl-elastique kickback-elastique
+	fente-appui superman nageur dead-bug gainage-creux jumping-jack boxe velo genou-poitrine posture-enfant
+	etirement-mollets mobilite-cheville balancement-jambe ouverture-poitrine cercles-bras inclinaison-laterale
+	serrage-omoplates extension-hanche-bureau abduction-bureau cercles-poignets
+	pieds-decales pieds-ligne-appui pieds-ligne une-jambe-appui une-jambe transfert-poids pointes-talons
+	pas-cotes marche-ligne marche-arriere pas-obstacle etoile-equilibre fente-genou-leve mollets-une-jambe
+	elliptique elliptique-arriere elliptique-intervalles marche-nordique marche-chien marche-chien-rythmee course-chien
+	poussee-haute-assise rameur-assis rotation-assise developpe-epaules-assis elevations-assises curl-assis
+	moulinets-assis boxe-assise pantin-assis atteinte-assise inclinaison-equilibre-assise torsion-assise
+	inclinaison-cote-assise poitrine-assise cercles-epaules
+	montagne chaise-yoga guerrier-un guerrier-deux triangle arbre guerrier-trois
+	pectoraux-mur assis-debout-appui mini-squat-appui mollets-appui hanche-appui marche-appui marche-canne
+	coude-genou squat-bras-leves ecarte-bras-assis bras-en-y-assis rotation-externe-assise mains-contre-cuisses
+	bucheron-assis pantin-bras-assis crawl-assis uppercuts-assis bras-au-ciel-assis demi-tour-bras-assis
+	curl-marteau fente-marchee-halteres montee-marche-halteres souleve-une-jambe-haltere squat-presse-halteres
+	developpe-kettlebell epaule-kettlebell barre-front-halteres oiseau-halteres elevations-frontales
+	rowing-penche-halteres squat-sumo-haltere pont-fessier-haltere curl-concentre
+	rotation-russe portefeuille jack-sans-saut saut-etoile
+	crunch-mains-dos crunch-croise toucher-talons crunch-toucher-pieds crunch-bras-tendus
+	angle-cote croissant-lune quadriceps-ventre ecart-assis inclinaison-tailleur torsion-allongee
+`);
+
+/** Au sol ou assis, avec une seule jambe : elle travaille seule, ou le buste et les bras font tout. */
+export const ONE_LEG = list(`
+	presse-cuisses extension-jambes-machine flexion-jambes-machine extension-genou-bureau mollets-assis marche-assise
+	talons-pointes-assis pantin-assis ischios-assis
+	developpe-sol-halteres developpe-crush barre-front-halteres
+	nageur superman pont-une-jambe abduction-allongee sauterelle cobra sphinx quadriceps-ventre
+	crunch crunch-mains-dos crunch-jambes-levees crunch-croise crunch-inverse crunch-toucher-pieds crunch-bras-tendus
+	double-crunch crunch-haltere releve-buste abaisse-jambes dead-bug gainage-creux portefeuille rotation-russe
+	genou-poitrine bascule-bassin etirement-ischios-sol tete-genou ischios-allonge jambes-au-mur torsion-allongee savasana
+`);

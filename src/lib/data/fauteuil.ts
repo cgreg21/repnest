@@ -1,4 +1,4 @@
-import { AIDS, type Aid } from '../engine/types.ts';
+import { ADAPTED, LIMBS } from '../engine/types.ts';
 import type { Point, Pose } from '../silhouette/types.ts';
 import { chair, dos, face, foot, held, loop, maker, profil, reps, seated, seatedFront } from './build.ts';
 import type { Exercise } from './types.ts';
@@ -8,7 +8,7 @@ import type { Exercise } from './types.ts';
  * Le renforcement est réservé à qui ne peut pas s'entraîner debout sans se tenir ni au sol : les
  * autres, canne comprise, ont mieux.
  */
-const SEATED: readonly Aid[] = ['deambulateur', 'bequilles', 'fauteuil'];
+const SEATED = ['deambulateur', 'bequilles', 'fauteuil', ...LIMBS] as const;
 const everywhere = ['maison', 'salle', 'exterieur', 'travail'] as const;
 const both = ['grossesse', 'post-partum'] as const;
 const common = {
@@ -112,7 +112,7 @@ export const fauteuil: Exercise[] = [
 		primary: ['obliques'],
 		secondary: ['lombaires', 'abdominaux'],
 		strains: [],
-		health: { osteoporose: { status: 'adapter', note: 'Incline-toi peu et lentement, sans élan.' } },
+		health: { osteoporose: { status: 'adapter', note: 'incline-peu' } },
 		illustration: face(
 			[
 				seatedFront({ a: [-70, -86] }, { arm2: { a: [250, 266] } }),
@@ -138,9 +138,9 @@ export const fauteuil: Exercise[] = [
 		unilateral: true,
 		easierId: 'rotation-assise',
 		health: {
-			lombaires: { status: 'adapter', note: 'Tourne peu et lentement, sans élan.' },
-			hernie: { status: 'adapter', note: 'Tourne peu et lentement, sans élan.' },
-			osteoporose: { status: 'adapter', note: 'Tourne peu et lentement, sans élan.' }
+			lombaires: { status: 'adapter', note: 'tourne-sans-elan' },
+			hernie: { status: 'adapter', note: 'tourne-sans-elan' },
+			osteoporose: { status: 'adapter', note: 'tourne-sans-elan' }
 		},
 		illustration: face(
 			[
@@ -211,7 +211,7 @@ export const fauteuil: Exercise[] = [
 
 	/* Assouplissements */
 	ease('triceps-etire-assis', {
-		aids: AIDS,
+		aids: ADAPTED,
 		primary: ['triceps'],
 		secondary: ['dorsaux'],
 		strains: ['bras-leves'],

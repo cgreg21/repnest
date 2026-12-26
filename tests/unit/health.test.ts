@@ -179,7 +179,7 @@ describe('filtre', () => {
 
 	it('laisse un exercice durcir une règle, jamais l’assouplir', () => {
 		const who = person(40, ['genou']);
-		const own = (state: 'interdit' | 'adapter') => ({ genou: { status: state, note: 'Consigne propre' } });
+		const own = (state: 'interdit' | 'adapter') => ({ genou: { status: state, note: 'genou-court' as const } });
 		expect(status({ health: own('interdit') }, who)).toBe('interdit');
 		expect(status({ strains: ['genou-profond'], health: own('adapter') }, who)).toBe('interdit');
 	});
@@ -220,6 +220,8 @@ describe('filtre', () => {
 			const who = randomPerson(r);
 			const item = randomExercise(r);
 			const extra = r.pick(CONDITIONS);
+			// Un exercice réservé à cette situation s'ouvre avec elle : c'est voulu.
+			if ((item.aids as readonly string[] | undefined)?.includes(extra)) continue;
 			const more = { ...who, health: { ...who.health, conditions: [...new Set([...who.health.conditions, extra])] } };
 			expect(rank[checkExercise(item, more, TODAY).status], `${extra} ${JSON.stringify({ who, item })}`).toBeGreaterThanOrEqual(
 				rank[checkExercise(item, who, TODAY).status]

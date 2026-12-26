@@ -112,7 +112,7 @@ test('la carte s’ouvre en séance, et le retour garde la semaine choisie', asy
 
 test('le titre d’une carte de l’accueil devient celui de sa page', async ({ page }) => {
 	await start(page);
-	for (const [link, title] of [['Choisir ma mini-séance', 'Mini-séance du jour'], ['Choisir une séance', 'Yoga et souplesse']] as const) {
+	for (const [link, title] of [['Choisir ma mini-séance', 'Mini-séance du jour'], ['Choisir une séance', 'Séances guidées']] as const) {
 		await page.getByRole('link', { name: link }).click();
 		await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
 		await still(page);

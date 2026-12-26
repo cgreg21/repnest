@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { settled } from '../motion.ts';
 	import { profiles } from '../state/profiles.svelte.ts';
-	import { withAid } from './aid.ts';
+	import { unusedLimbs, withAid } from './aid.ts';
 	import { drawFigure, frameOf, type Frame, type Highlight } from './render.ts';
 	import { buildSkeleton, poseAt } from './skeleton.ts';
 	import type { Illustration, Sex } from './types.ts';
@@ -29,7 +29,8 @@
 		class: className = ''
 	}: Props = $props();
 
-	const illustration = $derived(withAid(original, profiles.active?.health.conditions));
+	const illustration = $derived(withAid(original, profiles.active?.health));
+	const unused = $derived(unusedLimbs(original, profiles.active?.health));
 	const id = $props.id();
 	let svg: SVGSVGElement;
 	let time = $state(0);
@@ -43,7 +44,8 @@
 			),
 			sex,
 			illustration.gear,
-			highlight
+			highlight,
+			unused
 		)
 	);
 
@@ -100,7 +102,7 @@
 	</defs>
 	{#each layers as layer, i (i)}
 		<path
-			class={layer.role}
+			class={[layer.role, layer.faint && 'faint']}
 			d={layer.d}
 			fill={layer.role === 'm1'
 				? `url(#${id}-glow)`
@@ -126,6 +128,9 @@
 	}
 	.shade {
 		stop-color: var(--plate);
+	}
+	.faint {
+		opacity: 0.22;
 	}
 	.body {
 		fill: var(--body);

@@ -34,6 +34,7 @@ export type StepId =
 	| 'materiel'
 	| ScreeningQuestion
 	| 'aide'
+	| 'membres'
 	| 'articulations'
 	| 'general'
 	| Detail
@@ -70,7 +71,7 @@ export function stepsFor(draft: Draft, today: Day): Step[] {
 	add('corps', 'proportions');
 	add('objectif', 'niveau', 'objectif', 'rythme', 'jours');
 	add('materiel', 'lieux', 'materiel');
-	add('sante', ...SCREENING, 'aide', 'articulations', 'general');
+	add('sante', ...SCREENING, 'aide', 'membres', 'articulations', 'general');
 	if (draft.birth && draft.sex) {
 		const person = { birth: draft.birth, sex: draft.sex, health: draft.health };
 		add('sante', ...askedDetails(person, today));
@@ -136,6 +137,8 @@ export function isAnswered(id: StepId, draft: Draft, today: Day): boolean {
 		case 'jambes-actives':
 		case 'debout-appui':
 		case 'moelle':
+		case 'prothese-jambe':
+		case 'main-active':
 			return health.details[id] !== undefined;
 		default:
 			return true;

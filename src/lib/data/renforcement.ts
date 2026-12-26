@@ -930,9 +930,9 @@ export const renforcement: Exercise[] = [
 		intensity: 'legere',
 		strains: [],
 		health: {
-			lombaires: { status: 'adapter', note: 'Tourne peu et lentement, sans élan.' },
-			hernie: { status: 'adapter', note: 'Tourne peu et lentement, sans élan.' },
-			osteoporose: { status: 'adapter', note: 'Tourne peu et lentement, sans élan.' }
+			lombaires: { status: 'adapter', note: 'tourne-sans-elan' },
+			hernie: { status: 'adapter', note: 'tourne-sans-elan' },
+			osteoporose: { status: 'adapter', note: 'tourne-sans-elan' }
 		},
 		maternity: ['grossesse', 'post-partum'],
 		harderId: 'rotation-elastique',

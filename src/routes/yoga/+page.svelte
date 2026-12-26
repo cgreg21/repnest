@@ -3,7 +3,7 @@
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { catalog, findExercise } from '#lib/data/catalog.ts';
-	import { flows } from '#lib/data/flows.ts';
+	import { FLOW_KINDS, flows } from '#lib/data/flows.ts';
 	import { assess } from '#lib/engine/assess.ts';
 	import { flowsFor, type FlowChoice } from '#lib/engine/flow.ts';
 	import { flowsText } from '#lib/i18n/flows.ts';
@@ -19,9 +19,7 @@
 	const blocked = $derived(profile ? assess(profile, now).blocks.length > 0 : false);
 	const choices = $derived(profile && !blocked ? flowsFor(profile, catalog, now) : []);
 	const groups = $derived(
-		(['yoga', 'souplesse'] as const)
-			.map((kind) => ({ kind, items: choices.filter(({ id }) => flows[id].yoga === (kind === 'yoga')) }))
-			.filter(({ items }) => items.length > 0)
+		FLOW_KINDS.map((kind) => ({ kind, items: choices.filter(({ id }) => flows[id].kind === kind) })).filter(({ items }) => items.length > 0)
 	);
 	/** Image de la séance : une posture du milieu, plus parlante que la mise en route. */
 	const cover = ({ versions }: FlowChoice) => findExercise(versions[0]!.items[Math.floor(versions[0]!.items.length / 2)]!.exerciseId)!;

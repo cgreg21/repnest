@@ -10,7 +10,7 @@ process.on('exit', () => server.kill());
 await new Promise((resolve) => server.stdout.once('data', resolve));
 const browser = await chromium.launch();
 const open = async () => {
-	const context = await browser.newContext({ viewport: { width: 360, height: 800 }, serviceWorkers: 'block' });
+	const context = await browser.newContext({ locale: 'fr-FR', viewport: { width: 360, height: 800 }, serviceWorkers: 'block' });
 	return context.newPage();
 };
 const slow = async (page) => (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });

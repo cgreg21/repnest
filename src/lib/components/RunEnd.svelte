@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
+	import { isEffortFlow } from '#lib/data/flows.ts';
 	import { act, flowOf, tally, type Run } from '#lib/engine/player.ts';
 	import { RATINGS, type Rating } from '#lib/engine/program-types.ts';
 	import type { Profile } from '#lib/engine/types.ts';
@@ -57,7 +58,7 @@
 {:else}
 	<dl class="card mt-5 grid grid-cols-2 divide-x divide-line py-5 text-center">
 		<div class="flex flex-col-reverse gap-1">
-			<dt class="text-sm text-muted">{flow ? t.poses : t.sets}</dt>
+			<dt class="text-sm text-muted">{flow && !isEffortFlow(flow) ? t.poses : t.sets}</dt>
 			<dd class="font-display text-2xl">{count.done}<span class="text-base text-muted">{` / ${count.total}`}</span></dd>
 		</div>
 		<div class="flex flex-col-reverse gap-1">

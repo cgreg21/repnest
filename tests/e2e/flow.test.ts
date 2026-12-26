@@ -16,10 +16,10 @@ test('séance de yoga : du choix à la fin, sans toucher le téléphone', async 
 	await page.goto('/');
 	await build(page);
 	await page.getByRole('link', { name: 'Choisir une séance' }).click();
-	await expect(heading(page)).toHaveText('Yoga et souplesse');
+	await expect(heading(page)).toHaveText('Séances guidées');
 	await page.getByRole('link', { name: /Yoga complet/ }).click();
 	await expect(heading(page)).toHaveText('Yoga complet');
-	const list = page.getByRole('list', { name: 'Postures de la séance' });
+	const list = page.getByRole('list', { name: 'Contenu de la séance' });
 	const twenty = await list.getByRole('listitem').count();
 	await page.getByText('10 min', { exact: true }).click();
 	await expect(list.getByRole('listitem')).not.toHaveCount(twenty);
@@ -49,6 +49,25 @@ test('séance de yoga : du choix à la fin, sans toucher le téléphone', async 
 	expect(done.exerciseIds).toHaveLength(poses);
 	await page.goto('/progres');
 	await expect(page.locator('dl div').filter({ hasText: /^\s*1\s*Séances|Séances\s*1/ })).toBeVisible();
+});
+
+test('séance d’abdos : exercices, consignes d’effort et fin avec les séries', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 640 });
+	await page.goto('/');
+	await build(page);
+	await page.goto('/yoga');
+	for (const kind of ['Yoga', 'Souplesse', 'Renfo', 'Cardio']) await expect(page.getByRole('heading', { name: kind, exact: true })).toBeVisible();
+	await expect(page.getByRole('link', { name: /Cardio sans saut/ })).toBeVisible();
+	await noOverflow(page, 'liste');
+	await page.getByRole('link', { name: /^Abdos/ }).click();
+	await expect(heading(page)).toHaveText('Abdos');
+	await expect(page.getByText(/^\d+ exercices$/)).toBeVisible();
+	await page.getByText('Comment ça se passe').click();
+	await expect(page.getByText('Souffle pendant l’effort, sans jamais bloquer l’air.')).toBeVisible();
+	await noOverflow(page, 'détail');
+	await button(page, 'Commencer').click();
+	await expect(page.getByRole('main').getByText('Abdos', { exact: true })).toBeVisible();
+	await noOverflow(page, 'séance');
 });
 
 test('en fauteuil : seulement des séances assises, dans son fauteuil', async ({ page }) => {

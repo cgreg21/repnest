@@ -22,7 +22,7 @@ export const frPlayer = {
 	quitHint: 'La séance reste enregistrée. Tu pourras la reprendre.',
 	stop: 'Terminer',
 	set: (set: number, total: number) => `Série ${set} sur ${total}`,
-	side: (side: 1 | 2) => (side === 1 ? 'Premier côté' : 'Autre côté'),
+	side: (side: 1 | 2): string => (side === 1 ? 'Premier côté' : 'Autre côté'),
 	ramp: 'Série de préparation',
 	exercise: (index: number, total: number) => `Exercice ${index} sur ${total}`,
 	reps: (count: number) => plural(count, 'répétition'),
@@ -83,9 +83,13 @@ export const frPlayer = {
 			'Appelle le 15 ou le 112 tout de suite et décris ce que tu ressens.',
 			'Ne reprends pas l’effort, même si cela passe.'
 		],
-		call15: 'Appeler le 15',
-		call112: 'Appeler le 112',
-		text114: 'Tu ne peux pas parler ou entendre ? Envoie un SMS au 114.',
+		/** Numéros d'urgence là où l'on parle cette langue, le plus utile d'abord. */
+		calls: [
+			{ number: '15', label: 'Appeler le 15' },
+			{ number: '112', label: 'Appeler le 112' }
+		],
+		/** Autre moyen d'appeler à l'aide. `href` : ce que le téléphone ouvre. */
+		other: { text: 'Tu ne peux pas parler ou entendre ? Envoie un SMS au 114.', href: 'sms:114' } as { text: string; href?: string },
 		blocked: 'Les séances sont bloquées jusqu’à l’accord d’un médecin.',
 		close: 'Fermer la séance',
 		mistake: 'C’était une erreur',

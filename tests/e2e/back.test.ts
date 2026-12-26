@@ -13,6 +13,20 @@ const calm = (page: Page) => expect(page.locator('html:not([data-move])')).toBeA
 const phoneBack = (page: Page) => page.evaluate(() => history.back());
 const tab = (page: Page, name: string) => page.getByRole('navigation').getByRole('link', { name }).click();
 const at = (page: Page, path: string) => expect.poll(() => new URL(page.url()).pathname).toBe(path);
+/** Note l'adresse des entrées où l'on arrive : le téléphone en montre l'image pendant le geste. */
+const watch = (page: Page) =>
+	page.evaluate(() => {
+		const first = !(window as any).places;
+		(window as any).places = [];
+		if (!first) return;
+		const { stopImmediatePropagation } = Event.prototype;
+		// L'application arrête l'événement avant nous : on passe par elle.
+		Event.prototype.stopImmediatePropagation = function () {
+			if (this.type === 'popstate') (window as any).places.push(location.pathname);
+			stopImmediatePropagation.call(this);
+		};
+	});
+const places = (page: Page) => page.evaluate(() => (window as any).places as string[]);
 const entries = (page: Page) => page.evaluate(() => history.length);
 
 test('le bouton du téléphone suit les écrans de l’application, pas l’historique du navigateur', async ({ page }) => {
@@ -28,7 +42,8 @@ test('le bouton du téléphone suit les écrans de l’application, pas l’hist
 	await page.getByRole('main').getByRole('listitem').first().getByRole('link').click();
 	await expect(page.getByRole('heading', { name: 'Comment faire' })).toBeVisible();
 	await calm(page);
-	expect(await entries(page)).toBe(before);
+	// Une entrée par écran ouvert au-dessus de l'accueil, jamais une par visite.
+	expect(await entries(page)).toBe(before + 1);
 
 	await phoneBack(page);
 	await at(page, '/exercices');
@@ -42,8 +57,71 @@ test('le bouton du téléphone suit les écrans de l’application, pas l’hist
 	await page.evaluate(() => history.forward());
 	await page.waitForTimeout(200);
 	await at(page, '/');
-	expect(await entries(page)).toBe(before);
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aujourd’hui');
 	expect(errors).toEqual([]);
+});
+
+test('au retour, aucun autre écran ne s’affiche avant le bon, ni dans l’image du geste ni dans la page', async ({ page }) => {
+	// Avant l'application : l'adresse de l'entrée où l'on arrive est celle dont le téléphone montre l'image.
+	await page.addInitScript(() => {
+		const seen = ((window as any).seen = { places: [] as string[], titles: [] as string[] });
+		addEventListener('popstate', () => seen.places.push(location.pathname), { capture: true });
+		new MutationObserver(() => {
+			const title = document.querySelector('main h1')?.textContent?.trim();
+			if (title && title !== seen.titles.at(-1)) seen.titles.push(title);
+		}).observe(document, { subtree: true, childList: true, characterData: true });
+	});
+	await start(page);
+	await tab(page, 'Aujourd’hui');
+	await calm(page);
+	await tab(page, 'Exercices');
+	await page.getByRole('main').getByRole('listitem').first().getByRole('link').click();
+	await expect(page.getByRole('heading', { name: 'Comment faire' })).toBeVisible();
+	await calm(page);
+	await page.getByRole('banner').getByRole('link', { name: 'Profil et réglages' }).click();
+	await at(page, '/profil');
+	await calm(page);
+	const detail = await page.evaluate(() => (window as any).seen.titles.at(-2) as string);
+	for (const [path, title] of [[/^\/exercices\/.+/, detail], [/^\/exercices$/, 'Exercices'], [/^\/$/, 'Aujourd’hui']] as const) {
+		await page.evaluate(() => ((window as any).seen.titles.length = (window as any).seen.places.length = 0));
+		await phoneBack(page);
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+		await calm(page);
+		const { places, titles } = await page.evaluate(() => (window as any).seen);
+		expect(places).toHaveLength(1);
+		expect(places[0]).toMatch(path);
+		expect(titles).toEqual([title]);
+	}
+});
+
+test('la flèche de la barre et le bouton du téléphone se mélangent sans se décaler', async ({ page }) => {
+	await start(page);
+	const arrow = page.getByRole('banner').getByRole('button', { name: 'Retour' });
+	await tab(page, 'Exercices');
+	await page.getByRole('main').getByRole('listitem').first().getByRole('link').click();
+	await expect(page.getByRole('heading', { name: 'Comment faire' })).toBeVisible();
+	await calm(page);
+	await page.getByRole('banner').getByRole('link', { name: 'Progrès' }).click();
+	await at(page, '/progres');
+	await calm(page);
+	await arrow.click();
+	await expect(page.getByRole('heading', { name: 'Comment faire' })).toBeVisible();
+	await calm(page);
+	await phoneBack(page);
+	await at(page, '/exercices');
+	await calm(page);
+	// Un onglet referme tout ce qui était ouvert.
+	await page.getByRole('main').getByRole('listitem').first().getByRole('link').click();
+	await expect(page.getByRole('heading', { name: 'Comment faire' })).toBeVisible();
+	await calm(page);
+	await tab(page, 'Programme');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Programme');
+	await calm(page);
+	await phoneBack(page);
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aujourd’hui');
+	await calm(page);
+	await phoneBack(page);
+	await expect(page.getByText('Appuie encore une fois sur Retour pour quitter.')).toBeVisible();
 });
 
 test('le bouton du téléphone ferme d’abord le volet ouvert', async ({ page }) => {
@@ -52,11 +130,21 @@ test('le bouton du téléphone ferme d’abord le volet ouvert', async ({ page }
 	await page.getByRole('button', { name: /agenda/i }).click();
 	const dialog = page.getByRole('dialog');
 	await expect(dialog).toBeVisible();
+	await watch(page);
 	await phoneBack(page);
 	await expect(dialog).toBeHidden();
 	await at(page, '/programme');
+	expect(await places(page)).toEqual(['/programme']);
+	// Fermé par son bouton, il ne laisse rien derrière lui : le retour suivant change d'écran.
+	await page.getByRole('button', { name: /agenda/i }).click();
+	await dialog.press('Escape');
+	await expect(dialog).toBeHidden();
+	await page.waitForTimeout(100);
+	await watch(page);
 	await phoneBack(page);
 	await at(page, '/');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aujourd’hui');
+	expect(await places(page)).toEqual(['/']);
 });
 
 test('dans le questionnaire, le retour recule d’une question', async ({ page }) => {
@@ -65,9 +153,16 @@ test('dans le questionnaire, le retour recule d’une question', async ({ page }
 	await page.getByLabel('Prénom ou surnom').fill('Sam');
 	await page.getByRole('button', { name: 'Continuer' }).click();
 	await expect(page.getByLabel('Mois')).toBeVisible();
+	await watch(page);
 	await phoneBack(page);
 	await expect(page.getByLabel('Prénom ou surnom')).toHaveValue('Sam');
 	await at(page, '/questionnaire');
+	// L'image du geste est le questionnaire, pas l'accueil.
+	expect((await places(page))[0]).toBe('/questionnaire');
+	await phoneBack(page);
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Avant de commencer');
+	await phoneBack(page);
+	await expect(page.getByText('Appuie encore une fois sur Retour pour quitter.')).toBeVisible();
 });
 
 test('une séance quittée avec le retour reste en cours', async ({ page }) => {
@@ -149,6 +244,26 @@ test('la barre du haut mène au profil et affiche le titre une fois la page déf
 	await bar.getByRole('button', { name: 'Retour' }).click();
 	await at(page, '/exercices');
 	await expect.poll(() => page.evaluate(() => scrollY)).toBe(600);
+});
+
+test('la barre du haut n’a ni fond, ni flou, ni trait tant que la page n’a pas défilé', async ({ page }) => {
+	await start(page);
+	const look = () =>
+		page.getByRole('banner').first().evaluate((bar) => {
+			const { backgroundColor, backdropFilter, borderBottomColor } = getComputedStyle(bar);
+			return [backgroundColor, borderBottomColor, backdropFilter];
+		});
+	const bare = ['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)', 'blur(0px) saturate(1)'];
+	for (const path of ['/', '/exercices', '/profil', '/exercices/squat']) {
+		await page.goto(path);
+		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+		expect(await look(), path).toEqual(bare);
+	}
+	await page.evaluate(() => scrollTo(0, 300));
+	await expect.poll(async () => (await look())[2]).toBe('blur(20px) saturate(1.6)');
+	expect((await look())[0]).not.toBe(bare[0]);
+	await page.evaluate(() => scrollTo(0, 0));
+	await expect.poll(look).toEqual(bare);
 });
 
 test('un volet se ferme en le tirant vers le bas', async ({ page }) => {

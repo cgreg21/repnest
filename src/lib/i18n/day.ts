@@ -12,9 +12,9 @@ type Style = keyof typeof STYLES;
 /** Créer un formateur coûte cher : un seul par langue et par style. */
 const made = new Map<string, Intl.DateTimeFormat>();
 function formatter(style: Style): Intl.DateTimeFormat {
-	const key = `${i18n.locale} ${style}`;
+	const key = `${i18n.region} ${style}`;
 	let found = made.get(key);
-	if (!found) made.set(key, (found = new Intl.DateTimeFormat(i18n.locale, { ...STYLES[style], timeZone: 'UTC' })));
+	if (!found) made.set(key, (found = new Intl.DateTimeFormat(i18n.region, { ...STYLES[style], timeZone: 'UTC' })));
 	return found;
 }
 /** Le jour est déjà local : on l'affiche tel quel, sans décalage de fuseau. */

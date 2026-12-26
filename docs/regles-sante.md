@@ -8,7 +8,9 @@
 
 Chaque exercice déclare les contraintes qu’il impose au corps (`genou-profond`, `charge`, `impact-eleve`…). Les règles ci-dessous portent sur ces contraintes. Un seul « interdit » suffit à écarter un exercice, quelles que soient les autres conditions. Un exercice peut ajouter une règle plus stricte, jamais en assouplir une.
 
-Il déclare aussi la position du corps : `assis` (les jambes ne servent pas), `assis-jambes` (assis, les jambes travaillent), `appui` (debout en se tenant), `debout` (sans se tenir) ou `sol`. Les règles pour la canne, le déambulateur, les béquilles et le fauteuil roulant portent surtout sur elle. S’y ajoutent `debout-charge` et `debout-equilibre` (debout avec un poids, ou en équilibre), `appui-equilibre` (en équilibre, même en se tenant), `avec-aide` (marcher avec sa propre aide) et `transfert` (quitter son fauteuil pour une machine ou un vélo).
+Il déclare aussi la position du corps : `assis` (les jambes ne servent pas), `assis-jambes` (assis, les jambes travaillent), `appui` (debout en se tenant), `debout` (sans se tenir) ou `sol`. Les règles pour la canne, le déambulateur, les béquilles et le fauteuil roulant portent surtout sur elle. S’y ajoutent `debout-charge` et `debout-equilibre` (debout avec un poids, ou en équilibre), `appui-equilibre` (en équilibre, même en se tenant), `avec-aide` (marcher avec sa propre aide) et `transfert` (s’installer sur une machine ou un vélo).
+
+Il déclare enfin les mains nécessaires (`une-main` : se fait aussi avec un seul bras ; `deux-mains`) et, au sol ou assis, les jambes nécessaires (`une-jambe`, `deux-jambes`). Le classement est relu à la main dans `src/lib/data/membres.ts` ; un exercice qui n’y figure pas demande deux mains et deux jambes.
 
 ## Blocage avant tout programme
 
@@ -21,7 +23,7 @@ Inspiré du questionnaire Q-AAP+ et des signes d’alerte du guide de la HAS ([h
 - As-tu eu une opération ou une hospitalisation récente ? Au cours des 6 derniers mois. Un accouchement est demandé plus loin.
 - Un médecin t’a-t-il déconseillé le sport ? Ou conseillé de n’en faire que sous surveillance médicale.
 
-Un accord médical est aussi exigé pour : une tension mal contrôlée ([has-hta](#has-hta)), une complication du diabète ([has-diabete](#has-diabete)), une fracture liée à l’ostéoporose ([bjsm](#bjsm)), des signes d’alerte du dos ou du cou ([has-lombalgie](#has-lombalgie)), une lésion haute de la moelle épinière ([moelle](#moelle)), la grossesse et la première année après l’accouchement ([has-grossesse](#has-grossesse), [csep](#csep)).
+Un accord médical est aussi exigé pour : une tension mal contrôlée ([has-hta](#has-hta)), une complication du diabète ([has-diabete](#has-diabete)), une fracture liée à l’ostéoporose ([bjsm](#bjsm)), des signes d’alerte du dos ou du cou ([has-lombalgie](#has-lombalgie)), une lésion haute de la moelle épinière ([moelle](#moelle)), une hémiplégie ([avc](#avc)), la grossesse et la première année après l’accouchement ([has-grossesse](#has-grossesse), [csep](#csep)).
 
 Deux situations bloquent même avec un accord, tant que la réponse n’a pas changé : un asthme non contrôlé ([has-asthme](#has-asthme)) et une poussée d’arthrose ([has-arthrose](#has-arthrose)).
 
@@ -170,6 +172,24 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 - **À adapter** : `appui` (Freins serrés, ton fauteuil juste derrière toi, et quelqu’un à côté.), `assis` (Dans ton fauteuil : freins serrés sauf pour rouler, dos droit, et ceinture si ton buste manque d’appui.), `assis-jambes` (Dans ton fauteuil : freins serrés sauf pour rouler, dos droit, et ceinture si ton buste manque d’appui.), `transfert` (Il faut quitter ton fauteuil : freins serrés, et quelqu’un à côté si besoin.)
 - **Sources** : [oms](#oms), [moelle](#moelle), [epaules](#epaules), [assis](#assis), [prudence](#prudence)
 
+### Un seul bras valide
+
+- **Interdit** : `deux-mains`, `appui-mains`, `suspension`
+- **À adapter** : `une-main` (Fais-le avec ton bras valide, et un seul poids. Si un côté doit suivre l’autre, ne fais que celui-là.)
+- **Sources** : [bras](#bras), [prudence](#prudence)
+
+### Amputation d’une jambe
+
+- **Interdit** : `debout-charge`, `debout-equilibre`, `sans-appui`, `genou-profond`, `appui-genoux`, `suspension`, `impact-eleve`, `impact-moyen`, `chien`
+- **À adapter** : `debout` (Fais-le à côté d’un mur ou d’une chaise stable.), `appui` (Tiens-toi à un appui solide et fixe, jamais seulement sur ta canne ou ton déambulateur.), `sol` (Pose une chaise solide à côté, pour descendre au sol et te relever.), `une-jambe` (Fais-le avec ta jambe valide. L’autre travaille aussi si elle bouge sans douleur.)
+- **Sources** : [oms](#oms), [amputation](#amputation), [prudence](#prudence)
+
+### Un côté faible ou paralysé (hémiplégie)
+
+- **Interdit** : `debout-charge`, `debout-equilibre`, `sans-appui`, `suspension`, `epaule-etiree`, `tete-basse`, `intensite-elevee`, `impact-eleve`, `impact-moyen`, `chien`
+- **À adapter** : `debout` (Fais-le à côté d’un mur ou d’une chaise stable.), `appui` (Tiens-toi à un appui solide et fixe, jamais seulement sur ta canne ou ton déambulateur.), `sol` (Pose une chaise solide à côté, pour descendre au sol et te relever.), `bras-leves` (Ne lève pas le bras faible plus haut que l’épaule, et ne le laisse jamais tirer par une corde ou un poids.), `transfert` (Installe-toi lentement, avec quelqu’un à côté si besoin.)
+- **Sources** : [avc](#avc), [avc-chronique](#avc-chronique), [avc-epaule](#avc-epaule), [prudence](#prudence)
+
 ## Règles ajoutées par une précision
 
 ### Diabète avec complication
@@ -226,6 +246,30 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 - **À adapter** : rien
 - **Sources** : [prudence](#prudence)
 
+### Amputation d’une jambe, sans prothèse pour marcher
+
+- **Interdit** : `debout`, `appui`, `avec-aide`, `deux-jambes`
+- **À adapter** : `transfert` (Installe-toi lentement, avec quelqu’un à côté si besoin.)
+- **Sources** : [amputation](#amputation), [prudence](#prudence)
+
+### Hémiplégie, sans pouvoir tenir debout avec un appui
+
+- **Interdit** : `debout`, `appui`, `avec-aide`, `sol`
+- **À adapter** : rien
+- **Sources** : [avc](#avc), [prudence](#prudence)
+
+### Hémiplégie, la main faible tient et pousse
+
+- **Interdit** : rien
+- **À adapter** : `deux-mains` (Fais travailler aussi ton côté faible, doucement et sans douleur. L’autre main peut l’aider.), `une-main` (Fais travailler aussi ton côté faible, doucement et sans douleur. L’autre main peut l’aider.)
+- **Sources** : [avc-chronique](#avc-chronique), [prudence](#prudence)
+
+### Hémiplégie, la main faible ne peut ni tenir ni pousser
+
+- **Interdit** : `deux-mains`, `appui-mains`
+- **À adapter** : `une-main` (Fais-le avec ton bras valide, et un seul poids. Si un côté doit suivre l’autre, ne fais que celui-là.)
+- **Sources** : [avc-epaule](#avc-epaule), [prudence](#prudence)
+
 ## À relire en priorité par un professionnel
 
 - Toutes les règles dont la source est `prudence` : cou, épaule, coude, poignet, hanche, genou, cheville, hernie discale. Elles limitent les gestes les plus contraignants, sans recommandation officielle qui le demande mot pour mot.
@@ -255,4 +299,9 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 - <a id="moelle"></a>**moelle** : [Martin Ginis et al., activité physique et lésion de la moelle épinière, recommandations internationales (Spinal Cord, 2018)](https://www.nature.com/articles/s41393-017-0017-3)
 - <a id="epaules"></a>**epaules** : [Programme STOMPS, étirer et renforcer les épaules en fauteuil roulant (université de Washington)](https://sci.washington.edu/spasticity/Paraplegic%20shld%20therex%20instructions%20(STOMPS)-%20part%201.pdf)
 - <a id="assis"></a>**assis** : [NHS, Sitting exercises : exercices assis pour les personnes à mobilité réduite](https://www.nhs.uk/live-well/exercise/sitting-exercises/)
+- <a id="avc"></a>**avc** : [HAS, Référentiel d’aide à la prescription d’activité physique, accidents vasculaires cérébraux](https://has-sante.fr/jcms/c_2876896/en/referentiel-de-prescription-d-activite-physique-et-sportive-accidents-vasculaires-cerebraux)
+- <a id="avc-chronique"></a>**avc-chronique** : [HAS, Rééducation à la phase chronique de l’AVC de l’adulte (2022)](https://www.has-sante.fr/jcms/p_3150692/)
+- <a id="avc-epaule"></a>**avc-epaule** : [Recommandations canadiennes pour les AVC : épaule douloureuse après un AVC](https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/2-shoulder-pain-and-complex-regional-pain-syndrome)
+- <a id="amputation"></a>**amputation** : [NHS (North Cumbria), exercices après une amputation au-dessus du genou](https://www.ncic.nhs.uk/patients-visitors/patient-information-leaflets/amputee-physiotherapy-exercises-following-trans-femoral-above-knee-amputation)
+- <a id="bras"></a>**bras** : [VA/DoD, Rééducation après une amputation du membre supérieur (2022)](https://www.healthquality.va.gov/guidelines/Rehab/ULA/ULARWithinReachBooklet16Dec2022508c.pdf)
 - <a id="prudence"></a>**prudence** : Choix de prudence de l’application, sans source directe

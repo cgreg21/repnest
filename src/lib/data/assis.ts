@@ -1,5 +1,5 @@
 import type { LimbPose, Point, Pose } from '../silhouette/types.ts';
-import { AIDS } from '../engine/types.ts';
+import { ADAPTED } from '../engine/types.ts';
 import { chair, dos, face, foot, held, loop, maker, profil, reps, seated, seatedFront } from './build.ts';
 import type { Exercise } from './types.ts';
 
@@ -38,7 +38,7 @@ const loaded = maker({
 	category: 'musculation',
 	places: ['maison', 'salle'],
 	posture: 'assis',
-	aids: AIDS,
+	aids: ADAPTED,
 	props: ['chaise'],
 	equipment: ['halteres'],
 	minAge: 16,
@@ -50,7 +50,7 @@ const band = maker({
 	category: 'musculation',
 	places: ['maison', 'salle', 'exterieur'],
 	posture: 'assis',
-	aids: AIDS,
+	aids: ADAPTED,
 	props: ['chaise'],
 	equipment: ['elastiques'],
 	maternity: [...both]
@@ -122,9 +122,9 @@ export const assis: Exercise[] = [
 		secondary: ['deltoides'],
 		discreet: true,
 		health: {
-			lombaires: { status: 'adapter', note: 'Tourne peu et lentement, sans élan.' },
-			hernie: { status: 'adapter', note: 'Tourne peu et lentement, sans élan.' },
-			osteoporose: { status: 'adapter', note: 'Tourne peu et lentement, sans élan.' }
+			lombaires: { status: 'adapter', note: 'tourne-sans-elan' },
+			hernie: { status: 'adapter', note: 'tourne-sans-elan' },
+			osteoporose: { status: 'adapter', note: 'tourne-sans-elan' }
 		},
 		illustration: face(
 			[
@@ -382,8 +382,8 @@ export const assis: Exercise[] = [
 		measure: 'duree',
 		unilateral: true,
 		health: {
-			hernie: { status: 'adapter', note: 'Tourne peu et lentement, sans jamais forcer.' },
-			osteoporose: { status: 'adapter', note: 'Tourne peu et lentement, sans jamais forcer.' }
+			hernie: { status: 'adapter', note: 'tourne-sans-forcer' },
+			osteoporose: { status: 'adapter', note: 'tourne-sans-forcer' }
 		},
 		illustration: face(
 			[
@@ -401,7 +401,7 @@ export const assis: Exercise[] = [
 		secondary: ['abdominaux'],
 		strains: ['bras-leves'],
 		unilateral: true,
-		health: { osteoporose: { status: 'adapter', note: 'Incline-toi peu et lentement, sans élan.' } },
+		health: { osteoporose: { status: 'adapter', note: 'incline-peu' } },
 		harderId: 'inclinaison-laterale',
 		illustration: face(
 			[

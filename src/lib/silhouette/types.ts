@@ -79,7 +79,9 @@ export type Gear =
 	| { type: 'barre-fixe'; from: number; to: number; y: number }
 	| { type: 'rameur' }
 	/** Tendu d'un point fixe, des pieds ou de l'autre main vers les mains, les genoux ou la cheville. */
-	| { type: 'elastique'; from: Point | 'pieds' | 'mains'; to?: 'mains' | 'genoux' | 'cheville' }
+	| { type: 'elastique'; from: Point | 'pieds' | 'mains'; to?: 'mains' | 'genoux' | 'cheville'; single?: boolean }
+	/** Coussin, demi-largeurs `size` ; entre les genoux, il se serre avec eux. */
+	| { type: 'coussin'; at: Point | 'genoux'; size: Point }
 	| { type: 'kettlebell'; single?: boolean }
 	| { type: 'mur'; x: number; side: 1 | -1 }
 	/** Marche, caisse ou banc plein. */

@@ -33,6 +33,10 @@ const save = async (page: Page) => {
 	return { name: file.suggestedFilename(), content: await readFile(await file.path(), 'utf8') };
 };
 
+// Un robot appuie à l'instant où il fait sauter la page : l'effet de défilement déplace encore la carte
+// pendant une image, et l'appui tombe à côté. Le mouvement est testé dans motion.test.ts.
+test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'reduce' }));
+
 test('sans activité, la page Progrès invite à commencer', async ({ page }) => {
 	await page.goto('/');
 	await build(page);

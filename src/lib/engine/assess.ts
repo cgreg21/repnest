@@ -1,7 +1,7 @@
 import { ageOn, daysBetween, weeksSince } from './dates.ts';
 import { LIMITS } from './limits.ts';
 import {
-	AIDS,
+	ADAPTED,
 	GENERAL,
 	JOINTS,
 	MATERNITY,
@@ -66,7 +66,7 @@ export function askedConditions(person: Pick<Person, 'birth' | 'sex'>, today: Da
 		...JOINTS,
 		...GENERAL.filter((item) => item !== 'surpoids' || !isTeen(person, today)),
 		...(person.sex === 'homme' ? [] : MATERNITY),
-		...AIDS
+		...ADAPTED
 	];
 }
 
@@ -88,8 +88,10 @@ export function askedDetails(person: Person, today: Day): Detail[] {
 		['perinee', has('post-partum')],
 		['appui-jambes', has('bequilles')],
 		['jambes-actives', has('fauteuil')],
-		['debout-appui', has('fauteuil') && person.health.details['jambes-actives'] === true],
+		['debout-appui', has('fauteuil') ? person.health.details['jambes-actives'] === true : has('hemiplegie')],
 		['moelle', has('fauteuil')],
+		['prothese-jambe', has('amputation-jambe')],
+		['main-active', has('hemiplegie')],
 		// Un fauteuil n'empêche pas de tomber, mais la question porte sur la marche.
 		['chute', ageOn(person.birth, today) >= LIMITS.balanceAge && !has('fauteuil')]
 	];
@@ -109,6 +111,7 @@ export function assess(person: Person, today: Day): Assessment {
 	if (has('diabete') && details['diabete-complication']) needsClearance.push('diabete');
 	if (has('osteoporose') && details['osteoporose-fracture']) needsClearance.push('osteoporose');
 	if (has('fauteuil') && details.moelle) needsClearance.push('moelle');
+	if (has('hemiplegie')) needsClearance.push('hemiplegie');
 	for (const item of MATERNITY) if (has(item)) needsClearance.push(item);
 
 	const blocks: Block[] = [];

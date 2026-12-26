@@ -4,10 +4,12 @@
 	import { isLoaded } from '#lib/engine/dose.ts';
 	import { checkExercise } from '#lib/engine/health.ts';
 	import type { Alarm } from '#lib/engine/pain.ts';
+	import { isEffortFlow } from '#lib/data/flows.ts';
 	import { clock, countsReps, current, FIRST_GUESS, flowOf, isRecorded, isStopwatch, isTimed, upcoming, type Run } from '#lib/engine/player.ts';
 	import type { Place, Profile } from '#lib/engine/types.ts';
 	import { exerciseText } from '#lib/i18n/catalog.ts';
 	import { flowsText } from '#lib/i18n/flows.ts';
+	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { playerText } from '#lib/i18n/player.ts';
 	import { programText } from '#lib/i18n/program.ts';
 	import { catalogText } from '#lib/i18n/catalog.ts';
@@ -146,13 +148,13 @@
 		<h1 class="mt-2">{text.name}</h1>
 
 		<div aria-live="polite" class="sr-only">
-			{#if resting}{changes ? `${t.rest}. ${t.after} : ${text.name}` : t.rest}{:else if run.phase === 'effort'}{t.work}{/if}
+			{#if resting}{changes ? `${t.rest}. ${t.after}${i18n.t.colon} ${text.name}` : t.rest}{:else if run.phase === 'effort'}{t.work}{/if}
 		</div>
 
 		{#if running}
 			<div class={['card mt-3 p-4 text-center', { 'border-mark': run.phase === 'effort' }]}>
 				<p class="text-muted">
-					{run.phase === 'decompte' ? t.ready : run.phase === 'effort' ? (item.most ? t.most : flow ? t.breathe : t.work) : run.side < current(run).sides ? t.switchSide : flow ? t.settle : t.rest}
+					{run.phase === 'decompte' ? t.ready : run.phase === 'effort' ? (item.most ? t.most : flow && (!isEffortFlow(flow) || item.effort === 'leger') ? t.breathe : t.work) : run.side < current(run).sides ? t.switchSide : flow ? t.settle : t.rest}
 				</p>
 				<p class="font-display text-6xl leading-tight tabular-nums" role="timer" aria-label={t.timer(duration(time ?? 0))}>
 					{(time ?? 0) >= 60 ? `${Math.floor(time! / 60)}:${String(time! % 60).padStart(2, '0')}` : time}
@@ -195,9 +197,9 @@
 				{#if item.most}{isStopwatch(shown.item) ? t.mostTime : isTimed(shown.item) ? t.mostMinute : t.mostReps}
 				{:else if item.ramp}{set.loadRamp}
 				{:else}
-					{#if item.tempo && settings.advanced}{set.tempo} : {set.tempoText(item.tempo)}.{/if}
+					{#if item.tempo && settings.advanced}{set.tempo}{i18n.t.colon} {set.tempoText(item.tempo)}.{/if}
 					{#if item.reserve !== undefined && item.unit === 'reps'}{set.reserveText(item.reserve)}
-					{:else if item.effort}{set.effort} : {programText().efforts[item.effort].name.toLowerCase()}. {programText().efforts[item.effort].text}{/if}
+					{:else if item.effort}{set.effort}{i18n.t.colon} {programText().efforts[item.effort].name.toLowerCase()}. {programText().efforts[item.effort].text}{/if}
 				{/if}
 			</p>
 		{/if}

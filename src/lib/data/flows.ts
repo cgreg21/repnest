@@ -3,23 +3,31 @@ export interface FlowStep {
 	ids: readonly string[];
 	/** 1 : essentielle. 2 et 3 : ajoutées s'il reste du temps, dans cet ordre. */
 	rank: 1 | 2 | 3;
+	/** Exercice d'effort : travail puis repos, en plusieurs séries. Sinon, geste lent ou position tenue. */
+	effort?: true;
 }
-/** Enchaînement de yoga ou de souplesse, dans l'ordre où il se fait. */
+export const FLOW_KINDS = ['yoga', 'souplesse', 'renfo', 'cardio'] as const;
+export type FlowKind = (typeof FLOW_KINDS)[number];
+/** Séance guidée, dans l'ordre où elle se fait. */
 export interface FlowPlan {
 	/** Comment on se tient, dans l'ordre. On ne revient jamais à une position quittée. */
 	positions: readonly ('debout' | 'sol' | 'assis')[];
-	yoga: boolean;
+	kind: FlowKind;
 	steps: readonly FlowStep[];
 	/** Détente finale, tenue plus longtemps. */
 	close: readonly string[];
 }
 
 export const FLOWS = [
-	'reveil', 'yoga-debout', 'yoga-complet', 'dos', 'hanches', 'souplesse', 'soir', 'yoga-chaise', 'epaules'
+	'reveil', 'yoga-debout', 'yoga-complet', 'dos', 'hanches', 'souplesse', 'soir', 'yoga-chaise', 'epaules',
+	'abdos', 'jambes-fessiers', 'haut-du-corps', 'corps-entier', 'renfo-assis', 'cardio-doux', 'cardio-assis'
 ] as const;
 export type FlowId = (typeof FLOWS)[number];
 
 const step = (rank: FlowStep['rank'], ...ids: string[]): FlowStep => ({ ids, rank });
+const work = (rank: FlowStep['rank'], ...ids: string[]): FlowStep => ({ ids, rank, effort: true });
+/** Vrai pour une séance de renforcement ou de cardio, avec des séries et du repos. */
+export const isEffortFlow = (id: FlowId) => ['renfo', 'cardio'].includes(flows[id].kind);
 
 /**
  * Ordre habituel d'un cours : mise en route, debout, au sol, puis détente. Voir docs/seance.md.
@@ -28,7 +36,7 @@ const step = (rank: FlowStep['rank'], ...ids: string[]): FlowStep => ({ ids, ran
 export const flows: Record<FlowId, FlowPlan> = {
 	reveil: {
 		positions: ['debout'],
-		yoga: false,
+		kind: 'souplesse',
 		steps: [
 			step(1, 'cercles-bras'),
 			step(1, 'inclinaison-laterale'),
@@ -45,7 +53,7 @@ export const flows: Record<FlowId, FlowPlan> = {
 	},
 	'yoga-debout': {
 		positions: ['debout'],
-		yoga: true,
+		kind: 'yoga',
 		steps: [
 			step(1, 'montagne'),
 			step(2, 'inclinaison-laterale'),
@@ -62,7 +70,7 @@ export const flows: Record<FlowId, FlowPlan> = {
 	},
 	'yoga-complet': {
 		positions: ['debout', 'sol'],
-		yoga: true,
+		kind: 'yoga',
 		steps: [
 			step(1, 'montagne'),
 			step(2, 'chaise-yoga', 'inclinaison-laterale'),
@@ -84,7 +92,7 @@ export const flows: Record<FlowId, FlowPlan> = {
 	},
 	dos: {
 		positions: ['sol'],
-		yoga: false,
+		kind: 'souplesse',
 		steps: [
 			step(1, 'chat-vache'),
 			step(1, 'rotation-thoracique'),
@@ -99,7 +107,7 @@ export const flows: Record<FlowId, FlowPlan> = {
 	},
 	hanches: {
 		positions: ['debout', 'sol'],
-		yoga: false,
+		kind: 'souplesse',
 		steps: [
 			step(1, 'balancement-jambe'),
 			step(1, 'etirement-adducteurs'),
@@ -117,7 +125,7 @@ export const flows: Record<FlowId, FlowPlan> = {
 	},
 	souplesse: {
 		positions: ['debout', 'sol'],
-		yoga: false,
+		kind: 'souplesse',
 		steps: [
 			step(1, 'inclinaison-laterale'),
 			step(3, 'cercles-bras'),
@@ -138,7 +146,7 @@ export const flows: Record<FlowId, FlowPlan> = {
 	},
 	soir: {
 		positions: ['sol'],
-		yoga: true,
+		kind: 'yoga',
 		steps: [
 			step(1, 'chat-vache'),
 			step(1, 'posture-enfant'),
@@ -155,7 +163,7 @@ export const flows: Record<FlowId, FlowPlan> = {
 	},
 	'yoga-chaise': {
 		positions: ['assis'],
-		yoga: true,
+		kind: 'yoga',
 		steps: [
 			step(1, 'cercles-epaules'),
 			step(1, 'bras-au-ciel-assis'),
@@ -174,7 +182,7 @@ export const flows: Record<FlowId, FlowPlan> = {
 	},
 	epaules: {
 		positions: ['assis'],
-		yoga: false,
+		kind: 'souplesse',
 		steps: [
 			step(1, 'inclinaison-cou'),
 			step(1, 'cercles-epaules'),
@@ -186,6 +194,134 @@ export const flows: Record<FlowId, FlowPlan> = {
 			step(2, 'demi-tour-bras-assis'),
 			step(2, 'cercles-poignets'),
 			step(2, 'etirement-poignets')
+		],
+		close: ['respiration-ventre']
+	},
+
+	/* Renforcement et cardio : mise en route, efforts, puis retour au calme */
+	abdos: {
+		positions: ['sol'],
+		kind: 'renfo',
+		steps: [
+			step(1, 'chat-vache', 'bascule-bassin'),
+			step(2, 'bascule-bassin'),
+			work(1, 'dead-bug'),
+			work(1, 'planche', 'planche-genoux', 'dead-bug'),
+			work(2, 'crunch-croise', 'crunch-mains-dos', 'pont-fessier'),
+			work(1, 'planche-laterale', 'planche-laterale-genoux', 'coquille'),
+			work(2, 'abaisse-jambes', 'toucher-talons', 'bascule-bassin'),
+			work(2, 'velo-au-sol', 'crunch', 'pont-une-jambe'),
+			work(3, 'bird-dog', 'extension-hanche-ventre'),
+			step(1, 'sphinx', 'cobra'),
+			step(3, 'posture-enfant')
+		],
+		close: ['savasana', 'papillon']
+	},
+	'jambes-fessiers': {
+		positions: ['debout', 'sol'],
+		kind: 'renfo',
+		steps: [
+			step(1, 'marche-sur-place', 'marche-appui'),
+			step(3, 'balancement-jambe'),
+			work(1, 'squat', 'assis-debout', 'assis-debout-appui'),
+			work(1, 'fente-arriere', 'fente-appui', 'hanche-appui'),
+			work(3, 'fente-laterale', 'squat-sumo', 'mini-squat-appui'),
+			work(2, 'mollets-debout', 'mollets-appui'),
+			work(1, 'pont-une-jambe', 'pont-fessier', 'bassin-coussin'),
+			work(2, 'abduction-allongee', 'coquille'),
+			work(3, 'extension-hanche-ventre', 'coquille'),
+			step(2, 'etirement-ischios-sol'),
+			step(3, 'papillon')
+		],
+		close: ['savasana', 'papillon']
+	},
+	'haut-du-corps': {
+		positions: ['debout', 'sol'],
+		kind: 'renfo',
+		steps: [
+			step(1, 'cercles-bras', 'inclinaison-laterale'),
+			step(3, 'ouverture-poitrine'),
+			work(1, 'pompe-mur', 'pompe-mur-un-bras'),
+			work(1, 'tirage-serviette', 'boxe'),
+			work(2, 'boxe', 'rotation-debout'),
+			work(1, 'pompe', 'pompe-genoux', 'dead-bug'),
+			work(1, 'nageur', 'superman', 'bird-dog', 'pont-fessier'),
+			work(3, 'dips-chaise', 'planche-genoux', 'dead-bug'),
+			work(2, 'superman', 'bird-dog', 'coquille'),
+			step(2, 'posture-enfant'),
+			step(3, 'rotation-thoracique', 'papillon')
+		],
+		close: ['savasana', 'papillon']
+	},
+	'corps-entier': {
+		positions: ['debout', 'sol'],
+		kind: 'renfo',
+		steps: [
+			step(1, 'marche-sur-place', 'marche-appui'),
+			step(3, 'cercles-bras', 'inclinaison-laterale'),
+			work(1, 'squat', 'assis-debout', 'assis-debout-appui'),
+			work(1, 'tirage-serviette', 'boxe'),
+			work(2, 'fente-arriere', 'fente-appui', 'hanche-appui'),
+			work(3, 'squat-bras-leves', 'pas-lateral'),
+			work(1, 'pompe', 'pompe-genoux', 'nageur'),
+			work(1, 'pont-fessier', 'coquille'),
+			work(2, 'planche', 'planche-genoux', 'dead-bug'),
+			work(3, 'bird-dog', 'superman', 'abduction-allongee'),
+			step(2, 'posture-enfant', 'genou-poitrine'),
+			step(3, 'etirement-ischios-sol')
+		],
+		close: ['savasana', 'papillon']
+	},
+	'renfo-assis': {
+		positions: ['assis'],
+		kind: 'renfo',
+		steps: [
+			step(1, 'cercles-epaules'),
+			work(1, 'poussee-haute-assise', 'rotation-externe-assise'),
+			work(1, 'rameur-assis', 'serrage-omoplates'),
+			work(1, 'recul-assis'),
+			work(2, 'extension-genou-bureau', 'ecarte-bras-assis'),
+			work(2, 'mollets-assis', 'mains-contre-cuisses'),
+			work(2, 'rotation-assise', 'flexion-cote-assise'),
+			work(3, 'pression-paumes', 'bras-en-y-assis'),
+			work(3, 'serrage-omoplates', 'buste-avant-assis'),
+			step(2, 'poitrine-assise'),
+			step(3, 'chat-vache-assis')
+		],
+		close: ['respiration-ventre']
+	},
+	'cardio-doux': {
+		positions: ['debout'],
+		kind: 'cardio',
+		steps: [
+			step(1, 'marche-sur-place', 'marche-appui'),
+			step(2, 'cercles-bras', 'inclinaison-laterale'),
+			work(1, 'pas-lateral'),
+			work(1, 'boxe', 'talons-avant'),
+			work(1, 'jack-sans-saut', 'marche-gainee'),
+			work(2, 'coude-genou', 'rotation-debout'),
+			work(2, 'talons-avant'),
+			work(2, 'squat-bras-leves', 'assis-debout'),
+			work(3, 'coups-de-pied', 'pas-croises'),
+			step(1, 'etirement-mollets'),
+			step(3, 'ouverture-poitrine')
+		],
+		close: ['montagne', 'dos-appui']
+	},
+	'cardio-assis': {
+		positions: ['assis'],
+		kind: 'cardio',
+		steps: [
+			step(1, 'cercles-epaules'),
+			work(1, 'moulinets-assis'),
+			work(1, 'boxe-assise'),
+			work(2, 'talons-pointes-assis', 'rotation-assise'),
+			work(1, 'crawl-assis'),
+			work(2, 'uppercuts-assis'),
+			work(2, 'pantin-assis', 'pantin-bras-assis'),
+			work(3, 'marche-assise', 'bucheron-assis'),
+			step(2, 'poitrine-assise'),
+			step(3, 'etreinte-dos', 'inclinaison-cote-assise')
 		],
 		close: ['respiration-ventre']
 	}

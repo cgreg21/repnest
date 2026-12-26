@@ -2,6 +2,7 @@ import { askedConditions, askedDetails } from '../../src/lib/engine/assess.ts';
 import { checkExercise } from '../../src/lib/engine/health.ts';
 import { addDays } from '../../src/lib/engine/dates.ts';
 import {
+	ADAPTED,
 	AIDS,
 	EQUIPMENT,
 	IMPACTS,
@@ -85,6 +86,8 @@ export const randomExercise = (r: ReturnType<typeof random>) =>
 		intensity: r.pick(INTENSITIES),
 		strains: r.some(STRAINS, 0.12),
 		posture: r.pick(POSTURES),
-		aids: r.next() < 0.1 ? r.some(AIDS, 0.5) : undefined,
+		hands: r.pick([0, 1, 2, undefined]),
+		oneLeg: r.pick([true, false, undefined]),
+		aids: r.next() < 0.1 ? r.some(ADAPTED, 0.5) : undefined,
 		maternity: r.pick([undefined, ['grossesse'], ['post-partum'], ['grossesse', 'post-partum']])
 	});

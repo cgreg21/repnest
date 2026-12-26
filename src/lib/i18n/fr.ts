@@ -1,5 +1,9 @@
 export const fr = {
 	app: { name: 'RepNest' },
+	/** Précédé d'une espace en français seulement. */
+	colon: ' :',
+	/** Séparateur des décimales. */
+	decimal: ',',
 	portrait: { title: 'Redresse ton téléphone', text: 'RepNest s’utilise à la verticale. Rien n’est perdu.' },
 	nav: {
 		label: 'Navigation principale',

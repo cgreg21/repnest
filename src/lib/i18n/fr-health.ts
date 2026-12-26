@@ -64,6 +64,12 @@ const advice: Record<Advice, string> = {
 		'Serre les freins, sauf pour rouler. Tes épaules travaillent toute la journée : étire-les, tire autant que tu pousses, et arrête si elles font mal. Soulage souvent tes points d’appui.',
 	moelle:
 		'Vide ta vessie avant la séance et évite la chaleur. Mal de tête violent, sueurs ou rougeurs au visage : arrête, reste assis·e bien droit et appelle le 15 ou le 112. Règle l’effort à ta parole, pas à ton pouls.',
+	'un-bras':
+		'Ton bras valide travaille toute la journée : varie les gestes, garde une charge légère et repose-le s’il fait mal. Renforce aussi ton dos et ton ventre, pour rester bien droit·e.',
+	'amputation-jambe':
+		'Allonge-toi chaque jour sur le ventre si tu le peux, pour garder la hanche souple. Regarde la peau avant et après la séance : rougeur, plaie ou gonflement, laisse-la au repos et montre-la à ton équipe de soin.',
+	hemiplegie:
+		'Bouge aussi le côté faible, sans tirer sur l’épaule. Visage qui tombe, bras sans force ou parole difficile d’un coup : appelle le 15 ou le 112 tout de suite.',
 	senior: 'Garde un appui stable à portée de main pour les exercices d’équilibre.',
 	chute: 'Parle de ta chute à ton médecin : il peut te proposer un programme encadré. Ici, garde toujours une main sur un appui.',
 	reprise: 'Suis d’abord les consignes de ton médecin : elles passent avant celles de l’application.'

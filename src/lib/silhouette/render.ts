@@ -44,6 +44,8 @@ export type Role =
 export interface Layer {
 	d: string;
 	role: Role;
+	/** Membre que la personne n'utilise pas : dessiné en transparence. */
+	faint?: boolean;
 }
 
 export interface Highlight {
@@ -285,13 +287,15 @@ export function drawFigure(
 	skeleton: Skeleton,
 	sex: Sex,
 	gear: Illustration['gear'] = [],
-	highlight: Highlight = {}
+	highlight: Highlight = {},
+	unused: readonly ('arm' | 'arm2' | 'leg' | 'leg2')[] = []
 ): Layer[] {
 	const s = skeleton;
 	const flat = s.view !== 'profil';
 	const layers: Layer[] = [];
+	let faint = false;
 	const push = (role: Role, ...paths: string[]) => {
-		for (const d of paths) layers.push({ d, role });
+		for (const d of paths) layers.push(faint ? { d, role, faint } : { d, role });
 	};
 	const torso = torsoAxis(s);
 	const neck = straight(s.neck, s.head);
@@ -386,6 +390,7 @@ export function drawFigure(
 	};
 
 	const leg = (limb: Limb, near: boolean, outer: 1 | -1) => {
+		faint = unused.includes(limb === s.leg ? 'leg' : 'leg2');
 		const role = near ? 'body' : 'far';
 		const thigh = straight(limb.root, limb.mid);
 		const shin = straight(limb.mid, limb.end);
@@ -396,8 +401,10 @@ export function drawFigure(
 		push(role, flesh(thigh, body.thigh.widths), flesh(shin, body.shin.widths));
 		paint(['thigh', 'shin'], limb, outer, near);
 		foot(limb, near);
+		faint = false;
 	};
 	const arm = (limb: Limb, near: boolean, outer: 1 | -1) => {
+		faint = unused.includes(limb === s.arm ? 'arm' : 'arm2');
 		const role = near ? 'body' : 'far';
 		const upper = straight(limb.root, limb.mid);
 		const fore = straight(limb.mid, limb.end);
@@ -406,6 +413,7 @@ export function drawFigure(
 		push(role, flesh(upper, body.upperArm.widths), flesh(fore, body.forearm.widths));
 		paint(['upperArm', 'forearm'], limb, outer, near);
 		hand(limb, near);
+		faint = false;
 	};
 	const head = () => {
 		const at = ([forward, up]: Point) =>

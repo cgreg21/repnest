@@ -47,9 +47,10 @@
 	.bar {
 		padding-top: env(safe-area-inset-top);
 		border-bottom: 1px solid transparent;
-		/* Toujours en place : posé au premier défilement, le flou apparaîtrait d'un coup. */
-		backdrop-filter: blur(20px) saturate(1.6);
+		/* Neutre en haut de page : même sans couleur, un flou dessinerait une bande. Il monte en fondu ensuite. */
+		backdrop-filter: blur(0) saturate(1);
 		transition:
+			backdrop-filter 0.25s,
 			background-color 0.25s,
 			border-color 0.25s;
 		view-transition-name: bar;
@@ -58,6 +59,7 @@
 	.scrolled {
 		border-color: var(--line);
 		background: color-mix(in srgb, var(--bg) 60%, transparent);
+		backdrop-filter: blur(20px) saturate(1.6);
 	}
 	.title > span {
 		display: block;

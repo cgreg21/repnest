@@ -56,9 +56,10 @@ export async function restoreBackup(data: Backup) {
 export async function eraseAll() {
 	await db.transaction('rw', db.tables, () => Promise.all(db.tables.map((table) => table.clear())));
 	try {
-		// Seulement notre clé : d'autres sites peuvent partager ce domaine, par exemple sur GitHub Pages.
+		// Seulement nos clés : d'autres sites peuvent partager ce domaine, par exemple sur GitHub Pages.
 		localStorage.removeItem('theme');
 		localStorage.removeItem('palette');
+		localStorage.removeItem('language');
 	} catch {
 		// Stockage bloqué : il n'y avait rien à effacer.
 	}

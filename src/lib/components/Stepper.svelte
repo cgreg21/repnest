@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { playerText } from '#lib/i18n/player.ts';
 
 	interface Props {
@@ -12,6 +13,7 @@
 	}
 	let { label, value, step = 1, max = 999, empty = '', onchange }: Props = $props();
 	const t = $derived(playerText());
+	const shown = $derived(value === undefined ? '' : String(value).replace('.', i18n.t.decimal));
 	const set = (next: number) => onchange(Math.min(max, Math.max(0, Math.round(next * 100) / 100)));
 </script>
 
@@ -24,12 +26,12 @@
 			inputmode="decimal"
 			aria-label={label}
 			placeholder={empty}
-			value={value === undefined ? '' : String(value).replace('.', ',')}
+			value={shown}
 			onfocus={(event) => event.currentTarget.select()}
 			onchange={(event) => {
 				const next = Number(event.currentTarget.value.replace(',', '.'));
 				if (Number.isFinite(next)) set(next);
-				event.currentTarget.value = value === undefined ? '' : String(value).replace('.', ',');
+				event.currentTarget.value = shown;
 			}}
 		/>
 		<button class="round" aria-label={t.plus(label)} onclick={() => set((value ?? 0) + step)}>+</button>

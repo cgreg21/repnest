@@ -17,7 +17,7 @@ export const player = {
 		state.set(startRun(profile.id, source, $state.snapshot(session), context, today(), Date.now()));
 		await state.saved();
 	},
-	/** `flow` : enchaînement de yoga ou de souplesse, dont les postures se suivent seules. */
+	/** `flow` : séance guidée, dont les exercices se suivent seuls. */
 	async startMini(
 		profile: Profile,
 		mini: { place: MiniPlace; minutes: number; items: Session['main']; flow?: FlowId },

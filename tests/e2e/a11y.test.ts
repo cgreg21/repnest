@@ -53,7 +53,7 @@ for (const theme of ['dark', 'light'] as const) {
 		test.setTimeout(60_000);
 		await restore(page, theme);
 		await both(page, 'accueil');
-		for (const [path, wait] of [['/programme', 'Semaine'], ['/exercices', 'Exercices'], ['/exercices/squat', 'Squat'], ['/progres', 'Bilans'], ['/profil', 'Sauvegarde'], ['/mini', 'Commencer'], ['/yoga', 'Yoga complet'], ['/yoga/yoga-complet', 'Commencer'], ['/programme/w17s1', 'Commencer']] as const) {
+		for (const [path, wait] of [['/programme', 'Semaine'], ['/exercices', 'Exercices'], ['/exercices/squat', 'Squat'], ['/progres', 'Bilans'], ['/profil', 'Sauvegarde'], ['/profil/sources', 'Santé et sécurité'], ['/mini', 'Commencer'], ['/yoga', 'Yoga complet'], ['/yoga/yoga-complet', 'Commencer'], ['/programme/w17s1', 'Commencer']] as const) {
 			await page.goto(path);
 			await expect(page.getByText(wait).first()).toBeVisible();
 			await both(page, path);
@@ -104,6 +104,21 @@ test('accessibilité de l’affichage simple', async ({ page }) => {
 		await both(page, path);
 	}
 });
+
+for (const language of ['English', 'Español']) {
+	test(`accessibilité en ${language}`, async ({ page }) => {
+		test.setTimeout(60_000);
+		await restore(page, 'dark');
+		await page.goto('/profil');
+		await page.locator('#langue').getByText(language, { exact: true }).click();
+		await expect(page.locator('html')).toHaveAttribute('lang', language === 'English' ? 'en' : 'es');
+		for (const path of ['/', '/programme', '/programme/w17s1', '/exercices', '/exercices/squat', '/progres', '/profil', '/profil/sources', '/mini', '/yoga', '/yoga/yoga-complet']) {
+			await page.goto(path);
+			await expect(page.locator('main .card').first()).toBeVisible();
+			await both(page, path);
+		}
+	});
+}
 
 test('accessibilité du premier lancement', async ({ page }) => {
 	test.setTimeout(60_000);

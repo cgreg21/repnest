@@ -21,10 +21,13 @@
 	</ol>
 </div>
 <div class="mt-6 grid gap-3">
-	<a href="tel:15" class="btn min-h-20 bg-danger text-xl! text-on-danger">{t.call15}</a>
-	<a href="tel:112" class="btn min-h-20 border-2 border-danger text-xl! text-danger">{t.call112}</a>
+	{#each t.calls as { number, label }, i (number)}
+		<a href="tel:{number}" class={['btn min-h-20 text-xl!', i === 0 ? 'bg-danger text-on-danger' : 'border-2 border-danger text-danger']}>{label}</a>
+	{/each}
 </div>
-<p class="mt-3"><a href="sms:114" class="underline underline-offset-4">{t.text114}</a></p>
+<p class="mt-3">
+	{#if t.other.href}<a href={t.other.href} class="underline underline-offset-4">{t.other.text}</a>{:else}{t.other.text}{/if}
+</p>
 <p class="card mt-8 p-4">{t.blocked}</p>
 <div class="mt-4 flex flex-wrap gap-2">
 	<button class="btn btn-quiet" onclick={onclose}>{t.close}</button>

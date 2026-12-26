@@ -12,7 +12,7 @@ const glide = maker({
 	equipment: ['elliptique'],
 	measure: 'duree',
 	// Moins de chocs que la marche, mais l'avant des cuisses et les genoux travaillent davantage.
-	health: { genou: { status: 'adapter', note: 'Résistance faible et petits mouvements. Arrête-toi si ton genou fait mal.' } }
+	health: { genou: { status: 'adapter', note: 'resistance-faible' } }
 });
 
 /** Pédales de l'elliptique : ellipse couchée. Les poignées vont à l'opposé des pieds. */

@@ -1,6 +1,7 @@
 import * as z from 'zod/mini';
+import { NOTES } from './health-rules.ts';
 import {
-	AIDS,
+	ADAPTED,
 	BUILDS,
 	CONDITIONS,
 	EQUIPMENT,
@@ -61,7 +62,9 @@ export const profileSchema: z.ZodMiniType<Profile> = z.object({
 			'appui-jambes': flag,
 			'jambes-actives': flag,
 			'debout-appui': flag,
-			moelle: flag
+			moelle: flag,
+			'prothese-jambe': flag,
+			'main-active': flag
 		}),
 		clearedOn: z.optional(day)
 	})
@@ -74,12 +77,14 @@ export const safetyShape = {
 	intensity: z.enum(INTENSITIES),
 	strains: z.array(z.enum(STRAINS)),
 	posture: z.enum(POSTURES),
-	aids: z.optional(z.array(z.enum(AIDS)).check(z.minLength(1))),
+	hands: z.optional(z.literal([0, 1, 2])),
+	oneLeg: z.optional(z.boolean()),
+	aids: z.optional(z.array(z.enum(ADAPTED)).check(z.minLength(1))),
 	maternity: z.optional(z.array(z.enum(MATERNITY))),
 	health: z.optional(
 		z.partialRecord(
 			z.enum(CONDITIONS),
-			z.object({ status: z.enum(['interdit', 'adapter']), note: z.string().check(z.minLength(1)) })
+			z.object({ status: z.enum(['interdit', 'adapter']), note: z.enum(NOTES) })
 		)
 	)
 };

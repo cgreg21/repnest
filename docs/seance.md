@@ -1,4 +1,4 @@
-# Séance guidée, mini-séances, yoga et souplesse
+# Séance, mini-séances et séances guidées
 
 Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pain.ts` (douleur), `mini.ts` (mini-séances), `flow.ts` (yoga et souplesse) et `week.ts` (jours actifs).
 
@@ -9,7 +9,7 @@ Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pa
 | Règle | Dans l’application | Source |
 | --- | --- | --- |
 | Signes d’alerte à l’effort | Douleur dans la poitrine, malaise, vertige, palpitations, essoufflement anormal | [HAS][has] |
-| Conduite à tenir | Se mettre au repos et appeler les secours | [Fédération Française de Cardiologie et pompiers][ffc] |
+| Conduite à tenir | Appeler les secours tout de suite et décrire les signes ; se mettre au repos | [Assurance maladie][ameli]. « Se mettre au repos » venait d’une brochure de 2017 de la Fédération Française de Cardiologie et des pompiers, retirée depuis |
 | Signes propres à la grossesse | Saignement, perte de liquide, contractions douloureuses, mal de tête, vertige, faiblesse, douleur au mollet | [HAS, grossesse][has-g] |
 | Durée des étirements | De 30 à 60 s par posture, une ou deux fois | [Consensus d’experts de 2025, résumé par l’ACE][etirements] : 2 ou 3 fois 30 à 120 s par muscle, chaque jour, pour gagner durablement en souplesse |
 | Ordre d’une séance de yoga | Mise en route, debout, au sol, puis détente | [Everyday Yoga][yoga], qui précise qu’il n’y a pas d’ordre unique |
@@ -23,9 +23,10 @@ Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pa
 - **Rien ne se compte tout seul.** Après une mise en veille, la série suivante attend. Une série chronométrée quittée en cours est à refaire.
 - **Chaque action est enregistrée aussitôt.** La séance reprend à la même série après une fermeture.
 - **Mini-séances** : sans matériel ni bruit ; au travail, jamais au sol. Elles évitent les zones des séances voisines et les gestes des jours précédents. Dès 65 ans, elles commencent par un exercice d’équilibre avec appui.
-- **Yoga et souplesse** : 9 enchaînements dans `src/lib/data/flows.ts`, en 10, 20 ou 30 minutes. On ne revient jamais à une position quittée.
+- **Séances guidées** : 16 enchaînements (yoga, souplesse, renforcement, cardio) dans `src/lib/data/flows.ts`, en 10, 20 ou 30 minutes. On ne revient jamais à une position quittée.
   - Une posture interdite par la santé est remplacée par une plus facile dans la même position, ou retirée. Si plus de la moitié change, l’enchaînement n’est pas proposé.
   - Le temps en plus sert d’abord à ajouter des postures, puis à tenir plus longtemps, puis à refaire les essentielles. Une durée remplie à moins de 85 % n’est pas proposée.
+  - Dans les séances de renforcement et de cardio, chaque exercice dure 30 à 40 s, suivi d’au moins 20 s de repos, 25 s dès 65 ans ou avec une aide pour marcher. Ces durées sont un choix de l’application.
   - Une posture qui demande un effort se tient 30 s au plus. Avec certains problèmes de santé, c’est 15 s.
   - Les postures s’enchaînent seules, avec 10 s pour s’installer et 20 s pour passer au sol ; 5 s de plus dès 65 ans ou avec une aide pour marcher.
   - L’application ne promet ni moins de blessures ni une meilleure récupération : le même consensus [déconseille les étirements dans ce but][bayreuth].
@@ -41,7 +42,7 @@ Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pa
 
 [has]: https://www.has-sante.fr/jcms/c_2876894/fr/
 [has-g]: https://www.has-sante.fr/jcms/p_3360251/fr/
-[ffc]: https://www.pompiers.fr/sites/default/files/publications/file/zzzoups_-_depliant_-_malaise_cardiaque_-_2017_2.pdf
+[ameli]: https://www.ameli.fr/assure/sante/urgence/pathologies/infarctus-myocarde-reagir
 [etirements]: https://www.acefitness.org/continuing-education/certified/april-2026/9104/new-expert-guidance-on-stretching-what-belongs-in-your-programs/
 [bayreuth]: https://www.uni-bayreuth.de/en/press-release/scientific-recommendations-stretching
 [yoga]: https://www.everydayyoga.com/blogs/guides/an-introduction-to-yoga-sequences

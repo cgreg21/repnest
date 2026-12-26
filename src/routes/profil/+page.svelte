@@ -2,10 +2,12 @@
 	import Banner from '#lib/components/Banner.svelte';
 	import { onMount } from 'svelte';
 	import DataCard from '#lib/components/DataCard.svelte';
+	import LanguageChoice from '#lib/components/LanguageChoice.svelte';
 	import ProfileCard from '#lib/components/ProfileCard.svelte';
 	import { dataText } from '#lib/i18n/data.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
+	import { sourcesText } from '#lib/i18n/sources.ts';
 	import { PALETTES } from '#lib/palettes.ts';
 	import { pathTo } from '#lib/path.ts';
 	import MuscleMap from '#lib/silhouette/MuscleMap.svelte';
@@ -66,6 +68,10 @@
 			{/each}
 		</div>
 		<p class="mt-3 text-sm text-muted" id="affichage-texte" aria-live="polite">{display.texts[settings.value.display]}</p>
+	</fieldset>
+	<fieldset class="py-5" id="langue">
+		<legend class="float-left mb-3 w-full font-semibold">{t.language}</legend>
+		<div class="clear-both"><LanguageChoice /></div>
 	</fieldset>
 	<fieldset class="py-5">
 		<legend class="float-left mb-3 w-full font-semibold">{t.theme}</legend>
@@ -156,6 +162,11 @@
 				<p class="mt-2">{isIos ? profileText().install.ios : profileText().install.android}</p>
 			{/if}
 		{/if}
+	</section>
+	<section class="py-5">
+		<h2>{sourcesText().title}</h2>
+		<p class="mt-1 text-muted">{sourcesText().intro}</p>
+		<a href={pathTo('/profil/sources')} class="btn btn-quiet mt-3">{sourcesText().open}</a>
 	</section>
 	<section class="py-5">
 		<h2>{profileText().medical.title}</h2>

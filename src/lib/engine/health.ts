@@ -36,6 +36,9 @@ function ruleSets(person: Person, age: number, today: Day): [Condition | 'age', 
 	add(has('bequilles') && details['appui-jambes'] !== true, 'bequilles', 'appui-jambes');
 	add(has('fauteuil') && details['jambes-actives'] !== true, 'fauteuil', 'jambes-actives');
 	add(has('fauteuil') && details['debout-appui'] !== true, 'fauteuil', 'debout-appui');
+	add(has('amputation-jambe') && details['prothese-jambe'] !== true, 'amputation-jambe', 'sans-prothese');
+	add(has('hemiplegie') && details['debout-appui'] !== true, 'hemiplegie', 'reste-assis');
+	add(has('hemiplegie'), 'hemiplegie', details['main-active'] === true ? 'main-active' : 'main-inactive');
 	return sets;
 }
 
@@ -52,6 +55,10 @@ const factorsOf = (exercise: ExerciseSafety): Factor[] => [
 		? [`${exercise.posture}-equilibre` as const]
 		: []),
 	...(exercise.posture.startsWith('assis') && exercise.equipment.some((item) => SEATS.includes(item)) ? ['transfert' as const] : []),
+	...(exercise.hands === 0 ? [] : [exercise.hands === 1 ? ('une-main' as const) : ('deux-mains' as const)]),
+	...(exercise.posture === 'sol' || exercise.posture === 'assis-jambes'
+		? [exercise.oneLeg ? ('une-jambe' as const) : ('deux-jambes' as const)]
+		: []),
 	...(exercise.impact === 'faible' ? [] : [`impact-${exercise.impact}` as const]),
 	...(exercise.intensity === 'legere' ? [] : [`intensite-${exercise.intensity}` as const])
 ];
@@ -60,10 +67,8 @@ export interface Reason {
 	/** Origine : une condition, l'âge, ou les limites générales du profil. */
 	from: Condition | 'age' | 'limite';
 	status: Status;
-	/** Consigne prédéfinie, à traduire. */
-	note?: Note;
-	/** Consigne écrite dans l'exercice. */
-	text?: string;
+	/** Consigne à afficher. Son texte est dans i18n. */
+	note: Note;
 }
 export interface Verdict {
 	status: 'permis' | Status;
@@ -121,7 +126,7 @@ function judge(
 	}
 	for (const condition of person.health.conditions) {
 		const own = exercise.health?.[condition];
-		if (own) reasons.push({ from: condition, status: own.status, text: own.note });
+		if (own) reasons.push({ from: condition, status: own.status, note: own.note });
 	}
 
 	const forbidden = reasons.filter((reason) => reason.status === 'interdit');
@@ -133,7 +138,7 @@ function judge(
 	return {
 		status: forbidden.length > 0 ? 'interdit' : reasons.length > 0 ? 'adapter' : 'permis',
 		reasons: kept.filter((reason) => {
-			const key = `${reason.from}|${reason.note ?? reason.text}`;
+			const key = `${reason.from}|${reason.note}`;
 			return !seen.has(key) && seen.add(key);
 		})
 	};

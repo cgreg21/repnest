@@ -85,7 +85,10 @@ const conditions: Record<Condition, string> = {
 	canne: 'Canne',
 	deambulateur: 'Déambulateur',
 	bequilles: 'Béquilles',
-	fauteuil: 'Fauteuil roulant'
+	fauteuil: 'Fauteuil roulant',
+	'un-bras': 'Un seul bras valide',
+	'amputation-jambe': 'Amputation d’une jambe',
+	hemiplegie: 'Un côté faible ou paralysé (hémiplégie)'
 };
 
 export const frProfile = {
@@ -134,6 +137,8 @@ export const frProfile = {
 	settings: {
 		title: 'Profil et réglages',
 		heading: 'Réglages',
+		language: 'Langue',
+		languageAuto: 'Auto',
 		theme: 'Thème',
 		themeAuto: 'Auto',
 		themeLight: 'Clair',

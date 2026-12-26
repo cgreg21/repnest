@@ -33,8 +33,8 @@ export const frDaily = {
 		listLabel: 'Exercices de la mini-séance'
 	},
 	yoga: {
-		title: 'Yoga et souplesse',
-		text: 'Des séances prêtes à suivre, debout, au sol ou assis.',
+		title: 'Séances guidées',
+		text: 'Yoga, souplesse, renfo et cardio, prêts à suivre de 10 à 30 minutes.',
 		open: 'Choisir une séance'
 	},
 	week: {

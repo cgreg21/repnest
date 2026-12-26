@@ -1,3 +1,5 @@
+import type { Note } from './health-rules.ts';
+
 /** Vocabulaire commun au profil, aux exercices et aux règles. Aucune dépendance à l'interface. */
 export const SEXES = ['femme', 'homme', 'neutre'] as const;
 export const BUILDS = ['longiligne', 'intermediaire', 'robuste'] as const;
@@ -45,7 +47,11 @@ export const GENERAL = [
 export const MATERNITY = ['grossesse', 'post-partum'] as const;
 /** Aide pour se déplacer, une seule à la fois. Rangée avec la santé : elle décide des exercices sûrs. */
 export const AIDS = ['canne', 'deambulateur', 'bequilles', 'fauteuil'] as const;
-export const CONDITIONS = [...JOINTS, ...GENERAL, ...MATERNITY, ...AIDS] as const;
+/** Bras ou jambe en moins, ou côté faible. Plusieurs réponses possibles, en plus d'une aide. */
+export const LIMBS = ['un-bras', 'amputation-jambe', 'hemiplegie'] as const;
+/** Toutes les situations pour lesquelles il existe des versions adaptées, surtout assises. */
+export const ADAPTED = [...AIDS, ...LIMBS] as const;
+export const CONDITIONS = [...JOINTS, ...GENERAL, ...MATERNITY, ...ADAPTED] as const;
 
 /**
  * Position du corps, qui dit à qui l'exercice convient :
@@ -79,7 +85,10 @@ export const DETAILS = [
 	/** Fauteuil : jambes qui bougent, puis debout avec un appui, puis lésion haute de la moelle. */
 	'jambes-actives',
 	'debout-appui',
-	'moelle'
+	'moelle',
+	/** Amputation : marche avec une prothèse. Hémiplégie : la main faible tient et pousse. */
+	'prothese-jambe',
+	'main-active'
 ] as const;
 
 /** Contraintes d'un exercice sur le corps. Les règles de santé portent sur elles. */
@@ -135,6 +144,9 @@ export type Place = (typeof PLACES)[number];
 export type Equipment = (typeof EQUIPMENT)[number];
 export type Aid = (typeof AIDS)[number];
 export const isAid = (item: Condition): item is Aid => (AIDS as readonly Condition[]).includes(item);
+export type Limb = (typeof LIMBS)[number];
+/** Vrai si une version assise, ou avec appui, est utile à cette personne et non trop facile. */
+export const needsSeat = (item: Condition) => isAid(item) || item === 'amputation-jambe' || item === 'hemiplegie';
 export type Posture = (typeof POSTURES)[number];
 export type Joint = (typeof JOINTS)[number];
 export type Condition = (typeof CONDITIONS)[number];
@@ -170,6 +182,8 @@ export interface Health {
 		'jambes-actives'?: boolean;
 		'debout-appui'?: boolean;
 		moelle?: boolean;
+		'prothese-jambe'?: boolean;
+		'main-active'?: boolean;
 	};
 	/** Jour où la personne a confirmé un accord médical pour ses réponses actuelles. */
 	clearedOn?: Day;
@@ -206,10 +220,14 @@ export interface ExerciseSafety {
 	intensity: Intensity;
 	strains: readonly Strain[];
 	posture: Posture;
-	/** Réservé à ces aides : la même chose existe debout, ou n'a de sens qu'avec elles. */
-	aids?: readonly Aid[];
+	/** Mains nécessaires ; 1 : se fait aussi avec un seul bras. Absent : les deux, par prudence. */
+	hands?: 0 | 1 | 2;
+	/** Au sol ou assis, se fait avec une seule jambe. Absent : il faut les deux, par prudence. */
+	oneLeg?: boolean;
+	/** Réservé à ces situations : la même chose existe debout, ou n'a de sens qu'avec elles. */
+	aids?: readonly (Aid | Limb)[];
 	/** Convient à ces périodes. Absent : jamais proposé pendant la grossesse ou le post-partum. */
 	maternity?: readonly (typeof MATERNITY)[number][];
 	/** Règle propre à l'exercice. Elle peut durcir une règle générale, jamais l'assouplir. */
-	health?: Partial<Record<Condition, { status: 'interdit' | 'adapter'; note: string }>>;
+	health?: Partial<Record<Condition, { status: 'interdit' | 'adapter'; note: Note }>>;
 }

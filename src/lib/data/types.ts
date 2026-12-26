@@ -23,7 +23,7 @@ export type Pattern = (typeof PATTERNS)[number];
 export const MAIN_PATTERNS = PATTERNS.slice(0, 8);
 
 /** Objets courants, à portée de main. Ils ne comptent pas comme du matériel de sport. */
-export const PROPS = ['tapis', 'chaise', 'mur', 'marche', 'bureau', 'serviette', 'sac', 'support', 'appui'] as const;
+export const PROPS = ['tapis', 'chaise', 'mur', 'marche', 'bureau', 'serviette', 'sac', 'support', 'appui', 'coussin'] as const;
 export type Prop = (typeof PROPS)[number];
 
 export const TRAITS = [

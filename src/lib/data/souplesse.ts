@@ -18,14 +18,14 @@ const flat: LimbPose = { a: [-4, -2], end: 0 };
 const planted: LimbPose = { a: [50, -55], end: 0 };
 /** Grande extension du dos : déconseillée si les vertèbres ou les disques sont fragiles. */
 const deepBend: Exercise['health'] = {
-	lombaires: { status: 'adapter', note: 'Monte peu et garde les fessiers serrés, sans pincement dans le dos.' },
-	hernie: { status: 'interdit', note: 'Cette posture creuse beaucoup le bas du dos.' },
-	osteoporose: { status: 'interdit', note: 'Cette posture creuse trop le dos pour des vertèbres fragiles.' },
-	cervicales: { status: 'adapter', note: 'Regarde devant toi, sans renverser la tête.' }
+	lombaires: { status: 'adapter', note: 'monte-peu' },
+	hernie: { status: 'interdit', note: 'creuse-bas' },
+	osteoporose: { status: 'interdit', note: 'creuse-fragile' },
+	cervicales: { status: 'adapter', note: 'regard-devant' }
 };
 const gentleTwist: Exercise['health'] = {
-	hernie: { status: 'adapter', note: 'Tourne peu et lentement, sans jamais forcer.' },
-	osteoporose: { status: 'adapter', note: 'Tourne peu et lentement, sans jamais forcer.' }
+	hernie: { status: 'adapter', note: 'tourne-sans-forcer' },
+	osteoporose: { status: 'adapter', note: 'tourne-sans-forcer' }
 };
 
 export const souplesse: Exercise[] = [
@@ -364,7 +364,7 @@ export const souplesse: Exercise[] = [
 		strains: ['sur-le-dos'],
 		maternity: ['post-partum'],
 		unilateral: true,
-		health: { ...gentleTwist, lombaires: { status: 'adapter', note: 'Pose un coussin sous les genoux et descends moins bas.' } },
+		health: { ...gentleTwist, lombaires: { status: 'adapter', note: 'coussin-dessous' } },
 		easierId: 'genou-poitrine',
 		illustration: profil(
 			[

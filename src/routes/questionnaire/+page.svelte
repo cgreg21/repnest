@@ -2,6 +2,7 @@
 	import { onMount, tick } from 'svelte';
 	import { page } from '$app/state';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
+	import LanguageChoice from '#lib/components/LanguageChoice.svelte';
 	import { addDays, ageOn, weeksSince } from '#lib/engine/dates.ts';
 	import { askedConditions, assess, isTeen } from '#lib/engine/assess.ts';
 	import { settleHealth } from '#lib/engine/health.ts';
@@ -28,6 +29,7 @@
 		isAid,
 		JOINTS,
 		LEVELS,
+		LIMBS,
 		PLACES,
 		PROPORTIONS,
 		SCREENING,
@@ -48,9 +50,7 @@
 
 	const t = $derived({ ...profileText(), ...questionText() });
 	const day = today();
-	const months = Array.from({ length: 12 }, (_, i) =>
-		new Date(2000, i, 1).toLocaleDateString(i18n.locale, { month: 'long' })
-	);
+	const months = $derived(Array.from({ length: 12 }, (_, i) => new Date(2000, i, 1).toLocaleDateString(i18n.region, { month: 'long' })));
 
 	let draft = $state<Draft>();
 	let step = $state<StepId>('avertissement');
@@ -117,7 +117,9 @@
 				'appui-jambes',
 				'jambes-actives',
 				'debout-appui',
-				'moelle'
+				'moelle',
+				'prothese-jambe',
+				'main-active'
 			].includes(step)
 	);
 
@@ -281,6 +283,10 @@
 						<Art scene="progres" seated={false} />
 						<Art scene="yoga" seated={false} />
 					</div>
+					<fieldset>
+						<legend class="sr-only">{t.settings.language}</legend>
+						<LanguageChoice auto={false} />
+					</fieldset>
 					<p class="text-lg">{t.form.introLead}</p>
 					<p>{t.form.introLocal}</p>
 					<div class="card border-mark p-5">
@@ -490,6 +496,8 @@
 							</label>
 						{/each}
 					</fieldset>
+				{:else if step === 'membres'}
+					{@render conditions([...LIMBS])}
 				{:else if step === 'articulations'}
 					<div class="stage mx-auto aspect-square max-w-72">
 						<JointMap
@@ -501,7 +509,7 @@
 					</div>
 					{@render conditions(asked.filter((item) => (JOINTS as readonly string[]).includes(item)))}
 				{:else if step === 'general'}
-					{@render conditions(asked.filter((item) => !(JOINTS as readonly string[]).includes(item) && !isAid(item)))}
+					{@render conditions(asked.filter((item) => !([...JOINTS, ...LIMBS] as readonly string[]).includes(item) && !isAid(item)))}
 				{:else if step === 'grossesse-semaine'}
 					<label class="block">
 						<span class="mb-2 block font-semibold">{t.form.weeks}</span>

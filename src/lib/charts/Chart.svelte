@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { progressText } from '#lib/i18n/progress.ts';
 	import { ticks } from './scale.ts';
 
@@ -77,7 +78,7 @@
 	<span class="text-sm text-muted">{point.label}</span>
 </p>
 <div class="mt-2" bind:contentRect={box}>
-	<svg {width} height={HEIGHT} role="img" aria-label="{title}. {point.label} : {format(point.value)}" onpointerdown={pick} onpointermove={pick}>
+	<svg {width} height={HEIGHT} role="img" aria-label="{title}. {point.label}{i18n.t.colon} {format(point.value)}" onpointerdown={pick} onpointermove={pick}>
 		{#each marks as mark (mark)}
 			<line class="grid" x1={LEFT} x2={width - RIGHT} y1={y(mark)} y2={y(mark)} />
 			<text class="axis" x={LEFT - 8} y={y(mark)} dy="0.32em" text-anchor="end">{t.number(mark)}</text>

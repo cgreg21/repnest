@@ -32,7 +32,7 @@ import {
 import { draws } from './random.ts';
 import { alternatives, isAvailable, isTooEasy } from './select.ts';
 import { clash, fits, planDays, planFocus, TRAINS, zoneOf } from './split.ts';
-import { INTENSITIES, isAid, MATERNITY, type Day, type Goal, type Place, type Profile } from './types.ts';
+import { ADAPTED, INTENSITIES, MATERNITY, type Day, type Goal, type Place, type Profile } from './types.ts';
 
 type Slot = Pattern | 'cible-haut' | 'cible-bas';
 /** Ordre des mouvements selon le type de séance : les plus importants d'abord. */
@@ -67,7 +67,7 @@ const TESTS: readonly (readonly string[])[] = [
 	['assis-debout']
 ];
 /**
- * Ce qui remplace chaque bilan pour qui a une aide pour se déplacer : les bras, le buste, puis le
+ * Ce qui remplace chaque bilan pour qui a une aide, un bras ou une jambe en moins : les bras, le buste, puis le
  * souffle. Toujours une minute à compter, sans matériel, sur un geste que la chute ne menace pas.
  */
 const SEATED_TESTS: readonly (readonly string[])[] = [
@@ -146,20 +146,20 @@ function makePlan(
 	}
 	const first = weeks[0]!.start;
 	const days = planDays(profile.days, profile.sessions, weekday(first));
+	const adapted = profile.health.conditions.filter((item) => (ADAPTED as readonly string[]).includes(item));
 	const plan: Plan = {
 		profile, catalog, seed, weeks, swaps, days, limits, pools,
-		// Avec un déambulateur, des béquilles ou un fauteuil, il y a trop peu d'exercices de jambes pour une séance entière.
-		focuses: planFocus(days, profile.goal, !profile.health.conditions.some((item) => item !== 'canne' && isAid(item))),
+		// Avec une aide, un seul bras ou une seule jambe, il y a trop peu d'exercices pour une séance entière du haut ou du bas.
+		focuses: planFocus(days, profile.goal, !adapted.some((item) => item !== 'canne')),
 		tests: []
 	};
 	// Les trois bilans utilisent la même variante, sinon ils ne se comparent pas.
 	const place = placeFor(profile, 'corps');
 	const open = TEST_WEEKS.filter((week) => limits[week - 1]).map((week) => pools.get(phaseOf(week))!);
-	const aided = profile.health.conditions.some(isAid);
 	// En fauteuil, tout le bilan se fait assis : se lever le plus de fois possible, seul, est trop risqué.
 	const wheelchair = profile.health.conditions.includes('fauteuil');
 	for (const [index, variants] of TESTS.entries()) {
-		const found = [...variants.slice(variants.length > 1 && profile.level === 1 ? 1 : 0), ...(aided ? SEATED_TESTS[index]! : [])]
+		const found = [...variants.slice(variants.length > 1 && profile.level === 1 ? 1 : 0), ...(adapted.length > 0 ? SEATED_TESTS[index]! : [])]
 			.find((id) => open.length > 0 && open.every((pool) => {
 				const option = pool.get(id);
 				return option && usable(option.exercise, profile, place) && (!wheelchair || option.exercise.posture === 'assis');

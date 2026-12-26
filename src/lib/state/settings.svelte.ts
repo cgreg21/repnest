@@ -1,4 +1,6 @@
 import { db } from '#lib/db/index.ts';
+import { i18n } from '#lib/i18n/index.svelte.ts';
+import type { Language } from '#lib/languages.ts';
 import type { Palette } from '#lib/palettes.ts';
 
 export type Theme = 'auto' | 'light' | 'dark';
@@ -8,6 +10,7 @@ export type Display = 'simple' | 'avance';
 
 export interface Settings {
 	display: Display;
+	language: Language;
 	theme: Theme;
 	palette: Palette;
 	sound: boolean;
@@ -19,7 +22,7 @@ export interface Settings {
 	backupLaterOn: string;
 }
 
-const defaults: Settings = { display: 'simple', theme: 'dark', palette: 'turquoise', sound: true, vibration: true, calendarTime: '18:00', backedUpOn: '', backupLaterOn: '' };
+const defaults: Settings = { display: 'simple', language: 'auto', theme: 'dark', palette: 'turquoise', sound: true, vibration: true, calendarTime: '18:00', backedUpOn: '', backupLaterOn: '' };
 const current = $state<Settings>({ ...defaults });
 let loading: Promise<void> | undefined;
 
@@ -53,6 +56,7 @@ export const settings = {
 			const rows = await db.settings.bulkGet(Object.keys(defaults));
 			for (const row of rows) if (row) Object.assign(current, { [row.key]: row.value });
 			applyTheme();
+			i18n.choose(current.language);
 		})();
 		return loading;
 	},
@@ -64,6 +68,7 @@ export const settings = {
 			// Stockage plein ou bloqué : le réglage vaut au moins pour cette visite.
 			current[key] = value;
 			if (key === 'theme' || key === 'palette') applyTheme();
+			if (key === 'language') i18n.choose(current.language);
 		}
 	}
 };

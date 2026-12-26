@@ -78,6 +78,18 @@ const questions: Record<StepId, Question> = {
 		title: 'As-tu une lésion de la moelle épinière au-dessus du milieu du dos ?',
 		help: 'Au niveau T6 ou plus haut, tétraplégie comprise. Si tu ne sais pas, réponds oui.'
 	},
+	membres: {
+		title: 'As-tu un bras, une jambe ou un côté qui ne sert pas ?',
+		help: 'Tu peux cocher plusieurs réponses. Deux jambes amputées : choisis plutôt le fauteuil roulant à la question d’avant. Rien à signaler : continue.'
+	},
+	'prothese-jambe': {
+		title: 'Marches-tu avec une prothèse de jambe ?',
+		help: 'Sans douleur, et avec l’accord de ton équipe de soin. Si tu ne la portes pas pour le sport, réponds non.'
+	},
+	'main-active': {
+		title: 'Ta main faible peut-elle tenir un objet et pousser ?',
+		help: 'Tenir une bouteille, par exemple, sans que l’épaule fasse mal. Si tu ne sais pas, réponds non.'
+	},
 	articulations: {
 		title: 'As-tu une articulation fragile ou douloureuse ?',
 		help: 'Coche dans la liste ou touche la silhouette. Rien à signaler : continue.'

@@ -15,7 +15,8 @@ export default defineConfig({
 	// Sur GitHub, chaque échec devient aussi une annotation, lisible sans ouvrir le journal.
 	reporter: process.env.CI ? [['line'], ['github']] : 'line',
 	outputDir: 'test-results',
-	use: { actionTimeout: process.env.CI ? 15_000 : 5_000, baseURL: `http://127.0.0.1:${port}`, viewport: { width: 360, height: 800 } },
+	// Les tests lisent les textes français ; langues.test.ts choisit les autres langues.
+	use: { locale: 'fr-FR', actionTimeout: process.env.CI ? 15_000 : 5_000, baseURL: `http://127.0.0.1:${port}`, viewport: { width: 360, height: 800 } },
 	webServer: {
 		command: `node scripts/serve.mjs ${port}`,
 		url: `http://127.0.0.1:${port}`,

@@ -78,8 +78,8 @@ export const yoga: Exercise[] = [
 		level: 2,
 		unilateral: true,
 		health: {
-			hernie: { status: 'adapter', note: 'Pose la main sur un tabouret et tourne peu le buste.' },
-			osteoporose: { status: 'adapter', note: 'Pose la main sur un tabouret et tourne peu le buste.' }
+			hernie: { status: 'adapter', note: 'main-tabouret' },
+			osteoporose: { status: 'adapter', note: 'main-tabouret' }
 		},
 		easierId: 'inclinaison-laterale',
 		illustration: face(
@@ -220,8 +220,8 @@ export const yoga: Exercise[] = [
 		intensity: 'moderee',
 		level: 2,
 		health: {
-			lombaires: { status: 'adapter', note: 'Garde les pieds au sol et le dos long.' },
-			hernie: { status: 'interdit', note: 'Cette position appuie sur les disques du bas du dos.' }
+			lombaires: { status: 'adapter', note: 'pieds-au-sol' },
+			hernie: { status: 'interdit', note: 'appuie-disques' }
 		},
 		easierId: 'recul-assis',
 		illustration: profil(
@@ -261,8 +261,8 @@ export const yoga: Exercise[] = [
 		measure: 'repetitions',
 		unilateral: true,
 		health: {
-			hernie: { status: 'adapter', note: 'Tourne peu et lentement, sans jamais forcer.' },
-			osteoporose: { status: 'adapter', note: 'Tourne peu et lentement, sans jamais forcer.' }
+			hernie: { status: 'adapter', note: 'tourne-sans-forcer' },
+			osteoporose: { status: 'adapter', note: 'tourne-sans-forcer' }
 		},
 		easierId: 'etirement-hanche',
 		illustration: profil(

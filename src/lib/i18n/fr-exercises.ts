@@ -3351,5 +3351,139 @@ export const exercises: Record<string, ExerciseText> = {
 		breathing: 'Inspire en montant, souffle en descendant.',
 		mistakes: ['Creuser le dos', 'Hausser les épaules'],
 		tips: { robuste: 'Écarte encore les mains pour passer sans forcer.' }
+	},
+
+	/* Un bras ou une jambe en moins, un côté faible */
+	'tirage-un-bras-assis': {
+		name: 'Tirage d’un bras, assis à l’élastique',
+		steps: [
+			'Attache l’élastique devant toi, à hauteur de poitrine, à un point solide.',
+			'Assis, dos droit, prends-le dans une main, bras tendu.',
+			'Tire le coude vers l’arrière, près des côtes.',
+			'Reviens lentement, sans laisser l’épaule partir en avant.'
+		],
+		breathing: PULL,
+		mistakes: ['Tourner le buste pour tirer', 'Hausser l’épaule']
+	},
+	'developpe-un-bras-assis': {
+		name: 'Développé d’un bras, assis à l’élastique',
+		steps: [
+			'Attache l’élastique derrière toi, à hauteur de poitrine, à un point solide.',
+			'Assis, dos droit, amène la main devant la poitrine.',
+			'Pousse droit devant toi, sans verrouiller le coude.',
+			'Reviens lentement, le ventre serré.'
+		],
+		breathing: PUSH,
+		mistakes: ['Laisser le buste tourner', 'Laisser l’élastique ramener la main d’un coup']
+	},
+	'rotation-un-bras-assis': {
+		name: 'Rotation d’une épaule, assis à l’élastique',
+		steps: [
+			'Attache l’élastique sur le côté opposé, à hauteur du coude.',
+			'Assis, coude plié contre les côtes, la main devant le ventre.',
+			'Écarte la main vers l’extérieur sans décoller le coude.',
+			'Reviens lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Décoller le coude', 'Prendre un élastique trop dur']
+	},
+	'epaule-un-bras-assis': {
+		name: 'Développé d’une épaule, assis',
+		steps: [
+			'Assis, dos droit, un haltère léger à hauteur d’épaule.',
+			'Serre le ventre pour rester bien au milieu du siège.',
+			'Pousse l’haltère vers le haut, sans verrouiller le coude.',
+			'Redescends lentement jusqu’à l’épaule.'
+		],
+		breathing: PUSH,
+		mistakes: ['Se pencher de l’autre côté', 'Creuser le bas du dos']
+	},
+	'rowing-un-bras-assis': {
+		name: 'Tirage d’un haltère, assis',
+		steps: [
+			'Assis au bord du siège, buste penché vers l’avant, dos plat.',
+			'Laisse pendre un haltère le long de la jambe.',
+			'Tire le coude vers le plafond, près des côtes.',
+			'Redescends lentement, sans arrondir le dos.'
+		],
+		breathing: PULL,
+		mistakes: ['Arrondir le dos', 'Balancer le buste pour monter le poids']
+	},
+	'pompe-mur-un-bras': {
+		name: 'Pompe d’un bras contre un mur',
+		steps: [
+			'Face au mur, une main à plat à hauteur de poitrine.',
+			'Recule d’un pas, pieds écartés, corps droit.',
+			'Plie le coude pour approcher le buste du mur.',
+			'Repousse le mur lentement, sans tourner les épaules.'
+		],
+		breathing: PUSH,
+		mistakes: ['Tourner le buste vers la main', 'Trop reculer les pieds']
+	},
+	'extension-hanche-ventre': {
+		name: 'Lever de cuisse, sur le ventre',
+		steps: [
+			'Allonge-toi sur le ventre, le front posé sur les mains.',
+			'Serre la fesse, puis décolle la cuisse du sol.',
+			'Garde le bassin collé au sol et tiens une seconde.',
+			'Redescends lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Creuser le bas du dos', 'Basculer le bassin sur le côté']
+	},
+	'bassin-coussin': {
+		name: 'Bassin levé, cuisses sur un coussin',
+		steps: [
+			'Allonge-toi sur le dos, un coussin ferme sous les cuisses.',
+			'Pose les bras le long du corps.',
+			'Appuie les cuisses dans le coussin pour décoller le bassin.',
+			'Tiens une seconde, puis redescends lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Pousser avec la nuque', 'Prendre un coussin trop mou']
+	},
+	'serrage-coussin': {
+		name: 'Serrage d’un coussin, assis',
+		steps: [
+			'Assis, dos droit, place un coussin entre les cuisses.',
+			'Serre le coussin sans bloquer ton souffle.',
+			'Tiens deux secondes.',
+			'Relâche doucement, sans le laisser tomber.'
+		],
+		breathing: 'Souffle en serrant, inspire en relâchant.',
+		mistakes: ['Bloquer la respiration', 'S’affaisser contre le dossier']
+	},
+	'repos-ventre': {
+		name: 'Repos sur le ventre',
+		steps: [
+			'Allonge-toi sur le ventre en t’aidant des avant-bras.',
+			'Pose le front ou la joue sur les mains.',
+			'Laisse les deux hanches bien à plat, jambes serrées.',
+			'Respire et laisse l’avant des hanches s’allonger.'
+		],
+		breathing: CALM,
+		mistakes: ['Glisser un coussin sous la hanche', 'Rester si le bas du dos fait mal']
+	},
+	'glisse-table': {
+		name: 'Glissé vers l’avant, sur une table',
+		steps: [
+			'Assis face à une table, pose les mains sur une serviette.',
+			'Si un bras est faible, pose l’autre main par-dessus pour le guider.',
+			'Fais glisser la serviette loin devant toi, le buste suit.',
+			'Reviens lentement, sans tirer sur l’épaule.'
+		],
+		breathing: 'Souffle en avançant, inspire en revenant.',
+		mistakes: ['Hausser les épaules', 'Aller jusqu’à la douleur']
+	},
+	'bras-joints-leves': {
+		name: 'Bras joints levés, assis',
+		steps: [
+			'Assis, dos droit, la main valide tient le poignet de la main faible.',
+			'Tends les bras autant que possible, sans forcer.',
+			'Monte-les ensemble devant toi, jusqu’à l’épaule au plus.',
+			'Redescends lentement, en gardant le poignet soutenu.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Monter plus haut que l’épaule', 'Tirer sur les doigts de la main faible']
 	}
 };

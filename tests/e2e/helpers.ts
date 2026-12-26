@@ -34,6 +34,8 @@ interface Options {
 	conditions?: string[];
 	/** Aide pour se déplacer : « Canne », « Fauteuil roulant »… */
 	aid?: string;
+	/** « Un seul bras valide », « Amputation d’une jambe »… */
+	limbs?: string[];
 	details?: [question: RegExp, answer: 'Oui' | 'Non'][];
 	cleared?: boolean;
 	equipment?: string[];
@@ -74,7 +76,9 @@ export async function build(page: Page, options: Options = {}) {
 			for (const item of options.equipment ?? []) await page.getByText(item, { exact: true }).click();
 		}
 		else if (title.startsWith('Utilises-tu une aide')) await page.getByText(options.aid ?? 'Aucune aide', { exact: true }).click();
-		else if (title.startsWith('As-tu une articulation') || title.includes('ces situations')) {
+		else if (title.startsWith('As-tu un bras, une jambe')) {
+			for (const item of options.limbs ?? []) await page.getByRole('checkbox', { name: item, exact: true }).check({ force: true });
+		} else if (title.startsWith('As-tu une articulation') || title.includes('ces situations')) {
 			for (const item of options.conditions ?? []) {
 				const box = page.getByRole('checkbox', { name: item, exact: true });
 				if (await box.count()) await box.check({ force: true });

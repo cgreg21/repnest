@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { noOverflow } from './helpers.ts';
 import { history, localDay } from './history.ts';
 
-const PAGES = ['/', '/programme', '/programme/w17s1', '/exercices', '/exercices/pompe-declinee', '/exercices/pas-lateral-elastique', '/progres', '/profil', '/mini', '/yoga', '/yoga/yoga-complet'];
+const PAGES = ['/', '/programme', '/programme/w17s1', '/exercices', '/exercices/pompe-declinee', '/exercices/pas-lateral-elastique', '/progres', '/profil', '/profil/sources', '/mini', '/yoga', '/yoga/yoga-complet'];
 const sheet = async (page: Page, name: string, label: string) => {
 	await page.getByRole('button', { name, exact: true }).click();
 	await expect(page.getByRole('dialog')).toBeVisible();
@@ -30,6 +30,8 @@ for (const [width, text, display] of [[320, 100, 'avance'], [320, 120, 'avance']
 		}
 		await page.goto('/programme');
 		await sheet(page, 'Ajouter à mon agenda', 'agenda');
+		// Le volet fermé rend son entrée d'historique : recharger une page pendant ce recul l'annulerait.
+		await expect.poll(() => page.evaluate(() => window.history.state.shell)).toBe(2);
 		await page.goto('/programme/w17s1');
 		await sheet(page, 'Déplacer', 'déplacer');
 		await page.getByRole('button', { name: 'Commencer la séance' }).click();

@@ -17,7 +17,9 @@ export type PostureFactor =
 	| 'avec-aide'
 	/** Assise de machine, de vélo ou de rameur : il faut quitter le fauteuil. */
 	| 'transfert';
-export type Factor = Strain | PostureFactor | `impact-${Exclude<Impact, 'faible'>}` | `intensite-${Exclude<Intensity, 'legere'>}`;
+/** Bras et jambes nécessaires. Les jambes ne comptent qu'au sol et assis : debout, la position suffit. */
+export type LimbFactor = 'une-main' | 'deux-mains' | 'une-jambe' | 'deux-jambes';
+export type Factor = Strain | PostureFactor | LimbFactor | `impact-${Exclude<Impact, 'faible'>}` | `intensite-${Exclude<Intensity, 'legere'>}`;
 
 /** Consignes affichées à l'utilisateur. Leur texte est dans i18n. */
 export const NOTES = [
@@ -51,7 +53,28 @@ export const NOTES = [
 	'freins',
 	'transfert',
 	'fauteuil-derriere',
-	'autre-aide'
+	'autre-aide',
+	'deux-bras',
+	'bras-valide',
+	'cote-faible',
+	'bras-aide',
+	'deux-jambes',
+	'jambe-valide',
+	'installe-toi',
+	/* Propres à un exercice. */
+	'tourne-sans-elan',
+	'tourne-sans-forcer',
+	'incline-peu',
+	'main-tabouret',
+	'fourmis',
+	'coussin-dessous',
+	'regard-devant',
+	'creuse-fragile',
+	'creuse-bas',
+	'appuie-disques',
+	'pieds-au-sol',
+	'monte-peu',
+	'resistance-faible'
 ] as const;
 export type Note = (typeof NOTES)[number];
 
@@ -123,6 +146,26 @@ export const SOURCES = {
 	assis: {
 		title: 'NHS, Sitting exercises : exercices assis pour les personnes à mobilité réduite',
 		url: 'https://www.nhs.uk/live-well/exercise/sitting-exercises/'
+	},
+	avc: {
+		title: 'HAS, Référentiel d’aide à la prescription d’activité physique, accidents vasculaires cérébraux',
+		url: 'https://has-sante.fr/jcms/c_2876896/en/referentiel-de-prescription-d-activite-physique-et-sportive-accidents-vasculaires-cerebraux'
+	},
+	'avc-chronique': {
+		title: 'HAS, Rééducation à la phase chronique de l’AVC de l’adulte (2022)',
+		url: 'https://www.has-sante.fr/jcms/p_3150692/'
+	},
+	'avc-epaule': {
+		title: 'Recommandations canadiennes pour les AVC : épaule douloureuse après un AVC',
+		url: 'https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/2-shoulder-pain-and-complex-regional-pain-syndrome'
+	},
+	amputation: {
+		title: 'NHS (North Cumbria), exercices après une amputation au-dessus du genou',
+		url: 'https://www.ncic.nhs.uk/patients-visitors/patient-information-leaflets/amputee-physiotherapy-exercises-following-trans-femoral-above-knee-amputation'
+	},
+	bras: {
+		title: 'VA/DoD, Rééducation après une amputation du membre supérieur (2022)',
+		url: 'https://www.healthquality.va.gov/guidelines/Rehab/ULA/ULARWithinReachBooklet16Dec2022508c.pdf'
 	},
 	prudence: {
 		title: 'Choix de prudence de l’application, sans source directe',
@@ -353,6 +396,55 @@ export const RULES: Record<Condition, RuleSet> = {
 			'impact-eleve': no('impact'),
 			'impact-moyen': no('impact')
 		}
+	},
+	'un-bras': {
+		sources: ['bras', 'prudence'],
+		rules: {
+			'deux-mains': no('deux-bras'),
+			'appui-mains': no('deux-bras'),
+			suspension: no('deux-bras'),
+			'une-main': adapt('bras-valide')
+		}
+	},
+	/** Avec une prothèse. Sans elle, « sans-prothese » s'ajoute. */
+	'amputation-jambe': {
+		sources: ['oms', 'amputation', 'prudence'],
+		rules: {
+			debout: adapt('appui-proche'),
+			appui: adapt('tiens-toi'),
+			sol: adapt('releve'),
+			'debout-charge': no('plutot-assis'),
+			'debout-equilibre': no('garde-appui'),
+			'sans-appui': no('garde-appui'),
+			'genou-profond': no(),
+			'appui-genoux': no(),
+			suspension: no(),
+			'une-jambe': adapt('jambe-valide'),
+			'impact-eleve': no('impact'),
+			'impact-moyen': no('impact'),
+			chien: no('chien-tire')
+		}
+	},
+	/** Toujours avec un accord médical. */
+	hemiplegie: {
+		sources: ['avc', 'avc-chronique', 'avc-epaule', 'prudence'],
+		rules: {
+			debout: adapt('appui-proche'),
+			appui: adapt('tiens-toi'),
+			sol: adapt('releve'),
+			'debout-charge': no('plutot-assis'),
+			'debout-equilibre': no('garde-appui'),
+			'sans-appui': no('garde-appui'),
+			suspension: no(),
+			'epaule-etiree': no(),
+			'tete-basse': no(),
+			'bras-leves': adapt('bras-aide'),
+			transfert: adapt('installe-toi'),
+			'intensite-elevee': no(),
+			'impact-eleve': no('impact'),
+			'impact-moyen': no('impact'),
+			chien: no('chien-tire')
+		}
 	}
 };
 
@@ -420,5 +512,36 @@ export const EXTRA_RULES = {
 	'debout-appui': {
 		sources: ['prudence'],
 		rules: { appui: no('plutot-assis') }
+	},
+	/** Une jambe amputée, sans prothèse pour marcher. */
+	'sans-prothese': {
+		sources: ['amputation', 'prudence'],
+		rules: {
+			debout: no('plutot-assis'),
+			appui: no('plutot-assis'),
+			'avec-aide': no('deux-jambes'),
+			'deux-jambes': no('deux-jambes'),
+			transfert: adapt('installe-toi')
+		}
+	},
+	/** Hémiplégie, sans pouvoir tenir debout avec un appui. */
+	'reste-assis': {
+		sources: ['avc', 'prudence'],
+		rules: {
+			debout: no('plutot-assis'),
+			appui: no('plutot-assis'),
+			'avec-aide': no('plutot-assis'),
+			sol: no('plutot-assis')
+		}
+	},
+	/** Hémiplégie, la main faible peut tenir et pousser. */
+	'main-active': {
+		sources: ['avc-chronique', 'prudence'],
+		rules: { 'deux-mains': adapt('cote-faible'), 'une-main': adapt('cote-faible') }
+	},
+	/** Hémiplégie, la main faible ne peut ni tenir ni pousser. */
+	'main-inactive': {
+		sources: ['avc-epaule', 'prudence'],
+		rules: { 'deux-mains': no('deux-bras'), 'appui-mains': no('deux-bras'), 'une-main': adapt('bras-valide') }
 	}
 } as const satisfies Record<string, RuleSet>;

@@ -52,9 +52,8 @@ test('une douleur dans la poitrine bloque les exercices jusqu’à l’accord m�
 		await page.getByRole('button', { name: title.includes('dans la poitrine') ? 'Oui' : 'Non', exact: true }).click();
 		await expect(heading(page)).not.toHaveText(title);
 	}
-	await next(page);
-	await next(page);
-	await next(page);
+	// Aide, bras et jambes, articulations, situations.
+	for (let i = 0; i < 4; i++) await next(page);
 	await page.getByText('J’ai l’accord').click();
 	await next(page);
 	await next(page);
@@ -115,6 +114,8 @@ test('toucher une articulation sur la silhouette coche la case', async ({ page }
 		await page.getByRole('button', { name: 'Non', exact: true }).click();
 		await expect(heading(page)).not.toHaveText(title);
 	}
+	// Aide, puis bras et jambes.
+	await next(page);
 	await next(page);
 	await page.locator('label[for="condition-genou"]:visible').first().click();
 	await expect(page.getByRole('checkbox', { name: 'Genou' })).toBeChecked();
