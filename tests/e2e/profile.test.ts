@@ -64,6 +64,8 @@ test('une douleur dans la poitrine bloque les exercices jusqu’à l’accord m�
 });
 
 test('écarte les exercices contre-indiqués', async ({ page }) => {
+	// Des centaines d'exercices à faire défiler.
+	test.setTimeout(60_000);
 	await page.goto('/');
 	await build(page, { conditions: ['Genou'] });
 	await advanced(page, '/exercices');
@@ -78,6 +80,8 @@ test('écarte les exercices contre-indiqués', async ({ page }) => {
 });
 
 test('un ado ne voit ni poids, ni corpulence, ni exercice avec charge', async ({ page }) => {
+	// Des centaines d'exercices à faire défiler.
+	test.setTimeout(60_000);
 	await page.goto('/');
 	await build(page, { age: 14 });
 	await advanced(page, '/exercices');

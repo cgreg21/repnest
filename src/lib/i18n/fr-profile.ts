@@ -129,7 +129,7 @@ export const frProfile = {
 		names: { simple: 'Simple', avance: 'Avancé' },
 		texts: {
 			simple: 'L’essentiel pour t’entraîner. Les consignes de santé restent toujours affichées.',
-			avance: 'Tout : les 26 semaines, les filtres, le tempo des séries, les courbes et les bilans.'
+			avance: 'Tout : les 26 semaines, les filtres, le détail des séries, les courbes et les bilans.'
 		},
 		change: 'Passer en affichage avancé',
 		program: 'Les 26 semaines d’un coup d’œil, les phases et le nouveau départ sont dans l’affichage avancé.',

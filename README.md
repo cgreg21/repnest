@@ -42,9 +42,9 @@ Mesuré le 26 décembre 2026 sur un ordinateur, avec un processeur bridé quatre
 | Objectif | Résultat |
 |---|---|
 | Lighthouse mobile, 95 ou plus | Performance 78 au tout premier lancement, qui reçoit toute l'application d'un coup (mesuré sur une machine occupée ; 88 avec 427 exercices). Ensuite 95 sur l'accueil et 97 sur les exercices, mesurés avec 427 exercices. Accessibilité et bonnes pratiques 100 |
-| Toute l'application hors ligne dès la première page | 558 Ko gzip en tout, code, styles, polices et trois langues compris. La limite de 100 Ko du cahier des charges est levée |
+| Toute l'application hors ligne dès la première page | 561 Ko gzip en tout, code, styles, polices et trois langues compris. La limite de 100 Ko du cahier des charges est levée |
 | Animations à 60 images/s | 60 images/s pendant une série. Entre deux pages, une image en retard au plus sur 25 |
-| Programme de 26 semaines, moins de 500 ms | 417 ms, affichage compris, pour le profil le plus chargé, avec 1 097 exercices (machine au calme) |
+| Programme de 26 semaines, moins de 500 ms | 438 ms, affichage compris, pour le profil le plus chargé, avec 1 097 exercices (machine au calme) |
 
 Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:4173 --form-factor=mobile` pendant que `npm run serve` tourne.
 

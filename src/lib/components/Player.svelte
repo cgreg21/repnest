@@ -2,6 +2,7 @@
 	import { onMount, untrack } from 'svelte';
 	import { findExercise } from '#lib/data/catalog.ts';
 	import { isLoaded } from '#lib/engine/dose.ts';
+	import { atTempo, paceOf, stepAt } from '#lib/engine/tempo.ts';
 	import { suggestLoad } from '#lib/engine/load.ts';
 	import { checkExercise, onlySideFor } from '#lib/engine/health.ts';
 	import { withPain, type Alarm } from '#lib/engine/pain.ts';
@@ -33,6 +34,7 @@
 	import PainDialog from './PainDialog.svelte';
 	import Reasons from './Reasons.svelte';
 	import Stepper from './Stepper.svelte';
+	import Tempo from './Tempo.svelte';
 
 	interface Props {
 		run: Run;
@@ -65,9 +67,17 @@
 	const weights = $derived(shown.item.part === 'main' && !item.ramp && isLoaded(exercise) && item.unit === 'reps');
 	/** Poids proposé, tant que la personne n'en a noté aucun. */
 	const start = $derived((shown.item.part === 'main' || (flow && flows[flow].kind === 'muscu')) && !shown.item.load ? suggestLoad(exercise, item, profile, today(), units.system) : undefined);
-	/** La silhouette suit le tempo demandé. */
+	/** Ni les bilans, ni la montée en charge n'ont de tempo. */
+	const pace = $derived(item.most || item.ramp ? undefined : paceOf(exercise, item, findExercise));
+	/** La silhouette suit le tempo demandé, et dit où elle en est. */
+	const paced = $derived(pace && atTempo(exercise.illustration, pace));
+	let step = $state<number>();
+	const follow = (time: number) => {
+		if (pace?.kind === 'tempo') step = stepAt(pace.steps, time);
+	};
+	/** Un mouvement en plusieurs étapes garde son dessin : seule sa vitesse change. */
 	const speed = $derived(
-		item.tempo
+		item.tempo && !paced
 			? Math.min(2, Math.max(0.4, cycleDuration(exercise.illustration) / item.tempo.reduce((sum, value) => sum + value, 0)))
 			: 1
 	);
@@ -242,7 +252,8 @@
 		<div class="player-stage" data-morph={exercise.id}>
 			{#key exercise.id}
 				<Silhouette
-					illustration={exercise.illustration}
+					illustration={paced ?? exercise.illustration}
+					ontime={paced && follow}
 					sex={profile.sex}
 					highlight={{ primary: exercise.primary, secondary: exercise.secondary }}
 					{speed}
@@ -252,6 +263,13 @@
 			{/key}
 		</div>
 	</div>
+
+	{#if pace}
+		<section class="mt-2">
+			<h2 class="sr-only">{programText().pace.title}</h2>
+			<Tempo {pace} step={paced && step} />
+		</section>
+	{/if}
 
 	<div class="min-w-0">
 		<div aria-live="polite" class="sr-only">
@@ -299,7 +317,6 @@
 		{#if run.phase === 'pret' || resting}
 			<p class="mt-3 text-muted empty:hidden">
 				{#if resting && hint}{hint}{hint.endsWith('.') ? '' : '.'}{/if}
-				{#if item.tempo && !item.most && !item.ramp && settings.advanced}{set.tempo}{i18n.t.colon} {set.tempoText(item.tempo)}.{/if}
 				{#if item.effort && item.reserve === undefined && !item.most && !item.ramp}{programText().efforts[item.effort].text}{/if}
 			</p>
 		{/if}

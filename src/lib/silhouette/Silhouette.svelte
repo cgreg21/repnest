@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { settled } from '../motion.ts';
 	import { profiles } from '../state/profiles.svelte.ts';
 	import { unusedLimbs, withAid } from './aid.ts';
@@ -14,6 +15,8 @@
 		/** Pose fixe à afficher ; sans valeur, le mouvement est animé. */
 		pose?: number;
 		speed?: number;
+		/** Appelé à chaque image avec le temps écoulé dans le mouvement, en secondes. */
+		ontime?: (time: number) => void;
 		/** Cadre imposé, pour un gros plan. */
 		crop?: Frame;
 		class?: string;
@@ -25,6 +28,7 @@
 		highlight,
 		pose,
 		speed = 1,
+		ontime,
 		crop,
 		class: className = ''
 	}: Props = $props();
@@ -63,6 +67,7 @@
 		const tick = (now: number) => {
 			if (last) time += (Math.min(now - last, 100) / 1000) * speed;
 			last = now;
+			ontime?.(untrack(() => time));
 			handle = requestAnimationFrame(tick);
 		};
 		const sync = () => {

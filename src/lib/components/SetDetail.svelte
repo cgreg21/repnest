@@ -18,8 +18,10 @@
 		profile: Profile | undefined;
 		/** Objectif du jour, d'après l'historique. */
 		target?: Target;
+		/** Le tempo est déjà montré avec la silhouette. */
+		paced?: boolean;
 	}
-	let { item, exercise, profile, target }: Props = $props();
+	let { item, exercise, profile, target, paced = false }: Props = $props();
 	const all = $derived(programText());
 	const t = $derived(all.set);
 	const weights = $derived(isLoaded(exercise));
@@ -54,7 +56,7 @@
 				: target!.step === 'charge' || target!.step === 'baisse' ? t.loadNew(load) : t.loadLast(load);
 			list.push([t.load, text]);
 		} else if (band && item.unit === 'reps') list.push([t.band, t.bandText]);
-		if (item.tempo && settings.advanced) list.push([t.tempo, t.tempoText(item.tempo)]);
+		if (item.tempo && settings.advanced && !paced) list.push([t.tempo, t.tempoText(item.tempo)]);
 		if (item.reserve !== undefined) {
 			list.push([t.reserve, item.unit === 'reps' || exercise.measure === 'repetitions' ? t.reserveText(item.reserve) : t.reserveTime]);
 		} else if (item.effort) list.push([t.effort, `${all.efforts[item.effort].name}. ${all.efforts[item.effort].text}`]);

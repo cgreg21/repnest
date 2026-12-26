@@ -93,7 +93,7 @@ export const esProfile: ProfileMessages = {
 		names: { simple: 'Sencilla', avance: 'Avanzada' },
 		texts: {
 			simple: 'Lo esencial para entrenar. Las indicaciones de salud se muestran siempre.',
-			avance: 'Todo: las 26 semanas, los filtros, el tempo de las series, las gráficas y las pruebas.'
+			avance: 'Todo: las 26 semanas, los filtros, el detalle de las series, las gráficas y las pruebas.'
 		},
 		change: 'Pasar a la vista avanzada',
 		program: 'Las 26 semanas de un vistazo, las fases y el reinicio están en la vista avanzada.',

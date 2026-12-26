@@ -75,6 +75,8 @@ test('séance : le chrono ne change ni de place ni de taille, et le repos annonc
 });
 
 test('exercices : les raccourcis s’ajoutent, comptent, et se retirent d’un geste', async ({ page }) => {
+	// Des centaines d'exercices à faire défiler.
+	test.setTimeout(60_000);
 	await page.goto('/');
 	await build(page, { conditions: ['Genou'], equipment: ['Haltères'] });
 	await page.goto('/exercices');

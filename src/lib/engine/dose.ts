@@ -40,6 +40,9 @@ export interface DoseContext {
 export const isLoaded = (exercise: Pick<Exercise, 'equipment' | 'strains'>) =>
 	exercise.strains.includes('charge') || exercise.equipment.some((item) => LOADED.includes(item));
 
+/** Geste explosif, comme le swing : le ralentir le fausserait. */
+export const isSwift = ({ intensity, pattern }: Pick<Exercise, 'intensity' | 'pattern'>) => intensity === 'elevee' && pattern === 'charniere';
+
 const atLeast = ([min, max]: Range, floor: number): Range =>
 	min >= floor ? [min, max] : [floor, max + floor - min];
 
@@ -76,13 +79,12 @@ export function strengthDose(exercise: Exercise, notes: ReadonlySet<Note>, conte
 	if (loaded && (limits.loads !== 'normales' || notes.has('charge-legere') || notes.has('coude-doux'))) {
 		amount = atLeast(amount, 12);
 	}
-	const swift = exercise.intensity === 'elevee' && exercise.pattern === 'charniere';
 	return {
 		...common,
 		unit: 'reps',
 		amount: [...amount],
 		reserve,
-		...(swift || exercise.tempo === null ? {} : { tempo: [...(exercise.tempo ?? (phase === 'adaptation' ? ([3, 1, 1] as const) : TEMPO[goal]))] as NonNullable<Item['tempo']> })
+		...(isSwift(exercise) || exercise.tempo === null ? {} : { tempo: [...(exercise.tempo ?? (phase === 'adaptation' ? ([3, 1, 1] as const) : TEMPO[goal]))] as NonNullable<Item['tempo']> })
 	};
 }
 

@@ -1,3 +1,4 @@
+import type { RepPart } from '../engine/tempo.ts';
 import type { Hold } from '../engine/load.ts';
 import type { Pattern } from '../data/types.ts';
 import type { MoveRefusal, Step } from '../engine/progress.ts';
@@ -139,6 +140,17 @@ export const frProgram = {
 			'Garde des répétitions en réserve : arrête-toi avant l’échec.',
 			'Une douleur n’est pas un effort normal : arrête l’exercice.'
 		]
+	},
+	/** Rythme d'une répétition, montré avec la silhouette. */
+	pace: {
+		title: 'Tempo',
+		phases: { retiens: 'Retiens', pause: 'Pause', pousse: 'Pousse', tire: 'Tire', effort: 'Effort' } as Record<RepPart, string>,
+		seconds: (time: number) => `${time} s`,
+		hint: 'Retiens : freine le mouvement, sans élan.',
+		tenu: 'Tiens la position en respirant.',
+		lent: 'Lentement : environ 2 secondes à l’aller, 2 secondes au retour.',
+		vif: 'Mouvement vif, mais toujours contrôlé.',
+		regulier: 'À vitesse régulière, du début à la fin.'
 	},
 	set: {
 		title: 'Ta série',

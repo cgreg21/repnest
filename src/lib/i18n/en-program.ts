@@ -135,6 +135,16 @@ export const enProgram: ProgramMessages = {
 			'Pain is not normal effort: stop the exercise.'
 		]
 	},
+	pace: {
+		title: 'Tempo',
+		phases: { retiens: 'Resist', pause: 'Pause', pousse: 'Push', tire: 'Pull', effort: 'Effort' },
+		seconds: (time) => `${time} s`,
+		hint: 'Resist: slow the movement down, no momentum.',
+		tenu: 'Hold the position and keep breathing.',
+		lent: 'Slowly: about 2 seconds out, 2 seconds back.',
+		vif: 'Brisk, but always under control.',
+		regulier: 'At a steady speed from start to finish.'
+	},
 	set: {
 		title: 'Your set',
 		from: (when) => `Planned ${when}`,

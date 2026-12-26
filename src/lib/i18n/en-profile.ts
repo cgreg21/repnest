@@ -93,7 +93,7 @@ export const enProfile: ProfileMessages = {
 		names: { simple: 'Simple', avance: 'Advanced' },
 		texts: {
 			simple: 'The essentials for training. Health instructions are always shown.',
-			avance: 'Everything: all 26 weeks, filters, set tempo, charts and check-ups.'
+			avance: 'Everything: all 26 weeks, filters, set details, charts and check-ups.'
 		},
 		change: 'Switch to advanced display',
 		program: 'The 26 weeks at a glance, the phases and starting over are in the advanced display.',

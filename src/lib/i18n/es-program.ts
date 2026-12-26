@@ -135,6 +135,16 @@ export const esProgram: ProgramMessages = {
 			'El dolor no es un esfuerzo normal: para el ejercicio.'
 		]
 	},
+	pace: {
+		title: 'Tempo',
+		phases: { retiens: 'Frena', pause: 'Pausa', pousse: 'Empuja', tire: 'Tira', effort: 'Esfuerzo' },
+		seconds: (time) => `${time} s`,
+		hint: 'Frena: controla el movimiento, sin impulso.',
+		tenu: 'Mantén la posición sin dejar de respirar.',
+		lent: 'Despacio: unos 2 segundos de ida y 2 de vuelta.',
+		vif: 'Movimiento rápido, pero siempre controlado.',
+		regulier: 'A velocidad constante, de principio a fin.'
+	},
 	set: {
 		title: 'Tu serie',
 		from: (when) => `Prevista ${when}`,

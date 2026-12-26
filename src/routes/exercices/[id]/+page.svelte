@@ -6,6 +6,7 @@
 	import Listen from '#lib/components/Listen.svelte';
 	import MoreDetails from '#lib/components/MoreDetails.svelte';
 	import Reasons from '#lib/components/Reasons.svelte';
+	import Tempo from '#lib/components/Tempo.svelte';
 	import SetDetail from '#lib/components/SetDetail.svelte';
 	import { core, findExercise, variantsOf } from '#lib/data/catalog.ts';
 	import type { Exercise } from '#lib/data/types.ts';
@@ -14,6 +15,7 @@
 	import { isAid } from '#lib/engine/types.ts';
 	import { adviceDose } from '#lib/engine/dose.ts';
 	import { nextTarget } from '#lib/engine/progress.ts';
+	import { atTempo, paceOf, stepAt } from '#lib/engine/tempo.ts';
 	import { alternatives, isAvailable, isDuo, traitsOf } from '#lib/engine/select.ts';
 	import { catalogText, exerciseText } from '#lib/i18n/catalog.ts';
 	import { formatDay } from '#lib/i18n/day.ts';
@@ -89,6 +91,14 @@
 		return { item, target, session: next };
 	});
 
+	/** Rythme conseillé : la silhouette bouge à ce tempo, et le temps en cours s'allume. */
+	const pace = $derived(exercise && dose && paceOf(exercise, dose.item, findExercise));
+	const paced = $derived(exercise && pace && atTempo(exercise.illustration, pace));
+	let step = $state<number>();
+	const follow = (time: number) => {
+		if (pace?.kind === 'tempo') step = stepAt(pace.steps, time);
+	};
+
 	let chosen = $state<(typeof VIEWS)[number]>('motion');
 	const view = $derived(settings.advanced ? chosen : 'motion');
 	/** Côté où les muscles principaux se voient le mieux. */
@@ -124,7 +134,8 @@
 			<div class="stage" data-morph={exercise.id}>
 				{#key `${exercise.id} ${view}`}
 					<Silhouette
-						illustration={exercise.illustration}
+						illustration={(view === 'motion' && paced) || exercise.illustration}
+						ontime={paced && follow}
 						sex={profile.sex}
 						{highlight}
 						pose={view === 'motion' ? undefined : view === 'start' ? 0 : endPose(exercise.illustration)}
@@ -154,6 +165,12 @@
 				<span class="chip">{t.levels[exercise.level]}</span>
 				{#if settings.advanced && exercise.unilateral}<span class="chip">{t.unilateral}</span>{/if}
 			</p>
+			{#if pace}
+				<section class="mt-4">
+					<h2 class="mb-2 text-base">{programText().pace.title}</h2>
+					<Tempo {pace} hint step={view === 'motion' && paced ? step : undefined} />
+				</section>
+			{/if}
 		</div>
 
 		<div class="min-w-0 space-y-6">
@@ -186,7 +203,7 @@
 							>
 						{:else}{programText().set.advice}{/if}
 					</p>
-					<SetDetail item={dose.item} {exercise} {profile} target={dose.target} />
+					<SetDetail item={dose.item} {exercise} {profile} target={dose.target} paced />
 				</section>
 			{/if}
 			<section>
