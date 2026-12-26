@@ -22,7 +22,9 @@ export interface FlowPlan {
 
 export const FLOWS = [
 	'reveil', 'yoga-debout', 'yoga-complet', 'dos', 'hanches', 'souplesse', 'soir', 'yoga-chaise', 'epaules',
-	'abdos', 'jambes-fessiers', 'haut-du-corps', 'corps-entier', 'renfo-assis', 'a-deux', 'cardio-doux', 'cardio-assis'
+	'abdos', 'jambes-fessiers', 'haut-du-corps', 'corps-entier', 'renfo-assis', 'a-deux', 'cardio-doux', 'cardio-assis',
+	'yoga-matin', 'yoga-equilibre', 'jambes-souples', 'poitrine-ouverte', 'dos-assis', 'fessiers', 'gainage-debout',
+	'posture', 'stabilite', 'buste-assis', 'cardio-boxe', 'cardio-tonique', 'rythme-assis', 'etirements-duo'
 ] as const;
 export type FlowId = (typeof FLOWS)[number];
 
@@ -349,5 +351,265 @@ export const flows: Record<FlowId, FlowPlan> = {
 			step(3, 'etreinte-dos', 'inclinaison-cote-assise')
 		],
 		close: ['respiration-ventre']
+	},
+
+	/* Suite : une ou plusieurs séances de plus dans chaque famille */
+	'yoga-matin': {
+		positions: ['debout'],
+		kind: 'yoga',
+		steps: [
+			step(1, 'montagne'),
+			step(1, 'deroule-colonne', 'inclinaison-laterale'),
+			step(1, 'demi-pince-debout', 'dos-appui'),
+			step(2, 'inclinaison-laterale'),
+			step(1, 'chaise-yoga'),
+			step(1, 'guerrier-un'),
+			step(2, 'deesse', 'etirement-adducteurs'),
+			step(2, 'fente-haute', 'etirement-mollets'),
+			step(3, 'guerrier-inverse', 'guerrier-deux'),
+			step(3, 'etirement-quadriceps')
+		],
+		close: ['ouverture-poitrine']
+	},
+	'yoga-equilibre': {
+		positions: ['debout'],
+		kind: 'yoga',
+		steps: [
+			step(1, 'montagne'),
+			step(2, 'balancement-lateral-jambe'),
+			step(1, 'chaise-yoga'),
+			step(1, 'guerrier-un'),
+			step(1, 'arbre', 'balancement-jambe'),
+			step(2, 'fente-haute', 'etirement-mollets'),
+			step(2, 'demi-lune', 'triangle'),
+			step(2, 'guerrier-trois', 'guerrier-deux'),
+			step(3, 'danseur', 'etirement-quadriceps'),
+			step(2, 'ouverture-poitrine')
+		],
+		close: ['demi-pince-debout', 'dos-appui']
+	},
+	'jambes-souples': {
+		positions: ['debout', 'sol'],
+		kind: 'souplesse',
+		steps: [
+			step(1, 'balancement-jambe'),
+			step(2, 'balancement-lateral-jambe'),
+			step(1, 'etirement-mollets'),
+			step(1, 'etirement-soleaire'),
+			step(1, 'etirement-quadriceps'),
+			step(2, 'etirement-adducteurs'),
+			step(1, 'etirement-hanche'),
+			step(3, 'lezard', 'demi-grand-ecart'),
+			step(1, 'etirement-ischios-sol', 'ischios-allonge'),
+			step(2, 'fessier-allonge'),
+			step(3, 'papillon')
+		],
+		close: ['savasana', 'genou-poitrine']
+	},
+	'poitrine-ouverte': {
+		positions: ['debout'],
+		kind: 'souplesse',
+		steps: [
+			step(1, 'cercles-bras'),
+			step(1, 'anges-mur'),
+			step(1, 'pectoraux-mur'),
+			step(1, 'ouverture-poitrine'),
+			step(2, 'etirement-triceps'),
+			step(2, 'dos-appui'),
+			step(2, 'inclinaison-laterale'),
+			step(2, 'passage-serviette'),
+			step(2, 'extension-dos-debout'),
+			step(3, 'deroule-colonne')
+		],
+		close: ['montagne']
+	},
+	'dos-assis': {
+		positions: ['assis'],
+		kind: 'souplesse',
+		steps: [
+			step(1, 'cercles-epaules'),
+			step(1, 'chat-vache-assis'),
+			step(1, 'inclinaison-cote-assise'),
+			step(1, 'torsion-assise'),
+			step(1, 'etreinte-dos'),
+			step(2, 'bras-au-ciel-assis'),
+			step(2, 'inclinaison-cou'),
+			step(2, 'inclinaison-assise'),
+			step(2, 'poitrine-assise'),
+			step(3, 'epaule-croisee'),
+			step(3, 'demi-tour-bras-assis')
+		],
+		close: ['respiration-ventre']
+	},
+	fessiers: {
+		positions: ['sol'],
+		kind: 'renfo',
+		steps: [
+			step(1, 'bascule-bassin'),
+			step(2, 'genou-poitrine'),
+			work(1, 'pont-fessier', 'bassin-coussin'),
+			work(1, 'coquille'),
+			work(1, 'abduction-allongee'),
+			work(1, 'pont-coussin', 'bassin-coussin'),
+			work(1, 'extension-hanche-ventre'),
+			work(2, 'pont-une-jambe', 'pont-marche'),
+			work(2, 'adduction-allongee'),
+			work(3, 'bird-dog'),
+			step(2, 'fessier-allonge'),
+			step(3, 'papillon')
+		],
+		close: ['savasana', 'papillon']
+	},
+	'gainage-debout': {
+		positions: ['debout'],
+		kind: 'renfo',
+		steps: [
+			step(1, 'marche-sur-place', 'marche-appui'),
+			step(2, 'inclinaison-laterale'),
+			work(1, 'marche-gainee'),
+			work(1, 'rotation-debout'),
+			work(1, 'genou-leve-appui', 'hanche-appui'),
+			work(1, 'charniere-hanche'),
+			work(1, 'coude-genou', 'squat-mollets'),
+			work(2, 'squat-boxe', 'boxe'),
+			work(2, 'pompe-mur'),
+			work(3, 'fente-croisee', 'fente-appui'),
+			step(2, 'extension-dos-debout'),
+			step(3, 'deroule-colonne')
+		],
+		close: ['dos-appui', 'montagne']
+	},
+	posture: {
+		positions: ['debout', 'sol'],
+		kind: 'renfo',
+		steps: [
+			step(1, 'cercles-bras'),
+			step(2, 'anges-mur'),
+			work(1, 'tirage-serviette'),
+			work(1, 'charniere-hanche'),
+			work(2, 'pompe-mur'),
+			work(1, 'extension-dos-sol'),
+			work(1, 'bird-dog'),
+			work(1, 'dead-bug'),
+			work(2, 'nageur', 'extension-hanche-ventre'),
+			work(2, 'pont-fessier'),
+			work(3, 'planche', 'planche-genoux'),
+			step(1, 'posture-enfant'),
+			step(3, 'rotation-thoracique')
+		],
+		close: ['savasana', 'papillon']
+	},
+	stabilite: {
+		positions: ['debout'],
+		kind: 'renfo',
+		steps: [
+			step(1, 'marche-sur-place', 'marche-appui'),
+			step(2, 'mobilite-cheville'),
+			work(1, 'transfert-poids'),
+			work(1, 'pointes-talons'),
+			work(1, 'pas-avant-arriere'),
+			work(1, 'genou-leve-appui', 'pieds-decales'),
+			work(1, 'marche-ligne', 'pas-cotes'),
+			work(2, 'mini-squat-appui'),
+			work(2, 'mollets-appui'),
+			work(3, 'marche-talons', 'hanche-appui'),
+			work(3, 'marche-pointes', 'marche-arriere'),
+			step(1, 'etirement-mollets')
+		],
+		close: ['montagne', 'dos-appui']
+	},
+	'buste-assis': {
+		positions: ['assis'],
+		kind: 'renfo',
+		steps: [
+			step(1, 'cercles-epaules'),
+			work(1, 'tirage-serviette-assis', 'serrage-omoplates'),
+			work(1, 'rotation-assise', 'flexion-cote-assise'),
+			work(1, 'crunch-assis', 'buste-avant-assis'),
+			work(1, 'buste-sans-dossier', 'ecarte-bras-assis'),
+			work(1, 'rameur-assis'),
+			work(2, 'serrage-omoplates'),
+			work(2, 'essorage-serviette'),
+			work(2, 'marche-assise', 'mains-contre-cuisses'),
+			work(3, 'pression-paumes', 'rotation-externe-assise'),
+			step(2, 'inclinaison-cote-assise'),
+			step(3, 'torsion-assise')
+		],
+		close: ['respiration-ventre']
+	},
+	'cardio-boxe': {
+		positions: ['debout'],
+		kind: 'cardio',
+		steps: [
+			step(1, 'marche-sur-place', 'marche-appui'),
+			step(2, 'cercles-bras'),
+			work(1, 'boxe'),
+			work(1, 'pas-lateral'),
+			work(1, 'squat-boxe', 'talons-avant'),
+			work(1, 'coups-de-pied'),
+			work(1, 'rotation-debout'),
+			work(2, 'coude-genou'),
+			work(2, 'genoux-marches'),
+			work(3, 'jack-sans-saut'),
+			step(1, 'etirement-triceps'),
+			step(3, 'etirement-mollets')
+		],
+		close: ['ouverture-poitrine', 'dos-appui']
+	},
+	'cardio-tonique': {
+		positions: ['debout'],
+		kind: 'cardio',
+		steps: [
+			step(1, 'marche-sur-place', 'marche-appui'),
+			step(2, 'balancement-jambe'),
+			work(1, 'genoux-marches'),
+			work(1, 'talons-fesses-marches'),
+			work(1, 'squat-bras-leves', 'squat-mollets'),
+			work(1, 'pas-croises', 'pas-lateral'),
+			work(1, 'jack-sans-saut'),
+			work(2, 'squat-mollets'),
+			work(2, 'talons-avant'),
+			work(3, 'boxe'),
+			step(1, 'etirement-quadriceps'),
+			step(3, 'etirement-soleaire')
+		],
+		close: ['dos-appui', 'montagne']
+	},
+	'rythme-assis': {
+		positions: ['assis'],
+		kind: 'cardio',
+		steps: [
+			step(1, 'cercles-epaules'),
+			work(1, 'corde-assise'),
+			work(1, 'ski-assis'),
+			work(1, 'boxe-assise'),
+			work(1, 'pantin-bras-assis'),
+			work(1, 'crawl-assis'),
+			work(2, 'uppercuts-assis'),
+			work(2, 'rotation-assise', 'bucheron-assis'),
+			work(3, 'moulinets-assis'),
+			step(2, 'etreinte-dos'),
+			step(3, 'bras-au-ciel-assis')
+		],
+		close: ['respiration-ventre']
+	},
+	'etirements-duo': {
+		positions: ['debout', 'sol'],
+		kind: 'souplesse',
+		duo: true,
+		steps: [
+			step(1, 'cercles-bras'),
+			step(1, 'epaules-duo'),
+			step(1, 'quadriceps-duo'),
+			step(2, 'inclinaison-laterale'),
+			step(2, 'etirement-mollets'),
+			step(2, 'etirement-adducteurs'),
+			step(1, 'ischios-duo'),
+			step(2, 'papillon'),
+			step(2, 'posture-enfant'),
+			step(3, 'fessier-allonge'),
+			step(3, 'rotation-thoracique')
+		],
+		close: ['savasana', 'papillon']
 	}
 };

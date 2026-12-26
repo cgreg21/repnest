@@ -20,6 +20,9 @@ export const NO_HANDS = list(`
 	pont-marche adduction-allongee talons-avant coups-de-pied
 	crunch crunch-jambes-levees crunch-inverse double-crunch releve-buste battements-jambes
 	demi-pont sauterelle tete-genou jambes-au-mur dos-a-dos
+	squat-pulse squat-mollets fente-statique squat-une-jambe-chaise descente-marche chaise-une-jambe glisse-ischios
+	pont-banc pont-coussin cercles-jambe-sol abduction-elastique adduction-elastique mollets-presse
+	talons-fesses-marches genoux-marches montee-escalier fartlek genou-leve-assis chevilles-assises fente-haute deesse
 `);
 
 /** Se fait aussi avec un seul bras : un seul poids, un seul côté, ou une seule main sur l'appui. */
@@ -46,7 +49,12 @@ export const ONE_HAND = list(`
 	rotation-russe portefeuille jack-sans-saut saut-etoile
 	crunch-mains-dos crunch-croise toucher-talons crunch-toucher-pieds crunch-bras-tendus
 	angle-cote croissant-lune quadriceps-ventre ecart-assis inclinaison-tailleur torsion-allongee
-	mains-duo releve-duo genoux-duo
+	mains-duo releve-duo genoux-duo boxe-duo
+	haussement-epaules-halteres curl-inverse-halteres curl-poignets-halteres developpe-arnold kickback-halteres
+	fente-laterale-halteres souleve-une-jambe-kettlebell swing-un-bras-kettlebell marche-rack-kettlebell
+	flexion-jambe-elastique extension-dos-sol squat-boxe corde-assise ski-assis velo-intervalles marche-nordique-cote
+	marche-pointes marche-talons genou-leve-appui pas-avant-arriere ramasse-une-jambe
+	guerrier-inverse demi-pince-debout danseur baton deroule-colonne etirement-soleaire balancement-lateral-jambe anges-mur
 `);
 
 /** Au sol ou assis, avec une seule jambe : elle travaille seule, ou le buste et les bras font tout. */
@@ -58,4 +66,5 @@ export const ONE_LEG = list(`
 	crunch crunch-mains-dos crunch-jambes-levees crunch-croise crunch-inverse crunch-toucher-pieds crunch-bras-tendus
 	double-crunch crunch-haltere releve-buste abaisse-jambes dead-bug gainage-creux portefeuille rotation-russe
 	genou-poitrine bascule-bassin etirement-ischios-sol tete-genou ischios-allonge jambes-au-mur torsion-allongee savasana
+	mollets-presse extension-dos-sol cercles-jambe-sol baton chevilles-assises
 `);

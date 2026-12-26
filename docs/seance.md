@@ -24,7 +24,7 @@ Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pa
 - **Chaque action est enregistrée aussitôt.** La séance reprend à la même série après une fermeture.
 - **L’accueil montre l’avancée réelle** : numéro de l’exercice, séries faites et temps restant estimé. Ce temps utilise le même calcul que la durée annoncée des séances ; il ne suit pas ton rythme du jour.
 - **Mini-séances** : sans matériel ni bruit ; au travail, jamais au sol. Elles évitent les zones des séances voisines et les gestes des jours précédents. Dès 65 ans, elles commencent par un exercice d’équilibre avec appui.
-- **Séances guidées** : 17 enchaînements (yoga, souplesse, renforcement, cardio) dans `src/lib/data/flows.ts`, en 10, 20 ou 30 minutes. On ne revient jamais à une position quittée.
+- **Séances guidées** : 31 enchaînements (yoga, souplesse, renforcement, cardio) dans `src/lib/data/flows.ts`, en 10, 20 ou 30 minutes. On ne revient jamais à une position quittée.
   - Une posture interdite par la santé est remplacée par une plus facile dans la même position, ou retirée. Si plus de la moitié change, l’enchaînement n’est pas proposé.
   - « À deux » n’apparaît qu’avec un partenaire dans le profil. Les deux personnes y font toujours le même geste au même moment : les exercices où l’une ne fait que tenir l’autre n’y sont pas.
   - Le temps en plus sert d’abord à ajouter des postures, puis à tenir plus longtemps, puis à refaire les essentielles. Une durée remplie à moins de 85 % n’est pas proposée.

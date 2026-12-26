@@ -4032,5 +4032,775 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: CALM,
 		mistakes: ['Pushing without asking the other person', 'Going as far as pain']
+	},
+	'haussement-epaules-halteres': {
+		name: 'Dumbbell shrug',
+		steps: [
+			'Stand with a dumbbell in each hand, arms by your sides.',
+			'Lift your shoulders towards your ears, arms straight.',
+			'Pause at the top.',
+			'Lower slowly, all the way down.'
+		],
+		breathing: PULL,
+		mistakes: ['Rolling your shoulders', 'Bending your elbows to cheat']
+	},
+	'curl-inverse-halteres': {
+		name: 'Dumbbell reverse curl',
+		steps: [
+			'Hold the dumbbells with your palms facing back, arms straight.',
+			'Keep your elbows close and your wrists straight.',
+			'Bend your elbows to lift the dumbbells.',
+			'Lower with control.'
+		],
+		breathing: PULL,
+		mistakes: ['Bending your wrists', 'Swinging your torso']
+	},
+	'curl-poignets-halteres': {
+		name: 'Seated wrist curl',
+		steps: [
+			'Sit and rest your forearms on your thighs, wrists past your knees.',
+			'Let your hands drop, palms up.',
+			'Curl your wrists to lift the dumbbells.',
+			'Lower slowly.'
+		],
+		breathing: PULL,
+		mistakes: ['Lifting your forearms off your thighs', 'Going too heavy']
+	},
+	'developpe-arnold': {
+		name: 'Arnold press',
+		steps: [
+			'Hold the dumbbells in front of your face, palms towards you.',
+			'Open your elbows while turning your palms forward.',
+			'Press the dumbbells overhead.',
+			'Follow the same path back, slowly.'
+		],
+		breathing: PUSH,
+		mistakes: ['Arching your lower back', 'Turning your wrists too fast']
+	},
+	'kickback-halteres': {
+		name: 'Bent-over triceps extension',
+		steps: [
+			'Lean your torso forward, back flat, knees soft.',
+			'Keep your upper arms against your body, elbows bent.',
+			'Straighten your elbows backwards without moving your upper arms.',
+			'Come back slowly.'
+		],
+		breathing: PUSH,
+		mistakes: ['Letting your elbows drop', 'Using momentum']
+	},
+	'fente-laterale-halteres': {
+		name: 'Dumbbell side lunge',
+		steps: [
+			'Stand with your feet wide apart, a dumbbell in each hand.',
+			'Bend one knee and push your hips back.',
+			'Keep the other leg straight, feet flat.',
+			'Push through your foot to come back.'
+		],
+		breathing: LOWER,
+		mistakes: ['Letting your knee cave in', 'Rounding your back']
+	},
+	'rowing-planche-halteres': {
+		name: 'Dumbbell plank row',
+		steps: [
+			'Get into a plank with your hands on the dumbbells, feet apart.',
+			'Tighten your belly and glutes.',
+			'Pull one dumbbell towards your hip, elbow close.',
+			'Put it down quietly, then switch arms.'
+		],
+		breathing: PULL,
+		mistakes: ['Letting your hips turn', 'Using round dumbbells that roll']
+	},
+	'mollets-barre': {
+		name: 'Barbell calf raise',
+		steps: [
+			'Rest the bar on your upper back, feet hip-width apart.',
+			'Rise as high as you can on your toes.',
+			'Hold for one second at the top.',
+			'Lower slowly, heels to the floor.'
+		],
+		breathing: LOWER,
+		mistakes: ['Resting the bar on your neck', 'Bouncing at the bottom']
+	},
+	'fente-arriere-barre': {
+		name: 'Barbell reverse lunge',
+		steps: [
+			'Rest the bar on your upper back and tighten your belly.',
+			'Take a big step back with one foot.',
+			'Go down until your back knee nearly touches the floor.',
+			'Push through your front foot to come back.'
+		],
+		breathing: LOWER,
+		mistakes: ['Leaning your torso forward', 'Taking too short a step']
+	},
+	'souleve-une-jambe-kettlebell': {
+		name: 'Kettlebell single-leg deadlift',
+		steps: [
+			'Hold the kettlebell on the side of the leg that lifts.',
+			'Lean forward while your leg moves back.',
+			'Keep your back flat and your hips square.',
+			'Squeeze your glute to stand up.'
+		],
+		breathing: LOWER,
+		mistakes: ['Opening your hips to the side', 'Rounding your back']
+	},
+	'swing-un-bras-kettlebell': {
+		name: 'One-arm swing',
+		steps: [
+			'Hold the kettlebell in one hand, back flat, hips back.',
+			'Swing it between your legs.',
+			'Snap your hips straight: the weight floats up by itself.',
+			'Let it drop back and repeat.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Lifting the weight with your arm', 'Letting your shoulder get pulled forward']
+	},
+	'marche-rack-kettlebell': {
+		name: 'Kettlebell rack walk',
+		steps: [
+			'Rest the kettlebell against your shoulder, elbow close.',
+			'Stand tall, belly tight.',
+			'Walk with small steps, without leaning.',
+			'Switch sides halfway through.'
+		],
+		breathing: EVEN,
+		mistakes: ['Leaning to one side', 'Arching your lower back']
+	},
+	'releve-jambes-suspendu': {
+		name: 'Hanging leg raise',
+		steps: [
+			'Hang from the bar, arms straight.',
+			'Raise your legs, almost straight, until they are level.',
+			'Curl your pelvis slightly at the top.',
+			'Lower slowly, without swinging.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Using momentum', 'Letting your legs drop']
+	},
+	'rowing-australien-supination': {
+		name: 'Underhand inverted row',
+		steps: [
+			'Under a low, solid bar, grab it with your palms towards you.',
+			'Keep your body straight, heels on the floor.',
+			'Pull your chest towards the bar.',
+			'Lower with control, arms straight.'
+		],
+		breathing: PULL,
+		mistakes: ['Letting your hips sag', 'Shrugging your shoulders']
+	},
+	'curl-poulie': {
+		name: 'Low cable curl',
+		steps: [
+			'Stand facing the low pulley, arms straight.',
+			'Keep your elbows against your body.',
+			'Bend your elbows to lift the handle.',
+			'Lower without letting the weights touch down.'
+		],
+		breathing: PULL,
+		mistakes: ['Moving your elbows forward', 'Leaning back']
+	},
+	'rowing-poulie-debout': {
+		name: 'Standing cable row',
+		steps: [
+			'Stand facing the pulley, knees soft, one foot forward.',
+			'Pull the handle towards your belly, elbows back.',
+			'Squeeze your shoulder blades for a moment.',
+			'Return with straight arms and a long back.'
+		],
+		breathing: PULL,
+		mistakes: ['Pulling with your torso', 'Shrugging your shoulders']
+	},
+	'mollets-presse': {
+		name: 'Leg press calf raise',
+		steps: [
+			'Sit in the press with the front of your feet low on the plate.',
+			'Straighten your legs without locking your knees.',
+			'Push with your toes.',
+			'Come back slowly, heels towards you.'
+		],
+		breathing: PUSH,
+		mistakes: ['Locking your knees', 'Forgetting the safety stops']
+	},
+	'abduction-elastique': {
+		name: 'Band leg abduction',
+		steps: [
+			'Loop the band around your ankles.',
+			'Hands on hips, stand tall on one leg.',
+			'Lift the other leg out to the side, without leaning.',
+			'Come back while resisting the band.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Leaning your torso', 'Letting the band pull your leg back']
+	},
+	'adduction-elastique': {
+		name: 'Band leg adduction',
+		steps: [
+			'Anchor the band low, to your side, and loop it around the nearest ankle.',
+			'Step away until it is tight.',
+			'Bring your leg in towards the other one, without leaning.',
+			'Go back out slowly.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Turning your hips', 'Anchoring the band to something that moves']
+	},
+	'flexion-jambe-elastique': {
+		name: 'Standing band leg curl',
+		steps: [
+			'Band around your ankles, hands on the back of a chair.',
+			'Keep your knees side by side.',
+			'Bend one knee to bring your heel towards your buttocks.',
+			'Lower with control.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arching your lower back', 'Moving your knee forward']
+	},
+	'rowing-penche-elastique': {
+		name: 'Bent-over band row',
+		steps: [
+			'Stand on the band, one handle in each hand.',
+			'Lean your torso forward, back flat, knees soft.',
+			'Pull your elbows back.',
+			'Lower slowly, arms straight.'
+		],
+		breathing: PULL,
+		mistakes: ['Rounding your back', 'Standing up as you pull']
+	},
+	'squat-pulse': {
+		name: 'Pulse squat',
+		steps: [
+			'With your feet shoulder-width apart, go down into a squat.',
+			'Come up only about ten centimetres.',
+			'Go straight back down.',
+			'Then stand all the way up.'
+		],
+		breathing: LOWER,
+		mistakes: ['Bouncing sharply', 'Letting your knees cave in']
+	},
+	'squat-mollets': {
+		name: 'Squat to calf raise',
+		steps: [
+			'Go down into a squat, arms in front.',
+			'Stand up, pushing through your whole foot.',
+			'Carry on up onto your toes.',
+			'Lower your heels, then repeat.'
+		],
+		breathing: LOWER,
+		mistakes: ['Tipping forward on your toes', 'Lifting your heels during the squat']
+	},
+	'fente-statique': {
+		name: 'Split squat',
+		steps: [
+			'Place one foot far in front, the other behind with the heel up.',
+			'Go straight down without moving your feet.',
+			'Stop when your back knee nearly touches the floor.',
+			'Rise and repeat on the same side.'
+		],
+		breathing: LOWER,
+		mistakes: ['Lining your feet up on one line', 'Leaning your torso forward']
+	},
+	'squat-une-jambe-chaise': {
+		name: 'Single-leg chair stand',
+		steps: [
+			'Sit on the edge of a stable chair with one leg straight in front.',
+			'Lean forward and reach your arms out.',
+			'Stand up on one leg.',
+			'Sit back down with control, right to the end.'
+		],
+		breathing: LOWER,
+		mistakes: ['Dropping onto the chair', 'Letting your knee cave in']
+	},
+	'descente-marche': {
+		name: 'Controlled step-down',
+		steps: [
+			'Stand on a step, one foot near the edge.',
+			'Bend your knee to lower the other foot in front.',
+			'Brush the floor with your heel, without leaning on it.',
+			'Push through the foot on the step to rise.'
+		],
+		breathing: LOWER,
+		mistakes: ['Letting yourself drop', 'Letting your knee cave in']
+	},
+	'chaise-une-jambe': {
+		name: 'Single-leg wall sit',
+		steps: [
+			'With your back against a wall, slide down until your thighs are level.',
+			'Straighten one leg in front of you.',
+			'Keep your back against the wall.',
+			'Hold, put your foot down, then switch legs.'
+		],
+		breathing: CALM,
+		mistakes: ['Pushing your hands into your thigh', 'Letting your hips slide to one side']
+	},
+	'pompe-large': {
+		name: 'Wide push-up',
+		steps: [
+			'Get into a plank with your hands wider than your shoulders.',
+			'Keep your body straight from heels to head.',
+			'Lower your chest between your hands.',
+			'Push to come back up.'
+		],
+		breathing: LOWER,
+		mistakes: ['Placing your hands too wide', 'Letting your belly drop']
+	},
+	'planche-jambe-levee': {
+		name: 'Plank with leg lift',
+		steps: [
+			'Get into a forearm plank, body straight.',
+			'Lift one foot a few centimetres, leg straight.',
+			'Hold briefly, then put it down.',
+			'Switch legs without moving your hips.'
+		],
+		breathing: CALM,
+		mistakes: ['Lifting your leg too high', 'Letting your belly drop']
+	},
+	'planche-laterale-dynamique': {
+		name: 'Side plank hip lifts',
+		steps: [
+			'Lie on your side, propped on your forearm.',
+			'Lift your hips until your body is straight.',
+			'Pause at the top.',
+			'Lower without resting, then repeat.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Sinking into your shoulder', 'Rolling your hips back']
+	},
+	'extension-dos-sol': {
+		name: 'Floor back extension',
+		steps: [
+			'Lie face down, hands near your temples.',
+			'Keep your feet on the floor and look at the mat.',
+			'Gently lift your chest.',
+			'Hold briefly, then lower.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Looking up at the ceiling', 'Going too high']
+	},
+	'glisse-ischios': {
+		name: 'Heel slides',
+		steps: [
+			'Lie on your back, heels on a towel on a smooth floor.',
+			'Lift your hips.',
+			'Slide your heels away from you, hips up.',
+			'Bring them back towards your buttocks.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Letting your hips drop', 'Sliding too far at first']
+	},
+	'pont-banc': {
+		name: 'Hip thrust without weight',
+		steps: [
+			'Rest your upper back on a bench, or a sofa set against a wall.',
+			'With your feet flat, lower your hips.',
+			'Push through your heels to raise your hips.',
+			'Squeeze your glutes at the top, then lower.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arching your lower back', 'Using a support that slides']
+	},
+	'pont-coussin': {
+		name: 'Bridge with cushion squeeze',
+		steps: [
+			'Lie on your back, feet flat, a cushion between your knees.',
+			'Squeeze the cushion.',
+			'Lift your hips while keeping the pressure.',
+			'Lower slowly, then release.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Releasing the cushion on the way up', 'Arching your lower back']
+	},
+	'cercles-jambe-sol': {
+		name: 'Lying leg circles',
+		steps: [
+			'Lie on your back, one foot flat, the other leg towards the ceiling.',
+			'Draw a small circle with the raised leg.',
+			'Keep your hips still.',
+			'Change direction, then switch legs.'
+		],
+		breathing: CALM,
+		mistakes: ['Drawing circles that are too big', 'Letting your hips roll']
+	},
+	'tirage-serviette-assis': {
+		name: 'Seated towel pulldown',
+		steps: [
+			'Sit tall with a towel stretched overhead.',
+			'Pull your hands apart as if to stretch it.',
+			'Bring your elbows down by your sides, towel tight.',
+			'Go back up without losing the tension.'
+		],
+		breathing: PULL,
+		mistakes: ['Pushing your head forward', 'Shrugging your shoulders']
+	},
+	'essorage-serviette': {
+		name: 'Towel wring',
+		steps: [
+			'Sit and hold a rolled towel in front of you.',
+			'Turn your hands in opposite directions, as if to wring it.',
+			'Hold the squeeze for two seconds.',
+			'Release, then turn the other way.'
+		],
+		breathing: CALM,
+		mistakes: ['Shrugging your shoulders', 'Forcing when your wrist hurts']
+	},
+	'squat-boxe': {
+		name: 'Squat and punch',
+		steps: [
+			'Go down into a squat, fists near your face.',
+			'Stand up and punch in front of you.',
+			'Go straight back down.',
+			'Stand up and switch arms.'
+		],
+		breathing: EVEN,
+		mistakes: ['Snapping your elbow straight', 'Rounding your back at the bottom']
+	},
+	'talons-fesses-marches': {
+		name: 'Low-impact butt kicks',
+		steps: [
+			'Stand and bend one knee to bring your heel towards your buttocks.',
+			'Put your foot down, then switch legs.',
+			'Swing your arms at the same rhythm.',
+			'Keep your knees side by side.'
+		],
+		breathing: EVEN,
+		mistakes: ['Leaning your torso forward', 'Stamping your feet']
+	},
+	'genoux-marches': {
+		name: 'Low-impact high knees',
+		steps: [
+			'Lift one knee to hip height.',
+			'Put your foot down gently, then switch legs.',
+			'Swing the opposite arm.',
+			'Speed up while always keeping one foot on the floor.'
+		],
+		breathing: EVEN,
+		mistakes: ['Leaning back', 'Rounding your back']
+	},
+	'grimpeur-croise': {
+		name: 'Cross-body mountain climber',
+		steps: [
+			'Get into a plank, arms straight, hands under your shoulders.',
+			'Bring one knee towards the opposite elbow.',
+			'Take your foot back, then switch legs.',
+			'Keep your shoulders above your hands.'
+		],
+		breathing: EVEN,
+		mistakes: ['Lifting your buttocks', 'Going too fast and losing your alignment']
+	},
+	'montee-escalier': {
+		name: 'Stair climbing',
+		steps: [
+			'Place your whole foot on the step.',
+			'Push through your front leg to go up.',
+			'Keep climbing, torso upright.',
+			'Come down calmly, with the handrail within reach.'
+		],
+		breathing: EVEN,
+		mistakes: ['Staring at your feet', 'Running down']
+	},
+	fartlek: {
+		name: 'Fartlek run',
+		steps: [
+			'Run easily for five minutes.',
+			'Speed up to a landmark: a tree, a bench.',
+			'Slow down until you catch your breath.',
+			'Pick a new landmark and repeat.'
+		],
+		breathing: EVEN,
+		mistakes: ['Starting too fast', 'Forgetting to slow down between efforts']
+	},
+	'marche-nordique-cote': {
+		name: 'Uphill Nordic walking',
+		steps: [
+			'Choose a steady slope.',
+			'Lean forward a little, from your ankles.',
+			'Push on the poles, behind you.',
+			'Come down with small steps, knees soft.'
+		],
+		breathing: EVEN,
+		mistakes: ['Planting the poles in front of you', 'Bending your back instead of your ankles']
+	},
+	'velo-intervalles': {
+		name: 'Bike intervals',
+		steps: [
+			'Pedal gently to warm up.',
+			'Increase the resistance and pedal hard.',
+			'Ease off and pedal gently to recover.',
+			'Keep your back long and your shoulders low.'
+		],
+		breathing: EVEN,
+		mistakes: ['Bouncing on the saddle', 'Going all out without recovering']
+	},
+	'rameur-intervalles': {
+		name: 'Rowing intervals',
+		steps: [
+			'Start with a few easy minutes.',
+			'Push hard with your legs, then pull with your arms.',
+			'Return in reverse order: arms, torso, legs.',
+			'Between efforts, row gently.'
+		],
+		breathing: EVEN,
+		mistakes: ['Pulling before pushing', 'Rounding your back when you get tired']
+	},
+	'corde-assise': {
+		name: 'Seated jump rope',
+		steps: [
+			'Sit tall, elbows close to your body.',
+			'Draw small circles with your wrists.',
+			'Lift your heels on every turn, if you can.',
+			'Speed up while keeping your shoulders low.'
+		],
+		breathing: EVEN,
+		mistakes: ['Making big circles with your arms', 'Shrugging your shoulders']
+	},
+	'ski-assis': {
+		name: 'Seated ski pull',
+		steps: [
+			'Sit in the middle of the seat, arms raised in front.',
+			'Pull both arms down and back.',
+			'Lean forward a little, back long.',
+			'Raise your arms again and repeat.'
+		],
+		breathing: EVEN,
+		mistakes: ['Rounding your back', 'Forcing your shoulders on the way up']
+	},
+	'boxe-duo': {
+		name: 'Partner palm boxing',
+		steps: [
+			'The other person faces you, palms open at shoulder height.',
+			'Punch lightly into one palm.',
+			'Bring your fist back to your chin, then switch arms.',
+			'Swap roles halfway through.'
+		],
+		breathing: EVEN,
+		mistakes: ['Hitting hard without gloves', 'Snapping your elbow straight']
+	},
+	'marche-pointes': {
+		name: 'Toe walking',
+		steps: [
+			'With one hand above a support, rise onto your toes.',
+			'Move forward in small steps, heels up.',
+			'Look far ahead.',
+			'At the end, lower your heels and turn around.'
+		],
+		breathing: CALM,
+		mistakes: ['Looking at your feet', 'Moving away from the support']
+	},
+	'marche-talons': {
+		name: 'Heel walking',
+		steps: [
+			'With one hand above a support, lift your toes.',
+			'Move forward in small steps on your heels.',
+			'Keep your torso upright and your knees soft.',
+			'At the end, put your feet down and turn around.'
+		],
+		breathing: CALM,
+		mistakes: ['Pushing your buttocks back', 'Walking too fast']
+	},
+	'genou-leve-appui': {
+		name: 'Supported knee-lift hold',
+		steps: [
+			'Stand tall with one hand on a solid support.',
+			'Lift one knee to hip height.',
+			'Hold without tilting your hips.',
+			'Put your foot down, then switch legs.'
+		],
+		breathing: CALM,
+		mistakes: ['Sinking into your standing leg', 'Leaning back']
+	},
+	'pas-avant-arriere': {
+		name: 'Step forward, step back',
+		steps: [
+			'One hand on a support, both feet flat.',
+			'Step forward and shift your weight.',
+			'Come back to the centre.',
+			'Step back with the same foot, then return.'
+		],
+		breathing: CALM,
+		mistakes: ['Keeping your weight on your back leg', 'Looking at your feet']
+	},
+	'ramasse-une-jambe': {
+		name: 'Single-leg pick-up',
+		steps: [
+			'Near a support, stand on one leg, knee soft.',
+			'Lean forward with a flat back and reach your hand down.',
+			'Your other leg moves back to balance you.',
+			'Squeeze your glute to stand up.'
+		],
+		breathing: LOWER,
+		mistakes: ['Rounding your back', 'Turning your hips']
+	},
+	'genou-leve-assis': {
+		name: 'Knee lift without backrest',
+		steps: [
+			'Sit on the edge of the chair, back straight, away from the backrest.',
+			'Lift one foot a few centimetres.',
+			'Hold without leaning.',
+			'Put it down, then switch sides.'
+		],
+		breathing: CALM,
+		mistakes: ['Leaning on the backrest', 'Tipping backwards']
+	},
+	'guerrier-inverse': {
+		name: 'Reverse warrior',
+		steps: [
+			'Start from warrior 2, front knee bent.',
+			'Rest your back hand on your back leg, without pressing.',
+			'Reach your other arm up and lean back.',
+			'Keep your front knee bent, then return.'
+		],
+		breathing: CALM,
+		mistakes: ['Straightening your front knee', 'Leaning on your back leg']
+	},
+	'fente-haute': {
+		name: 'High lunge',
+		steps: [
+			'Take a big step forward, back heel up.',
+			'Bend your front knee above your ankle.',
+			'Raise your arms, shoulders low.',
+			'Hold, then switch sides.'
+		],
+		breathing: CALM,
+		mistakes: ['Arching your lower back', 'Letting your knee cave in']
+	},
+	deesse: {
+		name: 'Goddess pose',
+		steps: [
+			'Place your feet wide apart, toes turned out.',
+			'Bend your knees in line with your feet.',
+			'Open your arms, elbows at shoulder height.',
+			'Hold with a straight back, then rise.'
+		],
+		breathing: CALM,
+		mistakes: ['Letting your knees cave in', 'Leaning your torso forward']
+	},
+	'demi-pince-debout': {
+		name: 'Standing half forward fold',
+		steps: [
+			'Stand with soft knees and fold from your hips.',
+			'Place your hands on your shins.',
+			'Lengthen your back and look at the floor.',
+			'Hold, then rise with a flat back.'
+		],
+		breathing: CALM,
+		mistakes: ['Rounding your back', 'Pressing on your knees']
+	},
+	danseur: {
+		name: 'Dancer pose',
+		steps: [
+			'Stand on one leg and hold your other foot behind you.',
+			'Reach your free arm forward.',
+			'Push your foot into your hand: your leg opens.',
+			'Hold, return gently, then switch sides.'
+		],
+		breathing: CALM,
+		mistakes: ['Opening your hips to the side', 'Locking your standing knee']
+	},
+	dauphin: {
+		name: 'Dolphin pose',
+		steps: [
+			'On all fours, place your forearms on the floor.',
+			'Lift your hips towards the ceiling.',
+			'Press into your forearms, neck relaxed.',
+			'Bend your knees if your back rounds.'
+		],
+		breathing: CALM,
+		mistakes: ['Sinking into your shoulders', 'Resting your head on the floor']
+	},
+	chiot: {
+		name: 'Puppy pose',
+		steps: [
+			'On all fours, walk your hands far forward.',
+			'Keep your hips above your knees.',
+			'Let your chest sink towards the floor.',
+			'Hold while breathing, then return.'
+		],
+		breathing: CALM,
+		mistakes: ['Sitting back on your heels', 'Forcing your shoulders']
+	},
+	baton: {
+		name: 'Staff pose',
+		steps: [
+			'Sit on the floor, legs straight in front of you.',
+			'Place your hands near your hips.',
+			'Grow tall and pull your toes towards you.',
+			'Hold. Sit on a cushion if your back rounds.'
+		],
+		breathing: CALM,
+		mistakes: ['Rounding your lower back', 'Shrugging your shoulders']
+	},
+	lezard: {
+		name: 'Lizard pose',
+		steps: [
+			'In a deep lunge, place both hands inside your front foot.',
+			'Move your back leg away, heel up.',
+			'Lower onto your forearms if you can.',
+			'Hold, then switch sides.'
+		],
+		breathing: CALM,
+		mistakes: ['Forcing to reach the floor', 'Letting your front knee fall outwards']
+	},
+	'deroule-colonne': {
+		name: 'Standing roll-down',
+		steps: [
+			'Stand and tuck your chin in.',
+			'Curl your back down, one vertebra at a time.',
+			'Let your arms hang, knees soft.',
+			'Come up just as slowly, head last.'
+		],
+		breathing: CALM,
+		mistakes: ['Going down in one block', 'Locking your knees']
+	},
+	'etirement-soleaire': {
+		name: 'Lower calf stretch',
+		steps: [
+			'Place your hands on a wall, one foot in front of the other.',
+			'Bend both knees, back heel on the floor.',
+			'Move your hips a little towards the wall.',
+			'Hold, then switch sides.'
+		],
+		breathing: CALM,
+		mistakes: ['Lifting your back heel', 'Turning your foot out']
+	},
+	'balancement-lateral-jambe': {
+		name: 'Side leg swing',
+		steps: [
+			'Face a solid support and place both hands on it.',
+			'Swing one leg across the other, then out to the side.',
+			'Keep your torso still.',
+			'Go wider little by little, then switch legs.'
+		],
+		breathing: CALM,
+		mistakes: ['Swinging too hard at first', 'Leaning your torso']
+	},
+	'anges-mur': {
+		name: 'Wall angels',
+		steps: [
+			'Stand with your back against a wall, feet slightly forward.',
+			'Place your arms on the wall, elbows bent.',
+			'Slide your arms up.',
+			'Lower them, staying in contact as much as you can.'
+		],
+		breathing: CALM,
+		mistakes: ['Arching your lower back', 'Forcing when your shoulder hurts']
+	},
+	'chevilles-assises': {
+		name: 'Seated ankle mobility',
+		steps: [
+			'Sit, move one leg forward and lift your foot.',
+			'Pull your toes towards you.',
+			'Point your foot far away.',
+			'Continue slowly, then switch feet.'
+		],
+		breathing: CALM,
+		mistakes: ['Moving your whole leg', 'Going too fast']
+	},
+	'quadriceps-duo': {
+		name: 'Partner thigh stretch',
+		steps: [
+			'Stand face to face, one hand on the other person’s shoulder.',
+			'Each of you holds one foot behind you.',
+			'Bring your knees together, hips straight.',
+			'Hold, then switch legs.'
+		],
+		breathing: CALM,
+		mistakes: ['Pulling on the other person’s shoulder', 'Arching your lower back']
 	}
 };

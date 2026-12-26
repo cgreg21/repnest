@@ -4036,5 +4036,775 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: CALM,
 		mistakes: ['Empujar sin preguntar a la otra persona', 'Llegar hasta el dolor']
+	},
+	'haussement-epaules-halteres': {
+		name: 'Encogimientos de hombros con mancuernas',
+		steps: [
+			'De pie, una mancuerna en cada mano, brazos a los lados.',
+			'Sube los hombros hacia las orejas, con los brazos estirados.',
+			'Haz una pausa arriba.',
+			'Baja despacio, hasta el final.'
+		],
+		breathing: PULL,
+		mistakes: ['Hacer girar los hombros', 'Doblar los codos para ayudarte']
+	},
+	'curl-inverse-halteres': {
+		name: 'Curl inverso con mancuernas',
+		steps: [
+			'Agarra las mancuernas con las palmas hacia atrás, brazos estirados.',
+			'Mantén los codos cerca del cuerpo y las muñecas rectas.',
+			'Dobla los codos para subir las mancuernas.',
+			'Baja frenando.'
+		],
+		breathing: PULL,
+		mistakes: ['Doblar las muñecas', 'Balancear el tronco']
+	},
+	'curl-poignets-halteres': {
+		name: 'Curl de muñecas sentado',
+		steps: [
+			'En la silla, apoya los antebrazos en los muslos, con las muñecas fuera.',
+			'Deja bajar las manos, con las palmas hacia arriba.',
+			'Enrolla las muñecas para subir las mancuernas.',
+			'Baja despacio.'
+		],
+		breathing: PULL,
+		mistakes: ['Levantar los antebrazos de los muslos', 'Usar demasiado peso']
+	},
+	'developpe-arnold': {
+		name: 'Press Arnold',
+		steps: [
+			'Mancuernas delante de la cara, palmas hacia ti.',
+			'Abre los codos girando las palmas hacia delante.',
+			'Empuja las mancuernas por encima de la cabeza.',
+			'Vuelve por el mismo camino, despacio.'
+		],
+		breathing: PUSH,
+		mistakes: ['Arquear la zona lumbar', 'Girar las muñecas demasiado rápido']
+	},
+	'kickback-halteres': {
+		name: 'Extensión de tríceps inclinada',
+		steps: [
+			'Inclina el tronco, espalda plana, rodillas sueltas.',
+			'Pega los brazos al cuerpo, con los codos doblados.',
+			'Estira los codos hacia atrás sin mover los brazos.',
+			'Vuelve despacio.'
+		],
+		breathing: PUSH,
+		mistakes: ['Dejar caer los codos', 'Usar impulso']
+	},
+	'fente-laterale-halteres': {
+		name: 'Zancada lateral con mancuernas',
+		steps: [
+			'Pies muy separados, una mancuerna en cada mano.',
+			'Dobla una rodilla y lleva la cadera atrás.',
+			'Mantén la otra pierna estirada y los pies planos.',
+			'Empuja con el pie para volver.'
+		],
+		breathing: LOWER,
+		mistakes: ['Dejar que la rodilla se meta hacia dentro', 'Redondear la espalda']
+	},
+	'rowing-planche-halteres': {
+		name: 'Remo en plancha con mancuernas',
+		steps: [
+			'En plancha, manos sobre las mancuernas, pies separados.',
+			'Aprieta el abdomen y los glúteos.',
+			'Lleva una mancuerna hacia la cadera, codo cerca del cuerpo.',
+			'Apóyala sin ruido y cambia de brazo.'
+		],
+		breathing: PULL,
+		mistakes: ['Dejar que la cadera gire', 'Usar mancuernas redondas que ruedan']
+	},
+	'mollets-barre': {
+		name: 'Elevación de talones con barra',
+		steps: [
+			'Barra sobre la parte alta de la espalda, pies al ancho de la cadera.',
+			'Sube lo más alto posible de puntillas.',
+			'Aguanta un segundo arriba.',
+			'Baja despacio, hasta apoyar los talones.'
+		],
+		breathing: LOWER,
+		mistakes: ['Apoyar la barra en el cuello', 'Rebotar abajo']
+	},
+	'fente-arriere-barre': {
+		name: 'Zancada atrás con barra',
+		steps: [
+			'Barra sobre la parte alta de la espalda, abdomen firme.',
+			'Lleva un pie atrás, con un paso largo.',
+			'Baja hasta que la rodilla de atrás casi roce el suelo.',
+			'Empuja con el pie delantero para volver.'
+		],
+		breathing: LOWER,
+		mistakes: ['Inclinar el tronco hacia delante', 'Dar un paso demasiado corto']
+	},
+	'souleve-une-jambe-kettlebell': {
+		name: 'Peso muerto a una pierna con kettlebell',
+		steps: [
+			'Lleva la kettlebell en el lado de la pierna que sube.',
+			'Inclina el tronco mientras la pierna va atrás.',
+			'Mantén la espalda plana y la cadera de frente.',
+			'Aprieta el glúteo para subir.'
+		],
+		breathing: LOWER,
+		mistakes: ['Abrir la cadera hacia un lado', 'Redondear la espalda']
+	},
+	'swing-un-bras-kettlebell': {
+		name: 'Swing a un brazo',
+		steps: [
+			'Agarra la kettlebell con una mano, espalda plana, cadera atrás.',
+			'Pásala entre las piernas.',
+			'Estira la cadera de golpe: el peso sube solo.',
+			'Déjala bajar y repite.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Levantar el peso con el brazo', 'Dejar que el hombro se vaya hacia delante']
+	},
+	'marche-rack-kettlebell': {
+		name: 'Marcha con kettlebell al hombro',
+		steps: [
+			'Apoya la kettlebell en el hombro, codo cerca del cuerpo.',
+			'Mantente erguido, con el abdomen firme.',
+			'Camina a pasos cortos, sin inclinarte.',
+			'Cambia de lado a mitad de tiempo.'
+		],
+		breathing: EVEN,
+		mistakes: ['Inclinarse hacia un lado', 'Arquear la zona lumbar']
+	},
+	'releve-jambes-suspendu': {
+		name: 'Elevación de piernas colgado',
+		steps: [
+			'Cuélgate de la barra, brazos estirados.',
+			'Sube las piernas casi rectas, hasta la horizontal.',
+			'Enrolla un poco la pelvis arriba.',
+			'Baja despacio, sin balancearte.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Tomar impulso', 'Dejar caer las piernas']
+	},
+	'rowing-australien-supination': {
+		name: 'Remo invertido, palmas hacia ti',
+		steps: [
+			'Bajo una barra baja y firme, agárrala con las palmas hacia ti.',
+			'Mantén el cuerpo recto, talones en el suelo.',
+			'Lleva el pecho hacia la barra.',
+			'Baja frenando, hasta estirar los brazos.'
+		],
+		breathing: PULL,
+		mistakes: ['Dejar caer la cadera', 'Encoger los hombros']
+	},
+	'curl-poulie': {
+		name: 'Curl en polea baja',
+		steps: [
+			'De pie frente a la polea baja, brazos estirados.',
+			'Pega los codos al cuerpo.',
+			'Dobla los codos para subir el agarre.',
+			'Baja sin dejar que el peso se apoye.'
+		],
+		breathing: PULL,
+		mistakes: ['Adelantar los codos', 'Inclinarse hacia atrás']
+	},
+	'rowing-poulie-debout': {
+		name: 'Remo de pie en polea',
+		steps: [
+			'De pie frente a la polea, rodillas sueltas, un pie delante.',
+			'Lleva el agarre hacia el abdomen, codos atrás.',
+			'Junta los omóplatos un instante.',
+			'Vuelve con los brazos estirados y la espalda larga.'
+		],
+		breathing: PULL,
+		mistakes: ['Tirar con el tronco', 'Encoger los hombros']
+	},
+	'mollets-presse': {
+		name: 'Gemelos en la prensa',
+		steps: [
+			'En la prensa, apoya la parte delantera de los pies abajo en la placa.',
+			'Estira las piernas sin bloquear las rodillas.',
+			'Empuja con la punta de los pies.',
+			'Vuelve despacio, con los talones hacia ti.'
+		],
+		breathing: PUSH,
+		mistakes: ['Bloquear las rodillas', 'Olvidar los topes de seguridad']
+	},
+	'abduction-elastique': {
+		name: 'Apertura de pierna con banda',
+		steps: [
+			'Pasa la banda alrededor de los tobillos.',
+			'Manos en la cadera, mantente erguido sobre una pierna.',
+			'Separa la otra pierna hacia un lado, sin inclinarte.',
+			'Vuelve frenando la banda.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Inclinar el tronco', 'Dejar que la banda devuelva la pierna']
+	},
+	'adduction-elastique': {
+		name: 'Cierre de pierna con banda',
+		steps: [
+			'Fija la banda abajo, a un lado, y pásala por el tobillo más cercano.',
+			'Aléjate hasta que esté tensa.',
+			'Lleva la pierna hacia la otra, sin inclinarte.',
+			'Vuelve despacio hacia fuera.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Girar la cadera', 'Fijar la banda a algo que se mueve']
+	},
+	'flexion-jambe-elastique': {
+		name: 'Curl femoral de pie con banda',
+		steps: [
+			'Banda en los tobillos, manos en el respaldo de una silla.',
+			'Mantén las rodillas juntas.',
+			'Dobla una rodilla para subir el talón hacia el glúteo.',
+			'Baja frenando.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arquear la zona lumbar', 'Adelantar la rodilla']
+	},
+	'rowing-penche-elastique': {
+		name: 'Remo inclinado con banda',
+		steps: [
+			'Pisa la banda, con un extremo en cada mano.',
+			'Inclina el tronco, espalda plana, rodillas sueltas.',
+			'Lleva los codos hacia atrás.',
+			'Baja despacio, hasta estirar los brazos.'
+		],
+		breathing: PULL,
+		mistakes: ['Redondear la espalda', 'Incorporarse al tirar']
+	},
+	'squat-pulse': {
+		name: 'Sentadilla con pulso',
+		steps: [
+			'Pies al ancho de los hombros, baja en sentadilla.',
+			'Sube solo unos diez centímetros.',
+			'Vuelve a bajar enseguida.',
+			'Después sube del todo.'
+		],
+		breathing: LOWER,
+		mistakes: ['Rebotar con brusquedad', 'Dejar que las rodillas se metan hacia dentro']
+	},
+	'squat-mollets': {
+		name: 'Sentadilla y puntillas',
+		steps: [
+			'Baja en sentadilla, con los brazos delante.',
+			'Sube empujando con todo el pie.',
+			'Sigue hasta ponerte de puntillas.',
+			'Apoya los talones y repite.'
+		],
+		breathing: LOWER,
+		mistakes: ['Irse hacia delante de puntillas', 'Levantar los talones en la sentadilla']
+	},
+	'fente-statique': {
+		name: 'Zancada en el sitio',
+		steps: [
+			'Un pie muy adelantado, el otro detrás con el talón levantado.',
+			'Baja recto, sin mover los pies.',
+			'Para cuando la rodilla de atrás casi roce el suelo.',
+			'Sube y repite del mismo lado.'
+		],
+		breathing: LOWER,
+		mistakes: ['Poner los pies en una misma línea', 'Inclinar el tronco hacia delante']
+	},
+	'squat-une-jambe-chaise': {
+		name: 'Levantarse de la silla a una pierna',
+		steps: [
+			'En el borde de una silla estable, estira una pierna delante.',
+			'Inclina el tronco y estira los brazos.',
+			'Levántate con una sola pierna.',
+			'Vuelve a la silla frenando hasta el final.'
+		],
+		breathing: LOWER,
+		mistakes: ['Dejarse caer en la silla', 'Dejar que la rodilla se meta hacia dentro']
+	},
+	'descente-marche': {
+		name: 'Bajada de escalón controlada',
+		steps: [
+			'De pie en un escalón, con un pie cerca del borde.',
+			'Dobla la rodilla para bajar el otro pie delante.',
+			'Roza el suelo con el talón, sin apoyarte.',
+			'Sube empujando con el pie del escalón.'
+		],
+		breathing: LOWER,
+		mistakes: ['Dejarse caer', 'Dejar que la rodilla se meta hacia dentro']
+	},
+	'chaise-une-jambe': {
+		name: 'Silla en la pared a una pierna',
+		steps: [
+			'Espalda en la pared, baja hasta tener los muslos horizontales.',
+			'Estira una pierna delante de ti.',
+			'Mantén la espalda pegada a la pared.',
+			'Aguanta, apoya el pie y cambia de pierna.'
+		],
+		breathing: CALM,
+		mistakes: ['Apoyar las manos en el muslo', 'Dejar que la cadera se vaya a un lado']
+	},
+	'pompe-large': {
+		name: 'Flexión con manos separadas',
+		steps: [
+			'En plancha, manos más separadas que los hombros.',
+			'Mantén el cuerpo recto, de los talones a la cabeza.',
+			'Baja el pecho entre las manos.',
+			'Empuja para subir.'
+		],
+		breathing: LOWER,
+		mistakes: ['Separar demasiado las manos', 'Dejar caer el abdomen']
+	},
+	'planche-jambe-levee': {
+		name: 'Plancha con pierna levantada',
+		steps: [
+			'En plancha sobre los antebrazos, cuerpo recto.',
+			'Levanta un pie unos centímetros, con la pierna estirada.',
+			'Aguanta un instante y apóyalo.',
+			'Cambia de pierna sin mover la cadera.'
+		],
+		breathing: CALM,
+		mistakes: ['Levantar demasiado la pierna', 'Dejar caer el abdomen']
+	},
+	'planche-laterale-dynamique': {
+		name: 'Plancha lateral con subidas de cadera',
+		steps: [
+			'De lado, apóyate en el antebrazo.',
+			'Sube la cadera hasta tener el cuerpo recto.',
+			'Haz una pausa arriba.',
+			'Baja sin apoyarte y repite.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Hundirse en el hombro', 'Echar la cadera hacia atrás']
+	},
+	'extension-dos-sol': {
+		name: 'Extensión de espalda en el suelo',
+		steps: [
+			'Túmbate boca abajo, con las manos cerca de las sienes.',
+			'Mantén los pies en el suelo y mira la esterilla.',
+			'Levanta el pecho con suavidad.',
+			'Aguanta un instante y baja.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Mirar hacia el techo', 'Subir demasiado']
+	},
+	'glisse-ischios': {
+		name: 'Deslizamiento de talones',
+		steps: [
+			'Boca arriba, talones sobre una toalla en un suelo liso.',
+			'Sube la cadera.',
+			'Desliza los talones lejos de ti, con la cadera en alto.',
+			'Tráelos de vuelta hacia los glúteos.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Dejar caer la cadera', 'Ir demasiado lejos al principio']
+	},
+	'pont-banc': {
+		name: 'Puente con espalda en un banco',
+		steps: [
+			'Apoya la parte alta de la espalda en un banco o un sofá contra la pared.',
+			'Con los pies planos, baja la cadera.',
+			'Empuja con los talones para subir la cadera.',
+			'Aprieta los glúteos arriba y baja.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arquear la zona lumbar', 'Usar un apoyo que resbala']
+	},
+	'pont-coussin': {
+		name: 'Puente con cojín entre las rodillas',
+		steps: [
+			'Boca arriba, pies planos, un cojín entre las rodillas.',
+			'Aprieta el cojín.',
+			'Sube la cadera sin perder la presión.',
+			'Baja despacio y suelta.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Soltar el cojín al subir', 'Arquear la zona lumbar']
+	},
+	'cercles-jambe-sol': {
+		name: 'Círculos de pierna en el suelo',
+		steps: [
+			'Boca arriba, un pie plano, la otra pierna hacia el techo.',
+			'Dibuja un círculo pequeño con la pierna levantada.',
+			'Mantén la cadera quieta.',
+			'Cambia de sentido y luego de pierna.'
+		],
+		breathing: CALM,
+		mistakes: ['Hacer círculos demasiado grandes', 'Dejar que la cadera ruede']
+	},
+	'tirage-serviette-assis': {
+		name: 'Jalón con toalla en silla',
+		steps: [
+			'En la silla, con una toalla tensa sobre la cabeza.',
+			'Separa las manos como para estirarla.',
+			'Baja los codos a los lados, con la toalla tensa.',
+			'Sube sin perder la tensión.'
+		],
+		breathing: PULL,
+		mistakes: ['Adelantar la cabeza', 'Encoger los hombros']
+	},
+	'essorage-serviette': {
+		name: 'Escurrir la toalla',
+		steps: [
+			'En la silla, sujeta una toalla enrollada delante de ti.',
+			'Gira las manos en sentidos opuestos, como para escurrirla.',
+			'Mantén la presión dos segundos.',
+			'Suelta y gira hacia el otro lado.'
+		],
+		breathing: CALM,
+		mistakes: ['Encoger los hombros', 'Forzar si duele la muñeca']
+	},
+	'squat-boxe': {
+		name: 'Sentadilla y puñetazos',
+		steps: [
+			'Baja en sentadilla, puños cerca de la cara.',
+			'Sube y da un puñetazo delante de ti.',
+			'Vuelve a bajar enseguida.',
+			'Sube y cambia de brazo.'
+		],
+		breathing: EVEN,
+		mistakes: ['Estirar el codo de golpe', 'Redondear la espalda abajo']
+	},
+	'talons-fesses-marches': {
+		name: 'Talones al glúteo sin salto',
+		steps: [
+			'De pie, dobla una rodilla y sube el talón hacia el glúteo.',
+			'Apoya el pie y cambia de pierna.',
+			'Mueve los brazos al mismo ritmo.',
+			'Mantén las rodillas juntas.'
+		],
+		breathing: EVEN,
+		mistakes: ['Inclinar el tronco hacia delante', 'Apoyar el pie con ruido']
+	},
+	'genoux-marches': {
+		name: 'Rodillas arriba sin salto',
+		steps: [
+			'Sube una rodilla a la altura de la cadera.',
+			'Apoya el pie con suavidad y cambia de pierna.',
+			'Mueve el brazo contrario.',
+			'Acelera sin levantar nunca los dos pies a la vez.'
+		],
+		breathing: EVEN,
+		mistakes: ['Inclinarse hacia atrás', 'Redondear la espalda']
+	},
+	'grimpeur-croise': {
+		name: 'Escalador cruzado',
+		steps: [
+			'En plancha, brazos estirados, manos bajo los hombros.',
+			'Lleva una rodilla hacia el codo contrario.',
+			'Devuelve el pie y cambia de pierna.',
+			'Mantén los hombros encima de las manos.'
+		],
+		breathing: EVEN,
+		mistakes: ['Subir los glúteos', 'Ir demasiado rápido y perder la alineación']
+	},
+	'montee-escalier': {
+		name: 'Subir escaleras',
+		steps: [
+			'Apoya todo el pie en el escalón.',
+			'Empuja con la pierna delantera para subir.',
+			'Sigue subiendo, con el tronco recto.',
+			'Baja con calma, con la barandilla al alcance de la mano.'
+		],
+		breathing: EVEN,
+		mistakes: ['Mirarse los pies todo el tiempo', 'Bajar corriendo']
+	},
+	fartlek: {
+		name: 'Carrera con cambios de ritmo',
+		steps: [
+			'Corre tranquilo cinco minutos.',
+			'Acelera hasta un punto: un árbol, un banco.',
+			'Frena hasta recuperar el aliento.',
+			'Elige otro punto y repite.'
+		],
+		breathing: EVEN,
+		mistakes: ['Salir demasiado rápido', 'Olvidar frenar entre dos aceleraciones']
+	},
+	'marche-nordique-cote': {
+		name: 'Marcha nórdica en cuesta',
+		steps: [
+			'Elige una pendiente regular.',
+			'Inclínate un poco, desde los tobillos.',
+			'Empuja con los bastones, detrás de ti.',
+			'Baja a pasos cortos, con las rodillas sueltas.'
+		],
+		breathing: EVEN,
+		mistakes: ['Clavar los bastones delante de ti', 'Doblar la espalda en vez de los tobillos']
+	},
+	'velo-intervalles': {
+		name: 'Bicicleta por intervalos',
+		steps: [
+			'Pedalea suave para calentar.',
+			'Aumenta la resistencia y pedalea fuerte.',
+			'Afloja y pedalea suave para recuperar.',
+			'Mantén la espalda larga y los hombros bajos.'
+		],
+		breathing: EVEN,
+		mistakes: ['Rebotar en el sillín', 'Seguir a tope sin recuperar']
+	},
+	'rameur-intervalles': {
+		name: 'Remo por intervalos',
+		steps: [
+			'Empieza con unos minutos tranquilos.',
+			'Empuja fuerte con las piernas y luego tira con los brazos.',
+			'Vuelve al revés: brazos, tronco, piernas.',
+			'Entre dos esfuerzos, rema suave.'
+		],
+		breathing: EVEN,
+		mistakes: ['Tirar antes de empujar', 'Redondear la espalda al cansarte']
+	},
+	'corde-assise': {
+		name: 'Comba en silla',
+		steps: [
+			'En la silla, espalda recta, codos cerca del cuerpo.',
+			'Dibuja círculos pequeños con las muñecas.',
+			'Levanta los talones en cada vuelta, si puedes.',
+			'Acelera con los hombros bajos.'
+		],
+		breathing: EVEN,
+		mistakes: ['Hacer círculos grandes con los brazos', 'Encoger los hombros']
+	},
+	'ski-assis': {
+		name: 'Esquí en silla',
+		steps: [
+			'En el centro del asiento, brazos levantados delante.',
+			'Lleva los dos brazos hacia abajo y atrás.',
+			'Inclina un poco el tronco, espalda larga.',
+			'Sube los brazos y repite.'
+		],
+		breathing: EVEN,
+		mistakes: ['Redondear la espalda', 'Forzar los hombros al subir']
+	},
+	'boxe-duo': {
+		name: 'Boxeo contra las palmas',
+		steps: [
+			'La otra persona se pone enfrente, palmas abiertas a la altura de los hombros.',
+			'Da un puñetazo suave en una palma.',
+			'Lleva el puño a la barbilla y cambia de brazo.',
+			'Cambiad los papeles a mitad de tiempo.'
+		],
+		breathing: EVEN,
+		mistakes: ['Golpear fuerte sin guantes', 'Estirar el codo de golpe']
+	},
+	'marche-pointes': {
+		name: 'Caminar de puntillas',
+		steps: [
+			'Con una mano sobre un apoyo, ponte de puntillas.',
+			'Avanza a pasos cortos, sin apoyar los talones.',
+			'Mira lejos, hacia delante.',
+			'Al final, apoya los talones y da la vuelta.'
+		],
+		breathing: CALM,
+		mistakes: ['Mirarse los pies', 'Alejarse del apoyo']
+	},
+	'marche-talons': {
+		name: 'Caminar sobre los talones',
+		steps: [
+			'Con una mano sobre un apoyo, levanta la punta de los pies.',
+			'Avanza a pasos cortos sobre los talones.',
+			'Mantén el tronco recto y las rodillas sueltas.',
+			'Al final, apoya los pies y da la vuelta.'
+		],
+		breathing: CALM,
+		mistakes: ['Llevar los glúteos hacia atrás', 'Caminar demasiado rápido']
+	},
+	'genou-leve-appui': {
+		name: 'Rodilla en alto con apoyo',
+		steps: [
+			'Con una mano en un apoyo firme, mantente erguido.',
+			'Sube una rodilla a la altura de la cadera.',
+			'Aguanta sin inclinar la cadera.',
+			'Apoya el pie y cambia de pierna.'
+		],
+		breathing: CALM,
+		mistakes: ['Hundirse en la pierna de apoyo', 'Inclinarse hacia atrás']
+	},
+	'pas-avant-arriere': {
+		name: 'Paso adelante, paso atrás',
+		steps: [
+			'Una mano en un apoyo, los dos pies planos.',
+			'Da un paso adelante y pasa el peso.',
+			'Vuelve al centro.',
+			'Da un paso atrás con el mismo pie y vuelve.'
+		],
+		breathing: CALM,
+		mistakes: ['Dejar el peso en la pierna de atrás', 'Mirarse los pies']
+	},
+	'ramasse-une-jambe': {
+		name: 'Recoger a una pierna',
+		steps: [
+			'Cerca de un apoyo, ponte sobre una pierna, rodilla suelta.',
+			'Inclina el tronco, espalda plana, y lleva la mano hacia abajo.',
+			'La otra pierna va atrás para darte equilibrio.',
+			'Sube apretando el glúteo.'
+		],
+		breathing: LOWER,
+		mistakes: ['Redondear la espalda', 'Girar la cadera']
+	},
+	'genou-leve-assis': {
+		name: 'Rodilla en alto sin respaldo',
+		steps: [
+			'En el borde de la silla, espalda recta, sin el respaldo.',
+			'Levanta un pie unos centímetros.',
+			'Aguanta sin inclinar el tronco.',
+			'Apóyalo y cambia de lado.'
+		],
+		breathing: CALM,
+		mistakes: ['Apoyarse en el respaldo', 'Irse hacia atrás']
+	},
+	'guerrier-inverse': {
+		name: 'Guerrero invertido',
+		steps: [
+			'Desde el guerrero 2, con la rodilla delantera doblada.',
+			'Apoya la mano de atrás en la pierna de atrás, sin presionar.',
+			'Sube el otro brazo hacia el techo e inclínate hacia atrás.',
+			'Mantén la rodilla doblada y vuelve.'
+		],
+		breathing: CALM,
+		mistakes: ['Estirar la rodilla delantera', 'Apoyarse en la pierna de atrás']
+	},
+	'fente-haute': {
+		name: 'Zancada alta',
+		steps: [
+			'Un paso largo adelante, con el talón de atrás levantado.',
+			'Dobla la rodilla delantera, encima del tobillo.',
+			'Sube los brazos, con los hombros bajos.',
+			'Aguanta y cambia de lado.'
+		],
+		breathing: CALM,
+		mistakes: ['Arquear la zona lumbar', 'Dejar que la rodilla se meta hacia dentro']
+	},
+	deesse: {
+		name: 'Postura de la diosa',
+		steps: [
+			'Separa mucho los pies, con las puntas hacia fuera.',
+			'Dobla las rodillas en la línea de los pies.',
+			'Abre los brazos, codos a la altura de los hombros.',
+			'Aguanta con la espalda recta y sube.'
+		],
+		breathing: CALM,
+		mistakes: ['Dejar que las rodillas se metan hacia dentro', 'Inclinar el tronco hacia delante']
+	},
+	'demi-pince-debout': {
+		name: 'Media pinza de pie',
+		steps: [
+			'De pie, rodillas sueltas, inclínate desde la cadera.',
+			'Apoya las manos en las espinillas.',
+			'Alarga la espalda y mira al suelo.',
+			'Aguanta y sube con la espalda plana.'
+		],
+		breathing: CALM,
+		mistakes: ['Redondear la espalda', 'Presionar las rodillas']
+	},
+	danseur: {
+		name: 'Postura del bailarín',
+		steps: [
+			'Sobre una pierna, agarra el otro pie por detrás.',
+			'Estira el brazo libre hacia delante.',
+			'Empuja el pie contra la mano: la pierna se abre.',
+			'Aguanta, vuelve con suavidad y cambia de lado.'
+		],
+		breathing: CALM,
+		mistakes: ['Abrir la cadera hacia un lado', 'Bloquear la rodilla de apoyo']
+	},
+	dauphin: {
+		name: 'Postura del delfín',
+		steps: [
+			'A cuatro patas, apoya los antebrazos en el suelo.',
+			'Sube la cadera hacia el techo.',
+			'Presiona con los antebrazos, con el cuello suelto.',
+			'Dobla las rodillas si la espalda se redondea.'
+		],
+		breathing: CALM,
+		mistakes: ['Hundirse en los hombros', 'Apoyar la cabeza en el suelo']
+	},
+	chiot: {
+		name: 'Postura del cachorro',
+		steps: [
+			'A cuatro patas, lleva las manos lejos hacia delante.',
+			'Mantén la cadera encima de las rodillas.',
+			'Deja bajar el pecho hacia el suelo.',
+			'Aguanta respirando y vuelve.'
+		],
+		breathing: CALM,
+		mistakes: ['Llevar los glúteos a los talones', 'Forzar los hombros']
+	},
+	baton: {
+		name: 'Postura del bastón',
+		steps: [
+			'En el suelo, piernas estiradas delante de ti.',
+			'Apoya las manos cerca de la cadera.',
+			'Crece y lleva los dedos de los pies hacia ti.',
+			'Aguanta. Usa un cojín bajo los glúteos si la espalda se redondea.'
+		],
+		breathing: CALM,
+		mistakes: ['Redondear la zona lumbar', 'Encoger los hombros']
+	},
+	lezard: {
+		name: 'Postura del lagarto',
+		steps: [
+			'En zancada larga, apoya las dos manos por dentro del pie delantero.',
+			'Lleva la pierna de atrás más lejos, talón levantado.',
+			'Baja a los antebrazos si puedes.',
+			'Aguanta y cambia de lado.'
+		],
+		breathing: CALM,
+		mistakes: ['Forzar para tocar el suelo', 'Dejar caer la rodilla delantera hacia fuera']
+	},
+	'deroule-colonne': {
+		name: 'Enrollar la columna de pie',
+		steps: [
+			'De pie, mete la barbilla.',
+			'Enrolla la espalda, vértebra a vértebra.',
+			'Deja colgar los brazos, con las rodillas sueltas.',
+			'Sube igual de despacio, la cabeza al final.'
+		],
+		breathing: CALM,
+		mistakes: ['Bajar de una sola pieza', 'Bloquear las rodillas']
+	},
+	'etirement-soleaire': {
+		name: 'Estiramiento bajo del gemelo',
+		steps: [
+			'Manos en la pared, un pie delante del otro.',
+			'Dobla las dos rodillas, talón de atrás en el suelo.',
+			'Acerca un poco la cadera a la pared.',
+			'Aguanta y cambia de lado.'
+		],
+		breathing: CALM,
+		mistakes: ['Levantar el talón de atrás', 'Girar el pie hacia fuera']
+	},
+	'balancement-lateral-jambe': {
+		name: 'Balanceo lateral de pierna',
+		steps: [
+			'Frente a un apoyo firme, apoya las dos manos.',
+			'Balancea una pierna por delante de la otra y luego hacia fuera.',
+			'Mantén el tronco quieto.',
+			'Aumenta poco a poco y cambia de pierna.'
+		],
+		breathing: CALM,
+		mistakes: ['Balancear demasiado fuerte al principio', 'Inclinar el tronco']
+	},
+	'anges-mur': {
+		name: 'Ángeles en la pared',
+		steps: [
+			'Espalda en la pared, pies un poco adelantados.',
+			'Apoya los brazos en la pared, codos doblados.',
+			'Desliza los brazos hacia arriba.',
+			'Baja manteniendo el contacto lo más posible.'
+		],
+		breathing: CALM,
+		mistakes: ['Arquear la zona lumbar', 'Forzar si duele el hombro']
+	},
+	'chevilles-assises': {
+		name: 'Movilidad de tobillos en silla',
+		steps: [
+			'En la silla, adelanta una pierna y levanta el pie.',
+			'Lleva los dedos del pie hacia ti.',
+			'Empuja la punta del pie lejos.',
+			'Sigue despacio y cambia de pie.'
+		],
+		breathing: CALM,
+		mistakes: ['Mover toda la pierna', 'Ir demasiado rápido']
+	},
+	'quadriceps-duo': {
+		name: 'Estiramiento de muslos en pareja',
+		steps: [
+			'Cara a cara, una mano en el hombro de la otra persona.',
+			'Agarrad cada uno un pie por detrás.',
+			'Juntad las rodillas, con la cadera recta.',
+			'Aguantad y cambiad de pierna.'
+		],
+		breathing: CALM,
+		mistakes: ['Tirar del hombro de la otra persona', 'Arquear la zona lumbar']
 	}
 };

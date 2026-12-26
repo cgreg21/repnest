@@ -18,7 +18,21 @@ const names: Record<FlowId, { name: string; text: string }> = {
 	'renfo-assis': { name: 'Renfo assis', text: 'Bras, ventre et jambes, sur une chaise ou dans ton fauteuil.' },
 	'a-deux': { name: 'À deux', text: 'Des exercices face à face, pour bouger ensemble.' },
 	'cardio-doux': { name: 'Cardio sans saut', text: 'Le souffle monte, un pied reste toujours au sol.' },
-	'cardio-assis': { name: 'Cardio assis', text: 'Le souffle monte avec les bras, sans te lever.' }
+	'cardio-assis': { name: 'Cardio assis', text: 'Le souffle monte avec les bras, sans te lever.' },
+	'yoga-matin': { name: 'Yoga du matin', text: 'Le dos se déroule, puis les jambes se réveillent.' },
+	'yoga-equilibre': { name: 'Yoga et équilibre', text: 'Des postures sur une jambe, près d’un appui.' },
+	'jambes-souples': { name: 'Jambes de coureur', text: 'Mollets, cuisses et hanches, après une course ou une marche.' },
+	'poitrine-ouverte': { name: 'Épaules et poitrine', text: 'Pour se redresser après une journée penché en avant.' },
+	'dos-assis': { name: 'Dos et taille, assis', text: 'Le dos s’arrondit, tourne et s’étire, sans te lever.' },
+	fessiers: { name: 'Fessiers et cuisses', text: 'Tout au sol : fessiers, côtés et intérieur des cuisses.' },
+	'gainage-debout': { name: 'Gainage debout', text: 'Ventre, taille et bas du dos, sans aller au sol.' },
+	posture: { name: 'Dos solide', text: 'Haut du dos, bas du dos et ventre, pour se tenir droit.' },
+	stabilite: { name: 'Équilibre et stabilité', text: 'Près d’un appui solide, pour des chevilles et des hanches plus sûres.' },
+	'buste-assis': { name: 'Dos et ventre assis', text: 'Buste, taille et haut du dos, sur une chaise ou dans ton fauteuil.' },
+	'cardio-boxe': { name: 'Cardio boxe', text: 'Coups de poing, pas de côté et coups de pied dans le vide.' },
+	'cardio-tonique': { name: 'Cardio jambes, sans saut', text: 'Genoux, talons et squats : les jambes travaillent, sans bruit.' },
+	'rythme-assis': { name: 'Corde et ski, assis', text: 'Corde à sauter, ski et natation, sans quitter ta chaise.' },
+	'etirements-duo': { name: 'Étirements à deux', text: 'Se tenir, s’étirer et se détendre ensemble.' }
 };
 const positions: Record<FlowPlan['positions'][number], string> = { debout: 'Debout', sol: 'Au sol', assis: 'Assis' };
 

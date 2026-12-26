@@ -25,9 +25,9 @@ Le premier lancement des tests navigateur demande `npx playwright install chromi
 - [x] 1. Socle
 - [x] 2. Silhouettes : moteur et 10 exercices
 - [x] 3. Profil et santé : questionnaire par étapes, filtre de santé, plusieurs profils. Les [règles](docs/regles-sante.md) restent à faire relire par un professionnel.
-- [x] 4. Catalogue : 357 exercices (crunchs et abdominaux, musculation avec et sans matériel, assouplissements, yoga, remise en forme, versions assises, un seul bras, une jambe amputée, un côté faible, équilibre, vélo elliptique, sorties avec ou sans chien, 17 exercices à deux compris) avec poses, consignes, erreurs fréquentes et conseils de morphologie ; filtres et fiches ([planche](docs/catalogue.png))
+- [x] 4. Catalogue : 427 exercices (crunchs et abdominaux, musculation avec et sans matériel, assouplissements, yoga, remise en forme, versions assises, un seul bras, une jambe amputée, un côté faible, équilibre, vélo elliptique, sorties avec ou sans chien, 19 exercices à deux compris) avec poses, consignes, erreurs fréquentes et conseils de morphologie ; filtres et fiches ([planche](docs/catalogue.png) des 357 premiers)
 - [x] 5. Programme : 26 semaines en quatre phases, semaines allégées, bilans, détail de chaque série, progression, reprise après une absence, déplacement et remplacement ([règles et sources](docs/programme.md), à faire relire par un professionnel)
-- [x] 6. Séance : lecteur guidé avec minuteurs et reprise, bouton « J’ai mal », mini-séances maison et travail, 16 séances guidées (yoga, souplesse, renforcement, cardio) ([règles et sources](docs/seance.md), à faire relire par un professionnel)
+- [x] 6. Séance : lecteur guidé avec minuteurs et reprise, bouton « J’ai mal », mini-séances maison et travail, 31 séances guidées (yoga, souplesse, renforcement, cardio) ([règles et sources](docs/seance.md), à faire relire par un professionnel)
 - [x] 7. Progrès et sauvegarde : niveaux, muscles travaillés, graphiques, records, bilans, sauvegarde et restauration, rappel mensuel, séances vers l’agenda ([règles et format](docs/progres.md))
 - [x] 8. Finition : accessibilité vérifiée écran par écran, texte à 200 %, mesures ci-dessous
 - [x] 9. Langues : français, anglais et espagnol, selon la langue du téléphone ou au choix. Traductions à faire relire, surtout les consignes de santé
@@ -42,9 +42,9 @@ Mesuré le 26 décembre 2026 sur un ordinateur, avec un processeur bridé quatre
 | Objectif | Résultat |
 |---|---|
 | Lighthouse mobile, 95 ou plus | Performance 88 au tout premier lancement, qui reçoit toute l'application d'un coup ; ensuite 95 sur l'accueil et 97 sur les exercices. Accessibilité et bonnes pratiques 100 |
-| Toute l'application hors ligne dès la première page | 487 Ko gzip en tout, code, styles, polices et trois langues compris. La limite de 100 Ko du cahier des charges est levée |
+| Toute l'application hors ligne dès la première page | 499 Ko gzip en tout, code, styles, polices et trois langues compris. La limite de 100 Ko du cahier des charges est levée |
 | Animations à 60 images/s | 60 images/s pendant une série. Entre deux pages, une image en retard au plus sur 25 |
-| Programme de 26 semaines, moins de 500 ms | 347 ms, affichage compris, pour le profil le plus chargé |
+| Programme de 26 semaines, moins de 500 ms | 347 ms, affichage compris, pour le profil le plus chargé (mesuré avec 357 exercices, avant le passage à 427) |
 
 Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:4173 --form-factor=mobile` pendant que `npm run serve` tourne.
 

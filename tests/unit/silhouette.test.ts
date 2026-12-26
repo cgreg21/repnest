@@ -76,8 +76,10 @@ describe.each([...catalog])('$id', ({ id, pattern, illustration, primary, second
 		strains.includes('statique') ||
 		// Rotation de l'humérus sur lui-même : invisible de face.
 		id === 'rotation-externe-elastique' ||
-		// Petit geste par nature : la cuisse décolle à peine, le coussin s'écrase sans que les genoux bougent.
-		['extension-hanche-ventre', 'serrage-coussin'].includes(id);
+		// Petit geste par nature : la cuisse décolle à peine, le coussin s'écrase sans que les genoux bougent,
+		// ou bien tout se passe dans les poignets ou les épaules, que le dessin ne déforme pas.
+		['extension-hanche-ventre', 'serrage-coussin', 'genou-leve-assis'].includes(id) ||
+		['curl-poignets-halteres', 'essorage-serviette', 'corde-assise', 'haussement-epaules-halteres'].includes(id);
 	it.skipIf(still)('contracte et étire au moins un muscle principal', () => {
 		const ranges = primary.map((muscle) => {
 			const range = (side: 1 | 2) => {

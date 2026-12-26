@@ -84,7 +84,7 @@ describe('enchaînements proposés', () => {
 	test('en fauteuil, sans les jambes : seulement assis, jusqu’à 30 minutes', () => {
 		const profile = profileOf(person(40, ['fauteuil'], { 'jambes-actives': false, moelle: false }, { clearedOn: TODAY }));
 		const choices = flowsFor(profile, catalog, TODAY);
-		expect(choices.map(({ id }) => id)).toEqual(['yoga-chaise', 'epaules', 'renfo-assis', 'cardio-assis']);
+		expect(choices.map(({ id }) => id)).toEqual(['yoga-chaise', 'epaules', 'renfo-assis', 'cardio-assis', 'dos-assis', 'buste-assis', 'rythme-assis']);
 		for (const { versions } of choices) {
 			expect(versions).toHaveLength(3);
 			for (const { exerciseId } of versions.flatMap(({ items }) => items)) expect(get(exerciseId).posture, exerciseId).toBe('assis');

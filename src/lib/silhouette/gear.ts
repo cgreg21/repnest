@@ -204,7 +204,7 @@ export function drawGear(gear: Gear, s: Skeleton): GearShape[] {
 		case 'coussin': {
 			const [a, b] = [s.leg2.mid, s.leg.mid];
 			const [x, y] = gear.at === 'genoux' ? add(middle(a, b), [0, -6]) : gear.at;
-			const wide = gear.at === 'genoux' ? Math.max(3, Math.abs(b[0] - a[0]) / 2 - 2) : gear.size[0];
+			const wide = gear.at === 'genoux' ? Math.max(3, gear.size[0], Math.abs(b[0] - a[0]) / 2 - 2) : gear.size[0];
 			const high = gear.size[1];
 			const d = blob([[x - wide, y + high * 0.8], [x, y + high], [x + wide, y + high * 0.8], [x + wide, y - high * 0.8], [x, y - high], [x - wide, y - high * 0.8]], 0.6);
 			return [back(d)];
