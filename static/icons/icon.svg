@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1cc4ff"/><stop offset="1" stop-color="#1af0d6"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><g fill="none" stroke="#070b16" stroke-linecap="round" stroke-linejoin="round"><path d="M262 196 232 300" stroke-width="66"/><path d="m232 306 74 34-22 82M228 306l-46 66-80 6" stroke-width="46"/><path d="m270 200 54 54 62-22M254 196l-76 10-36 60" stroke-width="36"/></g><circle cx="300" cy="118" r="42" fill="#070b16"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="accent" x1="88" y1="85" x2="425" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1af0d6"/>
+      <stop offset="1" stop-color="#1cc4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#070b16"/>
+  <g fill="none" stroke="url(#accent)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M183 208h146" stroke-width="23"/>
+    <path d="M148 183v50m216-50v50" stroke-width="26"/>
+    <path d="M183 161v94m146-94v94" stroke-width="32"/>
+    <path d="M126 277c30 40 77 63 130 63s100-23 130-63" stroke-width="26"/>
+    <path d="M166 349c26 23 57 34 90 34s64-11 90-34" stroke-width="21"/>
+  </g>
+</svg>
