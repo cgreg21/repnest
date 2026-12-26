@@ -30,10 +30,10 @@ import {
 	type Session
 } from './program-types.ts';
 import { draws } from './random.ts';
-import { alternatives, isAvailable, isDuo, isTooEasy } from './select.ts';
+import { alternatives, isAvailable, isDuo, isMakeshift, isTooEasy } from './select.ts';
 import { fill, REST, suited, workOf } from './suit.ts';
 import { clash, fits, planDays, planFocus, TRAINS, zoneOf } from './split.ts';
-import { ADAPTED, INTENSITIES, MATERNITY, type Day, type Goal, type Place, type Profile } from './types.ts';
+import { ADAPTED, INTENSITIES, LOADED, MATERNITY, type Day, type Goal, type Place, type Profile } from './types.ts';
 
 type Slot = Pattern | 'cible-haut' | 'cible-bas';
 /** Ordre des mouvements selon le type de séance : les plus importants d'abord. */
@@ -174,7 +174,10 @@ const placeFor = (profile: Profile, focus: Focus): Place =>
 		? 'exterieur'
 		: PLACE_ORDER.find((place) => profile.places.includes(place))!;
 const usable = (exercise: Exercise, profile: Profile, place: Place) =>
-	!isDuo(exercise) && isAvailable(exercise, { equipment: profile.equipment, places: [place] });
+	!isDuo(exercise) &&
+	isAvailable(exercise, { equipment: profile.equipment, places: [place] }) &&
+	// Avec de vrais poids, ou après des années de pratique, des bouteilles seraient trop légères.
+	!(isMakeshift(exercise) && (profile.equipment.some((item) => LOADED.includes(item)) || (profile.level === 3 && exercise.props.includes('bouteilles'))));
 
 /** Exercices retenus pour une séance, dans l'ordre. Ils restent les mêmes pendant toute une phase. */
 interface Picks {

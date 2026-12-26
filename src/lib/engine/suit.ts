@@ -49,21 +49,38 @@ export function suited<T extends { exercise: Exercise }>(options: readonly T[], 
 	const open = main.length > 1 ? main : serving(0);
 	if (open.length === 0) return [...options];
 	const need = new Map(work);
-	const sum = (muscles: readonly Muscle[]) => muscles.reduce((total, muscle) => total + (need.get(muscle) ?? 0), 0);
-	const gain = ({ exercise }: T) => (sum(exercise.primary) + HELPER * sum(exercise.secondary)) * (isEasy(exercise) ? EASY : 1);
+	const sum = (muscles: readonly Muscle[]) => {
+		let total = 0;
+		for (const muscle of muscles) total += need.get(muscle) ?? 0;
+		return total;
+	};
 	const spend = (muscles: readonly Muscle[], part: number) => {
 		for (const muscle of muscles) if (need.has(muscle)) need.set(muscle, need.get(muscle)! * part);
 	};
+	// Appelé pour chaque séance du semestre : aucune liste n'est refaite d'un tour à l'autre.
+	const factors = new Map(open.map((option) => [option, isEasy(option.exercise) ? EASY : 1]));
+	const left = new Map<Muscle, number>();
+	for (const { exercise } of open) for (const muscle of exercise.primary) left.set(muscle, (left.get(muscle) ?? 0) + 1);
 	const result: T[] = [];
 	while (open.length > 0) {
-		const reachable = new Set(open.flatMap(({ exercise }) => exercise.primary));
-		const [first] = [...need].filter(([muscle]) => reachable.has(muscle)).reduce((one, other) => (other[1] > one[1] + 1e-9 ? other : one));
-		const best = open.filter(({ exercise }) => exercise.primary.includes(first)).reduce((one, other) => (gain(other) > gain(one) + 1e-9 ? other : one));
-		open.splice(open.indexOf(best), 1);
-		result.push(best);
+		let first: Muscle | undefined;
+		let most = 0;
+		for (const [muscle, amount] of need) if (left.get(muscle) && (first === undefined || amount > most + 1e-9)) [first, most] = [muscle, amount];
+		let best = -1;
+		let gain = 0;
+		for (const [i, option] of open.entries()) {
+			const { primary, secondary } = option.exercise;
+			if (!primary.includes(first!)) continue;
+			const own = (sum(primary) + HELPER * sum(secondary)) * factors.get(option)!;
+			if (best < 0 || own > gain + 1e-9) [best, gain] = [i, own];
+		}
+		const [option] = open.splice(best, 1) as [T];
+		const { primary, secondary } = option.exercise;
+		result.push(option);
+		for (const muscle of primary) left.set(muscle, left.get(muscle)! - 1);
 		// Ce muscle a eu sa part : la suite va d'abord aux autres.
-		spend(best.exercise.primary, 0.25);
-		spend(best.exercise.secondary, 0.8);
+		spend(primary, 0.25);
+		spend(secondary, 0.8);
 	}
 	return result;
 }

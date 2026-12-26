@@ -7,11 +7,12 @@ import { assess } from '../../src/lib/engine/assess.ts';
 import { checkExercise, safeExercises } from '../../src/lib/engine/health.ts';
 import { alternatives, isAvailable, traitsOf } from '../../src/lib/engine/select.ts';
 import { EQUIPMENT, LOADED, PLACES } from '../../src/lib/engine/types.ts';
-import { exercises as texts } from '../../src/lib/i18n/fr-exercises.ts';
+import { frCatalog } from '../../src/lib/i18n/fr-catalog.ts';
 import { drawFigure } from '../../src/lib/silhouette/render.ts';
 import { buildSkeleton, endPose } from '../../src/lib/silhouette/skeleton.ts';
 import { person, random, randomPerson, TODAY } from './people.ts';
 
+const texts = frCatalog.exercises;
 const all = [...catalog];
 /** Douce pour les articulations : ni choc, ni charge, ni appui ou amplitude contraignante. */
 const HARD = [

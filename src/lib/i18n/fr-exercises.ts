@@ -4443,5 +4443,434 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: CALM,
 		mistakes: ['Tirer sur l’épaule de l’autre', 'Creuser le bas du dos']
+	},
+	'squat-sac': {
+		name: 'Squat avec un sac contre soi',
+		steps: [
+			'Remplis un sac à dos et serre-le contre ta poitrine.',
+			'Écarte les pieds à la largeur des épaules.',
+			'Descends les fesses en arrière, comme pour t’asseoir.',
+			'Pousse dans tout le pied pour remonter.'
+		],
+		breathing: LOWER,
+		mistakes: ['Laisser les genoux rentrer vers l’intérieur', 'Décoller les talons']
+	},
+	'souleve-roumain-sac': {
+		name: 'Soulevé roumain avec un sac',
+		steps: [
+			'Debout, tiens un sac rempli par la poignée, à deux mains.',
+			'Recule les fesses et laisse le buste s’incliner, dos plat.',
+			'Descends le sac le long des jambes.',
+			'Serre les fessiers pour te redresser.'
+		],
+		breathing: LOWER,
+		mistakes: ['Arrondir le dos', 'Plier les genoux comme pour un squat']
+	},
+	'rowing-sac': {
+		name: 'Rowing buste penché avec un sac',
+		steps: [
+			'Debout, tiens un sac rempli par la poignée, à deux mains.',
+			'Plie un peu les genoux et incline le buste, dos plat.',
+			'Tire le sac vers le ventre, coudes le long du corps.',
+			'Redescends lentement, bras tendus.'
+		],
+		breathing: PULL,
+		mistakes: ['Arrondir le dos', 'Se redresser à chaque tirage']
+	},
+	'curl-sac': {
+		name: 'Flexion des bras avec un sac',
+		steps: [
+			'Debout, tiens un sac rempli par la poignée, à deux mains.',
+			'Garde les coudes collés au corps.',
+			'Plie les bras jusqu’à la poitrine.',
+			'Redescends en deux secondes.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['Balancer le buste', 'Avancer les coudes']
+	},
+	'developpe-sac': {
+		name: 'Développé des épaules avec un sac',
+		steps: [
+			'Debout, tiens un sac rempli par les côtés, devant les épaules.',
+			'Serre les fessiers et le ventre.',
+			'Pousse le sac au-dessus de la tête.',
+			'Redescends lentement jusqu’aux épaules.'
+		],
+		breathing: PUSH,
+		mistakes: ['Creuser le bas du dos', 'Avancer la tête sous le sac']
+	},
+	'extension-triceps-sac': {
+		name: 'Extension des triceps avec un sac',
+		steps: [
+			'Debout, tiens un sac léger par les côtés, au-dessus de la tête.',
+			'Plie les coudes pour le descendre derrière la nuque.',
+			'Garde les coudes pointés vers le plafond.',
+			'Tends les bras sans bouger les épaules.'
+		],
+		breathing: 'Inspire en descendant, souffle en tendant les bras.',
+		mistakes: ['Écarter les coudes', 'Creuser le bas du dos']
+	},
+	'developpe-sol-sac': {
+		name: 'Développé au sol avec un sac',
+		steps: [
+			'Allonge-toi sur le dos, pieds à plat, le sac au-dessus de la poitrine.',
+			'Tiens-le par les côtés, fermé et bien équilibré.',
+			'Descends jusqu’à poser doucement les coudes au sol.',
+			'Repousse le sac vers le plafond.'
+		],
+		breathing: PUSH,
+		mistakes: ['Laisser tomber les coudes au sol', 'Prendre un sac mal fermé']
+	},
+	'curl-bouteilles': {
+		name: 'Flexion des bras avec des bouteilles',
+		steps: [
+			'Debout, une bouteille pleine dans chaque main, bras tendus.',
+			'Garde les coudes collés au corps.',
+			'Plie les bras jusqu’à la poitrine.',
+			'Redescends en deux secondes.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['Balancer le buste', 'Avancer les coudes']
+	},
+	'elevations-laterales-bouteilles': {
+		name: 'Élévations latérales avec des bouteilles',
+		steps: [
+			'Debout, une bouteille dans chaque main, le long du corps.',
+			'Monte les bras sur les côtés, coudes à peine pliés.',
+			'Arrête-toi à hauteur des épaules.',
+			'Redescends lentement.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['Hausser les épaules', 'Prendre de l’élan']
+	},
+	'elevations-frontales-bouteilles': {
+		name: 'Élévations frontales avec des bouteilles',
+		steps: [
+			'Debout, une bouteille dans chaque main, devant les cuisses.',
+			'Monte les bras tendus devant toi.',
+			'Arrête-toi à hauteur des épaules.',
+			'Redescends lentement, sans balancer.'
+		],
+		breathing: 'Souffle en montant, inspire en descendant.',
+		mistakes: ['Se pencher en arrière', 'Monter plus haut que les épaules']
+	},
+	'developpe-epaules-bouteilles': {
+		name: 'Développé des épaules avec des bouteilles',
+		steps: [
+			'Debout, une bouteille dans chaque main, à hauteur des épaules.',
+			'Serre les fessiers et le ventre.',
+			'Pousse les bouteilles au-dessus de la tête.',
+			'Redescends lentement jusqu’aux épaules.'
+		],
+		breathing: PUSH,
+		mistakes: ['Creuser le bas du dos', 'Avancer la tête']
+	},
+	'oiseau-bouteilles': {
+		name: 'Oiseau avec des bouteilles',
+		steps: [
+			'Debout, une bouteille dans chaque main, buste incliné, dos plat.',
+			'Laisse pendre les bras, coudes à peine pliés.',
+			'Ouvre les bras sur les côtés en serrant les omoplates.',
+			'Redescends lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arrondir le dos', 'Lancer les bras']
+	},
+	'rowing-penche-bouteilles': {
+		name: 'Rowing penché avec des bouteilles',
+		steps: [
+			'Debout, une bouteille dans chaque main, genoux un peu pliés.',
+			'Incline le buste, dos plat, bras pendants.',
+			'Tire les coudes en arrière, le long du corps.',
+			'Redescends sans arrondir le dos.'
+		],
+		breathing: PULL,
+		mistakes: ['Arrondir le dos', 'Se redresser à chaque tirage']
+	},
+	'kickback-bouteilles': {
+		name: 'Extension des bras vers l’arrière, bouteilles',
+		steps: [
+			'Buste incliné, dos plat, une bouteille dans chaque main.',
+			'Colle les coudes au corps, pliés à angle droit.',
+			'Tends les bras vers l’arrière.',
+			'Reviens sans bouger les coudes.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Laisser tomber les coudes', 'Balancer les bras']
+	},
+	'extension-triceps-bouteille': {
+		name: 'Extension des triceps avec une bouteille',
+		steps: [
+			'Debout, tiens une bouteille bien fermée à deux mains, bras levés.',
+			'Plie les coudes pour la descendre derrière la nuque.',
+			'Garde les coudes pointés vers le plafond.',
+			'Tends les bras sans bouger les épaules.'
+		],
+		breathing: 'Inspire en descendant, souffle en tendant les bras.',
+		mistakes: ['Écarter les coudes', 'Creuser le bas du dos']
+	},
+	'developpe-sol-bouteilles': {
+		name: 'Développé au sol avec des bouteilles',
+		steps: [
+			'Allonge-toi sur le dos, pieds à plat, bouteilles au-dessus de la poitrine.',
+			'Descends jusqu’à poser doucement les coudes au sol.',
+			'Garde les coudes à mi-chemin entre le corps et les épaules.',
+			'Repousse les bouteilles vers le plafond.'
+		],
+		breathing: PUSH,
+		mistakes: ['Laisser tomber les coudes au sol', 'Écarter les coudes à hauteur des épaules']
+	},
+	'curl-poignets-bouteilles': {
+		name: 'Flexion des poignets avec des bouteilles',
+		steps: [
+			'Assis, avant-bras posés sur les cuisses, poignets dans le vide.',
+			'Tiens une bouteille dans chaque main, paumes vers le haut.',
+			'Monte les mains en pliant seulement les poignets.',
+			'Redescends lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Décoller les avant-bras', 'Aller trop vite']
+	},
+	'fente-arriere-bouteilles': {
+		name: 'Fente arrière avec des bouteilles',
+		steps: [
+			'Debout, une bouteille dans chaque main, le long du corps.',
+			'Fais un grand pas en arrière.',
+			'Descends le genou arrière vers le sol, buste droit.',
+			'Pousse dans le pied avant pour revenir.'
+		],
+		breathing: LOWER,
+		mistakes: ['Pencher le buste en avant', 'Laisser le genou avant rentrer']
+	},
+	'squat-presse-bouteilles': {
+		name: 'Squat et poussée avec des bouteilles',
+		steps: [
+			'Debout, une bouteille dans chaque main, devant les épaules.',
+			'Descends en squat, dos droit, talons au sol.',
+			'Remonte et pousse les bouteilles au-dessus de la tête.',
+			'Ramène-les aux épaules avant de redescendre.'
+		],
+		breathing: LOWER,
+		mistakes: ['Décoller les talons', 'Creuser le bas du dos en poussant']
+	},
+	'crunch-bouteille': {
+		name: 'Crunch avec une bouteille',
+		steps: [
+			'Sur le dos, pieds à plat, tiens une bouteille contre la poitrine.',
+			'Garde le bas du dos au sol.',
+			'Décolle les épaules en enroulant le haut du dos.',
+			'Redescends lentement, nuque longue.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Tirer sur la nuque', 'Prendre de l’élan']
+	},
+	'rotation-russe-bouteille': {
+		name: 'Rotation russe avec une bouteille',
+		steps: [
+			'Assis au sol, genoux pliés, talons au sol, une bouteille à deux mains.',
+			'Penche-toi un peu en arrière, dos long.',
+			'Tourne le buste pour amener la bouteille d’un côté.',
+			'Passe de l’autre côté sans t’affaisser.'
+		],
+		breathing: CALM,
+		mistakes: ['Arrondir le dos', 'Bouger seulement les bras']
+	},
+	'curl-assis-bouteilles': {
+		name: 'Flexion des bras assis, bouteilles',
+		steps: [
+			'Assis, dos droit, une bouteille dans chaque main, bras pendants.',
+			'Garde les coudes près du corps.',
+			'Plie les bras jusqu’à la poitrine.',
+			'Redescends lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Balancer le buste', 'Avancer les coudes']
+	},
+	'elevations-assises-bouteilles': {
+		name: 'Élévations latérales assis, bouteilles',
+		steps: [
+			'Assis, dos droit, une bouteille dans chaque main.',
+			'Monte les bras sur les côtés.',
+			'Arrête-toi à hauteur des épaules.',
+			'Redescends lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Hausser les épaules', 'Se pencher d’un côté']
+	},
+	'developpe-epaules-assis-bouteilles': {
+		name: 'Développé des épaules assis, bouteilles',
+		steps: [
+			'Assis, dos droit, une bouteille dans chaque main, près des épaules.',
+			'Serre le ventre.',
+			'Pousse les bouteilles au-dessus de la tête.',
+			'Redescends lentement.'
+		],
+		breathing: PUSH,
+		mistakes: ['Creuser le bas du dos', 'Avancer la tête']
+	},
+	'triceps-assis-bouteille': {
+		name: 'Extension des triceps assis, bouteille',
+		steps: [
+			'Assis, tiens une bouteille bien fermée à deux mains, bras levés.',
+			'Plie les coudes pour la descendre derrière la nuque.',
+			'Garde les coudes vers le plafond.',
+			'Tends les bras lentement.'
+		],
+		breathing: 'Inspire en descendant, souffle en tendant les bras.',
+		mistakes: ['Écarter les coudes', 'Creuser le bas du dos']
+	},
+	'squat-bidon': {
+		name: 'Squat avec un bidon d’eau',
+		steps: [
+			'Tiens un bidon fermé par la poignée, à deux mains, près du corps.',
+			'Écarte les pieds à la largeur des épaules.',
+			'Descends les fesses en arrière, comme pour t’asseoir.',
+			'Pousse dans tout le pied pour remonter.'
+		],
+		breathing: LOWER,
+		mistakes: ['Laisser les genoux rentrer vers l’intérieur', 'Décoller les talons']
+	},
+	'souleve-bidon': {
+		name: 'Soulevé de terre avec un bidon',
+		steps: [
+			'Pose le bidon entre tes pieds, écartés comme les hanches.',
+			'Recule les fesses, dos plat, et attrape la poignée à deux mains.',
+			'Pousse dans le sol pour te redresser.',
+			'Repose le bidon en reculant les fesses.'
+		],
+		breathing: 'Souffle en te redressant, inspire en descendant.',
+		mistakes: ['Arrondir le dos', 'Tirer avec les bras']
+	},
+	'rowing-bidon': {
+		name: 'Rowing d’un bras avec un bidon',
+		steps: [
+			'Un pied devant, l’autre derrière, main libre en appui sur la cuisse.',
+			'Incline le buste, dos plat, le bidon dans l’autre main.',
+			'Tire le coude vers la hanche.',
+			'Redescends lentement, puis change de bras après ta série.'
+		],
+		breathing: PULL,
+		mistakes: ['Tourner le buste', 'Arrondir le dos']
+	},
+	'porter-bidon': {
+		name: 'Marche avec un bidon d’un côté',
+		steps: [
+			'Tiens un bidon dans une main, bras le long du corps.',
+			'Tiens-toi grand, épaules à la même hauteur.',
+			'Marche à petits pas, sans pencher.',
+			'Change de main à mi-temps.'
+		],
+		breathing: EVEN,
+		mistakes: ['Se pencher du côté du bidon', 'Hausser l’épaule']
+	},
+	'marche-cabas': {
+		name: 'Marche avec des sacs de courses',
+		steps: [
+			'Prends un sac dans chaque main, de poids égal.',
+			'Tiens-toi grand, épaules basses, ventre serré.',
+			'Marche à petits pas réguliers.',
+			'Repose les sacs en pliant les genoux.'
+		],
+		breathing: EVEN,
+		mistakes: ['Arrondir le dos pour ramasser les sacs', 'Hausser les épaules']
+	},
+	'haussement-cabas': {
+		name: 'Haussement d’épaules avec des sacs',
+		steps: [
+			'Debout, un sac de courses dans chaque main, bras tendus.',
+			'Monte les épaules vers les oreilles.',
+			'Tiens une seconde en haut.',
+			'Redescends lentement.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Rouler les épaules', 'Plier les coudes']
+	},
+	'mollets-cabas': {
+		name: 'Montées sur pointes avec des sacs',
+		steps: [
+			'Debout, un sac de courses dans chaque main, bras tendus.',
+			'Monte sur la pointe des pieds.',
+			'Tiens une seconde en haut.',
+			'Redescends lentement les talons.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Basculer vers l’avant', 'Redescendre d’un coup']
+	},
+	'presse-livre': {
+		name: 'Poussée d’un livre entre les paumes',
+		steps: [
+			'Debout, serre un gros livre entre tes paumes, devant la poitrine.',
+			'Garde la pression et pousse le livre devant toi.',
+			'Tiens une seconde, bras presque tendus.',
+			'Ramène-le lentement sans relâcher les paumes.'
+		],
+		breathing: PUSH,
+		mistakes: ['Relâcher la pression', 'Hausser les épaules']
+	},
+	'fente-glissee': {
+		name: 'Fente glissée avec une serviette',
+		steps: [
+			'Sur un sol qui glisse, pose la pointe d’un pied sur une serviette.',
+			'Fais glisser ce pied en arrière en pliant l’autre genou.',
+			'Descends sans poser le genou, buste droit.',
+			'Pousse dans le pied avant pour ramener la serviette.'
+		],
+		breathing: LOWER,
+		mistakes: ['Mettre tout le poids sur la serviette', 'Laisser le genou avant rentrer']
+	},
+	'genoux-glisses': {
+		name: 'Genoux vers la poitrine sur serviette',
+		steps: [
+			'En appui sur les mains, pose les deux pointes de pieds sur une serviette.',
+			'Serre le ventre, corps aligné.',
+			'Fais glisser les genoux vers la poitrine.',
+			'Repousse les pieds en arrière, sans creuser le dos.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Creuser le bas du dos', 'Avancer les épaules devant les mains']
+	},
+	'charniere-balai': {
+		name: 'Bascule du buste avec un balai',
+		steps: [
+			'Debout, pose un manche à balai en haut du dos, tenu à deux mains.',
+			'Plie à peine les genoux.',
+			'Recule les fesses et incline le buste, dos plat.',
+			'Serre les fessiers pour te redresser.'
+		],
+		breathing: LOWER,
+		mistakes: ['Arrondir le dos', 'Appuyer le manche sur la nuque']
+	},
+	'squat-balai': {
+		name: 'Squat bras levés avec un balai',
+		steps: [
+			'Debout, tiens un manche à balai bras levés, mains bien écartées.',
+			'Garde les bras tendus au-dessus de la tête.',
+			'Descends en squat, talons au sol.',
+			'Remonte sans laisser le manche partir en avant.'
+		],
+		breathing: LOWER,
+		mistakes: ['Laisser tomber les bras vers l’avant', 'Décoller les talons']
+	},
+	'passage-balai': {
+		name: 'Mobilité des épaules avec un balai',
+		steps: [
+			'Debout, tiens un manche à balai devant toi, mains très écartées.',
+			'Monte les bras tendus au-dessus de la tête.',
+			'Va aussi loin que possible sans douleur.',
+			'Redescends lentement devant toi.'
+		],
+		breathing: CALM,
+		mistakes: ['Serrer trop les mains', 'Creuser le bas du dos']
+	},
+	'inclinaison-balai': {
+		name: 'Inclinaisons du buste avec un balai',
+		steps: [
+			'Debout, tiens un manche à balai au-dessus de la tête, mains écartées.',
+			'Incline le buste d’un côté, sans avancer.',
+			'Reviens au centre.',
+			'Incline-toi de l’autre côté.'
+		],
+		breathing: CALM,
+		mistakes: ['Se pencher en avant', 'Pousser la hanche trop loin']
 	}
 };

@@ -3,9 +3,9 @@
 	import { findExercise } from '#lib/data/catalog.ts';
 	import { isLoaded } from '#lib/engine/dose.ts';
 	import { suggestLoad } from '#lib/engine/load.ts';
-	import { checkExercise } from '#lib/engine/health.ts';
-	import type { Alarm } from '#lib/engine/pain.ts';
-	import { isEffortFlow } from '#lib/data/flows.ts';
+	import { checkExercise, onlySideFor } from '#lib/engine/health.ts';
+	import { withPain, type Alarm } from '#lib/engine/pain.ts';
+	import { flows, isEffortFlow } from '#lib/data/flows.ts';
 	import { clock, countsReps, current, fillOf, FIRST_GUESS, flowOf, isRecorded, isStopwatch, isTimed, spanOf, upcoming, type Run } from '#lib/engine/player.ts';
 	import type { Place, Profile } from '#lib/engine/types.ts';
 	import { exerciseText } from '#lib/i18n/catalog.ts';
@@ -14,6 +14,7 @@
 	import { playerText } from '#lib/i18n/player.ts';
 	import { programText } from '#lib/i18n/program.ts';
 	import { reasonText } from '#lib/i18n/reason.ts';
+	import { sideText } from '#lib/i18n/side.ts';
 	import { voiceText } from '#lib/i18n/voice.ts';
 	import { catalogText } from '#lib/i18n/catalog.ts';
 	import { pathTo } from '#lib/path.ts';
@@ -56,12 +57,14 @@
 	const shown = $derived(resting ? upcoming(run)! : { item: current(run), set: run.set, side: run.side });
 	const exercise = $derived(findExercise(shown.item.item.exerciseId)!);
 	const text = $derived(exerciseText(exercise.id));
-	const reasons = $derived(checkExercise(exercise, profile, today()).reasons);
+	/** Une douleur d'un seul côté pendant la séance change la façon de faire la suite. */
+	const able = $derived(run.pains.reduce((person, { zone, side }) => (side ? withPain(person, zone, side) : person), profile));
+	const reasons = $derived(checkExercise(exercise, able, today()).reasons);
 	const item = $derived(shown.item.item);
 	const changes = $derived(resting && shown.item !== current(run));
 	const weights = $derived(shown.item.part === 'main' && !item.ramp && isLoaded(exercise) && item.unit === 'reps');
 	/** Poids proposé, tant que la personne n'en a noté aucun. */
-	const start = $derived(shown.item.part === 'main' && !shown.item.load ? suggestLoad(exercise, item, profile, today(), units.system) : undefined);
+	const start = $derived((shown.item.part === 'main' || (flow && flows[flow].kind === 'muscu')) && !shown.item.load ? suggestLoad(exercise, item, profile, today(), units.system) : undefined);
 	/** La silhouette suit le tempo demandé. */
 	const speed = $derived(
 		item.tempo
@@ -114,8 +117,12 @@
 		t: voiceText(),
 		name: (id) => exerciseText(id).name,
 		steps: (id) => exerciseText(id).steps,
-		notes: (id) => checkExercise(findExercise(id)!, profile, today()).reasons.map(reasonText),
-		unilateral: (id) => findExercise(id)!.unilateral,
+		notes: (id) => checkExercise(findExercise(id)!, able, today()).reasons.map(reasonText),
+		side: (id) => {
+			const one = findExercise(id)!;
+			const only = onlySideFor(one, able, today());
+			return only ? voiceText().onlySide[only] : one.unilateral ? voiceText().perSide : '';
+		},
 		load: (kilos) => String(units.loadValue(kilos)).replace('.', i18n.t.decimal),
 		imperial: units.system === 'imperial',
 		calm
@@ -229,7 +236,7 @@
 			</p>
 			<h1 class="mt-2">{text.name}</h1>
 			{#if !item.most}
-				<p class="mt-1 text-muted">{t.amount(shown.item, duration)}{exercise.unilateral ? ` ${t.perSide}` : ''}{shown.item.load ? ` · ${units.load(shown.item.load)}` : ''}</p>
+				<p class="mt-1 text-muted">{t.amount(shown.item, duration)}{` ${sideText(exercise, able, today())}`.trimEnd()}{shown.item.load ? ` · ${units.load(shown.item.load)}` : ''}</p>
 			{/if}
 		</div>
 		<div class="player-stage" data-morph={exercise.id}>
@@ -281,7 +288,7 @@
 				<p class="font-semibold">{set.loadStart(start.hold, units.load(start.load))}</p>
 				<p class="mt-1 text-sm text-muted">
 					{item.unit === 'reps' ? set.loadCheck(item.amount[0] + (item.reserve ?? 2)) : set.loadCarry}
-					{#if start.hold === 'machine'}{set.loadMachine}{/if}
+					{#if start.hold === 'machine'}{set.loadMachine}{:else if start.hold.startsWith('bouteille')}{set.loadLight}{/if}
 				</p>
 				{#if weights && run.phase === 'pret'}
 					<button class="btn btn-quiet mt-2" onclick={() => act({ type: 'charge', load: start.load })}>{set.loadUse(units.load(start.load))}</button>
@@ -322,7 +329,7 @@
 		<button class="btn btn-quiet min-h-14 short:min-h-16" onclick={() => act({ type: 'passer' })}>{t.skip}</button>
 	</div>
 </div>
-<PainDialog bind:this={pain} {run} {profile} {place} {week} {onalarm} />
+<PainDialog bind:this={pain} {run} profile={able} {place} {week} {onalarm} />
 
 <style>
 	.dial-card {

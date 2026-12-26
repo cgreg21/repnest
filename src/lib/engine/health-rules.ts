@@ -63,6 +63,11 @@ export const NOTES = [
 	'deux-jambes',
 	'jambe-valide',
 	'installe-toi',
+	/* Douleur d'un seul côté : l'exercice reste possible avec l'autre. */
+	'bras-gauche-seul',
+	'bras-droit-seul',
+	'jambe-gauche-seule',
+	'jambe-droite-seule',
 	/* Propres à un exercice. */
 	'tourne-sans-elan',
 	'tourne-sans-forcer',

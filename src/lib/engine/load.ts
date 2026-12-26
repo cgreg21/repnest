@@ -1,4 +1,5 @@
 import type { Exercise } from '../data/types.ts';
+import { variants, type Twist } from '../data/variantes.ts';
 import { loadFrom, type Units } from '../units.ts';
 import { assess } from './assess.ts';
 import { isLoaded } from './dose.ts';
@@ -8,7 +9,7 @@ import type { Item } from './program-types.ts';
 import type { Day, Level, Profile } from './types.ts';
 
 /** Comment tenir la charge : `deux` = deux haltères de ce poids, `barre` = barre comprise. */
-export type Hold = 'un' | 'deux' | 'kettlebell' | 'barre' | 'machine' | 'sac';
+export type Hold = 'un' | 'deux' | 'kettlebell' | 'barre' | 'machine' | 'sac' | 'bouteille' | 'bouteilles' | 'bidon' | 'cabas';
 export interface Suggestion {
 	/** En kilos, un poids qui existe dans le matériel courant. */
 	load: number;
@@ -88,6 +89,38 @@ export const LOADS: Record<string, [reference: keyof typeof REFERENCES, share: n
 	'triceps-assis': ['dbPress', 0.8, 'un'],
 	'marche-fermier': ['dbHinge', 1, 'deux'],
 	'porter-sac': ['dbHinge', 0.6, 'sac'],
+	'curl-bouteilles': ['dbCurl', 1, 'bouteilles'],
+	'elevations-laterales-bouteilles': ['dbRaise', 1, 'bouteilles'],
+	'elevations-frontales-bouteilles': ['dbRaise', 0.9, 'bouteilles'],
+	'developpe-epaules-bouteilles': ['dbPress', 1, 'bouteilles'],
+	'oiseau-bouteilles': ['dbRaise', 0.8, 'bouteilles'],
+	'rowing-penche-bouteilles': ['dbRow', 0.8, 'bouteilles'],
+	'kickback-bouteilles': ['dbCurl', 0.5, 'bouteilles'],
+	'extension-triceps-bouteille': ['dbPress', 0.8, 'bouteille'],
+	'developpe-sol-bouteilles': ['dbBench', 0.9, 'bouteilles'],
+	'curl-poignets-bouteilles': ['dbCurl', 0.5, 'bouteilles'],
+	'fente-arriere-bouteilles': ['goblet', 0.5, 'bouteilles'],
+	'squat-presse-bouteilles': ['dbPress', 0.8, 'bouteilles'],
+	'crunch-bouteille': ['dbCurl', 0.8, 'bouteille'],
+	'rotation-russe-bouteille': ['dbCurl', 0.7, 'bouteille'],
+	'curl-assis-bouteilles': ['dbCurl', 0.9, 'bouteilles'],
+	'elevations-assises-bouteilles': ['dbRaise', 0.9, 'bouteilles'],
+	'developpe-epaules-assis-bouteilles': ['dbPress', 0.95, 'bouteilles'],
+	'triceps-assis-bouteille': ['dbPress', 0.8, 'bouteille'],
+	'squat-bidon': ['goblet', 1, 'bidon'],
+	'souleve-bidon': ['goblet', 1.3, 'bidon'],
+	'rowing-bidon': ['dbRow', 1, 'bidon'],
+	'porter-bidon': ['dbHinge', 1, 'bidon'],
+	'marche-cabas': ['dbHinge', 0.9, 'cabas'],
+	'haussement-cabas': ['dbHinge', 0.8, 'cabas'],
+	'mollets-cabas': ['dbHinge', 0.8, 'cabas'],
+	'squat-sac': ['goblet', 0.8, 'sac'],
+	'souleve-roumain-sac': ['dbHinge', 1, 'sac'],
+	'rowing-sac': ['dbRow', 1, 'sac'],
+	'curl-sac': ['dbCurl', 1.4, 'sac'],
+	'developpe-sac': ['dbPress', 1.2, 'sac'],
+	'extension-triceps-sac': ['dbPress', 0.7, 'sac'],
+	'developpe-sol-sac': ['dbBench', 1.2, 'sac'],
 
 	'squat-kettlebell': ['goblet', 1, 'kettlebell'],
 	'souleve-kettlebell': ['goblet', 1.3, 'kettlebell'],
@@ -126,28 +159,58 @@ export const LOADS: Record<string, [reference: keyof typeof REFERENCES, share: n
 	'triceps-poulie': ['pulldown', 0.5, 'machine'],
 	'curl-poulie': ['pulldown', 0.35, 'machine'],
 	'rowing-poulie-debout': ['pulldown', 0.7, 'machine'],
+	'fente-statique-leste': ['goblet', 0.45, 'deux'],
+	'fente-avant-leste': ['goblet', 0.45, 'deux'],
+	'fente-croisee-leste': ['goblet', 0.35, 'deux'],
+	'descente-marche-leste': ['goblet', 0.3, 'deux'],
+	'squat-pulse-leste': ['goblet', 0.45, 'deux'],
+	'squat-mollets-leste': ['goblet', 0.45, 'deux'],
+	'squat-cosaque-leste': ['goblet', 0.25, 'deux'],
+	'squat-une-jambe-chaise-leste': ['goblet', 0.25, 'deux'],
+	'pont-une-jambe-leste': ['goblet', 0.5, 'un'],
+	'mollets-une-jambe-leste': ['dbHinge', 0.4, 'deux'],
+
 	'mollets-presse': ['legPress', 0.6, 'machine'],
 	'enroulement-poulie': ['pulldown', 0.5, 'machine'],
 	'tirage-visage-poulie': ['pulldown', 0.4, 'machine'],
 	'tirage-bras-tendus-poulie': ['pulldown', 0.4, 'machine']
 };
 
+/** Une variante plus dure, plus lente ou tenue se fait avec moins lourd que son exercice de base. */
+const SHARES: Partial<Record<Twist, number>> = { lente: 0.85, pause: 0.85, 'une-et-demie': 0.75, arret: 0.8, rapide: 0.7, tenue: 0.7, impulsions: 0.75, 'un-bras': 0.95 };
+const twistOf = new Map(variants.map(({ id, twist }) => [id, twist]));
+/** Repère de poids d'un exercice, ou de l'exercice dont il est une variante. */
+export function loadOf({ id, variantOf }: Pick<Exercise, 'id' | 'variantOf'>): (typeof LOADS)[string] | undefined {
+	const own = LOADS[id];
+	const base = variantOf ? LOADS[variantOf] : undefined;
+	if (own || !base) return own;
+	const twist = twistOf.get(id)!;
+	const [reference, share, hold] = base;
+	return [reference, share * (SHARES[twist] ?? 1), twist === 'kettlebell' ? 'kettlebell' : twist !== 'un-bras' ? hold : hold === 'deux' ? 'un' : hold === 'bouteilles' ? 'bouteille' : hold];
+}
+
 const upTo = (from: number, to: number, step: number) => Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 /** Poids qu'on trouve vraiment, dans l'unité affichée. */
-const SIZES: Record<Units, Record<'haltere' | 'kettlebell' | 'barre' | 'machine' | 'sac', number[]>> = {
+const SIZES: Record<Units, Record<'haltere' | 'bouteille' | Exclude<Hold, 'un' | 'deux' | 'bouteille' | 'bouteilles'>, number[]>> = {
 	metrique: {
 		haltere: [...upTo(1, 10, 1), ...upTo(12, 60, 2)],
 		kettlebell: [4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32],
 		barre: [10, 15, ...upTo(20, 300, 2.5)],
 		machine: upTo(5, 300, 5),
-		sac: upTo(1, 20, 1)
+		sac: upTo(1, 20, 1),
+		bouteille: [0.5, 1, 1.5, 2],
+		bidon: upTo(1, 10, 1),
+		cabas: upTo(1, 12, 1)
 	},
 	imperial: {
 		haltere: [3, 5, 8, ...upTo(10, 120, 5)],
 		kettlebell: upTo(10, 70, 5),
 		barre: [15, 25, 35, ...upTo(45, 600, 5)],
 		machine: upTo(10, 600, 10),
-		sac: upTo(2, 44, 2)
+		sac: upTo(2, 44, 2),
+		bouteille: [1, 2, 3, 4],
+		bidon: upTo(2, 22, 2),
+		cabas: upTo(2, 26, 2)
 	}
 };
 
@@ -180,7 +243,7 @@ const CARRY_REPS = 15;
  * pour un exercice écarté, ou si même le plus léger des poids courants serait trop lourd.
  */
 export function suggestLoad(exercise: Exercise, item: Item, profile: Profile, day: Day, system: Units): Suggestion | undefined {
-	const known = LOADS[exercise.id];
+	const known = loadOf(exercise);
 	if (!known || item.ramp || item.most || !isLoaded(exercise)) return undefined;
 	const limits = assess(profile, day);
 	if (limits.loads === 'aucune') return undefined;
@@ -196,7 +259,7 @@ export function suggestLoad(exercise: Exercise, item: Item, profile: Profile, da
 	const reps = item.unit === 'reps' ? item.amount[0] + (item.reserve ?? 2) : CARRY_REPS;
 	const kilos = (best * share * between(AGES, limits.age) * care) / (1 + reps / 30);
 
-	const sizes = SIZES[system][hold === 'un' || hold === 'deux' ? 'haltere' : hold];
+	const sizes = SIZES[system][hold === 'un' || hold === 'deux' ? 'haltere' : hold === 'bouteilles' ? 'bouteille' : hold];
 	const size = sizes.findLast((value) => loadFrom(value, system) <= kilos);
 	if (size === undefined) return undefined;
 	const adult = limits.age >= LIMITS.adultAge;

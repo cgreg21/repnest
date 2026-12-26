@@ -1,4 +1,4 @@
-import { catalog } from '../../src/lib/data/catalog.ts';
+import { core } from '../../src/lib/data/catalog.ts';
 import { exercises } from '../../src/lib/i18n/fr-exercises.ts';
 import { expect, test, type Page } from '@playwright/test';
 import { advanced, build, heading, noOverflow } from './helpers.ts';
@@ -173,7 +173,7 @@ test('à 70 ans : équilibre dans la séance et la mini-séance, et sorties avec
 	}
 	await expect(chip).toBeVisible();
 	await page.goto('/mini');
-	const steady = catalog.filter(({ category }) => category === 'equilibre').map(({ id }) => exercises[id]!.name);
+	const steady = core.filter(({ category }) => category === 'equilibre').map(({ id }) => exercises[id]!.name);
 	await expect(page.getByText(new RegExp(steady.map((name) => RegExp.escape(name)).join('|'))).first()).toBeVisible();
 	await page.goto('/exercices/marche-chien');
 	await expect(page.getByText('Seulement avec un chien calme.')).toBeVisible();

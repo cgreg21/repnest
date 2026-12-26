@@ -34,7 +34,11 @@ const holds: Record<Hold, (load: string) => string> = {
 	kettlebell: (load) => `una kettlebell de ${load}`,
 	barre: (load) => `${load} en total, barra incluida`,
 	machine: (load) => `${load} en la máquina`,
-	sac: (load) => `una mochila de ${load}`
+	sac: (load) => `una mochila de ${load}`,
+	bouteille: (load) => `una botella llena, unos ${load}`,
+	bouteilles: (load) => `dos botellas llenas, unos ${load} cada una`,
+	bidon: (load) => `una garrafa con unos ${load}`,
+	cabas: (load) => `dos bolsas de la compra, ${load} cada una`
 };
 const steps: ProgramMessages['set']['step'] = (step, amount, load) =>
 	({
@@ -147,6 +151,7 @@ export const esProgram: ProgramMessages = {
 				: `${item.sets > 1 ? `${item.sets} × ` : ''}${item.unit === 'reps' ? `${between(item.amount)} repeticiones` : time(item)}`,
 		amount: (item) => (item.unit === 'reps' ? between(item.amount) : time(item)),
 		perSide: 'por lado',
+		onlySide: { gauche: 'solo el lado izquierdo', droite: 'solo el lado derecho' },
 		most: 'Todo lo que puedas',
 		tempo: 'Tempo',
 		tempoText: ([down, pause, up]) => `${down} s para volver, ${pause > 0 ? `${pause} s de pausa, ` : 'sin pausa, '}${up} s de esfuerzo`,
@@ -159,6 +164,7 @@ export const esProgram: ProgramMessages = {
 		loadCheck: (reps) => `Es una estimación prudente. El peso adecuado es uno con el que podrías hacer ${reps} repeticiones, no más.`,
 		loadCarry: 'Es una estimación prudente: elige menos peso si tu espalda no se mantiene recta.',
 		loadMachine: 'Las máquinas varían mucho: prueba primero con un punto menos.',
+		loadLight: '¿Muy ligero? Haz más repeticiones o pasa a la mochila llena.',
 		loadRough: 'Con tu peso en el perfil, la estimación sería más precisa.',
 		loadUse: (load) => `Usar ${load}`,
 		loadLast: (load) => `Como la última vez: ${load}.`,

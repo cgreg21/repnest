@@ -163,6 +163,8 @@ export const enQuestions: QuestionMessages = {
 		invalid: 'Check the value you entered.',
 		body: 'Chosen figure',
 		joints: 'Joints checked on the figure, back view',
+		whichSide: 'which side?',
+		sideText: 'Show which side hurts: exercises done on the other side stay available.',
 		noAid: 'No aid',
 		saveError: 'The profile could not be saved. Check the free space, then try again.'
 	}

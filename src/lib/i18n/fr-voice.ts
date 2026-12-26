@@ -17,6 +17,7 @@ export const frVoice = {
 	sets: (count: number) => plural(count, 'série'),
 	set: (set: number, total: number) => `Série ${set} sur ${total}.`,
 	perSide: 'de chaque côté',
+	onlySide: { gauche: 'du côté gauche seulement', droite: 'du côté droit seulement' },
 	load: (value: string, imperial: boolean) => `avec ${value} ${imperial ? 'livres' : 'kilos'}`,
 	ramp: 'Série de préparation, avec une charge légère.',
 	most: 'Fais-en le plus possible, en gardant une marge.',

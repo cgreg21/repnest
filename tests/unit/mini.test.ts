@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { catalog, findExercise } from '../../src/lib/data/catalog.ts';
+import { core as catalog, findExercise } from '../../src/lib/data/catalog.ts';
 import { addDays, weekday } from '../../src/lib/engine/dates.ts';
 import { itemSeconds } from '../../src/lib/engine/dose.ts';
 import { assess } from '../../src/lib/engine/assess.ts';

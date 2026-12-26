@@ -18,6 +18,20 @@ export const noOverflow = async (page: Page, label: string) =>
 		label
 	).toEqual([]);
 
+/** Nombre d'exercices annoncé au-dessus de la liste, qui n'en affiche d'abord qu'une partie. */
+export const counter = (page: Page) => page.getByRole('status').filter({ hasText: /^\d+ exercices?$/ });
+export const announced = async (page: Page) => parseInt((await counter(page).textContent())!);
+export const exercises = (n: number) => (n > 1 ? `${n} exercices` : `${n} exercice`);
+
+/** Fait défiler la liste jusqu'au dernier exercice annoncé. */
+export async function wholeList(page: Page) {
+	const rows = page.getByRole('main').getByRole('listitem');
+	await expect(async () => {
+		await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+		expect(await rows.count()).toBe(await announced(page));
+	}).toPass({ intervals: [50] });
+}
+
 /** Passe en affichage avancé, puis revient à la page donnée. */
 export async function advanced(page: Page, path = '/') {
 	await page.goto('/profil');

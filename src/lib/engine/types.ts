@@ -38,6 +38,9 @@ export const JOINTS = [
 	'genou',
 	'cheville'
 ] as const;
+/** Articulations qui existent des deux côtés : la douleur peut n'en toucher qu'un. */
+export const PAIRED = ['epaule', 'coude', 'poignet', 'hanche', 'genou', 'cheville'] as const satisfies readonly Joint[];
+export const SIDES = ['gauche', 'droite'] as const;
 export const GENERAL = [
 	'hypertension',
 	'asthme',
@@ -153,6 +156,9 @@ export type Limb = (typeof LIMBS)[number];
 export const needsSeat = (item: Condition) => isAid(item) || item === 'amputation-jambe' || item === 'hemiplegie';
 export type Posture = (typeof POSTURES)[number];
 export type Joint = (typeof JOINTS)[number];
+export type PairedJoint = (typeof PAIRED)[number];
+export type Side = (typeof SIDES)[number];
+export const isPaired = (item: string): item is PairedJoint => (PAIRED as readonly string[]).includes(item);
 export type Condition = (typeof CONDITIONS)[number];
 export type ScreeningQuestion = (typeof SCREENING)[number];
 export type Detail = (typeof DETAILS)[number];
@@ -168,6 +174,8 @@ export interface Health {
 	/** Jour des dernières réponses. */
 	answeredOn?: Day;
 	conditions: Condition[];
+	/** Côté douloureux des articulations cochées. Absent : les deux. */
+	sides?: Partial<Record<PairedJoint, Side>>;
 	details: {
 		'dos-alerte'?: boolean;
 		'hypertension-stable'?: boolean;

@@ -56,7 +56,7 @@ for (const theme of ['dark', 'light'] as const) {
 		test.setTimeout(90_000);
 		await restore(page, theme);
 		await both(page, 'accueil');
-		for (const [path, wait] of [['/programme', 'Semaine'], ['/exercices', 'Exercices'], ['/exercices/squat', 'Squat'], ['/progres', 'Bilans'], ['/profil', 'Sauvegarde'], ['/profil/sources', 'Santé et sécurité'], ['/mini', 'Commencer'], ['/yoga', 'Yoga complet'], ['/yoga/yoga-complet', 'Commencer'], ['/perso', 'Force 1'], ['/perso/force', 'Commencer'], ['/perso/force/ajouter', 'C’est bon'], ['/programme/w17s1', 'Commencer']] as const) {
+		for (const [path, wait] of [['/programme', 'Semaine'], ['/exercices', 'Exercices'], ['/exercices/squat', 'Squat'], ['/progres', 'Bilans'], ['/profil', 'Sauvegarde'], ['/profil/sources', 'Santé et sécurité'], ['/mini', 'Commencer'], ['/yoga', 'Haut du corps'], ['/yoga/yoga-complet', 'Commencer'], ['/perso', 'Force 1'], ['/perso/force', 'Commencer'], ['/perso/force/ajouter', 'C’est bon'], ['/programme/w17s1', 'Commencer']] as const) {
 			await page.goto(path);
 			await expect(page.getByText(wait).first()).toBeVisible();
 			await both(page, path);
@@ -86,6 +86,8 @@ for (const theme of ['dark', 'light'] as const) {
 		await button(page, 'J’ai mal').click();
 		await both(page, 'douleur');
 		await page.getByRole('dialog').getByRole('button', { name: 'Genou', exact: true }).click();
+		await both(page, 'côté');
+		await page.getByRole('dialog').getByRole('button', { name: 'Les deux', exact: true }).click();
 		await both(page, 'remplaçants');
 		await page.getByRole('dialog').getByRole('button', { name: 'Retour' }).click();
 		await page.getByRole('dialog').getByRole('button', { name: /poitrine/ }).click();

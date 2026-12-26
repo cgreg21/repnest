@@ -44,7 +44,11 @@ const holds: Record<Hold, (load: string) => string> = {
 	kettlebell: (load) => `une kettlebell de ${load}`,
 	barre: (load) => `${load} en tout, barre comprise`,
 	machine: (load) => `${load} sur la machine`,
-	sac: (load) => `un sac de ${load}`
+	sac: (load) => `un sac de ${load}`,
+	bouteille: (load) => `une bouteille pleine, environ ${load}`,
+	bouteilles: (load) => `deux bouteilles pleines, environ ${load} chacune`,
+	bidon: (load) => `un bidon rempli à environ ${load}`,
+	cabas: (load) => `deux sacs de courses, ${load} chacun`
 };
 const steps: Record<Step, (amount: string, load?: string) => string> = {
 	debut: (amount) => `Première fois : vise ${amount}.`,
@@ -154,6 +158,7 @@ export const frProgram = {
 		amount: (item: Item) =>
 			item.unit === 'reps' ? between(item.amount) : item.amount[0] === item.amount[1] ? duration(item.amount[0]) : `${between(item.amount)} s`,
 		perSide: 'par côté',
+		onlySide: { gauche: 'côté gauche seulement', droite: 'côté droit seulement' },
 		most: 'Le plus possible',
 		tempo: 'Tempo',
 		tempoText: ([down, pause, up]: NonNullable<Item['tempo']>) =>
@@ -169,6 +174,7 @@ export const frProgram = {
 		loadCheck: (reps: number) => `C’est une estimation prudente. Le bon poids : celui avec lequel tu pourrais faire ${reps} répétitions, pas plus.`,
 		loadCarry: 'C’est une estimation prudente : prends plus léger si ton dos ne reste pas droit.',
 		loadMachine: 'Les machines diffèrent beaucoup : essaie d’abord un cran plus léger.',
+		loadLight: 'Trop léger ? Fais plus de répétitions, ou passe au sac à dos rempli.',
 		loadRough: 'Avec ton poids dans le profil, l’estimation serait plus juste.',
 		loadUse: (load: string) => `Utiliser ${load}`,
 		loadLast: (load: string) => `Comme la dernière fois : ${load}.`,

@@ -6,6 +6,7 @@
 	import type { Target } from '#lib/engine/progress.ts';
 	import type { Profile } from '#lib/engine/types.ts';
 	import { programText } from '#lib/i18n/program.ts';
+	import { sideText } from '#lib/i18n/side.ts';
 	import { today } from '#lib/state/profiles.svelte.ts';
 	import { settings } from '#lib/state/settings.svelte.ts';
 	import { units } from '#lib/state/units.svelte.ts';
@@ -32,7 +33,7 @@
 		[
 			item.unit === 'reps' ? t.reps : t.time,
 			item.most && item.unit === 'reps' ? t.most : t.amount(item),
-			exercise.unilateral ? t.perSide : ''
+			sideText(exercise, profile, today())
 		],
 		[t.rest, all.duration(item.rest), '']
 	]);
@@ -46,7 +47,7 @@
 					? [
 							t.loadStart(start.hold, units.load(start.load)),
 							item.unit === 'reps' ? t.loadCheck(reps) : t.loadCarry,
-							...(start.hold === 'machine' ? [t.loadMachine] : []),
+							...(start.hold === 'machine' ? [t.loadMachine] : start.hold.startsWith('bouteille') ? [t.loadLight] : []),
 							...(start.rough ? [t.loadRough] : [])
 						].join(' ')
 					: t.loadFind(item.amount[0], item.reserve ?? 2)

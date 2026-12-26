@@ -5,7 +5,8 @@ test('exercices à deux : raccourci, partenaire ajouté sur place, fiche à deux
 	await page.goto('/');
 	await build(page);
 	await page.goto('/yoga');
-	await expect(page.getByRole('link', { name: /Yoga complet/ })).toBeVisible();
+	await page.getByText('Renfo', { exact: true }).click();
+	await expect(page.getByRole('link', { name: /^Abdos Ventre/ })).toBeVisible();
 	await expect(page.getByRole('link', { name: /^À deux/ })).toHaveCount(0);
 
 	await page.goto('/exercices');
@@ -35,6 +36,7 @@ test('exercices à deux : raccourci, partenaire ajouté sur place, fiche à deux
 	await page.goto('/profil');
 	await expect(page.getByText('Un partenaire')).toHaveCount(1);
 	await page.goto('/yoga');
+	await page.getByText('Renfo', { exact: true }).click();
 	await page.getByRole('link', { name: /^À deux/ }).click();
 	await expect(heading(page)).toHaveText('À deux');
 	await expect(page.getByRole('list', { name: 'Contenu de la séance' })).toContainText('Squat face à face');

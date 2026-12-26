@@ -7,7 +7,7 @@
 	import MoreDetails from '#lib/components/MoreDetails.svelte';
 	import Reasons from '#lib/components/Reasons.svelte';
 	import SetDetail from '#lib/components/SetDetail.svelte';
-	import { catalog, findExercise } from '#lib/data/catalog.ts';
+	import { core, findExercise, variantsOf } from '#lib/data/catalog.ts';
 	import type { Exercise } from '#lib/data/types.ts';
 	import { assess } from '#lib/engine/assess.ts';
 	import { checkExercise, safeExercises } from '#lib/engine/health.ts';
@@ -45,15 +45,21 @@
 	const verdict = $derived(exercise && profile ? checkExercise(exercise, profile, today()) : undefined);
 	const forbidden = $derived(verdict?.status === 'interdit');
 	const pool = $derived(
-		profile ? safeExercises(catalog, profile, today()).map((item) => item.exercise) : []
+		profile ? safeExercises(core, profile, today()).map((item) => item.exercise) : []
 	);
 	const usable = $derived(profile ? pool.filter((item) => isAvailable(item, profile)) : []);
 	const swaps = $derived(exercise ? alternatives(exercise, usable) : []);
+	/** Autres façons de faire cet exercice, sûres et faisables avec le matériel de la personne. */
+	const versions = $derived(
+		exercise && profile && !blocked
+			? safeExercises(variantsOf(exercise), profile, today()).flatMap(({ exercise: other }) => (isAvailable(other, profile) ? [other] : []))
+			: []
+	);
 	const variants = $derived(
 		exercise
 			? (['easier', 'harder'] as const).flatMap((kind) => {
 					const other = findExercise(exercise[`${kind}Id`]);
-					return other && pool.includes(other) ? [{ kind, other }] : [];
+					return other && !other.variantOf && other.id !== exercise.variantOf && pool.includes(other) ? [{ kind, other }] : [];
 				})
 			: []
 	);
@@ -255,6 +261,13 @@
 		</div>
 	</div>
 
+	{#if versions.length}
+		<details class="card mt-10 p-4">
+			<summary class="min-h-8 cursor-pointer font-semibold">{t.versions} ({versions.length})</summary>
+			<p class="mt-2 mb-3 text-sm text-muted">{t.versionsText}</p>
+			<ExerciseList items={versions} sex={profile.sex} />
+		</details>
+	{/if}
 	{#if settings.advanced && variants.length && !forbidden}
 		<h2 class="mt-10">{t.variants}</h2>
 		<ul class="mt-3 grid gap-2">

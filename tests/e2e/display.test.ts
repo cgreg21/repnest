@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { build, noOverflow } from './helpers.ts';
+import { announced, build, counter, exercises, noOverflow } from './helpers.ts';
 import { history, localDay } from './history.ts';
 
 test('l’affichage simple est le réglage de départ, et l’avancé montre tout', async ({ page }) => {
@@ -56,7 +56,7 @@ test('revenir à l’affichage simple ne garde aucun filtre caché', async ({ pa
 	await page.goto('/exercices');
 	const list = page.getByRole('main').getByRole('listitem');
 	await expect(list.first()).toBeVisible();
-	const total = await list.count();
+	const total = await announced(page);
 	const tab = (name: string) => page.getByRole('navigation').getByRole('link', { name, exact: true }).click();
 	await page.getByRole('link', { name: 'Profil et réglages' }).click();
 	await page.getByText('Avancé', { exact: true }).click();
@@ -64,11 +64,11 @@ test('revenir à l’affichage simple ne garde aucun filtre caché', async ({ pa
 	await page.getByText('Filtres', { exact: true }).click();
 	await page.getByLabel('Muscle').selectOption('mollets');
 	await page.getByText('Autre matériel ou lieu').click();
-	await expect(list).not.toHaveCount(total);
+	await expect(counter(page)).not.toHaveText(exercises(total));
 	await page.getByRole('link', { name: 'Profil et réglages' }).click();
 	await page.getByText('Simple', { exact: true }).click();
 	await tab('Exercices');
-	await expect(list).toHaveCount(total);
+	await expect(counter(page)).toHaveText(exercises(total));
 });
 
 test('l’affichage simple garde toutes les consignes de santé', async ({ page }) => {

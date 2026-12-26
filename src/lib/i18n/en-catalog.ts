@@ -1,5 +1,7 @@
 import type { Category } from '../data/types.ts';
 import { exercises } from './en-exercises.ts';
+import { enVariants } from './en-variants.ts';
+import { withVariants } from './variants.ts';
 import type { CatalogMessages } from './fr-catalog.ts';
 
 const categories: Record<Category, string> = {
@@ -11,7 +13,7 @@ const categories: Record<Category, string> = {
 };
 
 export const enCatalog: CatalogMessages = {
-	exercises,
+	exercises: withVariants(exercises, enVariants),
 	muscles: {
 		pectoraux: 'Chest',
 		dorsaux: 'Back',
@@ -56,7 +58,12 @@ export const enCatalog: CatalogMessages = {
 		sac: 'Backpack',
 		support: 'Bench or well-braced chair',
 		appui: 'Solid support: countertop or wall',
-		coussin: 'Firm cushion or rolled towel'
+		coussin: 'Firm cushion or rolled towel',
+		bouteilles: 'Full water bottles, tightly closed',
+		bidon: '5-liter water jug with a handle',
+		cabas: 'Two sturdy shopping bags',
+		balai: 'Broom handle',
+		livre: 'Thick book'
 	},
 	wheelchair: 'Your wheelchair, brakes on',
 	levels: { 1: 'Beginner', 2: 'Intermediate', 3: 'Advanced' },
@@ -101,6 +108,10 @@ export const enCatalog: CatalogMessages = {
 		'deux-jambes': 'This exercise requires using both legs.',
 		'jambe-valide': 'Do it with your working leg. The other one works too if it moves without pain.',
 		'installe-toi': 'Get into position slowly, with someone nearby if needed.',
+		'bras-gauche-seul': 'Do it with your left arm only. Let the right one rest.',
+		'bras-droit-seul': 'Do it with your right arm only. Let the left one rest.',
+		'jambe-gauche-seule': 'Work your left leg only. Let the right one rest.',
+		'jambe-droite-seule': 'Work your right leg only. Let the left one rest.',
 		'tourne-sans-elan': 'Turn a little and slowly, without momentum.',
 		'tourne-sans-forcer': 'Turn a little and slowly, never forcing it.',
 		'incline-peu': 'Lean a little and slowly, without momentum.',
@@ -174,6 +185,11 @@ export const enCatalog: CatalogMessages = {
 	variants: 'Variations',
 	easier: 'Easier',
 	harder: 'Harder',
+	versions: 'Other ways to do it',
+	versionsText: 'The same movement with a different pace, range or support.',
+	allVersions: 'Base exercises and variations',
+	versionNames: { base: 'Base exercises', variante: 'Variations only' },
+	version: 'Version',
 	alternatives: 'To replace it',
 	noAlternative: 'No safe alternative with your equipment.',
 	unilateral: 'One side after the other',

@@ -17,7 +17,7 @@ const turn = (from: number, to: number) => ((((to - from) % 360) + 540) % 360) -
 const elbow = (l: Limb) => turn(angleOf(l.root, l.mid), angleOf(l.mid, l.end));
 const knee = (l: Limb) => -elbow(l);
 
-describe.each([...catalog])('$id', ({ id, pattern, illustration, primary, secondary, category, strains, unilateral }) => {
+describe.each([...catalog])('$id', ({ id, pattern, illustration, primary, secondary, category, strains, unilateral, variantOf }) => {
 	const total = cycleDuration(illustration);
 	const times = Array.from({ length: 60 }, (_, i) => (total * i) / 60);
 	const at = (time: number) => buildSkeleton(poseAt(illustration, time), illustration.view, 'neutre');
@@ -74,12 +74,14 @@ describe.each([...catalog])('$id', ({ id, pattern, illustration, primary, second
 		pattern === 'gainage' ||
 		(pattern === 'equilibre' && unilateral) ||
 		strains.includes('statique') ||
+		// Demi-amplitude d'un exercice déjà vérifié en entier.
+		id.endsWith('-demi') ||
 		// Rotation de l'humérus sur lui-même : invisible de face.
-		id === 'rotation-externe-elastique' ||
+		(variantOf ?? id) === 'rotation-externe-elastique' ||
 		// Petit geste par nature : la cuisse décolle à peine, le coussin s'écrase sans que les genoux bougent,
 		// ou bien tout se passe dans les poignets ou les épaules, que le dessin ne déforme pas.
-		['extension-hanche-ventre', 'serrage-coussin', 'genou-leve-assis'].includes(id) ||
-		['curl-poignets-halteres', 'essorage-serviette', 'corde-assise', 'haussement-epaules-halteres'].includes(id);
+		['extension-hanche-ventre', 'serrage-coussin', 'genou-leve-assis'].includes(variantOf ?? id) ||
+		['curl-poignets-halteres', 'essorage-serviette', 'corde-assise', 'haussement-epaules-halteres', 'curl-poignets-bouteilles', 'haussement-cabas'].includes(variantOf ?? id);
 	it.skipIf(still)('contracte et étire au moins un muscle principal', () => {
 		const ranges = primary.map((muscle) => {
 			const range = (side: 1 | 2) => {

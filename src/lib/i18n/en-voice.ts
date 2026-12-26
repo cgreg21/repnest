@@ -16,6 +16,7 @@ export const enVoice: VoiceMessages = {
 	sets: (count) => plural(count, 'set'),
 	set: (set, total) => `Set ${set} of ${total}.`,
 	perSide: 'on each side',
+	onlySide: { gauche: 'on the left side only', droite: 'on the right side only' },
 	load: (value, imperial) => `with ${value} ${imperial ? 'pounds' : 'kilos'}`,
 	ramp: 'Warm-up set, with a light weight.',
 	most: 'Do as many as you can, with a little left in reserve.',

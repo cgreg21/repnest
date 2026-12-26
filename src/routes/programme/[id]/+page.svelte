@@ -4,7 +4,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import Reasons from '#lib/components/Reasons.svelte';
 	import SetDetail from '#lib/components/SetDetail.svelte';
-	import { catalog, findExercise } from '#lib/data/catalog.ts';
+	import { core as catalog, findExercise } from '#lib/data/catalog.ts';
 	import type { Exercise } from '#lib/data/types.ts';
 	import { addDays } from '#lib/engine/dates.ts';
 	import { assess } from '#lib/engine/assess.ts';
@@ -19,6 +19,8 @@
 	import { homeText } from '#lib/i18n/home.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { programText } from '#lib/i18n/program.ts';
+	import { sideText } from '#lib/i18n/side.ts';
+	import { contextFor } from '#lib/engine/player.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { go } from '#lib/shell.svelte.ts';
 	import { unlock } from '#lib/player/cues.ts';
@@ -95,7 +97,7 @@
 		if (!session || !profile) return;
 		unlock();
 		const { noMax } = assess(profile, now);
-		await player.startSession(profile, session, { find: findExercise, logs: plan.logs, longest: noMax ? 60 : 180 });
+		await player.startSession(profile, session, contextFor(profile, now, findExercise, plan.logs, noMax ? 60 : 180));
 		await go('/seance');
 	};
 	const finish = (rating: Rating) => {
@@ -130,7 +132,7 @@
 				<span class="min-w-0 flex-1 px-4 py-3">
 					<strong class="block leading-snug">{exerciseText(exercise.id).name}</strong>
 					<span class="mt-1 block text-sm text-mark">
-						{t.set.line(item)}{exercise.unilateral ? ` ${t.set.perSide}` : ''}
+						{t.set.line(item)}{` ${sideText(exercise, profile, now)}`}
 					</span>
 					<span class="mt-0.5 block text-sm text-muted empty:hidden">
 						{#if !settings.advanced}{#if item.ramp}{t.set.ramp}{/if}

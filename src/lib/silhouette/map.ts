@@ -1,4 +1,5 @@
-import type { Joint } from '../engine/types.ts';
+import type { Joint, Side } from '../engine/types.ts';
+import { isPaired } from '../engine/types.ts';
 import { buildSkeleton } from './skeleton.ts';
 import type { Frame } from './render.ts';
 import type { Point, Pose, Sex } from './types.ts';
@@ -13,7 +14,7 @@ export const MAP_POSE: Pose = {
 export const MAP_FRAME: Frame = { x: -92, y: -182, size: 184 };
 
 /** Articulations placées sur la carte vue de dos, en % du cadre. */
-export function jointSpots(sex: Sex): { joint: Joint; left: number; top: number }[] {
+export function jointSpots(sex: Sex): { joint: Joint; side?: Side; left: number; top: number }[] {
 	const s = buildSkeleton(MAP_POSE, 'dos', sex);
 	const spots: [Joint, Point][] = [
 		['cervicales', [s.neck[0], s.neck[1] + 4]],
@@ -32,6 +33,8 @@ export function jointSpots(sex: Sex): { joint: Joint; left: number; top: number 
 	];
 	return spots.map(([joint, [x, y]]) => ({
 		joint,
+		// Vu de dos, la gauche du dessin est la gauche de la personne.
+		...(isPaired(joint) ? { side: x < 0 ? ('gauche' as const) : ('droite' as const) } : {}),
 		left: ((x - MAP_FRAME.x) / MAP_FRAME.size) * 100,
 		top: ((-y - MAP_FRAME.y) / MAP_FRAME.size) * 100
 	}));

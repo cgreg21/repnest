@@ -46,6 +46,9 @@ export const exerciseSchema = z.strictObject({
 	harderId: z.optional(id),
 	measure: z.enum(['repetitions', 'duree', 'distance']),
 	unilateral: z.boolean(),
+	variantOf: z.optional(id),
+	tempo: z.optional(z.nullable(z.tuple([z.number(), z.number(), z.number()]))),
+	dose: z.optional(z.strictObject({ sets: z.int(), work: z.int(), rest: z.int() })),
 	yoga: z.optional(z.literal(true)),
 	illustration: z.strictObject({
 		view: z.enum(['profil', 'face', 'dos']),
@@ -63,7 +66,7 @@ export const exerciseSchema = z.strictObject({
 
 export const exerciseTextSchema = z.strictObject({
 	name: text,
-	steps: z.array(text).check(z.minLength(3), z.maxLength(5)),
+	steps: z.array(text).check(z.minLength(3), z.maxLength(6)),
 	breathing: text,
 	mistakes: z.array(text).check(z.minLength(2)),
 	tips: z.optional(z.partialRecord(z.enum(TRAITS), text))

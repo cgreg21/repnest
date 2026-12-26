@@ -23,7 +23,7 @@ export type Pattern = (typeof PATTERNS)[number];
 export const MAIN_PATTERNS = PATTERNS.slice(0, 8);
 
 /** Objets courants, à portée de main. Ils ne comptent pas comme du matériel de sport. */
-export const PROPS = ['tapis', 'chaise', 'mur', 'marche', 'bureau', 'serviette', 'sac', 'support', 'appui', 'coussin'] as const;
+export const PROPS = ['tapis', 'chaise', 'mur', 'marche', 'bureau', 'serviette', 'sac', 'support', 'appui', 'coussin', 'bouteilles', 'bidon', 'cabas', 'balai', 'livre'] as const;
 export type Prop = (typeof PROPS)[number];
 
 export const TRAITS = [
@@ -54,6 +54,12 @@ export interface Exercise extends ExerciseSafety {
 	measure: 'repetitions' | 'duree' | 'distance';
 	/** Se fait un côté après l'autre. */
 	unilateral: boolean;
+	/** Variante d'entraînement d'un autre exercice. Le programme et les mini-séances ne prennent que les exercices de base. */
+	variantOf?: string;
+	/** Rythme propre à l'exercice, en secondes : descente, pause, montée. `null` : aucun. */
+	tempo?: [number, number, number] | null;
+	/** Dosage propre à l'exercice, en secondes par série. */
+	dose?: { sets: number; work: number; rest: number };
 	/** Posture de yoga, pour la retrouver dans la liste. */
 	yoga?: true;
 	illustration: Illustration;
@@ -61,7 +67,7 @@ export interface Exercise extends ExerciseSafety {
 
 export interface ExerciseText {
 	name: string;
-	/** De 3 à 5 étapes. */
+	/** De 3 à 5 étapes, une de plus pour une variante. */
 	steps: string[];
 	breathing: string;
 	mistakes: string[];

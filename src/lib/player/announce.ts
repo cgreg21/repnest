@@ -13,8 +13,8 @@ export interface Spoken {
 	steps: (exerciseId: string) => string[];
 	/** Consignes de santé : elles se disent toujours, avant les étapes. */
 	notes: (exerciseId: string) => string[];
-	/** Se fait un côté après l'autre. */
-	unilateral: (exerciseId: string) => boolean;
+	/** « De chaque côté », ou le seul côté à faire. Vide si l'exercice se fait des deux à la fois. */
+	side: (exerciseId: string) => string;
 	/** Nombre à dire pour une charge en kilos. */
 	load: (kilos: number) => string;
 	imperial: boolean;
@@ -22,12 +22,12 @@ export interface Spoken {
 	calm: (item: RunItem) => boolean;
 }
 
-function amountOf(entry: RunItem, { t, load, imperial, unilateral }: Spoken): string {
+function amountOf(entry: RunItem, { t, load, imperial, side }: Spoken): string {
 	const { item, goal } = entry;
 	if (item.most) return t.most;
 	if (item.ramp) return t.ramp;
 	const what = item.unit === 'reps' ? t.reps(goal) : t.duration(goal);
-	return `${[what, ...(unilateral(item.exerciseId) ? [t.perSide] : []), ...(entry.load ? [t.load(load(entry.load), imperial)] : [])].join(' ')}.`;
+	return `${[what, ...(side(item.exerciseId) ? [side(item.exerciseId)] : []), ...(entry.load ? [t.load(load(entry.load), imperial)] : [])].join(' ')}.`;
 }
 const introduce = (entry: RunItem, words: Spoken) => [
 	`${words.name(entry.item.exerciseId)}.`,

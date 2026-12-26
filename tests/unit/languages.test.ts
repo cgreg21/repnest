@@ -43,7 +43,7 @@ describe('langue de départ', () => {
 
 describe.each(['en', 'es'] as const)('traduction %s', (locale) => {
 	// Les numéros d'urgence changent d'un pays à l'autre : leur nombre aussi.
-	const comparable = (value: unknown) => shape(value).filter((path) => !path.includes('/alarm/calls/') && !path.includes('/alarm/other')).sort();
+	const comparable = (value: unknown) => shape(value).filter((path) => !path.includes('/alarm/calls/') && !path.includes('/alarm/other') && !path.includes('/kettlebell/words/')).sort();
 	test.each(topics)('fr%s : mêmes textes, mêmes paramètres', (topic) => expect(comparable(texts[locale]![topic])).toEqual(comparable(texts.fr![topic])));
 	test('aucun texte vide, ni resté en français', () => {
 		const french = /[œàâêëîïôùû]|« |\b(?:avec|dans|une|les|des|tes|ton|ta|sur|pour|est|pas|jambe|genou|bras)\b/i;

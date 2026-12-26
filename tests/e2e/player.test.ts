@@ -140,6 +140,8 @@ test('« J’ai mal » propose un exercice sûr et retire ce qui touche la zone'
 	const dialog = page.getByRole('dialog');
 	await noOverflow(page, 'douleur');
 	await dialog.getByRole('button', { name: 'Genou', exact: true }).click();
+	await expect(dialog).toContainText('De quel côté');
+	await dialog.getByRole('button', { name: 'Les deux', exact: true }).click();
 	await expect(dialog).toContainText('On change d’exercice');
 	const option = dialog.getByRole('listitem').getByRole('button').first();
 	const instead = (await option.locator('strong').textContent())!;

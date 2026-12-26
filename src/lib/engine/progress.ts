@@ -1,4 +1,4 @@
-import type { Exercise } from '../data/types.ts';
+import type { Exercise, Prop } from '../data/types.ts';
 import { daysBetween } from './dates.ts';
 import { isLoaded } from './dose.ts';
 import type { Item, Log, Program, Session } from './program-types.ts';
@@ -33,6 +33,10 @@ const step = (load: number, factor: number) => {
 	return next !== load ? next : load + (factor > 1 ? 0.5 : -0.5);
 };
 
+/** Ce qu'un objet de la maison peut peser au plus, en kilos : au-delà, on change d'exercice. */
+const HEAVIEST: Partial<Record<Prop, number>> = { bouteilles: 2, bidon: 10, cabas: 12, sac: 20 };
+const most = ({ props }: Exercise) => Math.min(...props.map((item) => HEAVIEST[item] ?? Infinity));
+
 /**
  * Double progression : d'abord des répétitions, puis une charge ou une variante plus difficile.
  * `logs` : historique de cet exercice, du plus récent au plus ancien.
@@ -55,8 +59,8 @@ export function nextTarget(item: Item, exercise: Exercise, logs: readonly Log[],
 	if (reached(last)) {
 		// Deux séances de suite en haut de la fourchette avant d'augmenter, sauf si c'est jugé facile.
 		if (!reached(previous) && last.rating !== 'facile') return { step: 'maintien', amount: max, ...keep };
-		if (isLoaded(exercise)) {
-			const factor = exercise.pattern === 'isolation' ? 1.025 : 1.05;
+		const factor = exercise.pattern === 'isolation' ? 1.025 : 1.05;
+		if (isLoaded(exercise) && !(load && step(load, factor) > most(exercise))) {
 			return { step: 'charge', amount: min, last, ...(load ? { load: step(load, factor) } : {}) };
 		}
 		return { step: exercise.harderId ? 'variante' : 'maintien', amount: max, last };

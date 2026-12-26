@@ -54,6 +54,9 @@ export const ONE_HAND = list(`
 	fente-laterale-halteres souleve-une-jambe-kettlebell swing-un-bras-kettlebell marche-rack-kettlebell
 	flexion-jambe-elastique extension-dos-sol squat-boxe corde-assise ski-assis velo-intervalles marche-nordique-cote
 	marche-pointes marche-talons genou-leve-appui pas-avant-arriere ramasse-une-jambe
+	curl-bouteilles elevations-laterales-bouteilles elevations-frontales-bouteilles developpe-epaules-bouteilles developpe-sol-bouteilles
+	oiseau-bouteilles rowing-penche-bouteilles kickback-bouteilles curl-poignets-bouteilles fente-arriere-bouteilles curl-assis-bouteilles
+	elevations-assises-bouteilles developpe-epaules-assis-bouteilles rowing-bidon porter-bidon marche-cabas haussement-cabas mollets-cabas
 	guerrier-inverse demi-pince-debout danseur baton deroule-colonne etirement-soleaire balancement-lateral-jambe anges-mur
 `);
 
@@ -67,4 +70,9 @@ export const ONE_LEG = list(`
 	double-crunch crunch-haltere releve-buste abaisse-jambes dead-bug gainage-creux portefeuille rotation-russe
 	genou-poitrine bascule-bassin etirement-ischios-sol tete-genou ischios-allonge jambes-au-mur torsion-allongee savasana
 	mollets-presse extension-dos-sol cercles-jambe-sol baton chevilles-assises
+`);
+
+/** Debout sur une seule jambe : possible quand l'autre fait mal. */
+export const STAND_ONE_LEG = list(`
+	mollets-une-jambe souleve-une-jambe souleve-une-jambe-haltere souleve-une-jambe-kettlebell chaise-une-jambe squat-une-jambe-chaise
 `);

@@ -82,13 +82,18 @@ export function strengthDose(exercise: Exercise, notes: ReadonlySet<Note>, conte
 		unit: 'reps',
 		amount: [...amount],
 		reserve,
-		...(swift ? {} : { tempo: phase === 'adaptation' ? [3, 1, 1] : [...TEMPO[goal]] })
+		...(swift || exercise.tempo === null ? {} : { tempo: [...(exercise.tempo ?? (phase === 'adaptation' ? ([3, 1, 1] as const) : TEMPO[goal]))] as NonNullable<Item['tempo']> })
 	};
 }
 
 /** Mouvement lent ou étirement, sans recherche d'effort. */
 export function mobilityDose(exercise: Exercise, notes: ReadonlySet<Note>, sets = 1): Item {
 	const timed = exercise.measure !== 'repetitions';
+	const own = exercise.dose;
+	if (own && timed && !notes.has('court')) {
+		const least = Math.round((own.work * 2) / 3 / 5) * 5;
+		return { exerciseId: exercise.id, sets: Math.min(own.sets, sets), unit: 'secondes', amount: [least, own.work], rest: own.rest, effort: 'leger' };
+	}
 	return {
 		exerciseId: exercise.id,
 		sets,
@@ -124,6 +129,10 @@ export const STEADY: readonly string[] = [
 	'fartlek', 'marche-nordique-cote'
 ];
 
+/** Vrai aussi pour les variantes en continu : allure douce, longue durée. */
+export const isSteady = ({ id, variantOf, dose }: Pick<Exercise, 'id' | 'variantOf' | 'dose'>) =>
+	STEADY.includes(variantOf ?? id) && (dose?.sets ?? 1) === 1;
+
 /** Cardio d'une durée donnée, en continu ou en intervalles. */
 export function cardioDose(exercise: Exercise, seconds: number, context: DoseContext): Item {
 	const { level, week, limits } = context;
@@ -134,9 +143,13 @@ export function cardioDose(exercise: Exercise, seconds: number, context: DoseCon
 	});
 	const repeat = (work: number, rest: number, most: number) =>
 		item(Math.min(most, Math.max(1, Math.floor(seconds / (work + rest)))), work, rest);
-	if (STEADY.includes(exercise.id)) {
+	const own = exercise.dose;
+	// Des séries prévues par l'exercice lui-même, dans la durée disponible.
+	if (own && own.sets > 1) return item(Math.max(1, Math.min(own.sets, Math.floor(seconds / (own.work + own.rest)))), own.work, own.rest);
+	if (isSteady(exercise) || own) {
 		// Un débutant alterne course et marche ; les autres gardent un effort continu.
 		if (hard && level === 1) return repeat(phaseOf(week) === 'adaptation' ? 60 : 120, 60, 12);
+		if (own && !isSteady(exercise)) return item(1, Math.min(300, seconds), own.rest);
 		return item(1, Math.max(60, 60 * Math.floor((seconds - 30) / 60)), 30);
 	}
 	// En côte, le repos sert à redescendre en marchant.
@@ -157,6 +170,6 @@ export function itemSeconds(item: Item, exercise: Pick<Exercise, 'unilateral' | 
 export function adviceDose(exercise: Exercise, notes: ReadonlySet<Note>, context: DoseContext): Item {
 	if (exercise.category === 'mobilite') return mobilityDose(exercise, notes, 2);
 	if (exercise.category === 'equilibre') return balanceDose(exercise, context.week);
-	if (exercise.category === 'cardio') return cardioDose(exercise, STEADY.includes(exercise.id) ? 630 : 400, context);
+	if (exercise.category === 'cardio') return cardioDose(exercise, exercise.dose ? exercise.dose.sets * (exercise.dose.work + exercise.dose.rest) : STEADY.includes(exercise.id) ? 630 : 400, context);
 	return strengthDose(exercise, notes, context);
 }

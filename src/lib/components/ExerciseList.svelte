@@ -4,6 +4,10 @@
 	 * gardent leur place sans être mises en page, et la liste s'ouvre au même endroit.
 	 */
 	const heights = new Map<string, number>();
+	/** Lignes ajoutées à la page à chaque fois : mille d'un coup la bloqueraient. */
+	const PART = 60;
+	/** Lignes présentes au moment de quitter chaque page, remises telles quelles au retour. */
+	const reached = new Map<string, number>();
 	// Le navigateur attendrait une image de plus pour afficher les lignes visibles : trop tard pour la
 	// vignette qui revient à sa place.
 	beforeShow(() => {
@@ -16,6 +20,7 @@
 </script>
 
 <script lang="ts">
+	import type { Attachment } from 'svelte/attachments';
 	import { onNavigate } from '$app/navigation';
 	import type { Exercise } from '#lib/data/types.ts';
 	import type { Sex } from '#lib/engine/types.ts';
@@ -38,18 +43,28 @@
 	let { items, sex, onpick, picked, full = false }: Props = $props();
 	const t = $derived(catalogText());
 	let list: HTMLUListElement;
+	let limit = $state(reached.get(location.pathname) ?? PART);
+	const rows = $derived(items.slice(0, limit));
+	/** Bien avant d'arriver en bas, la suite se prépare. */
+	const more: Attachment = (end) => {
+		const observer = new IntersectionObserver(([entry]) => entry!.isIntersecting && (limit += PART), { rootMargin: '1500px' });
+		observer.observe(end);
+		return () => observer.disconnect();
+	};
+	const path = location.pathname;
 	onNavigate(() => {
-		const rows = [...list.children] as HTMLElement[];
+		reached.set(path, limit);
+		const lines = [...list.children] as HTMLElement[];
 		// Hauteur du contenu : le navigateur ajoute lui-même les marges intérieures.
-		if (!rows[0]) return;
-		const { paddingTop, paddingBottom } = getComputedStyle(rows[0]);
+		if (!lines[0]) return;
+		const { paddingTop, paddingBottom } = getComputedStyle(lines[0]);
 		const padding = parseFloat(paddingTop) + parseFloat(paddingBottom);
-		for (const [i, item] of items.entries()) heights.set(item.id, rows[i]!.offsetHeight - padding);
+		for (const [i, item] of rows.entries()) heights.set(item.id, lines[i]!.offsetHeight - padding);
 	});
 </script>
 
 <ul bind:this={list} class="-my-1.5">
-	{#each items as item (item.id)}
+	{#each rows as item (item.id)}
 		{const height = $derived(heights.get(item.id))}
 		<li class="row -mx-2 px-2 py-1.5" style:contain-intrinsic-height={height && `auto ${height}px`}>
 			{#snippet content()}
@@ -87,6 +102,7 @@
 		</li>
 	{/each}
 </ul>
+{#key limit}{#if limit < items.length}<div {@attach more}></div>{/if}{/key}
 
 <style>
 	/* Le navigateur ne met en page que les lignes proches de l'écran. Les marges gardent ombre et contour. */

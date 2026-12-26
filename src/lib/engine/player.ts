@@ -1,9 +1,10 @@
 import type { FlowId } from '../data/flows.ts';
 import type { Exercise } from '../data/types.ts';
 import { itemSeconds } from './dose.ts';
+import { onlySideFor } from './health.ts';
 import type { Item, Log, Rating, Session } from './program-types.ts';
 import { nextTarget } from './progress.ts';
-import type { Day, Joint, Place } from './types.ts';
+import type { Day, Joint, Place, Profile, Side } from './types.ts';
 
 export const PARTS = ['warmup', 'balance', 'tests', 'main', 'cooldown'] as const;
 export type Part = (typeof PARTS)[number];
@@ -56,7 +57,7 @@ export interface Run {
 	/** Minuteur en pause : millisecondes restantes, ou déjà écoulées pour un chronomètre. */
 	paused?: number;
 	results: SetResult[];
-	pains: { exerciseId: string; zone: Joint | 'autre' }[];
+	pains: { exerciseId: string; zone: Joint | 'autre'; side?: Side }[];
 }
 
 const COUNTDOWN = 5_000;
@@ -83,14 +84,19 @@ export interface RunContext {
 	logs: readonly Log[];
 	/** Durée maximale d'un bilan tenu, en secondes. */
 	longest: number;
+	/** Seul côté à faire travailler, quand l'autre est douloureux. */
+	only?: (exercise: Exercise) => Side | undefined;
 }
+export const contextFor = (profile: Profile, day: Day, find: RunContext['find'], logs: readonly Log[] = [], longest = 60): RunContext => ({
+	find, logs, longest, only: (exercise) => onlySideFor(exercise, profile, day)
+});
 
 /** Répétitions proposées à la saisie d'un premier bilan. */
 export const FIRST_GUESS = 10;
 
 const middle = ([min, max]: Item['amount']) => Math.round((min + max) / 2);
 export function toRunItem(part: Part, item: Item, exercise: Exercise, context: RunContext, light = false): RunItem {
-	const base = { part, item, sides: exercise.unilateral && item.unit === 'secondes' ? (2 as const) : (1 as const) };
+	const base = { part, item, sides: exercise.unilateral && item.unit === 'secondes' && !context.only?.(exercise) ? (2 as const) : (1 as const) };
 	if (item.most) {
 		const minute = item.unit === 'secondes' && item.amount[0] === item.amount[1];
 		const goal = item.unit === 'reps' ? FIRST_GUESS : minute ? item.amount[1] : context.longest;
@@ -318,21 +324,23 @@ export function clock(run: Run, now: Now): number | undefined {
 
 /**
  * Douleur : quitte l'exercice, retire de la suite tout ce qui sollicite la zone, puis insère le
- * remplaçant choisi s'il y en a un. `safe` décide pour chaque exercice restant.
+ * remplaçant choisi s'il y en a un. `safe` décide pour chaque exercice restant, et `only` dit
+ * lesquels ne se font plus que d'un côté.
  */
 export function painStop(
 	run: Run,
 	zone: Joint | 'autre',
 	safe: (exerciseId: string) => boolean,
-	instead?: RunItem
+	instead?: RunItem,
+	{ side, only }: { side?: Side; only?: (exerciseId: string) => boolean } = {}
 ): Run {
 	const { exerciseId } = current(run).item;
 	const stopped = leave(run, 'douleur');
 	const items = stopped.items.flatMap((item, i) => {
-		if (i > run.index) return safe(item.item.exerciseId) && item.item.exerciseId !== exerciseId ? [item] : [];
+		if (i > run.index) return safe(item.item.exerciseId) && item.item.exerciseId !== exerciseId ? [only?.(item.item.exerciseId) ? { ...item, sides: 1 as const } : item] : [];
 		return i === run.index && instead ? [item, instead] : [item];
 	});
-	return nextItem({ ...stopped, items, pains: [...run.pains, { exerciseId, zone }] });
+	return nextItem({ ...stopped, items, pains: [...run.pains, { exerciseId, zone, ...(side ? { side } : {}) }] });
 }
 
 /** Séries prévues et faites pour les exercices de travail. */

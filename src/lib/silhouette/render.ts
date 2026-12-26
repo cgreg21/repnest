@@ -15,6 +15,7 @@ import {
 } from './outline.ts';
 import {
 	add,
+	angleOf,
 	buildSkeleton,
 	cycleDuration,
 	LENGTH,
@@ -501,7 +502,17 @@ function boundsOf(illustration: Illustration): { xs: number[]; ys: number[] } {
 		}
 		ys.push(s.head[1] + 6);
 		// La boule prolonge le bras : levée, elle dépasse la main.
-		if (illustration.gear?.some(({ type }) => type === 'kettlebell')) ys.push(s.arm.grip[1] + polar(s.arm.dir, 12)[1]);
+		if (illustration.gear?.some(({ type }) => type === 'kettlebell')) {
+			const [x, y] = add(s.arm.grip, polar(s.arm.dir, 12));
+			xs.push(x);
+			ys.push(y);
+		}
+		// Un sac tenu par les côtés aussi.
+		if (illustration.gear?.some((item) => item.type === 'sac' && item.at === 'mains')) {
+			const [x, y] = add(s.arm.grip, polar(angleOf(s.arm.mid, s.arm.grip), 24));
+			xs.push(x);
+			ys.push(y);
+		}
 	}
 	for (const item of illustration.gear ?? []) {
 		if ('from' in item && item.type !== 'elastique') xs.push(item.from, item.to);

@@ -102,6 +102,8 @@ export const frProfile = {
 	places,
 	equipment,
 	conditions,
+	sides: { gauche: 'Gauche', droite: 'Droite', deux: 'Les deux' },
+	sided: (joint: string, side: 'gauche' | 'droite') => `${joint} (${side === 'gauche' ? 'gauche' : 'droite'})`,
 	manage: {
 		cancel: 'Annuler',
 		edit: 'Modifier',

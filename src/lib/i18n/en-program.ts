@@ -34,7 +34,11 @@ const holds: Record<Hold, (load: string) => string> = {
 	kettlebell: (load) => `one ${load} kettlebell`,
 	barre: (load) => `${load} in total, bar included`,
 	machine: (load) => `${load} on the machine`,
-	sac: (load) => `a ${load} backpack`
+	sac: (load) => `a ${load} backpack`,
+	bouteille: (load) => `one full bottle, about ${load}`,
+	bouteilles: (load) => `two full bottles, about ${load} each`,
+	bidon: (load) => `a jug filled to about ${load}`,
+	cabas: (load) => `two shopping bags, ${load} each`
 };
 const steps: ProgramMessages['set']['step'] = (step, amount, load) =>
 	({
@@ -147,6 +151,7 @@ export const enProgram: ProgramMessages = {
 				: `${item.sets > 1 ? `${item.sets} × ` : ''}${item.unit === 'reps' ? `${between(item.amount)} reps` : time(item)}`,
 		amount: (item) => (item.unit === 'reps' ? between(item.amount) : time(item)),
 		perSide: 'per side',
+		onlySide: { gauche: 'left side only', droite: 'right side only' },
 		most: 'As many as possible',
 		tempo: 'Tempo',
 		tempoText: ([down, pause, up]) => `${down} s to return, ${pause > 0 ? `${pause} s pause, ` : 'no pause, '}${up} s of effort`,
@@ -159,6 +164,7 @@ export const enProgram: ProgramMessages = {
 		loadCheck: (reps) => `This is a cautious estimate. The right weight is one you could lift ${reps} times, no more.`,
 		loadCarry: 'This is a cautious estimate: go lighter if your back does not stay straight.',
 		loadMachine: 'Machines vary a lot: try one step lighter first.',
+		loadLight: 'Too light? Do more reps, or switch to a filled backpack.',
 		loadRough: 'With your weight in your profile, the estimate would be more accurate.',
 		loadUse: (load) => `Use ${load}`,
 		loadLast: (load) => `Same as last time: ${load}.`,

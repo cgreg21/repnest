@@ -12,6 +12,10 @@ export const isDuo = ({ equipment }: Pick<Exercise, 'equipment'>) => equipment.i
 /** Rien à acheter ni à sortir. */
 export const isBare = ({ equipment }: Pick<Exercise, 'equipment'>) => equipment.every((item) => item === 'partenaire');
 
+/** Poids de fortune : un sac à dos, des bouteilles d'eau, un bidon, des sacs de courses. */
+const MAKESHIFT: readonly string[] = ['sac', 'bouteilles', 'bidon', 'cabas'];
+export const isMakeshift = ({ props }: Pick<Exercise, 'props'>) => props.some((item) => MAKESHIFT.includes(item));
+
 /** Matériel présent, dans un des lieux de la personne. */
 export const isAvailable = (exercise: Pick<Exercise, 'equipment' | 'places'>, kit: Kit) =>
 	hasEquipment(exercise, kit) && exercise.places.some((place) => kit.places.includes(place));

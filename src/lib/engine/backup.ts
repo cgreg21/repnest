@@ -9,7 +9,7 @@ import { MINI_PLACES, type MiniLog } from './mini.ts';
 import { PARTS, type Run } from './player.ts';
 import { FOCUSES, RATINGS, type Item, type Log, type Notice, type Program, type Session } from './program-types.ts';
 import { profileSchema } from './schema.ts';
-import { JOINTS, PLACES, type Profile } from './types.ts';
+import { JOINTS, SIDES, PLACES, type Profile } from './types.ts';
 
 /** 2 : ajoute les séances composées par la personne. Les fichiers plus anciens se lisent toujours. */
 export const BACKUP_VERSION = 2;
@@ -149,7 +149,7 @@ const run: z.ZodMiniType<Run> = z.strictObject({
 	since: z.optional(z.number()),
 	paused: z.optional(z.number()),
 	results: z.array(z.strictObject({ index: count, set: count, side, amount: count, load: z.optional(kilos) })),
-	pains: z.array(z.strictObject({ exerciseId: text, zone: z.enum([...JOINTS, 'autre']) }))
+	pains: z.array(z.strictObject({ exerciseId: text, zone: z.enum([...JOINTS, 'autre']), side: z.optional(z.enum(SIDES)) }))
 });
 const setting = z.union([
 	z.strictObject({ key: z.literal('theme'), value: z.enum(['auto', 'light', 'dark']) }),

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { advanced, build, heading, next } from './helpers.ts';
+import { advanced, build, heading, next, wholeList } from './helpers.ts';
 
 test('le premier lancement ouvre le questionnaire, puis garde le profil', async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 800 });
@@ -60,7 +60,7 @@ test('une douleur dans la poitrine bloque les exercices jusqu’à l’accord m�
 	await expect(heading(page)).toHaveText('Profil et réglages');
 	await expect(page.getByText('Accord médical confirmé')).toBeVisible();
 	await page.goto('/exercices');
-	await expect(page.getByText('Squat au poids du corps')).toBeVisible();
+	await expect(page.getByText('Squat au poids du corps', { exact: true })).toBeVisible();
 });
 
 test('écarte les exercices contre-indiqués', async ({ page }) => {
@@ -68,9 +68,11 @@ test('écarte les exercices contre-indiqués', async ({ page }) => {
 	await build(page, { conditions: ['Genou'] });
 	await advanced(page, '/exercices');
 	const list = page.getByRole('main').getByRole('list');
+	await wholeList(page);
 	await expect(list).toContainText('Assis-debout');
 	await expect(list).not.toContainText('Squat au poids du corps');
 	await page.getByText('Écartés').click();
+	await wholeList(page);
 	await expect(list).toContainText('Squat au poids du corps');
 	await expect(list).toContainText('Jumping jack');
 });
@@ -80,6 +82,7 @@ test('un ado ne voit ni poids, ni corpulence, ni exercice avec charge', async ({
 	await build(page, { age: 14 });
 	await advanced(page, '/exercices');
 	await page.getByText('Écartés').click();
+	await wholeList(page);
 	const list = page.getByRole('main').getByRole('list');
 	await expect(list).toContainText('Développé couché');
 	await expect(list).toContainText('Élévations latérales');
@@ -117,6 +120,17 @@ test('toucher une articulation sur la silhouette coche la case', async ({ page }
 	// Aide, puis bras et jambes.
 	await next(page);
 	await next(page);
-	await page.locator('label[for="condition-genou"]:visible').first().click();
+	const spot = (side: string) => page.locator(`[data-joint="genou"][data-side="${side}"]`);
+	const choice = (name: string) => page.getByRole('group', { name: /^Genou/ }).getByRole('radio', { name, exact: true });
+	await spot('gauche').click();
 	await expect(page.getByRole('checkbox', { name: 'Genou' })).toBeChecked();
+	await expect(choice('Gauche')).toBeChecked();
+	await expect(spot('droite')).not.toHaveAttribute('data-on');
+	// L'autre côté s'ajoute, puis on enlève le premier.
+	await spot('droite').click();
+	await expect(choice('Les deux')).toBeChecked();
+	await spot('gauche').click();
+	await expect(choice('Droite')).toBeChecked();
+	await spot('droite').click();
+	await expect(page.getByRole('checkbox', { name: 'Genou' })).not.toBeChecked();
 });

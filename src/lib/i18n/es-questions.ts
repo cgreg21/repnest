@@ -163,6 +163,8 @@ export const esQuestions: QuestionMessages = {
 		invalid: 'Comprueba el valor introducido.',
 		body: 'Silueta elegida',
 		joints: 'Articulaciones marcadas en la silueta, vista por detrás',
+		whichSide: '¿de qué lado?',
+		sideText: 'Indica de qué lado te duele: los ejercicios que se hacen con el otro lado siguen disponibles.',
 		noAid: 'Ninguna ayuda',
 		saveError: 'No se ha podido guardar el perfil. Comprueba el espacio libre y vuelve a intentarlo.'
 	}

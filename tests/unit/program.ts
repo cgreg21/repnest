@@ -1,4 +1,4 @@
-import { catalog, findExercise } from '../../src/lib/data/catalog.ts';
+import { core as catalog, findExercise } from '../../src/lib/data/catalog.ts';
 import type { Exercise } from '../../src/lib/data/types.ts';
 import { daysBetween } from '../../src/lib/engine/dates.ts';
 import { itemSeconds, WEEKLY_SETS } from '../../src/lib/engine/dose.ts';

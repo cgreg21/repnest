@@ -86,14 +86,23 @@ export type Gear =
 	| { type: 'mur'; x: number; side: 1 | -1 }
 	/** Marche, caisse ou banc plein. */
 	| { type: 'bloc'; from: number; to: number; y: number }
-	| { type: 'poulie'; mast: number; pulley: Point }
+	| { type: 'poulie'; mast: number; pulley: Point; single?: boolean }
 	/** Assise et dossier de machine, calés sur le corps. */
 	| { type: 'siege' }
 	/** Bras de machine : du pivot aux mains, ou à la cheville avec un boudin devant (1) ou derrière (-1). */
 	| { type: 'levier'; pivot: Point; to: 'mains' | 'cheville'; side?: 1 | -1 }
 	| { type: 'presse' }
 	| { type: 'velo'; crank: Point; bar: Point }
-	| { type: 'sac' }
+	/** Serré contre la poitrine, ou tenu à bout de bras : par la poignée ou par les côtés. */
+	| { type: 'sac'; at?: 'poignee' | 'mains' }
+	/** Une dans chaque main, ou une seule tenue à deux mains. */
+	| { type: 'bouteilles'; single?: boolean }
+	/** Bidon d'eau, tenu par la poignée. */
+	| { type: 'bidon' }
+	/** Un sac de courses dans chaque main. */
+	| { type: 'cabas' }
+	| { type: 'balai'; at?: 'mains' | 'epaules' }
+	| { type: 'livre' }
 	/** Pédales sur une ellipse couchée, poignées mobiles. */
 	| { type: 'elliptique'; center: Point; wide: number; high: number }
 	| { type: 'batons' }

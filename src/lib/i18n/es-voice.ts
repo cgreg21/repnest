@@ -16,6 +16,7 @@ export const esVoice: VoiceMessages = {
 	sets: (count) => plural(count, 'serie'),
 	set: (set, total) => `Serie ${set} de ${total}.`,
 	perSide: 'por cada lado',
+	onlySide: { gauche: 'solo del lado izquierdo', droite: 'solo del lado derecho' },
 	load: (value, imperial) => `con ${value} ${imperial ? 'libras' : 'kilos'}`,
 	ramp: 'Serie de preparación, con poco peso.',
 	most: 'Haz todas las que puedas, con un poco de margen.',

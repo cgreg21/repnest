@@ -8,7 +8,7 @@ import { TODAY } from './people.ts';
 
 const words: Spoken = {
 	t: frVoice, name: (id) => id, steps: () => ['Étape.'], notes: (id) => (id === 'squat' ? ['Prudence.'] : []),
-	unilateral: (id) => findExercise(id)!.unilateral, load: String, imperial: false, calm: () => false
+	side: (id) => (findExercise(id)!.unilateral ? frVoice.perSide : ''), load: String, imperial: false, calm: () => false
 };
 const reps = (exerciseId: string, extra: Partial<Item> = {}): Item => ({ exerciseId, sets: 2, unit: 'reps', amount: [8, 12], rest: 60, reserve: 2, ...extra });
 const make = (main: Item[], source: RunSource = { kind: 'perso', customId: 'c', name: 'n' }) =>

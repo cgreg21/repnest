@@ -228,7 +228,7 @@ export function drawGear(gear: Gear, s: Skeleton): GearShape[] {
 			return [back(box(gear.from, 0, gear.to, gear.y))];
 		case 'poulie': {
 			const [x, y] = gear.pulley;
-			const hand = middle(s.arm.grip, s.arm2.grip);
+			const hand = gear.single ? s.arm.grip : middle(s.arm.grip, s.arm2.grip);
 			const stack = gear.mast;
 			return [
 				back(box(stack - 3, 0, stack + 3, y + 5)),
@@ -295,12 +295,76 @@ export function drawGear(gear: Gear, s: Skeleton): GearShape[] {
 			];
 		}
 		case 'sac': {
+			if (gear.at) {
+				// Par la poignée, le sac pend droit ; par les côtés, il suit l'avant-bras.
+				const { grip, mid } = s.arm;
+				const dir = gear.at === 'poignee' ? -90 : angleOf(mid, grip);
+				const on = (along: number, across: number) => add(grip, add(polar(dir, along), polar(dir + 90, across)));
+				const from = gear.at === 'poignee' ? 5 : -7;
+				return [
+					...(gear.at === 'poignee' ? [{ d: polygon([on(-2, -4), on(-2, 4), on(from + 2, 6), on(from + 2, -6)]), role: 'gear' as const, depth: 'under-arm' as const }] : []),
+					{ d: polygon([on(from, -7), on(from, 7), on(from + 5, 11), on(from + 25, 11), on(from + 28, 8), on(from + 28, -8), on(from + 25, -11), on(from + 5, -11)]), role: 'gear', depth: 'under-arm' },
+					{ d: polygon([on(from + 13, -7), on(from + 13, 7), on(from + 23, 7), on(from + 23, -7)]), role: 'disc', depth: 'under-arm' }
+				];
+			}
 			const c = add(s.waist, add(polar(s.upperDir, 13), polar(s.upperDir - 90, 21)));
 			const at = (up: number, fwd: number) =>
 				add(c, add(polar(s.upperDir, up), polar(s.upperDir - 90, fwd)));
 			return [
 				{ d: polygon([at(-17, -9), at(-17, 9), at(13, 10), at(18, 4), at(18, -9)]), role: 'gear', depth: 'under-arm' },
 				{ d: polygon([at(-12, 2), at(-12, 9), at(0, 9), at(0, 2)]), role: 'gear', depth: 'under-arm' }
+			];
+		}
+		case 'bouteilles': {
+			const one = ({ grip, dir }: Skeleton['arm']): [string, GearRole][] => {
+				const at = (along: number, across: number) => add(grip, add(polar(dir + 90, along), polar(dir, across)));
+				return [
+					[polygon([at(-11, -4.2), at(-11, 4.2), at(5, 4.2), at(9, 1.8), at(11, 1.8), at(11, -1.8), at(9, -1.8), at(5, -4.2)]), 'gear'],
+					[bar(at(11, 0), at(13.5, 0), 5), 'disc'],
+					[bar(at(-9, 0), at(-4, 0), 8.4), 'disc']
+				];
+			};
+			const near = one(s.arm).map(([d, role]) => front(d, role));
+			if (gear.single) return near;
+			return [...one(s.arm2).map(([d, role]) => (s.view === 'profil' ? back(d, role) : front(d, role))), ...near];
+		}
+		case 'bidon': {
+			// Plein, il pend toujours droit sous la main.
+			const { grip } = s.arm;
+			const at = (down: number, x: number): Point => [grip[0] + x, grip[1] - down];
+			return [
+				front(polygon([at(-1.6, -5), at(-1.6, 5), at(7, 7), at(7, 4.4), at(1.4, 3), at(1.4, -3), at(7, -4.4), at(7, -7)])),
+				front(polygon([at(5, -8), at(5, 6), at(8, 9), at(24, 9), at(24, -9), at(8, -9)])),
+				front(polygon([at(12, -9), at(12, 9), at(20, 9), at(20, -9)]), 'disc')
+			];
+		}
+		case 'cabas': {
+			const one = ({ grip }: Skeleton['arm']): [string, GearRole][] => {
+				const at = (down: number, x: number): Point => [grip[0] + x, grip[1] - down];
+				return [
+					[polygon([at(-1, -2), at(-1, 2), at(12, 7), at(12, 5), at(1.5, 0), at(12, -5), at(12, -7)]), 'gear'],
+					[polygon([at(11, -9), at(11, 9), at(32, 11), at(32, -11)]), 'gear'],
+					[polygon([at(18, -9.7), at(18, 9.7), at(23, 10.2), at(23, -10.2)]), 'disc']
+				];
+			};
+			const near = one(s.arm).map(([d, role]) => front(d, role));
+			return [...one(s.arm2).map(([d, role]) => (s.view === 'profil' ? back(d, role) : front(d, role))), ...near];
+		}
+		case 'balai': {
+			if (s.view === 'profil') {
+				const c = gear.at === 'epaules' ? add(s.neck, polar(s.upperDir + 90, 9)) : s.arm.grip;
+				return [{ d: circle(c, 3.4), role: 'disc', depth: gear.at === 'epaules' ? 'back' : 'front' }];
+			}
+			const [a, b] = [s.arm2.grip, s.arm.grip];
+			const dir = angleOf(a, b);
+			return [front(bar(add(a, polar(dir, -14)), add(b, polar(dir, 14)), 3.2))];
+		}
+		case 'livre': {
+			const { grip } = s.arm;
+			const at = (x: number, y: number) => add(grip, add(polar(s.upperDir - 90, x), polar(s.upperDir, y)));
+			return [
+				{ d: polygon([at(-2, -11), at(-2, 11), at(5, 11), at(5, -11)]), role: 'gear', depth: 'under-arm' },
+				{ d: polygon([at(0, -9.5), at(0, 9.5), at(3, 9.5), at(3, -9.5)]), role: 'disc', depth: 'under-arm' }
 			];
 		}
 		case 'elliptique': {

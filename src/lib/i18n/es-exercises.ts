@@ -4806,5 +4806,434 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: CALM,
 		mistakes: ['Tirar del hombro de la otra persona', 'Arquear la zona lumbar']
+	},
+	'squat-sac': {
+		name: 'Sentadilla abrazando una mochila',
+		steps: [
+			'Llena una mochila y abrázala contra el pecho.',
+			'Separa los pies al ancho de los hombros.',
+			'Baja llevando la cadera atrás, como para sentarte.',
+			'Empuja con todo el pie para subir.'
+		],
+		breathing: LOWER,
+		mistakes: ['Dejar que las rodillas se metan hacia dentro', 'Levantar los talones']
+	},
+	'souleve-roumain-sac': {
+		name: 'Peso muerto rumano con mochila',
+		steps: [
+			'De pie, sujeta una mochila llena por el asa, con las dos manos.',
+			'Lleva la cadera atrás e inclina el tronco, espalda plana.',
+			'Baja la mochila junto a las piernas.',
+			'Aprieta los glúteos para subir.'
+		],
+		breathing: LOWER,
+		mistakes: ['Redondear la espalda', 'Doblar las rodillas como en una sentadilla']
+	},
+	'rowing-sac': {
+		name: 'Remo inclinado con mochila',
+		steps: [
+			'De pie, sujeta una mochila llena por el asa, con las dos manos.',
+			'Dobla un poco las rodillas e inclina el tronco, espalda plana.',
+			'Tira de la mochila hacia el abdomen, codos junto al cuerpo.',
+			'Baja despacio, brazos estirados.'
+		],
+		breathing: PULL,
+		mistakes: ['Redondear la espalda', 'Incorporarte en cada tirón']
+	},
+	'curl-sac': {
+		name: 'Curl de bíceps con mochila',
+		steps: [
+			'De pie, sujeta una mochila llena por el asa, con las dos manos.',
+			'Mantén los codos pegados al cuerpo.',
+			'Dobla los brazos hasta el pecho.',
+			'Baja en dos segundos.'
+		],
+		breathing: LIFT,
+		mistakes: ['Balancear el tronco', 'Adelantar los codos']
+	},
+	'developpe-sac': {
+		name: 'Press de hombros con mochila',
+		steps: [
+			'De pie, sujeta una mochila llena por los lados, delante de los hombros.',
+			'Aprieta los glúteos y el abdomen.',
+			'Empuja la mochila por encima de la cabeza.',
+			'Baja despacio hasta los hombros.'
+		],
+		breathing: PUSH,
+		mistakes: ['Arquear la zona lumbar', 'Adelantar la cabeza bajo la mochila']
+	},
+	'extension-triceps-sac': {
+		name: 'Extensión de tríceps con mochila',
+		steps: [
+			'De pie, sujeta una mochila ligera por los lados, sobre la cabeza.',
+			'Dobla los codos para bajarla detrás de la nuca.',
+			'Mantén los codos apuntando al techo.',
+			'Estira los brazos sin mover los hombros.'
+		],
+		breathing: 'Toma aire al bajar, suelta el aire al estirar los brazos.',
+		mistakes: ['Abrir los codos', 'Arquear la zona lumbar']
+	},
+	'developpe-sol-sac': {
+		name: 'Press en el suelo con mochila',
+		steps: [
+			'Túmbate boca arriba, pies apoyados, con la mochila sobre el pecho.',
+			'Sujétala por los lados, cerrada y bien equilibrada.',
+			'Baja hasta apoyar suavemente los codos en el suelo.',
+			'Empuja la mochila hacia el techo.'
+		],
+		breathing: PUSH,
+		mistakes: ['Dejar caer los codos en el suelo', 'Usar una mochila mal cerrada']
+	},
+	'curl-bouteilles': {
+		name: 'Curl de bíceps con botellas',
+		steps: [
+			'De pie, una botella llena en cada mano, brazos estirados.',
+			'Mantén los codos pegados al cuerpo.',
+			'Dobla los brazos hasta el pecho.',
+			'Baja en dos segundos.'
+		],
+		breathing: LIFT,
+		mistakes: ['Balancear el tronco', 'Adelantar los codos']
+	},
+	'elevations-laterales-bouteilles': {
+		name: 'Elevaciones laterales con botellas',
+		steps: [
+			'De pie, una botella en cada mano, a los lados del cuerpo.',
+			'Sube los brazos por los lados, codos apenas doblados.',
+			'Para a la altura de los hombros.',
+			'Baja despacio.'
+		],
+		breathing: LIFT,
+		mistakes: ['Encoger los hombros', 'Tomar impulso']
+	},
+	'elevations-frontales-bouteilles': {
+		name: 'Elevaciones frontales con botellas',
+		steps: [
+			'De pie, una botella en cada mano, delante de los muslos.',
+			'Sube los brazos estirados por delante.',
+			'Para a la altura de los hombros.',
+			'Baja despacio, sin balancearte.'
+		],
+		breathing: LIFT,
+		mistakes: ['Inclinarte hacia atrás', 'Subir más alto que los hombros']
+	},
+	'developpe-epaules-bouteilles': {
+		name: 'Press de hombros con botellas',
+		steps: [
+			'De pie, una botella en cada mano, a la altura de los hombros.',
+			'Aprieta los glúteos y el abdomen.',
+			'Empuja las botellas por encima de la cabeza.',
+			'Baja despacio hasta los hombros.'
+		],
+		breathing: PUSH,
+		mistakes: ['Arquear la zona lumbar', 'Adelantar la cabeza']
+	},
+	'oiseau-bouteilles': {
+		name: 'Pájaros con botellas',
+		steps: [
+			'De pie, una botella en cada mano, tronco inclinado, espalda plana.',
+			'Deja colgar los brazos, codos apenas doblados.',
+			'Abre los brazos hacia los lados juntando los omóplatos.',
+			'Baja despacio.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Redondear la espalda', 'Lanzar los brazos']
+	},
+	'rowing-penche-bouteilles': {
+		name: 'Remo inclinado con botellas',
+		steps: [
+			'De pie, una botella en cada mano, rodillas un poco dobladas.',
+			'Inclina el tronco, espalda plana, brazos colgando.',
+			'Tira de los codos hacia atrás, junto al cuerpo.',
+			'Baja sin redondear la espalda.'
+		],
+		breathing: PULL,
+		mistakes: ['Redondear la espalda', 'Incorporarte en cada tirón']
+	},
+	'kickback-bouteilles': {
+		name: 'Patada de tríceps con botellas',
+		steps: [
+			'Tronco inclinado, espalda plana, una botella en cada mano.',
+			'Pega los codos al cuerpo, doblados en ángulo recto.',
+			'Estira los brazos hacia atrás.',
+			'Vuelve sin mover los codos.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Dejar caer los codos', 'Balancear los brazos']
+	},
+	'extension-triceps-bouteille': {
+		name: 'Extensión de tríceps con botella',
+		steps: [
+			'De pie, sujeta una botella bien cerrada con las dos manos, brazos arriba.',
+			'Dobla los codos para bajarla detrás de la nuca.',
+			'Mantén los codos apuntando al techo.',
+			'Estira los brazos sin mover los hombros.'
+		],
+		breathing: 'Toma aire al bajar, suelta el aire al estirar los brazos.',
+		mistakes: ['Abrir los codos', 'Arquear la zona lumbar']
+	},
+	'developpe-sol-bouteilles': {
+		name: 'Press en el suelo con botellas',
+		steps: [
+			'Túmbate boca arriba, pies apoyados, botellas sobre el pecho.',
+			'Baja hasta apoyar suavemente los codos en el suelo.',
+			'Mantén los codos a medio camino entre el cuerpo y los hombros.',
+			'Empuja las botellas hacia el techo.'
+		],
+		breathing: PUSH,
+		mistakes: ['Dejar caer los codos en el suelo', 'Abrir los codos a la altura de los hombros']
+	},
+	'curl-poignets-bouteilles': {
+		name: 'Curl de muñeca con botellas',
+		steps: [
+			'Sentado o sentada, antebrazos sobre los muslos, muñecas en el aire.',
+			'Sujeta una botella en cada mano, palmas hacia arriba.',
+			'Sube las manos doblando solo las muñecas.',
+			'Baja despacio.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Despegar los antebrazos', 'Ir demasiado rápido']
+	},
+	'fente-arriere-bouteilles': {
+		name: 'Zancada atrás con botellas',
+		steps: [
+			'De pie, una botella en cada mano, a los lados del cuerpo.',
+			'Da un paso largo hacia atrás.',
+			'Baja la rodilla trasera hacia el suelo, tronco erguido.',
+			'Empuja con el pie delantero para volver.'
+		],
+		breathing: LOWER,
+		mistakes: ['Inclinar el tronco hacia delante', 'Dejar que la rodilla delantera se meta']
+	},
+	'squat-presse-bouteilles': {
+		name: 'Sentadilla y press con botellas',
+		steps: [
+			'De pie, una botella en cada mano, delante de los hombros.',
+			'Baja en sentadilla, espalda recta, talones en el suelo.',
+			'Sube y empuja las botellas por encima de la cabeza.',
+			'Llévalas a los hombros antes de volver a bajar.'
+		],
+		breathing: LOWER,
+		mistakes: ['Levantar los talones', 'Arquear la zona lumbar al empujar']
+	},
+	'crunch-bouteille': {
+		name: 'Crunch con botella',
+		steps: [
+			'Boca arriba, pies apoyados, sujeta una botella contra el pecho.',
+			'Mantén la zona lumbar en el suelo.',
+			'Despega los hombros enrollando la parte alta de la espalda.',
+			'Baja despacio, cuello largo.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Tirar de la nuca', 'Tomar impulso']
+	},
+	'rotation-russe-bouteille': {
+		name: 'Giro ruso con botella',
+		steps: [
+			'En el suelo, rodillas dobladas, talones apoyados, una botella con las dos manos.',
+			'Inclínate un poco hacia atrás, espalda larga.',
+			'Gira el tronco para llevar la botella a un lado.',
+			'Pasa al otro lado sin hundirte.'
+		],
+		breathing: CALM,
+		mistakes: ['Redondear la espalda', 'Mover solo los brazos']
+	},
+	'curl-assis-bouteilles': {
+		name: 'Curl en silla con botellas',
+		steps: [
+			'En la silla, espalda recta, una botella en cada mano, brazos colgando.',
+			'Mantén los codos cerca del cuerpo.',
+			'Dobla los brazos hasta el pecho.',
+			'Baja despacio.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Balancear el tronco', 'Adelantar los codos']
+	},
+	'elevations-assises-bouteilles': {
+		name: 'Elevaciones laterales en silla, botellas',
+		steps: [
+			'En la silla, espalda recta, una botella en cada mano.',
+			'Sube los brazos por los lados.',
+			'Para a la altura de los hombros.',
+			'Baja despacio.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Encoger los hombros', 'Inclinarte hacia un lado']
+	},
+	'developpe-epaules-assis-bouteilles': {
+		name: 'Press de hombros en silla, botellas',
+		steps: [
+			'En la silla, espalda recta, una botella en cada mano, junto a los hombros.',
+			'Aprieta el abdomen.',
+			'Empuja las botellas por encima de la cabeza.',
+			'Baja despacio.'
+		],
+		breathing: PUSH,
+		mistakes: ['Arquear la zona lumbar', 'Adelantar la cabeza']
+	},
+	'triceps-assis-bouteille': {
+		name: 'Extensión de tríceps en silla, botella',
+		steps: [
+			'En la silla, sujeta una botella bien cerrada con las dos manos, brazos arriba.',
+			'Dobla los codos para bajarla detrás de la nuca.',
+			'Mantén los codos apuntando al techo.',
+			'Estira los brazos despacio.'
+		],
+		breathing: 'Toma aire al bajar, suelta el aire al estirar los brazos.',
+		mistakes: ['Abrir los codos', 'Arquear la zona lumbar']
+	},
+	'squat-bidon': {
+		name: 'Sentadilla con garrafa de agua',
+		steps: [
+			'Sujeta una garrafa cerrada por el asa, con las dos manos, cerca del cuerpo.',
+			'Separa los pies al ancho de los hombros.',
+			'Baja llevando la cadera atrás, como para sentarte.',
+			'Empuja con todo el pie para subir.'
+		],
+		breathing: LOWER,
+		mistakes: ['Dejar que las rodillas se metan hacia dentro', 'Levantar los talones']
+	},
+	'souleve-bidon': {
+		name: 'Peso muerto con garrafa',
+		steps: [
+			'Pon la garrafa entre los pies, separados al ancho de la cadera.',
+			'Lleva la cadera atrás, espalda plana, y agarra el asa con las dos manos.',
+			'Empuja contra el suelo para levantarte.',
+			'Deja la garrafa llevando la cadera atrás.'
+		],
+		breathing: 'Suelta el aire al levantarte, toma aire al bajar.',
+		mistakes: ['Redondear la espalda', 'Tirar con los brazos']
+	},
+	'rowing-bidon': {
+		name: 'Remo a un brazo con garrafa',
+		steps: [
+			'Un pie delante y otro detrás, la mano libre apoyada en el muslo.',
+			'Inclina el tronco, espalda plana, la garrafa en la otra mano.',
+			'Lleva el codo hacia la cadera.',
+			'Baja despacio y cambia de brazo después de la serie.'
+		],
+		breathing: PULL,
+		mistakes: ['Girar el tronco', 'Redondear la espalda']
+	},
+	'porter-bidon': {
+		name: 'Marcha con garrafa a un lado',
+		steps: [
+			'Sujeta una garrafa con una mano, brazo a lo largo del cuerpo.',
+			'Tronco erguido, hombros a la misma altura.',
+			'Camina con pasos cortos, sin inclinarte.',
+			'Cambia de mano a la mitad.'
+		],
+		breathing: EVEN,
+		mistakes: ['Inclinarte hacia la garrafa', 'Encoger el hombro']
+	},
+	'marche-cabas': {
+		name: 'Marcha con bolsas de la compra',
+		steps: [
+			'Coge una bolsa en cada mano, con el mismo peso.',
+			'Tronco erguido, hombros bajos, abdomen apretado.',
+			'Camina con pasos cortos y regulares.',
+			'Deja las bolsas doblando las rodillas.'
+		],
+		breathing: EVEN,
+		mistakes: ['Redondear la espalda al coger las bolsas', 'Encoger los hombros']
+	},
+	'haussement-cabas': {
+		name: 'Encogimiento de hombros con bolsas',
+		steps: [
+			'De pie, una bolsa de la compra en cada mano, brazos estirados.',
+			'Sube los hombros hacia las orejas.',
+			'Aguanta un segundo arriba.',
+			'Baja despacio.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Girar los hombros', 'Doblar los codos']
+	},
+	'mollets-cabas': {
+		name: 'Elevación de talones con bolsas',
+		steps: [
+			'De pie, una bolsa de la compra en cada mano, brazos estirados.',
+			'Sube sobre las puntas de los pies.',
+			'Aguanta un segundo arriba.',
+			'Baja despacio los talones.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Irte hacia delante', 'Bajar de golpe']
+	},
+	'presse-livre': {
+		name: 'Empuje de un libro entre las palmas',
+		steps: [
+			'De pie, aprieta un libro grueso entre las palmas, delante del pecho.',
+			'Mantén la presión y empuja el libro hacia delante.',
+			'Aguanta un segundo, brazos casi estirados.',
+			'Vuelve despacio sin aflojar las palmas.'
+		],
+		breathing: PUSH,
+		mistakes: ['Aflojar la presión', 'Encoger los hombros']
+	},
+	'fente-glissee': {
+		name: 'Zancada deslizante con toalla',
+		steps: [
+			'En un suelo que resbale, apoya la punta de un pie en una toalla.',
+			'Desliza ese pie hacia atrás doblando la otra rodilla.',
+			'Baja sin apoyar la rodilla, tronco erguido.',
+			'Empuja con el pie delantero para traer la toalla.'
+		],
+		breathing: LOWER,
+		mistakes: ['Cargar todo el peso en la toalla', 'Dejar que la rodilla delantera se meta']
+	},
+	'genoux-glisses': {
+		name: 'Rodillas al pecho sobre toalla',
+		steps: [
+			'Apoya las manos en el suelo y las puntas de los pies en una toalla.',
+			'Aprieta el abdomen, cuerpo alineado.',
+			'Desliza las rodillas hacia el pecho.',
+			'Empuja los pies hacia atrás sin arquear la espalda.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arquear la zona lumbar', 'Adelantar los hombros más allá de las manos']
+	},
+	'charniere-balai': {
+		name: 'Bisagra de cadera con palo de escoba',
+		steps: [
+			'De pie, apoya un palo de escoba en la parte alta de la espalda.',
+			'Dobla apenas las rodillas.',
+			'Lleva la cadera atrás e inclina el tronco, espalda plana.',
+			'Aprieta los glúteos para subir.'
+		],
+		breathing: LOWER,
+		mistakes: ['Redondear la espalda', 'Apoyar el palo en la nuca']
+	},
+	'squat-balai': {
+		name: 'Sentadilla con palo sobre la cabeza',
+		steps: [
+			'De pie, sujeta un palo de escoba con los brazos arriba, manos separadas.',
+			'Mantén los brazos estirados sobre la cabeza.',
+			'Baja en sentadilla, talones en el suelo.',
+			'Sube sin dejar que el palo se vaya hacia delante.'
+		],
+		breathing: LOWER,
+		mistakes: ['Dejar caer los brazos hacia delante', 'Levantar los talones']
+	},
+	'passage-balai': {
+		name: 'Movilidad de hombros con palo',
+		steps: [
+			'De pie, sujeta un palo de escoba delante, manos muy separadas.',
+			'Sube los brazos estirados por encima de la cabeza.',
+			'Llega tan lejos como puedas sin dolor.',
+			'Baja despacio por delante.'
+		],
+		breathing: CALM,
+		mistakes: ['Juntar demasiado las manos', 'Arquear la zona lumbar']
+	},
+	'inclinaison-balai': {
+		name: 'Inclinaciones laterales con palo',
+		steps: [
+			'De pie, sujeta un palo de escoba sobre la cabeza, manos separadas.',
+			'Inclina el tronco hacia un lado, sin ir hacia delante.',
+			'Vuelve al centro.',
+			'Inclínate hacia el otro lado.'
+		],
+		breathing: CALM,
+		mistakes: ['Inclinarte hacia delante', 'Sacar demasiado la cadera']
 	}
 };

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { build, heading, noOverflow } from './helpers.ts';
+import { announced, build, counter, exercises, heading, noOverflow, wholeList } from './helpers.ts';
 import { history, localDay } from './history.ts';
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true });
@@ -28,7 +28,7 @@ async function start(page: Page, ready = button(page, 'Série faite')) {
 test('Aujourd’hui : une seule action principale, et la reprise montre où on en est', async ({ page }) => {
 	await restore(page);
 	const main = page.getByRole('main');
-	expect(await main.locator('.btn-primary').count()).toBe(1);
+	await expect(main.locator('.btn-primary')).toHaveCount(1);
 	await start(page);
 	await button(page, 'Série faite').click();
 	const place = (await page.getByText(/^Exercice \d+ sur \d+$/).textContent())!;
@@ -37,7 +37,7 @@ test('Aujourd’hui : une seule action principale, et la reprise montre où on e
 	await expect(card).toContainText('Force 1');
 	await expect(card).toContainText(place);
 	await expect(card).toContainText(/environ \d+ min restantes/);
-	expect(await main.locator('.btn-primary').count()).toBe(1);
+	await expect(main.locator('.btn-primary')).toHaveCount(1);
 	// La reprise d'abord, les séances courtes ensuite.
 	const short = main.getByRole('heading', { name: 'Séances courtes' });
 	expect((await card.boundingBox())!.y).toBeLessThan((await short.boundingBox())!.y);
@@ -79,33 +79,33 @@ test('exercices : les raccourcis s’ajoutent, comptent, et se retirent d’un g
 	await build(page, { conditions: ['Genou'], equipment: ['Haltères'] });
 	await page.goto('/exercices');
 	const list = page.getByRole('main').getByRole('listitem');
-	const count = page.getByRole('status').filter({ hasText: /exercices?$/ });
+	const count = counter(page);
 	await expect(list.first()).toBeVisible();
-	const total = await list.count();
-	expect(total).toBeGreaterThan(40);
-	await expect(count).toHaveText(`${total} exercices`);
+	const total = await announced(page);
+	expect(total).toBeGreaterThan(400);
+	await wholeList(page);
 	await expect(page.getByRole('searchbox')).toHaveCount(0);
 	let before = total;
 	for (const name of ['Sans matériel', 'Assis', 'Mobilité']) {
 		await button(page, name).click();
 		await expect(button(page, name)).toHaveAttribute('aria-pressed', 'true');
-		await expect(list).not.toHaveCount(before);
-		before = await list.count();
-		await expect(count).toHaveText(before > 1 ? `${before} exercices` : `${before} exercice`);
+		await expect(count).not.toHaveText(exercises(before));
+		before = await announced(page);
+		await wholeList(page);
 	}
 	expect(before).toBeGreaterThan(0);
 	// Un raccourci ne ramène jamais un exercice écarté pour la santé.
 	await expect(page.getByRole('main').getByRole('list')).not.toContainText('Squat sauté');
 	await noOverflow(page, 'raccourcis');
 	for (const name of ['Sans matériel', 'Assis', 'Mobilité']) await button(page, name).click();
-	await expect(list).toHaveCount(total);
+	await expect(count).toHaveText(exercises(total));
 	// Un filtre du volet se retire sans rouvrir le volet.
 	await page.getByText('Filtres', { exact: true }).click();
 	await page.getByText('Cardio', { exact: true }).click();
 	await page.getByText('Filtres', { exact: true }).click();
-	await expect(list).not.toHaveCount(total);
+	await expect(count).not.toHaveText(exercises(total));
 	await button(page, 'Retirer le filtre Cardio').click();
-	await expect(list).toHaveCount(total);
+	await expect(count).toHaveText(exercises(total));
 });
 
 test('progrès : la semaine d’abord, puis l’exercice choisi ou une explication', async ({ page }) => {

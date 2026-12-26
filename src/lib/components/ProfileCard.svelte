@@ -5,6 +5,7 @@
 	import type { Profile } from '#lib/engine/types.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
+	import { conditionText } from '#lib/i18n/side.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
 	import { units } from '#lib/state/units.svelte.ts';
@@ -41,7 +42,7 @@
 		[
 			'sante',
 			[
-				profile.health.conditions.map((item) => t.conditions[item]).join(', ') || t.manage.healthNone,
+				profile.health.conditions.map((item) => conditionText(item, profile.health)).join(', ') || t.manage.healthNone,
 				...(profile.health.clearedOn ? [t.manage.cleared] : [])
 			]
 		]

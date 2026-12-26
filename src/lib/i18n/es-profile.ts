@@ -66,6 +66,8 @@ export const esProfile: ProfileMessages = {
 		'amputation-jambe': 'Amputación de una pierna',
 		hemiplegie: 'Un lado débil o paralizado (hemiplejia)'
 	},
+	sides: { gauche: 'Izquierda', droite: 'Derecha', deux: 'Los dos' },
+	sided: (joint: string, side: 'gauche' | 'droite') => `${joint} (${side === 'gauche' ? 'izquierda' : 'derecha'})`,
 	manage: {
 		cancel: 'Cancelar',
 		edit: 'Editar',

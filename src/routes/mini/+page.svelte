@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Banner from '#lib/components/Banner.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
-	import { catalog, findExercise } from '#lib/data/catalog.ts';
+	import { core as catalog, findExercise } from '#lib/data/catalog.ts';
 	import { assess } from '#lib/engine/assess.ts';
 	import { MINI_MINUTES, MINI_PLACES, isSession, miniSession, type MiniMinutes, type MiniPlace } from '#lib/engine/mini.ts';
 	import { exerciseText } from '#lib/i18n/catalog.ts';
@@ -9,6 +9,8 @@
 	import { dailyText } from '#lib/i18n/daily.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { programText } from '#lib/i18n/program.ts';
+	import { sideText } from '#lib/i18n/side.ts';
+	import { contextFor } from '#lib/engine/player.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { go } from '#lib/shell.svelte.ts';
 	import { unlock } from '#lib/player/cues.ts';
@@ -49,7 +51,7 @@
 	const start = async () => {
 		if (!profile || !mini) return;
 		unlock();
-		await player.startMini(profile, mini, { find: findExercise, logs: [], longest: 60 });
+		await player.startMini(profile, mini, contextFor(profile, now, findExercise));
 		await go('/seance');
 	};
 </script>
@@ -95,7 +97,7 @@
 						</span>
 						<span class="min-w-0 flex-1 px-4 py-2">
 							<strong class="block leading-snug">{exerciseText(exercise.id).name}</strong>
-							<span class="text-sm text-mark">{programText().set.line(item)}{exercise.unilateral ? ` ${programText().set.perSide}` : ''}</span>
+							<span class="text-sm text-mark">{programText().set.line(item)}{` ${sideText(exercise, profile, now)}`}</span>
 						</span>
 					</a>
 				</li>

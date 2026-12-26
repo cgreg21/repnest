@@ -3,14 +3,15 @@ import { catalog, findExercise } from '../../src/lib/data/catalog.ts';
 import { assess } from '../../src/lib/engine/assess.ts';
 import { isLoaded } from '../../src/lib/engine/dose.ts';
 import { checkExercise } from '../../src/lib/engine/health.ts';
-import { LOADS, suggestLoad } from '../../src/lib/engine/load.ts';
+import { loadOf, LOADS, suggestLoad } from '../../src/lib/engine/load.ts';
+import { isMakeshift } from '../../src/lib/engine/select.ts';
 import type { Item } from '../../src/lib/engine/program-types.ts';
 import type { Profile } from '../../src/lib/engine/types.ts';
 import { loadIn } from '../../src/lib/units.ts';
 import { born, person, random, TODAY } from './people.ts';
 import { profileOf, randomProfile } from './program.ts';
 
-const loaded = catalog.filter((exercise) => LOADS[exercise.id]);
+const loaded = catalog.filter((exercise) => loadOf(exercise));
 const itemOf = (id: string, extra: Partial<Item> = {}): Item => ({
 	exerciseId: id, sets: 3, unit: findExercise(id)!.measure === 'repetitions' ? 'reps' : 'secondes', amount: [10, 15], rest: 60, reserve: 2, ...extra
 });
@@ -19,12 +20,17 @@ const kilos = (id: string, extra: Partial<Profile> = {}, item: Partial<Item> = {
 
 describe('poids proposés', () => {
 	test('chaque exercice avec charge a son repère, et une prise qui va avec son matériel', () => {
-		expect(Object.keys(LOADS).sort()).toEqual(catalog.filter(isLoaded).map(({ id }) => id).sort());
-		for (const { id, equipment } of loaded) {
-			const hold = LOADS[id]![2];
-			const needed = { un: 'halteres', deux: 'halteres', kettlebell: 'kettlebell', barre: 'barre-banc', machine: 'machines', sac: undefined }[hold];
+		expect(loaded.map(({ id }) => id)).toEqual(catalog.filter(isLoaded).map(({ id }) => id));
+		expect(Object.keys(LOADS).filter((id) => !findExercise(id))).toEqual([]);
+		for (const exercise of loaded) {
+			const { id, equipment } = exercise;
+			const hold = loadOf(exercise)![2];
+			const needed = ({ un: 'halteres', deux: 'halteres', kettlebell: 'kettlebell', barre: 'barre-banc', machine: 'machines' } as const)[hold as 'un'];
 			if (needed) expect(equipment, id).toContain(needed);
-			else expect(equipment, id).toEqual([]);
+			else {
+				expect(equipment, id).toEqual([]);
+				expect(isMakeshift(exercise), id).toBe(true);
+			}
 		}
 	});
 

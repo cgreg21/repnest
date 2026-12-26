@@ -1,4 +1,4 @@
-import { catalog } from '#lib/data/catalog.ts';
+import { core as catalog } from '#lib/data/catalog.ts';
 import { db } from '#lib/db/index.ts';
 import { basisOf } from '#lib/engine/basis.ts';
 import { ageOn } from '#lib/engine/dates.ts';

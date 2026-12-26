@@ -17,6 +17,8 @@
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { programText } from '#lib/i18n/program.ts';
+	import { sideText } from '#lib/i18n/side.ts';
+	import { contextFor } from '#lib/engine/player.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { unlock } from '#lib/player/cues.ts';
 	import { go } from '#lib/shell.svelte.ts';
@@ -77,7 +79,7 @@
 	const start = async () => {
 		if (!profile || !custom || !built) return;
 		unlock();
-		await player.startCustom(profile, custom, built.content, { find: findExercise, logs: plan.logs, longest: 60 });
+		await player.startCustom(profile, custom, built.content, contextFor(profile, now, findExercise, plan.logs));
 		await go('/seance');
 	};
 	let dialog = $state<HTMLDialogElement>();
@@ -159,7 +161,7 @@
 					</span>
 					<span class="min-w-0 flex-1 px-4 py-2">
 						<strong class="block leading-snug">{name}</strong>
-						<span class="text-sm text-mark">{set.line(item)}{exercise.unilateral ? ` ${set.perSide}` : ''}</span>
+						<span class="text-sm text-mark">{set.line(item)}{` ${sideText(exercise, profile, now)}`}</span>
 					</span>
 				</a>
 				{#if row.reasons.length}<div class="px-4 pb-2 text-sm"><Reasons reasons={row.reasons} /></div>{/if}

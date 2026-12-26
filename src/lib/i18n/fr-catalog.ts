@@ -4,6 +4,8 @@ import type { Kind } from '../state/filters.svelte.ts';
 import type { Level } from '../engine/types.ts';
 import type { Muscle } from '../silhouette/types.ts';
 import { exercises } from './fr-exercises.ts';
+import { frVariants } from './fr-variants.ts';
+import { withVariants } from './variants.ts';
 
 const muscles: Record<Muscle, string> = {
 	pectoraux: 'Pectoraux',
@@ -55,7 +57,12 @@ const props: Record<Prop, string> = {
 	sac: 'Sac à dos',
 	support: 'Banc ou chaise bien calée',
 	appui: 'Appui solide : plan de travail ou mur',
-	coussin: 'Coussin ferme ou serviette roulée'
+	coussin: 'Coussin ferme ou serviette roulée',
+	bouteilles: 'Bouteilles d’eau pleines, bien fermées',
+	bidon: 'Bidon d’eau de 5 litres, avec poignée',
+	cabas: 'Deux sacs de courses solides',
+	balai: 'Manche à balai',
+	livre: 'Gros livre'
 };
 const wheelchair = 'Ton fauteuil, freins serrés';
 const levels: Record<Level, string> = { 1: 'Débutant', 2: 'Intermédiaire', 3: 'Avancé' };
@@ -101,6 +108,10 @@ const notes: Record<Note, string> = {
 	'deux-jambes': 'Cet exercice demande de te servir de tes deux jambes.',
 	'jambe-valide': 'Fais-le avec ta jambe valide. L’autre travaille aussi si elle bouge sans douleur.',
 	'installe-toi': 'Installe-toi lentement, avec quelqu’un à côté si besoin.',
+	'bras-gauche-seul': 'Fais-le seulement avec le bras gauche. Laisse le droit au repos.',
+	'bras-droit-seul': 'Fais-le seulement avec le bras droit. Laisse le gauche au repos.',
+	'jambe-gauche-seule': 'Fais travailler seulement la jambe gauche. Laisse la droite au repos.',
+	'jambe-droite-seule': 'Fais travailler seulement la jambe droite. Laisse la gauche au repos.',
 	'tourne-sans-elan': 'Tourne peu et lentement, sans élan.',
 	'tourne-sans-forcer': 'Tourne peu et lentement, sans jamais forcer.',
 	'incline-peu': 'Incline-toi peu et lentement, sans élan.',
@@ -118,7 +129,7 @@ const notes: Record<Note, string> = {
 
 /** Textes du catalogue. */
 export const frCatalog = {
-	exercises,
+	exercises: withVariants(exercises, frVariants),
 	muscles,
 	categories,
 	kinds,
@@ -186,6 +197,11 @@ export const frCatalog = {
 	variants: 'Varier',
 	easier: 'Plus facile',
 	harder: 'Plus difficile',
+	versions: 'Autres façons de le faire',
+	versionsText: 'Le même mouvement, avec un autre rythme, une autre amplitude ou un autre appui.',
+	allVersions: 'Exercices de base et variantes',
+	versionNames: { base: 'Exercices de base', variante: 'Variantes seulement' },
+	version: 'Version',
 	alternatives: 'Pour le remplacer',
 	noAlternative: 'Aucune alternative sûre avec ton matériel.',
 	unilateral: 'Un côté après l’autre',

@@ -27,6 +27,7 @@
 		EQUIPMENT,
 		GOALS,
 		isAid,
+		isPaired,
 		JOINTS,
 		LEVELS,
 		LIMBS,
@@ -34,9 +35,13 @@
 		PROPORTIONS,
 		SCREENING,
 		SEXES,
+		SIDES,
 		type Condition,
 		type Health,
-		type ScreeningQuestion
+		type Joint,
+		type PairedJoint,
+		type ScreeningQuestion,
+		type Side
 	} from '#lib/engine/types.ts';
 	import { healthText } from '#lib/i18n/health.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
@@ -209,6 +214,22 @@
 	}
 	function toggle<T>(list: readonly T[] | undefined, item: T): T[] {
 		return list?.includes(item) ? list.filter((other) => other !== item) : [...(list ?? []), item];
+	}
+
+	const pickSide = (joint: PairedJoint, side: Side | undefined) => {
+		const { [joint]: _old, ...others } = draft!.health.sides ?? {};
+		updateHealth({ sides: side ? { ...others, [joint]: side } : others });
+	};
+	/** Toucher un point de la silhouette : ce côté s'ajoute ou s'enlève, l'autre ne change pas. */
+	function pickSpot(joint: Joint, side: Side | undefined) {
+		const { conditions, sides } = draft!.health;
+		if (!side || !isPaired(joint)) return updateHealth({ conditions: toggle(conditions, joint) });
+		const { [joint]: known, ...others } = sides ?? {};
+		const sore = SIDES.filter((item) => (conditions.includes(joint) && (!known || known === item)) !== (item === side));
+		updateHealth({
+			conditions: sore.length > 0 ? [...new Set([...conditions, joint])] : conditions.filter((item) => item !== joint),
+			sides: sore.length === 1 ? { ...others, [joint]: sore[0]! } : others
+		});
 	}
 
 	function answer(value: boolean) {
@@ -550,9 +571,12 @@
 							sex={draft.sex}
 							selected={draft.health.conditions}
 							label={t.form.joints}
-							inputs="condition-"
+							sides={draft.health.sides}
+							marks={t.sides}
+							onpick={pickSpot}
 						/>
 					</div>
+					<p class="text-sm text-muted">{t.form.sideText}</p>
 					{@render conditions(asked.filter((item) => (JOINTS as readonly string[]).includes(item)))}
 				{:else if step === 'general'}
 					{@render conditions(asked.filter((item) => !([...JOINTS, ...LIMBS] as readonly string[]).includes(item) && !isAid(item)))}
@@ -699,6 +723,22 @@
 				/>
 				{t.conditions[value]}
 			</label>
+			{#if isPaired(value) && draft?.health.conditions.includes(value)}
+				<fieldset class="appear -mt-1 grid grid-cols-3 gap-2">
+					<legend class="sr-only">{t.conditions[value]}{i18n.t.colon} {t.form.whichSide}</legend>
+					{#each [...SIDES, 'deux'] as const as side (side)}
+						<label class="tab">
+							<input
+								type="radio"
+								name="side-{value}"
+								class="sr-only"
+								checked={(draft.health.sides?.[value] ?? 'deux') === side}
+								onchange={() => pickSide(value, side === 'deux' ? undefined : side)}
+							/>{t.sides[side]}
+						</label>
+					{/each}
+				</fieldset>
+			{/if}
 		{/each}
 	</fieldset>
 {/snippet}

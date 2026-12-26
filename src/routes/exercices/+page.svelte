@@ -43,10 +43,11 @@
 	/** « Assis » et « Mobilité » ont déjà leur raccourci. */
 	const kinds = KINDS.filter((value) => value !== 'assis' && value !== 'mobilite');
 	const matches = (item: Exercise) => {
-		const { category, muscle, equipment, place, level } = filters.values;
+		const { category, muscle, equipment, place, level, version } = filters.values;
 		return (
 			filters.allows(item) &&
 			(!category || isKind(item, category)) &&
+			(!version || (version === 'variante') === (item.variantOf !== undefined)) &&
 			// Des filtres laissés par l'affichage avancé ne doivent rien cacher en affichage simple.
 			(!settings.advanced ||
 				((!muscle || item.primary.includes(muscle) || item.secondary.includes(muscle)) &&
@@ -60,9 +61,10 @@
 	const shown = $derived(sorted[group].filter(matches));
 	/** Filtres du volet en service, chacun retiré d'un geste sans rouvrir le volet. */
 	const chosen = $derived.by(() => {
-		const { category, muscle, equipment, place, level } = filters.values;
+		const { category, muscle, equipment, place, level, version } = filters.values;
 		const list: [keyof typeof filters.values, string][] = [];
 		if (category) list.push(['category', t.kinds[category]]);
+		if (version) list.push(['version', t.versionNames[version]]);
 		if (settings.advanced) {
 			if (muscle) list.push(['muscle', t.muscles[muscle]]);
 			if (equipment) list.push(['equipment', equipment === 'aucun' ? t.noEquipment : labels.equipment[equipment]]);
@@ -108,6 +110,13 @@
 					</label>
 				{/each}
 			</fieldset>
+			<label>
+				<span class="mb-1 block text-sm text-muted">{t.version}</span>
+				<select class="field" bind:value={filters.values.version}>
+					<option value="">{t.allVersions}</option>
+					{#each ['base', 'variante'] as const as value (value)}<option {value}>{t.versionNames[value]}</option>{/each}
+				</select>
+			</label>
 			{#if settings.advanced}
 				<label>
 					<span class="mb-1 block text-sm text-muted">{t.muscle}</span>

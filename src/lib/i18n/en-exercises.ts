@@ -4802,5 +4802,434 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: CALM,
 		mistakes: ['Pulling on the other person’s shoulder', 'Arching your lower back']
+	},
+	'squat-sac': {
+		name: 'Squat hugging a backpack',
+		steps: [
+			'Fill a backpack and hug it to your chest.',
+			'Place your feet shoulder-width apart.',
+			'Send your hips back and down, as if to sit.',
+			'Push through your whole foot to stand up.'
+		],
+		breathing: LOWER,
+		mistakes: ['Letting your knees cave in', 'Lifting your heels']
+	},
+	'souleve-roumain-sac': {
+		name: 'Romanian deadlift with a backpack',
+		steps: [
+			'Stand holding a filled backpack by its handle, with both hands.',
+			'Push your hips back and let your torso tip forward, back flat.',
+			'Lower the bag along your legs.',
+			'Squeeze your glutes to stand up.'
+		],
+		breathing: LOWER,
+		mistakes: ['Rounding your back', 'Bending your knees as in a squat']
+	},
+	'rowing-sac': {
+		name: 'Bent-over row with a backpack',
+		steps: [
+			'Stand holding a filled backpack by its handle, with both hands.',
+			'Bend your knees a little and tip your torso forward, back flat.',
+			'Pull the bag to your belly, elbows along your body.',
+			'Lower slowly until your arms are straight.'
+		],
+		breathing: PULL,
+		mistakes: ['Rounding your back', 'Standing up with each pull']
+	},
+	'curl-sac': {
+		name: 'Biceps curl with a backpack',
+		steps: [
+			'Stand holding a filled backpack by its handle, with both hands.',
+			'Keep your elbows close to your body.',
+			'Bend your arms up to your chest.',
+			'Lower over two seconds.'
+		],
+		breathing: LIFT,
+		mistakes: ['Swinging your torso', 'Moving your elbows forward']
+	},
+	'developpe-sac': {
+		name: 'Shoulder press with a backpack',
+		steps: [
+			'Stand holding a filled backpack by its sides, in front of your shoulders.',
+			'Squeeze your glutes and belly.',
+			'Push the bag overhead.',
+			'Lower slowly to your shoulders.'
+		],
+		breathing: PUSH,
+		mistakes: ['Arching your lower back', 'Poking your head forward under the bag']
+	},
+	'extension-triceps-sac': {
+		name: 'Triceps extension with a backpack',
+		steps: [
+			'Stand holding a light backpack by its sides, above your head.',
+			'Bend your elbows to lower it behind your neck.',
+			'Keep your elbows pointing to the ceiling.',
+			'Straighten your arms without moving your shoulders.'
+		],
+		breathing: 'Breathe in on the way down, breathe out as you straighten your arms.',
+		mistakes: ['Flaring your elbows', 'Arching your lower back']
+	},
+	'developpe-sol-sac': {
+		name: 'Floor press with a backpack',
+		steps: [
+			'Lie on your back, feet flat, with the bag above your chest.',
+			'Hold it by the sides, zipped up and well balanced.',
+			'Lower until your elbows gently touch the floor.',
+			'Push the bag back up to the ceiling.'
+		],
+		breathing: PUSH,
+		mistakes: ['Dropping your elbows onto the floor', 'Using a bag that is not zipped up']
+	},
+	'curl-bouteilles': {
+		name: 'Water bottle biceps curl',
+		steps: [
+			'Stand with a full bottle in each hand, arms straight.',
+			'Keep your elbows close to your body.',
+			'Bend your arms up to your chest.',
+			'Lower over two seconds.'
+		],
+		breathing: LIFT,
+		mistakes: ['Swinging your torso', 'Moving your elbows forward']
+	},
+	'elevations-laterales-bouteilles': {
+		name: 'Water bottle lateral raise',
+		steps: [
+			'Stand with a bottle in each hand, arms by your sides.',
+			'Raise your arms out to the sides, elbows barely bent.',
+			'Stop at shoulder height.',
+			'Lower slowly.'
+		],
+		breathing: LIFT,
+		mistakes: ['Shrugging your shoulders', 'Using momentum']
+	},
+	'elevations-frontales-bouteilles': {
+		name: 'Water bottle front raise',
+		steps: [
+			'Stand with a bottle in each hand, in front of your thighs.',
+			'Raise your straight arms in front of you.',
+			'Stop at shoulder height.',
+			'Lower slowly, without swinging.'
+		],
+		breathing: LIFT,
+		mistakes: ['Leaning back', 'Going higher than your shoulders']
+	},
+	'developpe-epaules-bouteilles': {
+		name: 'Water bottle shoulder press',
+		steps: [
+			'Stand with a bottle in each hand, at shoulder height.',
+			'Squeeze your glutes and belly.',
+			'Push the bottles overhead.',
+			'Lower slowly to your shoulders.'
+		],
+		breathing: PUSH,
+		mistakes: ['Arching your lower back', 'Poking your head forward']
+	},
+	'oiseau-bouteilles': {
+		name: 'Water bottle reverse fly',
+		steps: [
+			'Stand with a bottle in each hand, torso tipped forward, back flat.',
+			'Let your arms hang, elbows barely bent.',
+			'Open your arms to the sides, squeezing your shoulder blades.',
+			'Lower slowly.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Rounding your back', 'Throwing your arms']
+	},
+	'rowing-penche-bouteilles': {
+		name: 'Water bottle bent-over row',
+		steps: [
+			'Stand with a bottle in each hand, knees slightly bent.',
+			'Tip your torso forward, back flat, arms hanging.',
+			'Pull your elbows back, along your body.',
+			'Lower without rounding your back.'
+		],
+		breathing: PULL,
+		mistakes: ['Rounding your back', 'Standing up with each pull']
+	},
+	'kickback-bouteilles': {
+		name: 'Water bottle triceps kickback',
+		steps: [
+			'Torso tipped forward, back flat, a bottle in each hand.',
+			'Keep your elbows by your sides, bent at a right angle.',
+			'Straighten your arms behind you.',
+			'Return without moving your elbows.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Letting your elbows drop', 'Swinging your arms']
+	},
+	'extension-triceps-bouteille': {
+		name: 'Overhead water bottle extension',
+		steps: [
+			'Stand holding a tightly closed bottle with both hands, arms up.',
+			'Bend your elbows to lower it behind your neck.',
+			'Keep your elbows pointing to the ceiling.',
+			'Straighten your arms without moving your shoulders.'
+		],
+		breathing: 'Breathe in on the way down, breathe out as you straighten your arms.',
+		mistakes: ['Flaring your elbows', 'Arching your lower back']
+	},
+	'developpe-sol-bouteilles': {
+		name: 'Water bottle floor press',
+		steps: [
+			'Lie on your back, feet flat, bottles above your chest.',
+			'Lower until your elbows gently touch the floor.',
+			'Keep your elbows halfway between your body and your shoulders.',
+			'Push the bottles back up to the ceiling.'
+		],
+		breathing: PUSH,
+		mistakes: ['Dropping your elbows onto the floor', 'Flaring your elbows at shoulder height']
+	},
+	'curl-poignets-bouteilles': {
+		name: 'Water bottle wrist curl',
+		steps: [
+			'Sit with your forearms on your thighs, wrists past your knees.',
+			'Hold a bottle in each hand, palms up.',
+			'Raise your hands by bending only your wrists.',
+			'Lower slowly.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Lifting your forearms', 'Going too fast']
+	},
+	'fente-arriere-bouteilles': {
+		name: 'Reverse lunge with water bottles',
+		steps: [
+			'Stand with a bottle in each hand, arms by your sides.',
+			'Take a big step back.',
+			'Lower your back knee toward the floor, torso upright.',
+			'Push through your front foot to return.'
+		],
+		breathing: LOWER,
+		mistakes: ['Leaning your torso forward', 'Letting your front knee cave in']
+	},
+	'squat-presse-bouteilles': {
+		name: 'Squat and press with water bottles',
+		steps: [
+			'Stand with a bottle in each hand, in front of your shoulders.',
+			'Squat down, back straight, heels on the floor.',
+			'Stand up and push the bottles overhead.',
+			'Bring them back to your shoulders before the next squat.'
+		],
+		breathing: LOWER,
+		mistakes: ['Lifting your heels', 'Arching your lower back as you press']
+	},
+	'crunch-bouteille': {
+		name: 'Water bottle crunch',
+		steps: [
+			'On your back, feet flat, hold a bottle against your chest.',
+			'Keep your lower back on the floor.',
+			'Lift your shoulders by curling your upper back.',
+			'Lower slowly, neck long.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Pulling on your neck', 'Using momentum']
+	},
+	'rotation-russe-bouteille': {
+		name: 'Russian twist with a water bottle',
+		steps: [
+			'Sit on the floor, knees bent, heels down, a bottle in both hands.',
+			'Lean back a little, back long.',
+			'Turn your torso to bring the bottle to one side.',
+			'Go to the other side without slumping.'
+		],
+		breathing: CALM,
+		mistakes: ['Rounding your back', 'Moving only your arms']
+	},
+	'curl-assis-bouteilles': {
+		name: 'Seated water bottle curl',
+		steps: [
+			'Sit tall with a bottle in each hand, arms hanging.',
+			'Keep your elbows close to your body.',
+			'Bend your arms up to your chest.',
+			'Lower slowly.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Swinging your torso', 'Moving your elbows forward']
+	},
+	'elevations-assises-bouteilles': {
+		name: 'Seated water bottle lateral raise',
+		steps: [
+			'Sit tall with a bottle in each hand.',
+			'Raise your arms out to the sides.',
+			'Stop at shoulder height.',
+			'Lower slowly.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Shrugging your shoulders', 'Leaning to one side']
+	},
+	'developpe-epaules-assis-bouteilles': {
+		name: 'Seated water bottle shoulder press',
+		steps: [
+			'Sit tall with a bottle in each hand, near your shoulders.',
+			'Tighten your belly.',
+			'Push the bottles overhead.',
+			'Lower slowly.'
+		],
+		breathing: PUSH,
+		mistakes: ['Arching your lower back', 'Poking your head forward']
+	},
+	'triceps-assis-bouteille': {
+		name: 'Seated water bottle triceps extension',
+		steps: [
+			'Sit holding a tightly closed bottle with both hands, arms up.',
+			'Bend your elbows to lower it behind your neck.',
+			'Keep your elbows pointing to the ceiling.',
+			'Straighten your arms slowly.'
+		],
+		breathing: 'Breathe in on the way down, breathe out as you straighten your arms.',
+		mistakes: ['Flaring your elbows', 'Arching your lower back']
+	},
+	'squat-bidon': {
+		name: 'Water jug squat',
+		steps: [
+			'Hold a closed jug by the handle with both hands, close to your body.',
+			'Place your feet shoulder-width apart.',
+			'Send your hips back and down, as if to sit.',
+			'Push through your whole foot to stand up.'
+		],
+		breathing: LOWER,
+		mistakes: ['Letting your knees cave in', 'Lifting your heels']
+	},
+	'souleve-bidon': {
+		name: 'Water jug deadlift',
+		steps: [
+			'Place the jug between your feet, hip-width apart.',
+			'Push your hips back, back flat, and grab the handle with both hands.',
+			'Push into the floor to stand up.',
+			'Put the jug down by pushing your hips back.'
+		],
+		breathing: 'Breathe out as you stand up, breathe in on the way down.',
+		mistakes: ['Rounding your back', 'Pulling with your arms']
+	},
+	'rowing-bidon': {
+		name: 'One-arm water jug row',
+		steps: [
+			'One foot forward, one back, free hand resting on your thigh.',
+			'Tip your torso forward, back flat, the jug in your other hand.',
+			'Pull your elbow toward your hip.',
+			'Lower slowly, then switch arms after your set.'
+		],
+		breathing: PULL,
+		mistakes: ['Turning your torso', 'Rounding your back']
+	},
+	'porter-bidon': {
+		name: 'One-sided water jug carry',
+		steps: [
+			'Hold a jug in one hand, arm by your side.',
+			'Stand tall, shoulders level.',
+			'Walk with small steps, without leaning.',
+			'Switch hands halfway through.'
+		],
+		breathing: EVEN,
+		mistakes: ['Leaning toward the jug', 'Shrugging your shoulder']
+	},
+	'marche-cabas': {
+		name: 'Shopping bag carry',
+		steps: [
+			'Take a bag in each hand, equally heavy.',
+			'Stand tall, shoulders down, belly tight.',
+			'Walk with small, steady steps.',
+			'Put the bags down by bending your knees.'
+		],
+		breathing: EVEN,
+		mistakes: ['Rounding your back to pick up the bags', 'Shrugging your shoulders']
+	},
+	'haussement-cabas': {
+		name: 'Shopping bag shrug',
+		steps: [
+			'Stand with a shopping bag in each hand, arms straight.',
+			'Lift your shoulders toward your ears.',
+			'Hold for one second at the top.',
+			'Lower slowly.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Rolling your shoulders', 'Bending your elbows']
+	},
+	'mollets-cabas': {
+		name: 'Calf raise with shopping bags',
+		steps: [
+			'Stand with a shopping bag in each hand, arms straight.',
+			'Rise onto your toes.',
+			'Hold for one second at the top.',
+			'Lower your heels slowly.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Tipping forward', 'Dropping down fast']
+	},
+	'presse-livre': {
+		name: 'Book squeeze press',
+		steps: [
+			'Stand and squeeze a thick book between your palms, at your chest.',
+			'Keep the pressure and push the book in front of you.',
+			'Hold for one second, arms almost straight.',
+			'Bring it back slowly without relaxing your palms.'
+		],
+		breathing: PUSH,
+		mistakes: ['Releasing the pressure', 'Shrugging your shoulders']
+	},
+	'fente-glissee': {
+		name: 'Towel slide lunge',
+		steps: [
+			'On a slippery floor, place the toes of one foot on a towel.',
+			'Slide that foot back as you bend your other knee.',
+			'Lower without touching your knee down, torso upright.',
+			'Push through your front foot to bring the towel back.'
+		],
+		breathing: LOWER,
+		mistakes: ['Putting all your weight on the towel', 'Letting your front knee cave in']
+	},
+	'genoux-glisses': {
+		name: 'Towel slide knee tuck',
+		steps: [
+			'In a push-up position, place the toes of both feet on a towel.',
+			'Tighten your belly, body in one line.',
+			'Slide your knees toward your chest.',
+			'Push your feet back without arching your back.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arching your lower back', 'Moving your shoulders past your hands']
+	},
+	'charniere-balai': {
+		name: 'Broomstick hip hinge',
+		steps: [
+			'Stand with a broom handle across your upper back, held with both hands.',
+			'Bend your knees very slightly.',
+			'Push your hips back and tip your torso forward, back flat.',
+			'Squeeze your glutes to stand up.'
+		],
+		breathing: LOWER,
+		mistakes: ['Rounding your back', 'Resting the handle on your neck']
+	},
+	'squat-balai': {
+		name: 'Overhead squat with a broomstick',
+		steps: [
+			'Stand holding a broom handle overhead, hands wide apart.',
+			'Keep your arms straight above your head.',
+			'Squat down, heels on the floor.',
+			'Stand up without letting the handle drift forward.'
+		],
+		breathing: LOWER,
+		mistakes: ['Letting your arms fall forward', 'Lifting your heels']
+	},
+	'passage-balai': {
+		name: 'Broomstick shoulder mobility',
+		steps: [
+			'Stand holding a broom handle in front of you, hands very wide.',
+			'Raise your straight arms overhead.',
+			'Go as far as you can without pain.',
+			'Lower slowly in front of you.'
+		],
+		breathing: CALM,
+		mistakes: ['Holding your hands too close', 'Arching your lower back']
+	},
+	'inclinaison-balai': {
+		name: 'Broomstick side bends',
+		steps: [
+			'Stand holding a broom handle overhead, hands apart.',
+			'Lean your torso to one side, without tipping forward.',
+			'Come back to the center.',
+			'Lean to the other side.'
+		],
+		breathing: CALM,
+		mistakes: ['Leaning forward', 'Pushing your hip out too far']
 	}
 };

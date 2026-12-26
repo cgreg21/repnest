@@ -333,7 +333,7 @@ export const cardio: Exercise[] = [
 				{ hip: [-7, 46], torso: 15, arm: { to: [34, 3], end: 0 }, leg: { a: [-20, -165], end: -56 }, leg2: { a: [-162.5, -162.5], end: -68 } },
 				{ hip: [-8, 53], torso: 5, arm: { to: [34, 3], end: 0 }, leg: { a: [-100, -230], end: -140 }, leg2: { a: [-100, -230], end: -140 } }
 			],
-			loop(4, 0.22)
+			loop(4, 0.28)
 		)
 	}),
 	move('burpee', {

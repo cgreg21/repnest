@@ -1,6 +1,6 @@
 import type { Exercise } from '../data/types.ts';
 import { assess, type Assessment } from './assess.ts';
-import { adviceDose, isLoaded, itemSeconds, mobilityDose, STEADY, type DoseContext } from './dose.ts';
+import { adviceDose, isLoaded, itemSeconds, mobilityDose, isSteady, type DoseContext } from './dose.ts';
 import type { Note } from './health-rules.ts';
 import { safeExercises, type Reason } from './health.ts';
 import { margins, RAMP } from './program.ts';
@@ -45,7 +45,7 @@ export function boundsOf(exercise: Exercise, dose: Item, notes: ReadonlySet<Note
 	}
 	if (exercise.category !== 'cardio') return { sets, amount: { min: 10, max: notes.has('court') ? most : 120, step: 5 } };
 	const hard = exercise.intensity === 'elevee';
-	if (STEADY.includes(exercise.id)) {
+	if (isSteady(exercise) || exercise.dose?.sets === 1) {
 		// Un débutant alterne course et marche : jamais une longue course d'un coup.
 		return { sets, amount: hard && level === 1 ? { min: 30, max: most, step: 30 } : { min: 60, max: 3600, step: 60 } };
 	}
@@ -117,7 +117,7 @@ function surround(rows: readonly CustomRow[], options: ReturnType<typeof safeExe
 	const all = new Map(rows.map(({ exercise }) => [exercise.id, exercise]));
 	const worked = workOf(rows.map(({ item }) => item), (id) => all.get(id)!);
 	const open = options
-		.filter(({ exercise }) => !taken.has(exercise.id) && !isDuo(exercise) && exercise.level <= profile.level && isAvailable(exercise, profile))
+		.filter(({ exercise }) => !taken.has(exercise.id) && !exercise.variantOf && !isDuo(exercise) && exercise.level <= profile.level && isAvailable(exercise, profile))
 		.sort((a, b) => a.exercise.level - b.exercise.level || a.exercise.id.localeCompare(b.exercise.id));
 	const isEasy = (exercise: Exercise) => isTooEasy(exercise, profile, limits.age);
 	const calm = (measure: 'repetitions' | 'duree') =>
@@ -146,7 +146,7 @@ function surround(rows: readonly CustomRow[], options: ReturnType<typeof safeExe
 	if (ramps) warmup.push(ramp);
 
 	room = cool;
-	if (walk && rows.some(({ item }) => item.effort === 'soutenu' || STEADY.includes(item.exerciseId))) {
+	if (walk && rows.some(({ item, exercise }) => item.effort === 'soutenu' || isSteady(exercise))) {
 		cooldown.push({ exerciseId: walk.id, sets: 1, unit: 'secondes', amount: [60, 60], rest: 5, effort: 'leger' });
 		room -= 65;
 	}

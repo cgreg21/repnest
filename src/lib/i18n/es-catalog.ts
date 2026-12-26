@@ -1,5 +1,7 @@
 import type { Category } from '../data/types.ts';
 import { exercises } from './es-exercises.ts';
+import { esVariants } from './es-variants.ts';
+import { withVariants } from './variants.ts';
 import type { CatalogMessages } from './fr-catalog.ts';
 
 const categories: Record<Category, string> = {
@@ -11,7 +13,7 @@ const categories: Record<Category, string> = {
 };
 
 export const esCatalog: CatalogMessages = {
-	exercises,
+	exercises: withVariants(exercises, esVariants),
 	muscles: {
 		pectoraux: 'Pectorales',
 		dorsaux: 'Espalda',
@@ -56,7 +58,12 @@ export const esCatalog: CatalogMessages = {
 		sac: 'Mochila',
 		support: 'Banco o silla bien sujeta',
 		appui: 'Apoyo sólido: encimera o pared',
-		coussin: 'Cojín firme o toalla enrollada'
+		coussin: 'Cojín firme o toalla enrollada',
+		bouteilles: 'Botellas de agua llenas, bien cerradas',
+		bidon: 'Garrafa de agua de 5 litros, con asa',
+		cabas: 'Dos bolsas de la compra resistentes',
+		balai: 'Palo de escoba',
+		livre: 'Libro grueso'
 	},
 	wheelchair: 'Tu silla de ruedas, con los frenos puestos',
 	levels: { 1: 'Principiante', 2: 'Intermedio', 3: 'Avanzado' },
@@ -101,6 +108,10 @@ export const esCatalog: CatalogMessages = {
 		'deux-jambes': 'Este ejercicio exige usar las dos piernas.',
 		'jambe-valide': 'Hazlo con tu pierna hábil. La otra también trabaja si se mueve sin dolor.',
 		'installe-toi': 'Colócate despacio, con alguien al lado si hace falta.',
+		'bras-gauche-seul': 'Hazlo solo con el brazo izquierdo. Deja descansar el derecho.',
+		'bras-droit-seul': 'Hazlo solo con el brazo derecho. Deja descansar el izquierdo.',
+		'jambe-gauche-seule': 'Trabaja solo la pierna izquierda. Deja descansar la derecha.',
+		'jambe-droite-seule': 'Trabaja solo la pierna derecha. Deja descansar la izquierda.',
 		'tourne-sans-elan': 'Gira poco y despacio, sin impulso.',
 		'tourne-sans-forcer': 'Gira poco y despacio, sin forzar nunca.',
 		'incline-peu': 'Inclínate poco y despacio, sin impulso.',
@@ -174,6 +185,11 @@ export const esCatalog: CatalogMessages = {
 	variants: 'Variantes',
 	easier: 'Más fácil',
 	harder: 'Más difícil',
+	versions: 'Otras formas de hacerlo',
+	versionsText: 'El mismo movimiento, con otro ritmo, otro recorrido u otro apoyo.',
+	allVersions: 'Ejercicios base y variantes',
+	versionNames: { base: 'Ejercicios base', variante: 'Solo variantes' },
+	version: 'Versión',
 	alternatives: 'Para sustituirlo',
 	noAlternative: 'Ninguna alternativa segura con tu material.',
 	unilateral: 'Un lado y luego el otro',

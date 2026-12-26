@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { catalog, findExercise } from '../../src/lib/data/catalog.ts';
+import { core as catalog, findExercise } from '../../src/lib/data/catalog.ts';
 import type { Exercise } from '../../src/lib/data/types.ts';
 import { planCustom } from '../../src/lib/engine/custom.ts';
 import { safeExercises } from '../../src/lib/engine/health.ts';

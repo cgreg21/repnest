@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Condition } from '../engine/types.ts';
+	import { isPaired, type Condition, type Health, type Joint, type Side } from '../engine/types.ts';
 	import { jointSpots } from './map.ts';
 	import MuscleMap from './MuscleMap.svelte';
 	import type { Sex } from './types.ts';
@@ -8,25 +8,37 @@
 		label: string;
 		selected: readonly Condition[];
 		sex?: Sex;
-		/** Préfixe des cases à cocher : toucher un point coche la case correspondante. */
-		inputs: string;
+		sides: Health['sides'];
+		/** Lettres posées de chaque côté du dessin. */
+		marks: Record<Side, string>;
+		/** Un point touché. Les cases de la page font la même chose au clavier et au lecteur d'écran. */
+		onpick: (joint: Joint, side: Side | undefined) => void;
 	}
-	let { label, selected, sex = 'neutre', inputs }: Props = $props();
+	let { label, selected, sex = 'neutre', sides, marks, onpick }: Props = $props();
 	const spots = $derived(jointSpots(sex));
+	const isOn = (joint: Joint, side: Side | undefined) => {
+		const known = isPaired(joint) ? sides?.[joint] : undefined;
+		return selected.includes(joint) && (!known || known === side);
+	};
 </script>
 
 <div class="relative">
 	<MuscleMap side="dos" {sex} {label} />
 	{#each spots as spot, i (i)}
-		<label
-			for="{inputs}{spot.joint}"
+		<button
+			type="button"
+			tabindex="-1"
 			aria-hidden="true"
+			data-joint={spot.joint}
+			data-side={spot.side}
+			onclick={() => onpick(spot.joint, spot.side)}
 			class="spot"
-			data-on={selected.includes(spot.joint) ? '' : undefined}
+			data-on={isOn(spot.joint, spot.side) ? '' : undefined}
 			style:left="{spot.left}%"
 			style:top="{spot.top}%"
-		></label>
+		></button>
 	{/each}
+	<p aria-hidden="true" class="pointer-events-none absolute inset-x-1 bottom-0 flex justify-between text-xs text-muted"><span>{marks.gauche}</span><span>{marks.droite}</span></p>
 </div>
 
 <style>

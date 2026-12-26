@@ -12,6 +12,10 @@ Il déclare aussi la position du corps : `assis` (les jambes ne servent pas), `a
 
 Il déclare enfin les mains nécessaires (`une-main` : se fait aussi avec un seul bras ; `deux-mains`) et, au sol ou assis, les jambes nécessaires (`une-jambe`, `deux-jambes`). Le classement est relu à la main dans `src/lib/data/membres.ts` ; un exercice qui n’y figure pas demande deux mains et deux jambes.
 
+## Une douleur d’un seul côté
+
+Épaule, coude, poignet, hanche, genou et cheville peuvent être cochés à gauche, à droite ou des deux côtés. Si un seul côté fait mal, un exercice qui se fait d’un bras ou d’une jambe reste proposé, uniquement du côté sain ; tous les autres suivent la règle habituelle de l’articulation. Aucune facilité si les côtés douloureux diffèrent, ni avec un membre en moins, une hémiplégie, des béquilles ou un fauteuil roulant. **Cette règle est un choix de l’application, sans source, à faire relire.**
+
 ## Blocage avant tout programme
 
 Inspiré du questionnaire Q-AAP+ et des signes d’alerte du guide de la HAS ([has-guide](#has-guide)). Un seul « oui » bloque tout, jusqu’à la confirmation d’un accord médical :

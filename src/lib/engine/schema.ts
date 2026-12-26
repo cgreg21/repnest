@@ -10,11 +10,13 @@ import {
 	INTENSITIES,
 	LEVELS,
 	MATERNITY,
+	PAIRED,
 	PLACES,
 	POSTURES,
 	PROPORTIONS,
 	SCREENING,
 	SEXES,
+	SIDES,
 	STRAINS,
 	type ExerciseSafety,
 	type Profile
@@ -46,6 +48,7 @@ export const profileSchema: z.ZodMiniType<Profile> = z.object({
 		screening: z.partialRecord(z.enum(SCREENING), z.boolean()),
 		answeredOn: z.optional(day),
 		conditions: z.array(z.enum(CONDITIONS)),
+		sides: z.optional(z.partialRecord(z.enum(PAIRED), z.enum(SIDES))),
 		details: z.object({
 			'dos-alerte': flag,
 			'hypertension-stable': flag,

@@ -61,7 +61,7 @@ const distance = (a: Point, b: Point) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 
 const isTarget = (limb: LimbPose): limb is LimbTarget => 'to' in limb;
 
-function mirror(limb: LimbPose, bend: 1 | -1): LimbPose {
+export function mirrorLimb(limb: LimbPose, bend: 1 | -1): LimbPose {
 	const end = limb.end === undefined ? undefined : 180 - limb.end;
 	if (!isTarget(limb)) return { a: [180 - limb.a[0], 180 - limb.a[1]], end };
 	return { ...limb, to: [-limb.to[0], limb.to[1]], bend: -(limb.bend ?? bend) as 1 | -1, end };
@@ -120,8 +120,8 @@ export function buildSkeleton(pose: Pose, view: View, sex: Sex): Skeleton {
 	const { shoulder: sw, hip: hw } = flat ? BUILD[sex] : { shoulder: 0, hip: 0 };
 	const at = (origin: Point, dir: number, offset: number) => add(origin, polar(dir - 90, offset));
 
-	const arm2 = pose.arm2 ?? (flat ? mirror(pose.arm, -1) : pose.arm);
-	const leg2 = pose.leg2 ?? (flat ? mirror(pose.leg, 1) : pose.leg);
+	const arm2 = pose.arm2 ?? (flat ? mirrorLimb(pose.arm, -1) : pose.arm);
+	const leg2 = pose.leg2 ?? (flat ? mirrorLimb(pose.leg, 1) : pose.leg);
 	// De face, l'épaule monte et se rapproche du cou quand le bras se lève.
 	const shoulderAt = (side: 1 | -1, limb: LimbPose): Point => {
 		const root = at(shoulder, upperDir, side * sw);

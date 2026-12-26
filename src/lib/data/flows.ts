@@ -1,37 +1,21 @@
-/** Une posture, ou plusieurs par ordre de préférence : la première qui convient à la personne est gardée. */
-export interface FlowStep {
-	ids: readonly string[];
-	/** 1 : essentielle. 2 et 3 : ajoutées s'il reste du temps, dans cet ordre. */
-	rank: 1 | 2 | 3;
-	/** Exercice d'effort : travail puis repos, en plusieurs séries. Sinon, geste lent ou position tenue. */
-	effort?: true;
-}
-export const FLOW_KINDS = ['yoga', 'souplesse', 'renfo', 'cardio'] as const;
-export type FlowKind = (typeof FLOW_KINDS)[number];
-/** Séance guidée, dans l'ordre où elle se fait. */
-export interface FlowPlan {
-	/** Comment on se tient, dans l'ordre. On ne revient jamais à une position quittée. */
-	positions: readonly ('debout' | 'sol' | 'assis')[];
-	kind: FlowKind;
-	/** Proposée seulement à qui a un partenaire. */
-	duo?: true;
-	steps: readonly FlowStep[];
-	/** Détente finale, tenue plus longtemps. */
-	close: readonly string[];
-}
+import { type FlowPlan, step, work } from './flow-plan.ts';
+import { muscu, MUSCU_FLOWS } from './flows-muscu.ts';
+import { plus, PLUS_FLOWS } from './flows-plus.ts';
+
+export { FLOW_AREAS, FLOW_KINDS } from './flow-plan.ts';
+export type { FlowArea, FlowKind, FlowPlan, FlowPosition } from './flow-plan.ts';
 
 export const FLOWS = [
 	'reveil', 'yoga-debout', 'yoga-complet', 'dos', 'hanches', 'souplesse', 'soir', 'yoga-chaise', 'epaules',
 	'abdos', 'jambes-fessiers', 'haut-du-corps', 'corps-entier', 'renfo-assis', 'a-deux', 'cardio-doux', 'cardio-assis',
 	'yoga-matin', 'yoga-equilibre', 'jambes-souples', 'poitrine-ouverte', 'dos-assis', 'fessiers', 'gainage-debout',
-	'posture', 'stabilite', 'buste-assis', 'cardio-boxe', 'cardio-tonique', 'rythme-assis', 'etirements-duo'
+	'posture', 'stabilite', 'buste-assis', 'cardio-boxe', 'cardio-tonique', 'rythme-assis', 'etirements-duo',
+	...PLUS_FLOWS, ...MUSCU_FLOWS
 ] as const;
 export type FlowId = (typeof FLOWS)[number];
 
-const step = (rank: FlowStep['rank'], ...ids: string[]): FlowStep => ({ ids, rank });
-const work = (rank: FlowStep['rank'], ...ids: string[]): FlowStep => ({ ids, rank, effort: true });
-/** Vrai pour une séance de renforcement ou de cardio, avec des séries et du repos. */
-export const isEffortFlow = (id: FlowId) => ['renfo', 'cardio'].includes(flows[id].kind);
+/** Vrai pour une séance de musculation, de renforcement ou de cardio, avec des séries et du repos. */
+export const isEffortFlow = (id: FlowId) => ['muscu', 'renfo', 'cardio'].includes(flows[id].kind);
 
 /**
  * Ordre habituel d'un cours : mise en route, debout, au sol, puis détente. Voir docs/seance.md.
@@ -611,5 +595,7 @@ export const flows: Record<FlowId, FlowPlan> = {
 			step(3, 'rotation-thoracique')
 		],
 		close: ['savasana', 'papillon']
-	}
+	},
+	...plus,
+	...muscu
 };

@@ -24,7 +24,9 @@ const EMPTY = {
 	muscle: '' as Muscle | '',
 	equipment: '' as Equipment | 'aucun' | '',
 	place: '' as Place | '',
-	level: '' as `${Level}` | ''
+	level: '' as `${Level}` | '',
+	/** Exercices de base, ou leurs variantes. */
+	version: '' as 'base' | 'variante' | ''
 };
 
 /** Filtres de la page Exercices, gardés quand on revient d'une fiche. */

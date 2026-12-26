@@ -192,6 +192,8 @@ export const frQuestions = {
 		invalid: 'Vérifie la valeur saisie.',
 		body: 'Silhouette choisie',
 		joints: 'Articulations cochées sur la silhouette, vue de dos',
+		whichSide: 'de quel côté ?',
+		sideText: 'Montre de quel côté tu as mal : les exercices qui se font de l’autre côté restent possibles.',
 		noAid: 'Aucune aide',
 		saveError: 'Le profil n’a pas pu être enregistré. Vérifie l’espace libre, puis réessaie.'
 	}

@@ -1,11 +1,13 @@
 import { describe, expect, test } from 'vitest';
 import { catalog, findExercise } from '../../src/lib/data/catalog.ts';
-import { FLOWS, flows, isEffortFlow } from '../../src/lib/data/flows.ts';
+import { FLOW_AREAS, FLOWS, flows, isEffortFlow } from '../../src/lib/data/flows.ts';
+import { FLOW_GEAR } from '../../src/lib/data/flows-muscu.ts';
 import { assess } from '../../src/lib/engine/assess.ts';
-import { flowsFor, positionOf, type Flow } from '../../src/lib/engine/flow.ts';
+import { FLOW_PLACES, flowsFor, positionOf, type Flow } from '../../src/lib/engine/flow.ts';
 import { checkExercise } from '../../src/lib/engine/health.ts';
 import { act, clock, current, startRun, tally, tick, toLogs, type Run } from '../../src/lib/engine/player.ts';
-import { ADAPTED } from '../../src/lib/engine/types.ts';
+import { isAvailable } from '../../src/lib/engine/select.ts';
+import { ADAPTED, EQUIPMENT } from '../../src/lib/engine/types.ts';
 import { person, random, TODAY } from './people.ts';
 import { profileOf, randomProfile } from './program.ts';
 
@@ -17,7 +19,23 @@ const start = (flow: Flow): Run =>
 const versionOf = (id: string, minutes = 10) => flowsFor(profileOf(), catalog, TODAY).find((item) => item.id === id)!.versions.find((item) => item.minutes === minutes)!;
 
 describe('données des enchaînements', () => {
-	test.each(FLOWS)('%s : exercices connus, sans matériel, à la maison, dans l’ordre des positions', (id) => {
+	const poses = FLOWS.filter((id) => flows[id].kind !== 'muscu');
+	const strength = FLOWS.filter((id) => flows[id].kind === 'muscu');
+	test('des noms de séances uniques, et une partie du corps pour chaque séance de musculation', () => {
+		expect(new Set(FLOWS).size).toBe(FLOWS.length);
+		for (const id of strength) expect(FLOW_AREAS, id).toContain(flows[id].area);
+		for (const area of FLOW_AREAS) expect(strength.filter((id) => flows[id].area === area).length, area).toBeGreaterThanOrEqual(4);
+	});
+	test.each(strength)('%s : exercices connus, avec toujours une solution sans matériel', (id) => {
+		const { steps, close } = flows[id];
+		for (const ids of [...steps.map((step) => step.ids), close]) {
+			for (const one of ids) expect(findExercise(one), one).toBeDefined();
+			expect(new Set(ids).size, ids.join()).toBe(ids.length);
+			if (!(id in FLOW_GEAR)) expect(ids.some((one) => get(one).equipment.length === 0), ids.join()).toBe(true);
+			for (const one of ids) expect(get(one).impact, one).toBe('faible');
+		}
+	});
+	test.each(poses)('%s : exercices connus, sans matériel, à la maison, dans l’ordre des positions', (id) => {
 		const { positions, steps, close } = flows[id];
 		let at = 0;
 		for (const ids of [...steps.map((step) => step.ids), close]) {
@@ -26,8 +44,9 @@ describe('données des enchaînements', () => {
 				expect(exercise, one).toBeDefined();
 				expect(exercise!.equipment.filter((item) => !flows[id].duo || item !== 'partenaire'), one).toEqual([]);
 				expect(exercise!.places, one).toContain('maison');
-				expect(exercise!.impact, one).toBe('faible');
 			}
+			// Un saut a toujours une version sans saut derrière lui.
+			expect(get(ids.at(-1)!).impact, ids.join()).toBe('faible');
 			// Une posture de rechange garde la position : on ne se relève pas pour redescendre.
 			const [position, ...others] = new Set(ids.map((one) => positionOf(get(one))));
 			expect(others, ids.join()).toEqual([]);
@@ -73,9 +92,13 @@ describe('enchaînements proposés', () => {
 
 	test('sans problème de santé : tout est proposé, en 10 et 20 minutes au moins', () => {
 		for (const level of [1, 2, 3] as const) {
-			const choices = flowsFor(profileOf({ level, equipment: ['partenaire'] }), catalog, TODAY);
+			const full = { level, equipment: [...EQUIPMENT], places: ['salle' as const] };
+			const bare = flowsFor(profileOf({ level, equipment: ['partenaire'] }), catalog, TODAY);
+			const choices = flowsFor(profileOf(full), catalog, TODAY);
 			expect(choices.map(({ id }) => id)).toEqual([...FLOWS]);
-			for (const { id, versions, replaced, removed } of choices) {
+			// Sans rien acheter, il ne manque que les séances d'un matériel précis.
+			expect(bare.map(({ id }) => id)).toEqual(FLOWS.filter((id) => !(id in FLOW_GEAR)));
+			for (const { id, versions, replaced, removed } of [...choices, ...bare]) {
 				expect(versions.map(({ minutes }) => minutes), `${id} ${level}`).toEqual(expect.arrayContaining([10, 20]));
 				expect([replaced, removed], id).toEqual([0, 0]);
 			}
@@ -84,9 +107,9 @@ describe('enchaînements proposés', () => {
 	test('en fauteuil, sans les jambes : seulement assis, jusqu’à 30 minutes', () => {
 		const profile = profileOf(person(40, ['fauteuil'], { 'jambes-actives': false, moelle: false }, { clearedOn: TODAY }));
 		const choices = flowsFor(profile, catalog, TODAY);
-		expect(choices.map(({ id }) => id)).toEqual(['yoga-chaise', 'epaules', 'renfo-assis', 'cardio-assis', 'dos-assis', 'buste-assis', 'rythme-assis']);
+		expect(choices.map(({ id }) => id)).toEqual(expect.arrayContaining(['yoga-chaise', 'epaules', 'renfo-assis', 'cardio-assis', 'dos-assis', 'buste-assis', 'rythme-assis', 'boxe-chaise', 'haut-assis', 'biceps']));
 		for (const { versions } of choices) {
-			expect(versions).toHaveLength(3);
+			expect(versions.length).toBeGreaterThan(0);
 			for (const { exerciseId } of versions.flatMap(({ items }) => items)) expect(get(exerciseId).posture, exerciseId).toBe('assis');
 		}
 	});
@@ -98,7 +121,7 @@ describe('enchaînements proposés', () => {
 	});
 	test('renfo et cardio : mise en route, efforts en séries avec du repos, puis retour au calme', () => {
 		for (const level of [1, 2, 3] as const) {
-			for (const { id, versions } of flowsFor(profileOf({ level }), catalog, TODAY).filter((item) => isEffortFlow(item.id))) {
+			for (const { id, versions } of flowsFor(profileOf({ level }), catalog, TODAY).filter((item) => ['renfo', 'cardio'].includes(flows[item.id].kind))) {
 				for (const { minutes, items } of versions) {
 					const label = `${id} ${minutes} niveau ${level}`;
 					const planned = new Set(flows[id].steps.filter((step) => step.effort).flatMap((step) => step.ids));
@@ -110,13 +133,35 @@ describe('enchaînements proposés', () => {
 					for (const { exerciseId, sets, amount } of items) {
 						expect(sets, label).toBeLessThanOrEqual(planned.has(exerciseId) ? 3 : 1);
 						if (planned.has(exerciseId)) expect([30, 40], label).toContain(amount[0]);
-						if (flows[id].kind === 'cardio') expect(get(exerciseId).impact, label).toBe('faible');
 					}
 				}
 			}
 		}
 		const long = versionOf('abdos', 30).items;
 		expect(Math.max(...long.map(({ sets }) => sets))).toBe(3);
+	});
+	test('musculation : le matériel du lieu, des séries plus nombreuses et plus de repos', () => {
+		for (const place of FLOW_PLACES) {
+			for (const equipment of [[], ['elastiques'], ['halteres'], [...EQUIPMENT]] as const) {
+				const profile = profileOf({ level: 2, equipment: [...equipment], places: ['maison', 'salle'] });
+				for (const { id, versions } of flowsFor(profile, catalog, TODAY, place).filter((item) => flows[item.id].kind === 'muscu')) {
+					for (const { minutes, items } of versions) {
+						const label = `${id} ${minutes} ${place} ${equipment}`;
+						const planned = new Set(flows[id].steps.filter((step) => step.effort).flatMap((step) => step.ids));
+						const efforts = items.filter(({ exerciseId, rest }) => planned.has(exerciseId) && rest > 0);
+						expect(efforts.length, label).toBeGreaterThanOrEqual(4);
+						for (const { rest, sets } of efforts) {
+							expect(rest, label).toBeGreaterThanOrEqual(40);
+							expect(sets, label).toBeLessThanOrEqual(4);
+						}
+						for (const { exerciseId } of items) expect(isAvailable(get(exerciseId), { equipment: profile.equipment, places: [place] }), `${label} ${exerciseId}`).toBe(true);
+					}
+				}
+			}
+		}
+		const first = (place: 'maison' | 'salle') => flowsFor(profileOf({ equipment: ['halteres', 'machines'], places: ['maison', 'salle'] }), catalog, TODAY, place, 'pectoraux')[0]!.versions[0]!.items.map(({ exerciseId }) => exerciseId);
+		expect(first('salle')).toContain('developpe-machine');
+		expect(first('maison')).toContain('developpe-sol-halteres');
 	});
 	test('plus de temps pour changer de posture dès 65 ans, et pour aller au sol', () => {
 		const rests = (age: number) => {

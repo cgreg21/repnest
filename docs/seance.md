@@ -24,11 +24,14 @@ Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pa
 - **Chaque action est enregistrée aussitôt.** La séance reprend à la même série après une fermeture.
 - **L’accueil montre l’avancée réelle** : numéro de l’exercice, séries faites et temps restant estimé. Ce temps utilise le même calcul que la durée annoncée des séances ; il ne suit pas ton rythme du jour.
 - **Mini-séances** : sans matériel ni bruit ; au travail, jamais au sol. Elles évitent les zones des séances voisines et les gestes des jours précédents. Dès 65 ans, elles commencent par un exercice d’équilibre avec appui.
-- **Séances guidées** : 31 enchaînements (yoga, souplesse, renforcement, cardio) dans `src/lib/data/flows.ts`, en 10, 20 ou 30 minutes. On ne revient jamais à une position quittée.
+- **Séances guidées** : 161 enchaînements (musculation, renforcement, cardio, yoga, souplesse) dans `src/lib/data/flows.ts`, `flows-plus.ts` et `flows-muscu.ts`, en 10, 20 ou 30 minutes. Hors musculation, on ne revient jamais à une position quittée.
   - Une posture interdite par la santé est remplacée par une plus facile dans la même position, ou retirée. Si plus de la moitié change, l’enchaînement n’est pas proposé.
   - « À deux » n’apparaît qu’avec un partenaire dans le profil. Les deux personnes y font toujours le même geste au même moment : les exercices où l’une ne fait que tenir l’autre n’y sont pas.
   - Le temps en plus sert d’abord à ajouter des postures, puis à tenir plus longtemps, puis à refaire les essentielles. Une durée remplie à moins de 85 % n’est pas proposée.
   - Dans les séances de renforcement et de cardio, chaque exercice dure 30 à 40 s, suivi d’au moins 20 s de repos, 25 s dès 65 ans ou avec une aide pour marcher. Ces durées sont un choix de l’application.
+  - En musculation, chaque étape cite des exercices par ordre de préférence : barre et machines, haltères et kettlebell, élastiques, objets de la maison, puis sans rien. L’application garde le premier possible avec le matériel, le lieu, le niveau et la santé. Maison ou salle se choisit sur la page.
+  - En musculation : 30 à 40 s d’effort, au moins 40 s de repos, jusqu’à 4 séries, au moins 4 exercices d’effort, et un poids proposé pour commencer. Les séries se comptent en temps pour ne pas toucher le téléphone ; elles n’entrent pas dans les records. Choix de l’application.
+  - Un exercice avec saut a toujours une version sans saut derrière lui.
   - Une posture qui demande un effort se tient 30 s au plus. Avec certains problèmes de santé, c’est 15 s.
   - Les postures s’enchaînent seules, avec 10 s pour s’installer et 20 s pour passer au sol ; 5 s de plus dès 65 ans ou avec une aide pour marcher.
   - L’application ne promet ni moins de blessures ni une meilleure récupération : le même consensus [déconseille les étirements dans ce but][bayreuth].

@@ -17,6 +17,7 @@ test('séance de yoga : du choix à la fin, sans toucher le téléphone', async 
 	await build(page);
 	await page.getByRole('link', { name: /^Séances guidées/ }).click();
 	await expect(heading(page)).toHaveText('Séances guidées');
+	await page.getByText('Yoga', { exact: true }).click();
 	await page.getByRole('link', { name: /Yoga complet/ }).click();
 	await expect(heading(page)).toHaveText('Yoga complet');
 	const list = page.getByRole('list', { name: 'Contenu de la séance' });
@@ -56,10 +57,12 @@ test('séance d’abdos : exercices, consignes d’effort et fin avec les série
 	await page.goto('/');
 	await build(page);
 	await page.goto('/yoga');
-	for (const kind of ['Yoga', 'Souplesse', 'Renfo', 'Cardio']) await expect(page.getByRole('heading', { name: kind, exact: true })).toBeVisible();
-	await expect(page.getByRole('link', { name: /Cardio sans saut/ })).toBeVisible();
-	await noOverflow(page, 'liste');
-	await page.getByRole('link', { name: /^Abdos/ }).click();
+	for (const kind of ['Yoga', 'Souplesse', 'Cardio', 'Renfo']) {
+		await page.getByText(kind, { exact: true }).click();
+		await expect(page.getByRole('heading', { name: kind, exact: true })).toBeVisible();
+		await noOverflow(page, `liste ${kind}`);
+	}
+	await page.getByRole('link', { name: /^Abdos Ventre/ }).click();
 	await expect(heading(page)).toHaveText('Abdos');
 	await expect(page.getByText(/^\d+ exercices$/)).toBeVisible();
 	await page.getByText('Comment ça se passe').click();
@@ -74,6 +77,9 @@ test('en fauteuil : seulement des séances assises, dans son fauteuil', async ({
 	await page.goto('/');
 	await build(page, { aid: 'Fauteuil roulant', details: [[/bouger tes jambes/, 'Non'], [/moelle/, 'Non']] });
 	await page.goto('/yoga');
+	await expect(page.getByRole('heading', { name: 'Haut du corps', exact: true })).toBeVisible();
+	await expect(page.getByRole('main').getByText(/Au sol|Debout/)).toHaveCount(0);
+	await page.getByText('Yoga', { exact: true }).click();
 	await expect(page.getByRole('link', { name: /Yoga assis/ })).toBeVisible();
 	await expect(page.getByRole('main').getByText(/Au sol|Debout/)).toHaveCount(0);
 	await noOverflow(page, 'liste');
@@ -85,4 +91,21 @@ test('en fauteuil : seulement des séances assises, dans son fauteuil', async ({
 	await page.goto('/yoga/hanches');
 	await expect(page.getByText('Cette séance ne convient pas')).toBeVisible();
 	await expect(button(page, 'Commencer')).toHaveCount(0);
+});
+
+test('musculation par partie du corps : matériel du profil, poids proposé et choix gardé au retour', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 640 });
+	await page.goto('/');
+	await build(page);
+	await page.goto('/yoga');
+	for (const area of ['Haut du corps', 'Bras', 'Tronc', 'Jambes', 'Corps entier']) await expect(page.getByRole('heading', { name: area, exact: true })).toBeVisible();
+	await noOverflow(page, 'musculation');
+	await page.getByRole('link', { name: /^Biceps L’avant/ }).click();
+	await expect(heading(page)).toHaveText('Biceps');
+	await expect(page.getByRole('list', { name: 'Contenu de la séance' }).getByRole('listitem').first()).toBeVisible();
+	await expect(page.getByText(/^Pour commencer : /).first()).toBeVisible();
+	await noOverflow(page, 'détail');
+	await button(page, 'Commencer').click();
+	await expect(page.getByRole('main').getByText('Biceps', { exact: true })).toBeVisible();
+	await noOverflow(page, 'séance');
 });
