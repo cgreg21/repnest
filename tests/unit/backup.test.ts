@@ -27,13 +27,14 @@ function sample(seed: number): Backup | undefined {
 	}
 	const going = act(startRun(profile.id, source(second!.id), second!, context, TODAY, 5), { type: 'demarrer' }, 6);
 	return {
-		app: 'repnest', version: 1, date: TODAY,
-		settings: [{ key: 'display', value: 'avance' }, { key: 'theme', value: 'light' }, { key: 'language', value: 'es' }, { key: 'palette', value: 'violet' }, { key: 'sound', value: false }, { key: 'calendarTime', value: '07:30' }, { key: 'activeProfile', value: profile.id }],
+		app: 'repnest', version: 2, date: TODAY,
+		settings: [{ key: 'display', value: 'avance' }, { key: 'theme', value: 'light' }, { key: 'language', value: 'es' }, { key: 'palette', value: 'violet' }, { key: 'sound', value: false }, { key: 'units', value: 'imperial' }, { key: 'voice', value: true }, { key: 'contrast', value: 'auto' }, { key: 'large', value: true }, { key: 'calendarTime', value: '07:30' }, { key: 'activeProfile', value: profile.id }],
 		profiles: [profile], programs: [built.program],
 		sessions: built.sessions.map((item, i) => (i === 0 ? { ...item, done: { date: TODAY, rating: 'bien', minutes: 31 } } : item)),
 		logs: toLogs(run, 'bien', TODAY).map((row, i) => ({ id: i + 1, ...row })),
-		minis: [{ id: 4, profileId: profile.id, date: TODAY, place: 'travail', minutes: 3, exerciseIds: ['squat'] }, { id: 5, profileId: profile.id, date: TODAY, place: 'maison', minutes: 21, exerciseIds: ['montagne'], flow: 'yoga-complet' }],
-		runs: [going]
+		minis: [{ id: 4, profileId: profile.id, date: TODAY, place: 'travail', minutes: 3, exerciseIds: ['squat'] }, { id: 5, profileId: profile.id, date: TODAY, place: 'maison', minutes: 21, exerciseIds: ['montagne'], flow: 'yoga-complet' }, { id: 6, profileId: profile.id, date: TODAY, place: 'maison', minutes: 25, exerciseIds: [], custom: 'Force' }],
+		runs: [seed % 2 ? going : { ...going, source: { kind: 'perso', customId: 'c1', name: 'Force' } }],
+		customs: [{ id: 'c1', profileId: profile.id, name: 'Force', createdAt: 7, items: [{ exerciseId: 'squat' }, { exerciseId: 'pompe', sets: 4, amount: 12 }] }]
 	};
 }
 
@@ -59,7 +60,14 @@ describe('sauvegarde', () => {
 	test('un fichier étranger, trop récent ou abîmé est refusé avec la bonne raison', () => {
 		expect(read(() => {})).toMatchObject({ app: 'repnest' });
 		for (const content of ['', '{', 'null', '[]', '{"app":"autre"}']) expect(parseBackup(content, knows)).toBe('autre');
-		expect(read((data) => (data.version = 2))).toBe('recente');
+		expect(read((data) => (data.version = 3))).toBe('recente');
+	});
+	test('un fichier fait avant les séances composées se lit toujours', () => {
+		const old = read((data) => {
+			data.version = 1;
+			delete data.customs;
+		});
+		expect(old).toMatchObject({ version: 1, profiles: [{ id: base.profiles[0]!.id }] });
 	});
 	test.each<[string, (data: any) => void]>([
 		['partie absente', (data) => delete data.logs],
@@ -71,6 +79,9 @@ describe('sauvegarde', () => {
 		['exercice inconnu', (data) => (data.logs[0].exerciseId = 'salto')],
 		['exercice inconnu dans une mini-séance', (data) => (data.minis[0].exerciseIds = ['salto'])],
 		['enchaînement inconnu', (data) => (data.minis[1].flow = 'salto')],
+		['séance composée sans profil', (data) => (data.customs[0].profileId = 'personne')],
+		['exercice inconnu dans une séance composée', (data) => (data.customs[0].items[0].exerciseId = 'salto')],
+		['séance composée trop longue', (data) => (data.customs[0].items = Array(16).fill({ exerciseId: 'squat' }))],
 		['doublon', (data) => data.sessions.push(data.sessions[0])],
 		['nombre remplacé par du texte', (data) => (data.logs[0].sets[0].amount = '9')],
 		['champ inconnu', (data) => (data.sessions[0].script = 'x')],

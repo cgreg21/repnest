@@ -7,7 +7,7 @@ test('le premier lancement ouvre le questionnaire, puis garde le profil', async 
 	await expect(page).toHaveURL('/questionnaire');
 	await build(page);
 	await page.reload();
-	await expect(heading(page)).toHaveText('Aujourd’hui');
+	await expect(heading(page)).toHaveText(/^Salut /);
 	await page.goto('/profil');
 	await expect(page.getByText('Sam · 30 ans')).toBeVisible();
 });

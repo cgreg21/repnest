@@ -24,6 +24,12 @@ export const esProgress: ProgressMessages = {
 	ranges: { 13: '3 meses', 26: '6 meses' },
 	weekOf: (day) => `Semana del ${day}`,
 	thisWeek: 'Esta semana',
+	review: {
+		span: (from, to) => `Del ${from} al ${to}`,
+		done: (count) => (count === 1 ? 'sesión terminada' : 'sesiones terminadas'),
+		time: 'de entrenamiento',
+		minis: (count) => `y ${plural(count, 'minisesión', 'minisesiones')}`
+	},
 	regularity: 'Constancia',
 	activeDays: (count) => plural(Math.round(count), 'día activo', 'días activos'),
 	volume: 'Volumen',
@@ -37,10 +43,12 @@ export const esProgress: ProgressMessages = {
 	date: 'Fecha',
 	value: 'Valor',
 	exercise: {
-		title: 'Por ejercicio',
+		title: 'Evolución por ejercicio',
+		last: 'Última vez',
+		curve: 'Toda la gráfica',
+		recent: (name) => `Últimas veces, ${name}`,
 		choose: 'Ejercicio',
 		none: 'La gráfica aparece cuando un ejercicio se ha hecho dos veces con la aplicación.',
-		load: (value) => `${number(value)} kg`,
 		reps: (value) => reps(Math.round(value)),
 		since: (first) => `Al principio: ${first}`,
 		chart: (name) => `Evolución, ${name}`
@@ -60,6 +68,6 @@ export const esProgress: ProgressMessages = {
 	},
 	best: ({ amount, load }, unit, duration) => {
 		const value = unit === 'reps' ? reps(amount) : duration(amount);
-		return load ? `${unit === 'reps' ? `${amount} ×` : `${value},`} ${number(load)} kg` : value;
+		return load ? `${unit === 'reps' ? `${amount} ×` : `${value},`} ${load}` : value;
 	}
 };

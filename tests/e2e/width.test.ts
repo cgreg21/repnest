@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { noOverflow } from './helpers.ts';
 import { history, localDay } from './history.ts';
 
-const PAGES = ['/', '/programme', '/programme/w17s1', '/exercices', '/exercices/pompe-declinee', '/exercices/pas-lateral-elastique', '/progres', '/profil', '/profil/sources', '/mini', '/yoga', '/yoga/yoga-complet'];
+const PAGES = ['/', '/programme', '/programme/w17s1', '/exercices', '/exercices/pompe-declinee', '/exercices/pas-lateral-elastique', '/progres', '/profil', '/profil/sources', '/mini', '/yoga', '/yoga/yoga-complet', '/perso', '/perso/force', '/perso/force/ajouter'];
 const sheet = async (page: Page, name: string, label: string) => {
 	await page.getByRole('button', { name, exact: true }).click();
 	await expect(page.getByRole('dialog')).toBeVisible();
@@ -13,6 +13,7 @@ const sheet = async (page: Page, name: string, label: string) => {
 // Le texte agrandi sur le téléphone, sans atteindre la disposition « très grand texte », est le cas le plus serré.
 for (const [width, text, display] of [[320, 100, 'avance'], [320, 120, 'avance'], [320, 120, 'simple'], [360, 100, 'avance'], [360, 130, 'avance'], [360, 130, 'simple'], [412, 145, 'avance'], [430, 100, 'avance']] as const) {
 	test(`aucun écran ne défile de côté à ${width} px, texte à ${text} %, affichage ${display}`, async ({ page }) => {
+		test.setTimeout(45_000);
 		await page.setViewportSize({ width, height: 740 });
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.addInitScript((size) => document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = `${size}%`)), text);

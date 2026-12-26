@@ -37,7 +37,8 @@ export const enProfile: ProfileMessages = {
 		rameur: 'Rowing machine',
 		elliptique: 'Elliptical trainer',
 		batons: 'Walking poles',
-		chien: 'A dog'
+		chien: 'A dog',
+		partenaire: 'A workout partner'
 	},
 	conditions: {
 		lombaires: 'Lower back',
@@ -109,6 +110,15 @@ export const enProfile: ProfileMessages = {
 		themeDark: 'Dark',
 		sound: 'Timer sounds',
 		vibration: 'Vibration',
+		units: 'Units',
+		unitNames: { metrique: 'kg and cm', imperial: 'Pounds and inches' },
+		voice: 'Spoken instructions',
+		voiceText: 'Each exercise, set and rest is announced during the session, with your phone’s own voice and no internet.',
+		voiceNone: 'No voice for this language is installed on this phone. Add one in its text-to-speech settings.',
+		contrast: 'High contrast',
+		contrastText: 'Plain background, stronger text and outlines.',
+		large: 'Large numbers',
+		largeText: 'The timer and reps are shown extra large during the session.',
 		data: 'Data'
 	},
 	install: {

@@ -6,7 +6,8 @@ Le code est dans `src/lib/engine/` : `stats.ts` (calculs), `backup.ts` (format e
 
 | Mesure | Règle |
 | --- | --- |
-| Jour actif | Une séance, yoga et souplesse compris, une mini-séance ou une série faite. La semaine va du lundi au dimanche |
+| Jour actif | Une séance, guidée ou composée comprise, une mini-séance ou une série faite. La semaine va du lundi au dimanche |
+| Bilan de la semaine | Séances terminées (programme, guidées et composées), mini-séances à part, et minutes additionnées, depuis lundi |
 | Séries | Renforcement et musculation seulement, sans les bilans |
 | Minutes | Durée réelle si la séance a été guidée, sinon durée prévue |
 | Muscles travaillés | 7 derniers jours. Chaque série compte pour les muscles principaux ; la mobilité n’est pas comptée |
@@ -18,7 +19,7 @@ Les anciens programmes comptent toujours, même après un nouveau départ.
 
 ## Niveaux
 
-Une séance, yoga et souplesse compris, rapporte 10 points et une mini-séance 3, une seule fois par jour chacune : s’entraîner deux fois ne rapporte rien. Le repos ne retire jamais de points. Les niveaux commencent à 0, 20, 60, 120, 200 points, et ainsi de suite. **Cette règle est un choix de l’application**, sans valeur sportive ou médicale.
+Une séance, guidée ou composée comprise, rapporte 10 points et une mini-séance 3, une seule fois par jour chacune : s’entraîner deux fois ne rapporte rien. Le repos ne retire jamais de points. Les niveaux commencent à 0, 20, 60, 120, 200 points, et ainsi de suite. **Cette règle est un choix de l’application**, sans valeur sportive ou médicale.
 
 ## Sauvegarde
 
@@ -27,6 +28,7 @@ Une séance, yoga et souplesse compris, rapporte 10 points et une mini-séance 3
 - À la restauration, tout est contrôlé avant d’écrire : format, dates, liens entre les données, exercices connus. Un fichier douteux est refusé en entier.
 - La restauration remplace tout, après confirmation. Si elle échoue, rien n’a changé.
 - `version` augmente si le format change. Une sauvegarde plus récente que l’application est refusée avec un message clair.
+- Version 2 : ajoute les séances composées (`customs`). Un fichier de version 1 se lit toujours.
 - Le rappel s’affiche à l’ouverture, 30 jours après la dernière sauvegarde, et seulement s’il y a du nouveau. « Plus tard » le repousse de 7 jours.
 
 ## Agenda

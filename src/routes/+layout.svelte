@@ -29,13 +29,13 @@
 	onMount(() => {
 		void settings.load();
 		void profiles.load();
-		const media = matchMedia('(prefers-color-scheme: dark)');
+		const media = ['(prefers-color-scheme: dark)', '(prefers-contrast: more)'].map((query) => matchMedia(query));
 		const onChange = () => applyTheme();
-		media.addEventListener('change', onChange);
+		for (const item of media) item.addEventListener('change', onChange);
 		const stop = install.listen();
 		const release = dragSheets();
 		return () => {
-			media.removeEventListener('change', onChange);
+			for (const item of media) item.removeEventListener('change', onChange);
 			stop();
 			release();
 		};
@@ -46,7 +46,7 @@
 
 {#if !focused}<AppBar /><Nav />{/if}
 <main
-	class={['mx-auto max-w-md px-4 pb-32', focused ? 'pt-[max(1.5rem,env(safe-area-inset-top))]' : 'page pt-[calc(4rem+env(safe-area-inset-top))]']}
+	class={['mx-auto max-w-md px-4 pb-[calc(var(--spacing)*32+env(safe-area-inset-bottom))]', focused ? 'pt-[max(1.5rem,env(safe-area-inset-top))]' : 'page pt-[calc(4rem+env(safe-area-inset-top))]']}
 >
 	{@render children()}
 </main>

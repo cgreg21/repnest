@@ -30,8 +30,11 @@ test('trouve un exercice, le filtre et ouvre sa fiche', async ({ page }) => {
 	await noOverflow(page, 'fiche');
 
 	await page.getByRole('button', { name: 'Retour' }).click();
-	await expect(page.getByRole('radio', { name: 'Renfo' })).toBeChecked();
+	// Le filtre choisi est resté, et se retire d'un geste sans rouvrir le volet.
+	await expect(page.getByRole('button', { name: 'Retirer le filtre Renfo' })).toBeVisible();
 	await expect(list).toHaveCount(some);
+	await page.getByRole('button', { name: 'Retirer le filtre Renfo' }).click();
+	await expect(list).toHaveCount(total);
 });
 
 test('la fiche d’un exercice écarté explique pourquoi et propose des remplaçants sûrs', async ({ page }) => {

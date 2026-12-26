@@ -1,7 +1,7 @@
 import type { Exercise } from '../data/types.ts';
 import type { Muscle } from '../silhouette/types.ts';
 import { addDays, daysBetween, weekday } from './dates.ts';
-import type { MiniLog } from './mini.ts';
+import { isSession, type MiniLog } from './mini.ts';
 import type { Item, Log, Session } from './program-types.ts';
 import type { Day } from './types.ts';
 
@@ -50,6 +50,19 @@ export function weekly(
 		if (!log.test && isStrength(find(log.exerciseId))) week.sets += log.sets.length;
 	}
 	return weeks.map(({ start, active, sets, minutes }) => ({ start, days: active.size, sets, minutes }));
+}
+
+/** Bilan de la semaine en cours : séances terminées, mini-séances, et temps d'entraînement des deux. */
+export function weekReview(sessions: readonly Done[], minis: readonly Pick<MiniLog, 'date' | 'minutes' | 'flow' | 'custom'>[], today: Day) {
+	const inWeek = (day: Day) => day >= monday(today) && day <= today;
+	const done = sessions.filter((item) => item.done && inWeek(item.done.date));
+	const others = minis.filter(({ date }) => inWeek(date));
+	const full = others.filter(isSession).length;
+	return {
+		sessions: done.length + full,
+		minis: others.length - full,
+		minutes: done.reduce((sum, item) => sum + (item.done!.minutes ?? item.minutes), 0) + others.reduce((sum, item) => sum + item.minutes, 0)
+	};
 }
 
 /** Muscles travaillés depuis ce jour, du plus au moins sollicité, et ceux qui n'ont fait qu'aider. */
@@ -141,11 +154,11 @@ export function curve({ points }: Pick<Track, 'points'>): { metric: 'charge' | '
 }
 
 export const POINTS = { session: 10, mini: 3 } as const;
-/** Une séance, yoga compris, et une mini-séance au plus comptent par jour : s'entraîner deux fois ne rapporte rien. */
-export function pointsOf(sessions: readonly Pick<Session, 'done'>[], minis: readonly Pick<MiniLog, 'date' | 'flow'>[]): number {
-	const flows = minis.filter(({ flow }) => flow);
-	const days = new Set([...sessions.flatMap(({ done }) => (done ? [done.date] : [])), ...flows.map(({ date }) => date)]);
-	return days.size * POINTS.session + new Set(minis.filter(({ flow }) => !flow).map(({ date }) => date)).size * POINTS.mini;
+/** Une séance, yoga et séances composées compris, et une mini-séance au plus comptent par jour : s'entraîner deux fois ne rapporte rien. */
+export function pointsOf(sessions: readonly Pick<Session, 'done'>[], minis: readonly Pick<MiniLog, 'date' | 'flow' | 'custom'>[]): number {
+	const full = minis.filter(isSession);
+	const days = new Set([...sessions.flatMap(({ done }) => (done ? [done.date] : [])), ...full.map(({ date }) => date)]);
+	return days.size * POINTS.session + new Set(minis.filter((item) => !isSession(item)).map(({ date }) => date)).size * POINTS.mini;
 }
 /** Points nécessaires pour atteindre un niveau : 0, 20, 60, 120, 200… */
 export const threshold = (level: number) => 10 * level * (level - 1);

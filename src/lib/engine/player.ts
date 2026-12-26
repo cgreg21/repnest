@@ -1,5 +1,6 @@
 import type { FlowId } from '../data/flows.ts';
 import type { Exercise } from '../data/types.ts';
+import { itemSeconds } from './dose.ts';
 import type { Item, Log, Rating, Session } from './program-types.ts';
 import { nextTarget } from './progress.ts';
 import type { Day, Joint, Place } from './types.ts';
@@ -34,7 +35,9 @@ export interface SetResult {
 export type RunSource =
 	| { kind: 'seance'; programId: string; sessionId: string }
 	/** `flow` : séance guidée. Les exercices se suivent sans toucher le téléphone. */
-	| { kind: 'mini'; place: Place; date: Day; minutes: number; flow?: FlowId };
+	| { kind: 'mini'; place: Place; date: Day; minutes: number; flow?: FlowId }
+	/** Séance composée par la personne. */
+	| { kind: 'perso'; customId: string; name: string };
 
 /** Séance en cours. Tout est enregistré après chaque action, donc une fermeture ne perd rien. */
 export interface Run {
@@ -95,7 +98,7 @@ export function toRunItem(part: Part, item: Item, exercise: Exercise, context: R
 		const last = context.logs.find((log) => log.test && log.exerciseId === item.exerciseId && log.unit === 'reps')?.sets[0];
 		return { ...base, goal, ...(item.unit === 'reps' || minute ? { guess: last?.amount ?? FIRST_GUESS } : {}) };
 	}
-	if (part !== 'main' || exercise.category === 'mobilite' || item.amount[0] === item.amount[1]) {
+	if (part !== 'main' || exercise.category === 'mobilite') {
 		return { ...base, goal: middle(item.amount) };
 	}
 	const target = nextTarget(item, exercise, context.logs, light);
@@ -143,6 +146,28 @@ export function upcoming(run: Run): { item: RunItem; set: number; side: 1 | 2 } 
 	if (after) return { item: current(run), ...after };
 	const item = run.items.find((one, i) => i > run.index && !one.left);
 	return item && { item, set: 1, side: 1 };
+}
+
+/** Part faite de chaque exercice, de 0 à 1. Un exercice quitté est derrière nous. */
+export const fillOf = (run: Run): number[] =>
+	run.items.map((entry, index) => {
+		if (index < run.index || entry.left) return 1;
+		if (index > run.index) return 0;
+		return (run.set - 1 + (run.phase === 'repos' ? 1 : 0)) / entry.item.sets;
+	});
+/** Temps estimé jusqu'à la fin, en secondes : même calcul que la durée annoncée des séances. */
+export function secondsLeft(run: Run, find: (id: string) => Exercise | undefined): number {
+	const fill = fillOf(run);
+	return run.items.reduce((sum, { item }, index) => {
+		const exercise = find(item.exerciseId);
+		return exercise ? sum + itemSeconds(item, exercise) * (1 - fill[index]!) : sum;
+	}, 0);
+}
+/** Durée totale du minuteur affiché, en secondes, pour en dessiner l'avancée. */
+export function spanOf(run: Run): number {
+	if (run.phase === 'decompte') return (flowOf(run) ? FLOW_COUNTDOWN : COUNTDOWN) / 1000;
+	if (run.phase === 'repos') return run.side < current(run).sides ? SWITCH_SIDE : current(run).item.rest;
+	return current(run).goal;
 }
 
 const begin = (run: Run, now: Now): Run => {
@@ -322,8 +347,9 @@ export function tally(run: Run): { done: number; total: number } {
 
 /** Historique à enregistrer : seulement les séries réellement faites. */
 export function toLogs(run: Run, rating: Rating, date: Day): Omit<Log, 'id'>[] {
-	if (run.source.kind !== 'seance') return [];
-	const { programId, sessionId } = run.source;
+	const { source } = run;
+	if (source.kind === 'mini') return [];
+	const { programId, sessionId } = source.kind === 'perso' ? { programId: 'perso', sessionId: source.customId } : source;
 	return run.items.flatMap((entry, index): Omit<Log, 'id'>[] => {
 		if (entry.part !== 'main' && entry.part !== 'tests') return [];
 		const { exerciseId } = entry.item;

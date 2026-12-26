@@ -16,6 +16,7 @@ const names: Record<FlowId, { name: string; text: string }> = {
 	'haut-du-corps': { name: 'Haut du corps', text: 'Bras, poitrine, épaules et dos.' },
 	'corps-entier': { name: 'Corps entier', text: 'Un exercice pour chaque grand groupe de muscles.' },
 	'renfo-assis': { name: 'Renfo assis', text: 'Bras, ventre et jambes, sur une chaise ou dans ton fauteuil.' },
+	'a-deux': { name: 'À deux', text: 'Des exercices face à face, pour bouger ensemble.' },
 	'cardio-doux': { name: 'Cardio sans saut', text: 'Le souffle monte, un pied reste toujours au sol.' },
 	'cardio-assis': { name: 'Cardio assis', text: 'Le souffle monte avec les bras, sans te lever.' }
 };

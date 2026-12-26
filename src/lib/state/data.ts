@@ -16,15 +16,15 @@ export async function pastSessions(profileId: string, currentProgram?: string): 
 async function collect(): Promise<Backup> {
 	// Une seule transaction : toutes les tables sont lues au même instant.
 	return db.transaction('r', db.tables, async () => {
-		const [rows, profiles, programs, sessions, logs, minis, runs] = await Promise.all([
+		const [rows, profiles, programs, sessions, logs, minis, runs, customs] = await Promise.all([
 			db.settings.bulkGet([...BACKUP_SETTINGS]),
 			db.profiles.toArray(), db.programs.toArray(), db.sessions.toArray(),
-			db.logs.toArray(), db.minis.toArray(), db.runs.toArray()
+			db.logs.toArray(), db.minis.toArray(), db.runs.toArray(), db.customs.toArray()
 		]);
 		return {
 			app: 'repnest' as const, version: BACKUP_VERSION, date: today(),
 			settings: rows.filter((row) => row !== undefined) as Backup['settings'],
-			profiles, programs, sessions, logs, minis, runs
+			profiles, programs, sessions, logs, minis, runs, customs
 		};
 	});
 }
@@ -48,7 +48,7 @@ export async function restoreBackup(data: Backup) {
 		await Promise.all([
 			db.settings.bulkAdd([...data.settings, { key: 'backedUpOn', value: data.date }]),
 			db.profiles.bulkAdd(data.profiles), db.programs.bulkAdd(data.programs), db.sessions.bulkAdd(data.sessions),
-			db.logs.bulkAdd(data.logs), db.minis.bulkAdd(data.minis), db.runs.bulkAdd(data.runs)
+			db.logs.bulkAdd(data.logs), db.minis.bulkAdd(data.minis), db.runs.bulkAdd(data.runs), db.customs.bulkAdd(data.customs ?? [])
 		]);
 	});
 	restart();
@@ -59,6 +59,7 @@ export async function eraseAll() {
 		// Seulement nos clés : d'autres sites peuvent partager ce domaine, par exemple sur GitHub Pages.
 		localStorage.removeItem('theme');
 		localStorage.removeItem('palette');
+		localStorage.removeItem('contrast');
 		localStorage.removeItem('language');
 	} catch {
 		// Stockage bloqué : il n'y avait rien à effacer.

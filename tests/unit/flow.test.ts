@@ -24,7 +24,7 @@ describe('données des enchaînements', () => {
 			for (const one of ids) {
 				const exercise = findExercise(one);
 				expect(exercise, one).toBeDefined();
-				expect(exercise!.equipment, one).toEqual([]);
+				expect(exercise!.equipment.filter((item) => !flows[id].duo || item !== 'partenaire'), one).toEqual([]);
 				expect(exercise!.places, one).toContain('maison');
 				expect(exercise!.impact, one).toBe('faible');
 			}
@@ -73,7 +73,7 @@ describe('enchaînements proposés', () => {
 
 	test('sans problème de santé : tout est proposé, en 10 et 20 minutes au moins', () => {
 		for (const level of [1, 2, 3] as const) {
-			const choices = flowsFor(profileOf({ level }), catalog, TODAY);
+			const choices = flowsFor(profileOf({ level, equipment: ['partenaire'] }), catalog, TODAY);
 			expect(choices.map(({ id }) => id)).toEqual([...FLOWS]);
 			for (const { id, versions, replaced, removed } of choices) {
 				expect(versions.map(({ minutes }) => minutes), `${id} ${level}`).toEqual(expect.arrayContaining([10, 20]));

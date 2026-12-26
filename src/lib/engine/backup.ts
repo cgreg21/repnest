@@ -3,19 +3,22 @@ import { FLOWS } from '../data/flows.ts';
 import { PATTERNS } from '../data/types.ts';
 import { LANGUAGE_CHOICES } from '../languages.ts';
 import { PALETTES } from '../palettes.ts';
+import { UNIT_CHOICES } from '../units.ts';
+import { CUSTOM_ITEMS, CUSTOM_NAME, type Custom } from './custom.ts';
 import { MINI_PLACES, type MiniLog } from './mini.ts';
 import { PARTS, type Run } from './player.ts';
 import { FOCUSES, RATINGS, type Item, type Log, type Notice, type Program, type Session } from './program-types.ts';
 import { profileSchema } from './schema.ts';
 import { JOINTS, PLACES, type Profile } from './types.ts';
 
-export const BACKUP_VERSION = 1;
+/** 2 : ajoute les séances composées par la personne. Les fichiers plus anciens se lisent toujours. */
+export const BACKUP_VERSION = 2;
 /** Réglages sauvegardés. Le brouillon du questionnaire et les dates de rappel restent sur l'appareil. */
-export const BACKUP_SETTINGS = ['display', 'language', 'theme', 'palette', 'sound', 'vibration', 'calendarTime', 'activeProfile'] as const;
+export const BACKUP_SETTINGS = ['display', 'language', 'theme', 'palette', 'units', 'sound', 'vibration', 'voice', 'contrast', 'large', 'calendarTime', 'activeProfile'] as const;
 
 export interface Backup {
 	app: 'repnest';
-	version: typeof BACKUP_VERSION;
+	version: 1 | typeof BACKUP_VERSION;
 	/** Jour de la sauvegarde. */
 	date: string;
 	settings: { key: string; value: string | boolean }[];
@@ -25,6 +28,8 @@ export interface Backup {
 	logs: Log[];
 	minis: MiniLog[];
 	runs: Run[];
+	/** Absent d'un fichier de version 1. */
+	customs?: Custom[];
 }
 
 const text = z.string().check(z.minLength(1), z.maxLength(100));
@@ -101,14 +106,27 @@ const mini: z.ZodMiniType<MiniLog> = z.strictObject({
 	place: z.enum(MINI_PLACES),
 	minutes: count,
 	exerciseIds: z.array(text),
-	flow: z.optional(z.enum(FLOWS))
+	flow: z.optional(z.enum(FLOWS)),
+	custom: z.optional(text)
+});
+const custom: z.ZodMiniType<Custom> = z.strictObject({
+	id: text,
+	profileId: text,
+	name: z.string().check(z.minLength(1), z.maxLength(CUSTOM_NAME)),
+	createdAt: z.number(),
+	items: z.array(z.strictObject({
+		exerciseId: text,
+		sets: z.optional(z.int().check(z.gte(1), z.lte(50))),
+		amount: z.optional(count)
+	})).check(z.maxLength(CUSTOM_ITEMS))
 });
 const side = z.union([z.literal(1), z.literal(2)]);
 const run: z.ZodMiniType<Run> = z.strictObject({
 	profileId: text,
 	source: z.union([
 		z.strictObject({ kind: z.literal('seance'), programId: text, sessionId: text }),
-		z.strictObject({ kind: z.literal('mini'), place: z.enum(PLACES), date: day, minutes: count, flow: z.optional(z.enum(FLOWS)) })
+		z.strictObject({ kind: z.literal('mini'), place: z.enum(PLACES), date: day, minutes: count, flow: z.optional(z.enum(FLOWS)) }),
+		z.strictObject({ kind: z.literal('perso'), customId: text, name: text })
 	]),
 	startedOn: day,
 	startedAt: z.number(),
@@ -138,13 +156,15 @@ const setting = z.union([
 	z.strictObject({ key: z.literal('display'), value: z.enum(['simple', 'avance']) }),
 	z.strictObject({ key: z.literal('language'), value: z.enum(LANGUAGE_CHOICES) }),
 	z.strictObject({ key: z.literal('palette'), value: z.enum(PALETTES) }),
-	z.strictObject({ key: z.enum(['sound', 'vibration']), value: z.boolean() }),
+	z.strictObject({ key: z.literal('units'), value: z.enum(UNIT_CHOICES) }),
+	z.strictObject({ key: z.enum(['sound', 'vibration', 'voice', 'large']), value: z.boolean() }),
+	z.strictObject({ key: z.literal('contrast'), value: z.union([z.boolean(), z.literal('auto')]) }),
 	z.strictObject({ key: z.literal('calendarTime'), value: z.string().check(z.regex(/^([01]\d|2[0-3]):[0-5]\d$/)) }),
 	z.strictObject({ key: z.literal('activeProfile'), value: text })
 ]);
 const schema: z.ZodMiniType<Backup> = z.strictObject({
 	app: z.literal('repnest'),
-	version: z.literal(BACKUP_VERSION),
+	version: z.literal([1, BACKUP_VERSION]),
 	date: day,
 	settings: z.array(setting),
 	profiles: z.array(profileSchema),
@@ -152,7 +172,8 @@ const schema: z.ZodMiniType<Backup> = z.strictObject({
 	sessions: z.array(session),
 	logs: z.array(log),
 	minis: z.array(mini),
-	runs: z.array(run)
+	runs: z.array(run),
+	customs: z.optional(z.array(custom))
 });
 
 /** Pourquoi un fichier est refusé. */
@@ -174,11 +195,12 @@ function isCoherent(data: Backup, knows: (exerciseId: string) => boolean): boole
 	const programs = new Set(data.programs.map(({ id }) => id));
 	const used = [
 		...data.sessions.flatMap(({ tests, warmup, balance = [], main, cooldown }) => [...tests, ...warmup, ...balance, ...main, ...cooldown]),
+		...(data.customs ?? []).flatMap(({ items }) => items),
 		...data.runs.flatMap(({ items }) => items.map((entry) => entry.item)),
 		...data.logs
 	].map(({ exerciseId }) => exerciseId);
 	return (
-		[...data.programs, ...data.logs, ...data.minis, ...data.runs].every(({ profileId }) => people.has(profileId)) &&
+		[...data.programs, ...data.logs, ...data.minis, ...data.runs, ...(data.customs ?? [])].every(({ profileId }) => people.has(profileId)) &&
 		data.sessions.every(({ programId }) => programs.has(programId)) &&
 		data.runs.every(({ index, items, results }) => index < items.length && results.every((one) => one.index < items.length)) &&
 		[...new Set([...used, ...data.minis.flatMap(({ exerciseIds }) => exerciseIds)])].every(knows) &&
@@ -188,6 +210,7 @@ function isCoherent(data: Backup, knows: (exerciseId: string) => boolean): boole
 		unique(data.logs.map(({ id }) => id)) &&
 		unique(data.minis.map(({ id }) => id)) &&
 		unique(data.runs.map(({ profileId }) => profileId)) &&
+		unique((data.customs ?? []).map(({ id }) => id)) &&
 		unique(data.settings.map(({ key }) => key))
 	);
 }

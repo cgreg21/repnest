@@ -39,7 +39,7 @@ test('premier lancement, puis toute la navigation reste dans le sous-dossier', a
 	await page.getByRole('main').getByRole('listitem').first().getByRole('link').click();
 	await expect(page.getByRole('heading', { name: 'Comment faire' })).toBeVisible();
 	await page.getByRole('button', { name: 'Retour' }).click();
-	await expect(page.getByRole('radio', { name: 'Musculation' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Sans matériel', exact: true })).toBeVisible();
 	await page.goto(`${base}/programme/w17s1`);
 	await page.getByRole('button', { name: 'Commencer la séance' }).click();
 	await expect(page.getByRole('button', { name: 'J’ai mal' })).toBeVisible();

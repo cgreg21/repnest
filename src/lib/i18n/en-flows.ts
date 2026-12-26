@@ -18,6 +18,7 @@ export const enFlows: FlowsMessages = {
 		'haut-du-corps': { name: 'Upper body', text: 'Arms, chest, shoulders and back.' },
 		'corps-entier': { name: 'Full body', text: 'One exercise for each major muscle group.' },
 		'renfo-assis': { name: 'Seated strength', text: 'Arms, belly and legs, on a chair or in your wheelchair.' },
+		'a-deux': { name: 'In pairs', text: 'Face-to-face exercises, to move together.' },
 		'cardio-doux': { name: 'No-jump cardio', text: 'Your breathing speeds up, one foot always stays on the floor.' },
 		'cardio-assis': { name: 'Seated cardio', text: 'Your arms raise your breathing, without standing up.' }
 	},

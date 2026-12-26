@@ -66,6 +66,22 @@ const references: Record<ReferenceId, { title: string; text: string }> = {
 		title: 'Ce que les étirements ne font pas',
 		text: 'Le même accord les déconseille pour éviter les blessures ou mieux récupérer. L’application ne le promet pas.'
 	},
+	duo: {
+		title: 'Exercices à deux au poids du corps',
+		text: 'La planche et tape dans la main, la brouette, le levé de jambes, et le conseil de choisir une personne de force proche.'
+	},
+	'duo-force': {
+		title: 'Musculation à deux',
+		text: 'La chaise dos à dos, la planche avec tape dans la main et la brouette.'
+	},
+	'etirement-aide': {
+		title: 'Se faire aider pour s’étirer',
+		text: 'Parler tout au long de l’étirement, et n’aller que quelques degrés plus loin.'
+	},
+	nordique: {
+		title: 'Flexion nordique et blessures',
+		text: 'Chez des sportifs, cet exercice a réduit jusqu’à 51 % les blessures à l’arrière de la cuisse.'
+	},
 	yoga: {
 		title: 'Construire une séance de yoga',
 		text: 'L’ordre des postures : mise en route, debout, au sol, puis détente.'
@@ -77,6 +93,14 @@ const references: Record<ReferenceId, { title: string; text: string }> = {
 	progression: {
 		title: 'Augmenter les charges',
 		text: 'De combien monter le poids, et à quel moment.'
+	},
+	charges: {
+		title: 'Poids de départ',
+		text: 'Ce que soulèvent des pratiquants volontaires, selon leur sexe, leur poids et leur âge. L’appli propose moins.'
+	},
+	repetitions: {
+		title: 'Du poids maximal au poids d’une série',
+		text: 'La formule d’Epley, qui estime le poids à prendre selon le nombre de répétitions.'
 	},
 	repos: {
 		title: 'Repos entre les séries',

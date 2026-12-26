@@ -67,6 +67,22 @@ const references: Record<ReferenceId, { title: string; text: string }> = {
 		title: 'Lo que los estiramientos no hacen',
 		text: 'El mismo consenso los desaconseja para evitar lesiones o recuperar mejor. La aplicación no lo promete.'
 	},
+	duo: {
+		title: 'Ejercicios en pareja con el peso del cuerpo',
+		text: 'La plancha con choque de manos, la carretilla, la elevación de piernas y el consejo de elegir a alguien de fuerza parecida.'
+	},
+	'duo-force': {
+		title: 'Fuerza en pareja',
+		text: 'La silla espalda con espalda, la plancha con choque de manos y la carretilla.'
+	},
+	'etirement-aide': {
+		title: 'Estirar con ayuda',
+		text: 'Hablar durante todo el estiramiento y avanzar solo unos grados más.'
+	},
+	nordique: {
+		title: 'Curl nórdico y lesiones',
+		text: 'En deportistas, este ejercicio redujo hasta un 51 % las lesiones de la parte trasera del muslo.'
+	},
 	yoga: {
 		title: 'Construir una sesión de yoga',
 		text: 'El orden de las posturas: puesta en marcha, de pie, en el suelo y relajación.'
@@ -78,6 +94,14 @@ const references: Record<ReferenceId, { title: string; text: string }> = {
 	progression: {
 		title: 'Subir el peso',
 		text: 'Cuánto peso añadir y en qué momento.'
+	},
+	charges: {
+		title: 'Pesos de inicio',
+		text: 'Lo que levantan practicantes voluntarios, según su sexo, su peso y su edad. La aplicación propone menos.'
+	},
+	repetitions: {
+		title: 'Del peso máximo al peso de una serie',
+		text: 'La fórmula de Epley, que estima el peso según el número de repeticiones.'
 	},
 	repos: {
 		title: 'Descanso entre series',

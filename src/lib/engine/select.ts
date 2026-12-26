@@ -7,6 +7,11 @@ type Kit = Pick<Profile, 'equipment' | 'places'>;
 export const hasEquipment = (exercise: Pick<Exercise, 'equipment'>, { equipment }: Kit) =>
 	exercise.equipment.every((item) => equipment.includes(item));
 
+/** À faire à deux. Jamais choisi d'office : rien ne dit que l'autre personne sera là ce jour-là. */
+export const isDuo = ({ equipment }: Pick<Exercise, 'equipment'>) => equipment.includes('partenaire');
+/** Rien à acheter ni à sortir. */
+export const isBare = ({ equipment }: Pick<Exercise, 'equipment'>) => equipment.every((item) => item === 'partenaire');
+
 /** Matériel présent, dans un des lieux de la personne. */
 export const isAvailable = (exercise: Pick<Exercise, 'equipment' | 'places'>, kit: Kit) =>
 	hasEquipment(exercise, kit) && exercise.places.some((place) => kit.places.includes(place));
@@ -36,6 +41,8 @@ export function alternatives(exercise: Exercise, pool: readonly Exercise[], coun
 		.filter(
 			(other) =>
 				other.id !== exercise.id &&
+				// Un exercice à faire seul ne devient jamais un exercice à deux.
+				(!isDuo(other) || isDuo(exercise)) &&
 				APART.every((category) => (other.category === category) === (exercise.category === category))
 		)
 		.map((other) => ({

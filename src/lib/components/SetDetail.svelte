@@ -1,24 +1,31 @@
 <script lang="ts">
 	import type { Exercise } from '#lib/data/types.ts';
 	import { isLoaded } from '#lib/engine/dose.ts';
+	import { suggestLoad } from '#lib/engine/load.ts';
 	import type { Item } from '#lib/engine/program-types.ts';
 	import type { Target } from '#lib/engine/progress.ts';
+	import type { Profile } from '#lib/engine/types.ts';
 	import { programText } from '#lib/i18n/program.ts';
+	import { today } from '#lib/state/profiles.svelte.ts';
 	import { settings } from '#lib/state/settings.svelte.ts';
+	import { units } from '#lib/state/units.svelte.ts';
 
 	interface Props {
 		item: Item;
 		exercise: Exercise;
+		/** Pour proposer un poids de départ. */
+		profile: Profile | undefined;
 		/** Objectif du jour, d'après l'historique. */
 		target?: Target;
 	}
-	let { item, exercise, target }: Props = $props();
+	let { item, exercise, profile, target }: Props = $props();
 	const all = $derived(programText());
 	const t = $derived(all.set);
 	const weights = $derived(isLoaded(exercise));
 	const band = $derived(exercise.equipment.includes('elastiques'));
 	const value = (amount: number) => (item.unit === 'reps' ? t.repsValue(amount) : all.duration(amount));
-	const load = $derived(target?.load ? t.kilos(target.load) : undefined);
+	const start = $derived(profile && suggestLoad(exercise, item, profile, today(), units.system));
+	const load = $derived(target?.load ? units.load(target.load) : undefined);
 
 	const numbers = $derived([
 		[t.sets, String(item.sets), ''],
@@ -32,9 +39,17 @@
 	const lines = $derived.by(() => {
 		const list: [string, string][] = [];
 		if (item.ramp) list.push([t.load, t.loadRamp]);
-		else if (weights && item.unit === 'reps') {
+		else if (weights && (start || item.unit === 'reps')) {
+			const reps = item.amount[0] + (item.reserve ?? 2);
 			const text = !load
-				? t.loadFind(item.amount[0], item.reserve ?? 2)
+				? start
+					? [
+							t.loadStart(start.hold, units.load(start.load)),
+							item.unit === 'reps' ? t.loadCheck(reps) : t.loadCarry,
+							...(start.hold === 'machine' ? [t.loadMachine] : []),
+							...(start.rough ? [t.loadRough] : [])
+						].join(' ')
+					: t.loadFind(item.amount[0], item.reserve ?? 2)
 				: target!.step === 'charge' || target!.step === 'baisse' ? t.loadNew(load) : t.loadLast(load);
 			list.push([t.load, text]);
 		} else if (band && item.unit === 'reps') list.push([t.band, t.bandText]);

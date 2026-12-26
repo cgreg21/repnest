@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { heading, noOverflow } from './helpers.ts';
 import { history as past, localDay } from './history.ts';
 
-const PAGES = ['/', '/programme', '/programme/w17s1', '/exercices', '/exercices/squat', '/exercices/pas-lateral-elastique', '/progres', '/profil', '/profil/sources', '/mini', '/yoga', '/yoga/yoga-complet'];
+const PAGES = ['/', '/programme', '/programme/w17s1', '/exercices', '/exercices/squat', '/exercices/pas-lateral-elastique', '/progres', '/profil', '/profil/sources', '/mini', '/yoga', '/yoga/yoga-complet', '/perso', '/perso/force', '/perso/force/ajouter'];
 /** Mots français qui n'existent ni en anglais ni en espagnol. */
 const FRENCH = /(?<!\p{L})(?:avec|dans|les|tes|ton|du|au|aux|séances?|semaines?|jours?|jambes?|genoux?|chaque|toutes?|faire|exercices|réglages?|retour|fermer|pour|poids|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|janvier|février|juillet|août|décembre)(?!\p{L})/giu;
 

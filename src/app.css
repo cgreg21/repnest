@@ -68,6 +68,54 @@
 	--accent-2: #3ddc8b;
 	--deep: #1d6e33;
 }
+[data-palette='indigo'] {
+	--hue: 275;
+	--accent-1: #a9b4ff;
+	--accent-2: #7387ff;
+	--deep: #3b46c4;
+}
+[data-palette='fuchsia'] {
+	--hue: 320;
+	--accent-1: #f5a0ff;
+	--accent-2: #e06bff;
+	--deep: #8f1fa8;
+}
+[data-palette='cerise'] {
+	--hue: 10;
+	--accent-1: #ff9fb0;
+	--accent-2: #ff5c7a;
+	--deep: #a81236;
+}
+[data-palette='cuivre'] {
+	--hue: 50;
+	--accent-1: #f0b48a;
+	--accent-2: #d98a55;
+	--deep: #8a4516;
+}
+[data-palette='jaune'] {
+	--hue: 90;
+	--accent-1: #ffe45c;
+	--accent-2: #ffc107;
+	--deep: #7a5600;
+}
+[data-palette='citron'] {
+	--hue: 120;
+	--accent-1: #e6f55a;
+	--accent-2: #b5e03a;
+	--deep: #566300;
+}
+[data-palette='menthe'] {
+	--hue: 175;
+	--accent-1: #a0f5d0;
+	--accent-2: #4fe0b0;
+	--deep: #08694f;
+}
+[data-palette='argent'] {
+	--hue: 255;
+	--accent-1: #e8edf5;
+	--accent-2: #b4bfce;
+	--deep: #3f4a5a;
+}
 
 :root {
 	--on-accent: #04121c;
@@ -145,6 +193,74 @@
 	--muscle-2: color-mix(in srgb, var(--accent-2) 55%, oklch(0.8 0.03 var(--hue)));
 	--muscle-far: color-mix(in srgb, var(--accent-2) 30%, oklch(0.8 0.03 var(--hue)));
 	color-scheme: light;
+}
+
+/*
+ * Contraste renforcé : fond uni, textes et contours francs, ni halo ni transparence. Un accent par
+ * palette suffit, et les muscles se distinguent aussi par leur clarté, pas seulement leur couleur.
+ */
+:root[data-contrast] {
+	--accent-2: var(--accent-1);
+	--on-accent: #000000;
+	--bg: #000000;
+	--glow-1: transparent;
+	--glow-2: transparent;
+	--surface: #000000;
+	--surface-2: #000000;
+	--control: oklch(0.27 0.02 var(--hue));
+	--line: oklch(0.72 0.03 var(--hue));
+	--tint: color-mix(in srgb, var(--accent-1) 20%, transparent);
+	--edge: transparent;
+	--shade: transparent;
+	--veil: rgb(0 0 0 / 0.85);
+	--ink: #ffffff;
+	--muted: oklch(0.91 0.015 var(--hue));
+	--danger: #ffb8b0;
+	--on-danger: #000000;
+	--stage-1: #000000;
+	--stage-2: #000000;
+	--body: oklch(0.38 0.03 var(--hue));
+	--body-far: oklch(0.32 0.03 var(--hue));
+	--plate: oklch(0.52 0.03 var(--hue));
+	--plate-light: oklch(0.58 0.03 var(--hue));
+	--plate-far: oklch(0.44 0.03 var(--hue));
+	--head: oklch(0.62 0.03 var(--hue));
+	--hair: oklch(0.45 0.03 var(--hue));
+	--disc: oklch(0.32 0.03 var(--hue));
+	--cut: #000000;
+	--gear: #ffffff;
+	--muscle-2: color-mix(in srgb, var(--accent-1) 74%, #000000);
+	--muscle-far: color-mix(in srgb, var(--accent-1) 62%, #000000);
+}
+:root[data-contrast][data-theme='light'] {
+	--bg: #ffffff;
+	--surface: #ffffff;
+	--surface-2: #ffffff;
+	--control: oklch(0.93 0.01 var(--hue));
+	--line: oklch(0.45 0.03 var(--hue));
+	--tint: color-mix(in srgb, var(--deep) 10%, transparent);
+	--veil: rgb(0 0 0 / 0.6);
+	--ink: #000000;
+	--muted: oklch(0.33 0.03 var(--hue));
+	--mark: color-mix(in srgb, var(--deep) 72%, #000000);
+	--danger: #8a100a;
+	--on-danger: #ffffff;
+	--stage-1: #ffffff;
+	--stage-2: #ffffff;
+	--body: oklch(0.8 0.02 var(--hue));
+	--body-far: oklch(0.86 0.02 var(--hue));
+	--plate: oklch(0.67 0.03 var(--hue));
+	--plate-light: oklch(0.74 0.03 var(--hue));
+	--plate-far: oklch(0.78 0.02 var(--hue));
+	--head: oklch(0.62 0.03 var(--hue));
+	--hair: oklch(0.42 0.03 var(--hue));
+	--disc: oklch(0.84 0.02 var(--hue));
+	--cut: #ffffff;
+	--gear: #000000;
+	--muscle-1: var(--mark);
+	--muscle-1b: var(--mark);
+	--muscle-2: color-mix(in srgb, var(--deep) 88%, #ffffff);
+	--muscle-far: color-mix(in srgb, var(--deep) 76%, #ffffff);
 }
 
 @theme inline {
@@ -244,6 +360,14 @@
 		font-weight: 400;
 		line-height: 1.35;
 		text-transform: uppercase;
+	}
+	/* Nom d'une séance, dans la carte principale. */
+	.name {
+		font-size: 1.5rem;
+		font-weight: 700;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
 	}
 	.accent {
 		background: linear-gradient(120deg, var(--accent-2), var(--accent-1));
@@ -522,6 +646,10 @@
 		content: '';
 		transition: translate 0.15s;
 	}
+	.switch:disabled {
+		cursor: not-allowed;
+		opacity: 0.45;
+	}
 	.switch:checked {
 		border-color: transparent;
 		background: linear-gradient(100deg, var(--accent-2), var(--accent-1)) border-box;
@@ -609,6 +737,53 @@
 	}
 }
 
+/* Contraste renforcé : les surfaces se séparent par un trait, et rien ne pâlit en défilant. */
+:root[data-contrast] {
+	& .glass {
+		background: var(--bg);
+		backdrop-filter: none;
+	}
+	& .sheet {
+		background: var(--surface);
+
+		&,
+		&::backdrop {
+			backdrop-filter: none;
+		}
+	}
+	& .sheet::before {
+		opacity: 1;
+	}
+	& .btn-primary {
+		box-shadow: none;
+	}
+	& .btn,
+	& .steps > i,
+	& :is(.grid, .flex):has(> .tab),
+	& .chips > .tab {
+		outline: 1px solid var(--line);
+		outline-offset: -1px;
+	}
+	& .chips:has(> .tab) {
+		outline: 0;
+	}
+	& .tab:has(:checked),
+	& .option:has(:checked) {
+		border-width: 2px;
+	}
+	& :focus-visible,
+	& :is(.tab, .option):has(:focus-visible) {
+		outline: 3px solid var(--mark);
+		outline-offset: 3px;
+	}
+	& .option:has(:disabled) {
+		opacity: 0.8;
+	}
+	& .page :is(.card, li, h1, h2, p, ul, ol, dl) {
+		animation: none;
+	}
+}
+
 /* Court message au-dessus de la barre du bas. */
 .snack {
 	position: fixed;
@@ -683,7 +858,8 @@
 		flex-basis: 100%;
 	}
 	& .player-stage {
-		height: 20dvh;
+		height: 24dvh;
+		aspect-ratio: auto;
 	}
 	& :is(dl, div).divide-x > * {
 		border-inline: 0;
@@ -939,7 +1115,7 @@
 	animation: page-in 0.35s var(--ease) both;
 }
 /* Titre d'une carte vers celui de sa page : la zone s'arrête au texte, qui change de taille sans se déformer. */
-:is(h1, h2)[data-morph] {
+:is(h1, h2, h3)[data-morph] {
 	width: fit-content;
 }
 ::view-transition-group(morph-title) {

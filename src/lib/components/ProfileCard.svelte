@@ -7,6 +7,7 @@
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
+	import { units } from '#lib/state/units.svelte.ts';
 	import HealthSummary from './HealthSummary.svelte';
 
 	let { profile }: { profile: Profile } = $props();
@@ -18,7 +19,7 @@
 			'corps',
 			[
 				t.sexes[profile.sex],
-				...(profile.height ? [`${profile.height} cm`] : []),
+				...(profile.height ? [units.height(profile.height)] : []),
 				...(isTeen(profile, today()) ? [] : [t.builds[profile.build].label])
 			]
 		],

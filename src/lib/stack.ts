@@ -3,10 +3,10 @@ export const TABS: readonly string[] = ['/', '/programme', '/exercices'];
 /** Écrans qui occupent tout le téléphone, sans barre en haut ni en bas. */
 export const FULL: readonly string[] = ['/seance', '/questionnaire'];
 
-/** Écrans au-dessus d'une page ouverte directement : sa liste, puis l'accueil. */
+/** Écrans au-dessus d'une page ouverte directement : ses listes, puis l'accueil. */
 const above = (path: string): string[] => {
-	const list = path.slice(0, path.lastIndexOf('/'));
-	return path === '/' ? [] : list ? ['/', list] : ['/'];
+	const parts = path.split('/').slice(1, -1);
+	return path === '/' ? [] : ['/', ...parts.map((_, i) => `/${parts.slice(0, i + 1).join('/')}`)];
 };
 
 /**

@@ -6,21 +6,24 @@
 		label: string;
 		value: number | undefined;
 		step?: number;
+		min?: number;
 		max?: number;
+		/** Première valeur donnée par « + » ou « − », quand rien n'est choisi. */
+		start?: number;
 		/** Affiché quand la valeur est vide. */
 		empty?: string;
 		onchange: (value: number) => void;
 	}
-	let { label, value, step = 1, max = 999, empty = '', onchange }: Props = $props();
+	let { label, value, step = 1, min = 0, max = 999, start = 0, empty = '', onchange }: Props = $props();
 	const t = $derived(playerText());
 	const shown = $derived(value === undefined ? '' : String(value).replace('.', i18n.t.decimal));
-	const set = (next: number) => onchange(Math.min(max, Math.max(0, Math.round(next * 100) / 100)));
+	const set = (next: number) => onchange(Math.min(max, Math.max(min, Math.round(next * 100) / 100)));
 </script>
 
 <div class="flex items-center justify-between gap-3">
 	<span class="min-w-0 text-sm text-muted">{label}</span>
 	<div class="flex flex-none items-center gap-1">
-		<button class="round" aria-label={t.less(label)} onclick={() => set((value ?? 0) - step)}>−</button>
+		<button class="round" aria-label={t.less(label)} onclick={() => set((value ?? start) - (value === undefined && start ? 0 : step))}>−</button>
 		<input
 			class="h-14 w-20 rounded-md border border-line bg-transparent text-center text-2xl font-semibold"
 			inputmode="decimal"
@@ -34,7 +37,7 @@
 				event.currentTarget.value = shown;
 			}}
 		/>
-		<button class="round" aria-label={t.plus(label)} onclick={() => set((value ?? 0) + step)}>+</button>
+		<button class="round" aria-label={t.plus(label)} onclick={() => set((value ?? start) + (value === undefined && start ? 0 : step))}>+</button>
 	</div>
 </div>
 

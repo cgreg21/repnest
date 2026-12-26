@@ -3,7 +3,7 @@ import { findExercise } from '../../src/lib/data/catalog.ts';
 import { backupDue } from '../../src/lib/engine/backup-due.ts';
 import { addDays } from '../../src/lib/engine/dates.ts';
 import type { Log } from '../../src/lib/engine/program-types.ts';
-import { curve, levelOf, musclesSince, pointsOf, records, testTracks, threshold, tracks, weekly } from '../../src/lib/engine/stats.ts';
+import { curve, levelOf, musclesSince, pointsOf, records, testTracks, threshold, tracks, weekly, weekReview } from '../../src/lib/engine/stats.ts';
 import { TODAY } from './people.ts';
 
 // Jeudi 24 décembre 2026.
@@ -29,6 +29,16 @@ describe('progrès', () => {
 		expect(weeks[2]).toMatchObject({ days: 3, sets: 2, minutes: 41 + 30 + 10 });
 		expect(weeks[1]).toMatchObject({ days: 1, sets: 1, minutes: 30 });
 		expect(weeks[0]).toMatchObject({ days: 0, sets: 0, minutes: 0 });
+	});
+	test('bilan de la semaine : séances et mini-séances à part, temps additionné', () => {
+		const review = weekReview(
+			[done(0, 41), done(3), done(4), { minutes: 30 }],
+			[mini(0), mini(1), { ...mini(1), minutes: 20, flow: 'yoga-complet' as const }, { ...mini(2), minutes: 15, custom: 'Lundi' }, mini(4)],
+			TODAY
+		);
+		// Dimanche 20 est exclu ; séances guidées et composées comptent comme des séances.
+		expect(review).toEqual({ sessions: 4, minis: 2, minutes: 41 + 30 + 5 + 5 + 20 + 15 });
+		expect(weekReview([], [], TODAY)).toEqual({ sessions: 0, minis: 0, minutes: 0 });
 	});
 	test('muscles : séries par muscle principal, sans la mobilité ni les jours trop anciens', () => {
 		const { worked, helped } = musclesSince([log('squat', 1, [{ amount: 9 }, { amount: 9 }]), log('pompe', 9, [{ amount: 8 }])], [mini(2)], findExercise, ago(6));
@@ -71,6 +81,8 @@ describe('progrès', () => {
 		expect(pointsOf([done(1), done(1), done(2), {}], [mini(1), mini(1)])).toBe(23);
 		// Une séance de yoga vaut une séance, une fois par jour.
 		expect(pointsOf([done(1)], [{ ...mini(1), flow: 'dos' }, { ...mini(2), flow: 'dos' }, mini(2)])).toBe(23);
+		// Une séance composée par la personne aussi.
+		expect(pointsOf([done(1)], [{ ...mini(1, []), custom: 'Force' }, { ...mini(2, []), custom: 'Force' }])).toBe(20);
 		expect(levelOf(0)).toEqual({ level: 1, from: 0, to: 20 });
 		for (let points = 0; points < 1_200; points++) {
 			const { level, from, to } = levelOf(points);

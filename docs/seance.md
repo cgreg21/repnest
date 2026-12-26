@@ -1,6 +1,6 @@
 # Séance, mini-séances et séances guidées
 
-Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pain.ts` (douleur), `mini.ts` (mini-séances), `flow.ts` (yoga et souplesse) et `week.ts` (jours actifs).
+Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pain.ts` (douleur), `mini.ts` (mini-séances), `flow.ts` (séances guidées), `custom.ts` (séances composées) et `week.ts` (jours actifs).
 
 **Les consignes de santé n’ont pas été relues par un professionnel de santé.** Cette relecture reste nécessaire avant une diffusion publique.
 
@@ -22,21 +22,30 @@ Le moteur est dans `src/lib/engine/` : `player.ts` (déroulé et minuteurs), `pa
 - **La fin de séance ne dépend d’aucun geste** : si le dernier exercice va au bout du minuteur, l’écran de fin s’affiche seul.
 - **Rien ne se compte tout seul.** Après une mise en veille, la série suivante attend. Une série chronométrée quittée en cours est à refaire.
 - **Chaque action est enregistrée aussitôt.** La séance reprend à la même série après une fermeture.
+- **L’accueil montre l’avancée réelle** : numéro de l’exercice, séries faites et temps restant estimé. Ce temps utilise le même calcul que la durée annoncée des séances ; il ne suit pas ton rythme du jour.
 - **Mini-séances** : sans matériel ni bruit ; au travail, jamais au sol. Elles évitent les zones des séances voisines et les gestes des jours précédents. Dès 65 ans, elles commencent par un exercice d’équilibre avec appui.
-- **Séances guidées** : 16 enchaînements (yoga, souplesse, renforcement, cardio) dans `src/lib/data/flows.ts`, en 10, 20 ou 30 minutes. On ne revient jamais à une position quittée.
+- **Séances guidées** : 17 enchaînements (yoga, souplesse, renforcement, cardio) dans `src/lib/data/flows.ts`, en 10, 20 ou 30 minutes. On ne revient jamais à une position quittée.
   - Une posture interdite par la santé est remplacée par une plus facile dans la même position, ou retirée. Si plus de la moitié change, l’enchaînement n’est pas proposé.
+  - « À deux » n’apparaît qu’avec un partenaire dans le profil. Les deux personnes y font toujours le même geste au même moment : les exercices où l’une ne fait que tenir l’autre n’y sont pas.
   - Le temps en plus sert d’abord à ajouter des postures, puis à tenir plus longtemps, puis à refaire les essentielles. Une durée remplie à moins de 85 % n’est pas proposée.
   - Dans les séances de renforcement et de cardio, chaque exercice dure 30 à 40 s, suivi d’au moins 20 s de repos, 25 s dès 65 ans ou avec une aide pour marcher. Ces durées sont un choix de l’application.
   - Une posture qui demande un effort se tient 30 s au plus. Avec certains problèmes de santé, c’est 15 s.
   - Les postures s’enchaînent seules, avec 10 s pour s’installer et 20 s pour passer au sol ; 5 s de plus dès 65 ans ou avec une aide pour marcher.
   - L’application ne promet ni moins de blessures ni une meilleure récupération : le même consensus [déconseille les étirements dans ce but][bayreuth].
   - La durée de la détente finale (1, 2 ou 3 minutes) est un choix de l’application.
+- **Séances composées** : jusqu’à 15 exercices, parmi ceux qui conviennent à la santé et au matériel. Ces règles sont des choix de l’application :
+  - Sans réglage, le dosage est celui du programme et suit les progrès. Avec un nombre choisi, seule la charge progresse.
+  - De 1 à 6 séries, de 5 à 30 répétitions, de 10 s à 2 minutes pour une position tenue, jusqu’à 1 heure pour un effort continu et 1 minute pour un effort intense. Si l’âge ou la santé limite les charges, on ne descend pas sous le nombre de répétitions conseillé, car des séries courtes invitent à charger.
+  - L’échauffement et le retour au calme s’ajoutent seuls, choisis pour les muscles de la séance comme dans le programme ([règles](programme.md)), sauf si la séance ne contient que de la souplesse.
+  - Si le programme fait travailler les mêmes muscles la veille, le jour même ou le lendemain, un message le signale sans rien interdire.
+- **Voix** : elle annonce l’exercice, le nombre, les consignes de santé, le repos et la fin. Elle ne s’active que par choix.
 - **Jours actifs** : la série s’affiche à partir de deux jours et sa fin n’est jamais signalée.
 
 ## Limites
 
 - L’écran reste allumé seulement si le navigateur le permet.
 - L’iPhone ne permet pas les vibrations depuis une application web.
+- La voix dépend de celles installées sur le téléphone. Sa qualité varie d’un modèle à l’autre.
 - Le son exige un premier appui sur l’écran. Téléphone verrouillé, il peut être coupé par le système.
 - La rotation est bloquée par le manifeste dans l’application installée sur Android. Ailleurs, le web ne le permet pas : un message demande de redresser le téléphone.
 

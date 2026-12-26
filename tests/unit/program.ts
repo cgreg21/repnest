@@ -6,7 +6,7 @@ import { assess } from '../../src/lib/engine/assess.ts';
 import { checkExercise } from '../../src/lib/engine/health.ts';
 import { generateProgram, type Built } from '../../src/lib/engine/program.ts';
 import type { Item, Session } from '../../src/lib/engine/program-types.ts';
-import { isAvailable } from '../../src/lib/engine/select.ts';
+import { isAvailable, isDuo } from '../../src/lib/engine/select.ts';
 import {
 	BUILDS,
 	EQUIPMENT,
@@ -67,6 +67,7 @@ export function problems(profile: Profile, { sessions }: Built): string[] {
 			const exercise = get(item);
 			if (forbidden(exercise, session.date, limits.age)) say(`${exercise.id} interdit`);
 			if (!isAvailable(exercise, { equipment: profile.equipment, places: [session.place] })) say(`${exercise.id} sans matériel ou lieu`);
+			if (isDuo(exercise)) say(`${exercise.id} demande une autre personne`);
 			if (limits.age < exercise.minAge) say(`${exercise.id} trop jeune`);
 			if (item.sets < 1 || item.sets > 12 || item.amount[0] > item.amount[1] || item.amount[0] < 1) say(`${exercise.id} dosage absurde`);
 			if (item.reserve !== undefined && item.reserve < limits.minReserve) say(`${exercise.id} réserve ${item.reserve}`);

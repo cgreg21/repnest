@@ -63,6 +63,7 @@ export const profiles = {
 			await db.programs.bulkDelete(programs);
 			await db.logs.where({ profileId: id }).delete();
 			await db.minis.where({ profileId: id }).delete();
+			await db.customs.where({ profileId: id }).delete();
 			await db.runs.delete(id);
 			await db.profiles.delete(id);
 			await db.settings.delete('activeProfile');

@@ -18,6 +18,7 @@ export const esFlows: FlowsMessages = {
 		'haut-du-corps': { name: 'Tren superior', text: 'Brazos, pecho, hombros y espalda.' },
 		'corps-entier': { name: 'Cuerpo entero', text: 'Un ejercicio para cada gran grupo muscular.' },
 		'renfo-assis': { name: 'Fuerza en silla', text: 'Brazos, abdomen y piernas, en una silla o en tu silla de ruedas.' },
+		'a-deux': { name: 'En pareja', text: 'Ejercicios cara a cara, para moveros a la vez.' },
 		'cardio-doux': { name: 'Cardio sin saltos', text: 'La respiración se acelera, siempre con un pie en el suelo.' },
 		'cardio-assis': { name: 'Cardio en silla', text: 'La respiración se acelera con los brazos, sin levantarte.' }
 	},

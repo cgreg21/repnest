@@ -30,7 +30,8 @@ import {
 	type Session
 } from './program-types.ts';
 import { draws } from './random.ts';
-import { alternatives, isAvailable, isTooEasy } from './select.ts';
+import { alternatives, isAvailable, isDuo, isTooEasy } from './select.ts';
+import { fill, REST, suited, workOf } from './suit.ts';
 import { clash, fits, planDays, planFocus, TRAINS, zoneOf } from './split.ts';
 import { ADAPTED, INTENSITIES, MATERNITY, type Day, type Goal, type Place, type Profile } from './types.ts';
 
@@ -77,9 +78,7 @@ const SEATED_TESTS: readonly (readonly string[])[] = [
 ];
 /** Bilans où l'on compte les répétitions faites en une minute. */
 const MINUTE_TESTS: readonly string[] = ['assis-debout', ...SEATED_TESTS.flat()];
-/** À garder pour la fin du retour au calme. */
-const LAST: readonly string[] = ['respiration-ventre', 'savasana'];
-const RAMP = { sets: 1, rest: 45, effort: 'leger', ramp: true } as const;
+export const RAMP = { sets: 1, rest: 45, effort: 'leger', ramp: true } as const;
 
 interface Option {
 	exercise: Exercise;
@@ -175,7 +174,7 @@ const placeFor = (profile: Profile, focus: Focus): Place =>
 		? 'exterieur'
 		: PLACE_ORDER.find((place) => profile.places.includes(place))!;
 const usable = (exercise: Exercise, profile: Profile, place: Place) =>
-	isAvailable(exercise, { equipment: profile.equipment, places: [place] });
+	!isDuo(exercise) && isAvailable(exercise, { equipment: profile.equipment, places: [place] });
 
 /** Exercices retenus pour une séance, dans l'ordre. Ils restent les mêmes pendant toute une phase. */
 interface Picks {
@@ -326,7 +325,7 @@ function swapAll(plan: Plan, phase: string, place: Place, list: Option[]): Optio
 }
 
 /** Temps d'échauffement et de retour au calme, en secondes. */
-function margins({ minutes, health }: Profile, age: number): { warm: number; cool: number } {
+export function margins({ minutes, health }: Pick<Profile, 'minutes' | 'health'>, age: number): { warm: number; cool: number } {
 	// La HAS demande 10 à 15 min avant et après pendant la grossesse, et 5 à 10 min en général.
 	const long = health.conditions.some((item) => item === 'grossesse' || item === 'asthme' || item === 'hypertension') || age >= 65;
 	const warm = long ? Math.min(10, minutes / 3) : Math.min(8, Math.max(5, minutes / 7));
@@ -478,6 +477,13 @@ function buildWeek(plan: Plan, week: number, programId: string, picks: Picks[]):
 			if (left > 240) cardio(Math.min(left, 1200), calm);
 		}
 		if (left > 240 || main.length === 0) mobility(left);
+		// Trop peu de mouvements de souplesse possibles : un peu de souffle, plutôt qu'une séance vide.
+		if (main.length === 0 && testItems.length === 0) cardio(left, calm);
+
+		const work = light ? lighten(main) : main;
+		// Les gestes d'échauffement et les étirements suivent les muscles de la séance telle qu'elle est.
+		const worked = workOf([...testItems, ...work], (id) => known.get(id)!.exercise);
+		const easy = (exercise: Exercise) => isTooEasy(exercise, profile, limits.age);
 
 		// Échauffement : souffle, puis mobilité, puis une série facile du premier exercice chargé.
 		const taken = new Set(main.map((item) => item.exerciseId));
@@ -493,39 +499,36 @@ function buildWeek(plan: Plan, week: number, programId: string, picks: Picks[]):
 			warmup.push({ exerciseId: walk.exercise.id, sets: 1, unit: 'secondes', amount: [seconds, seconds], rest: 5, effort: 'leger' });
 			spare -= seconds + 5;
 		}
-		for (const { exercise, notes } of pick.mobility) {
-			if (taken.has(exercise.id)) continue;
-			const item = mobilityDose(exercise, notes);
-			if (time(item) > spare) continue;
-			warmup.push(item);
-			taken.add(exercise.id);
-			spare -= time(item);
-		}
+		const calmly = (list: Option[], open: number, most: number) =>
+			fill(list.filter(({ exercise }) => !taken.has(exercise.id)), open, most, ({ exercise, notes }, sets) => mobilityDose(exercise, notes, sets), time);
+		/** Un seul mouvement utile, ou aucun qui tienne dans le temps : un autre, doux, complète. */
+		const fillUp = (list: Option[], others: Option[], open: number, most: number) => {
+			const items = calmly(list, open, most);
+			return items.length > 1 ? items : calmly([...new Set([...list, ...others])], open, 2);
+		};
+		const moves = fillUp(suited(pick.mobility, worked, easy), pick.mobility, spare, 6);
+		warmup.push(...moves);
+		for (const { exerciseId } of moves) taken.add(exerciseId);
 		if (first && isLoaded(first) && main[0]!.unit === 'reps') {
 			warmup.push({ exerciseId: first.id, unit: 'reps', amount: [8, 10], ...RAMP });
 		}
 
 		const cooldown: Item[] = [];
-		spare = cool;
+		// Un bilan qui déborde d'une séance de 15 min prend son temps sur le retour au calme.
+		spare = Math.max(120, cool - Math.max(0, total(testItems) - free));
 		if (walk && main.some((item) => item.effort === 'soutenu' || STEADY.includes(item.exerciseId))) {
 			cooldown.push({ exerciseId: walk.exercise.id, sets: 1, unit: 'secondes', amount: [60, 60], rest: 5, effort: 'leger' });
 			spare -= 65;
 		}
-		for (const { exercise, notes } of pick.stretches) {
-			if (cooldown.length >= 5) break;
-			const item = mobilityDose(exercise, notes);
-			if (taken.has(exercise.id) || time(item) > spare) continue;
-			cooldown.push(item);
-			spare -= time(item);
-		}
-
-		// Le repos allongé et la respiration terminent toujours la séance.
-		const closing = ({ exerciseId }: Item) => Number(LAST.includes(exerciseId));
+		// Les étirements d'abord ; le repos allongé et la respiration ferment la séance s'il reste du temps.
+		const stretches = suited(pick.stretches, worked, easy);
+		const rests = pick.stretches.filter((option) => REST.includes(option.exercise.id) && !stretches.includes(option));
+		cooldown.push(...fillUp([...stretches, ...rests], pick.stretches, spare, 5));
+		const closing = ({ exerciseId }: Item) => Number(REST.includes(exerciseId));
 		cooldown.sort((a, b) => closing(a) - closing(b));
 
 		const short = left > Math.max(300, room * 0.3);
 		const all = [...warmup, ...balance, ...testItems, ...cooldown];
-		const work = light ? lighten(main) : main;
 		return {
 			programId, id: `w${week}s${index + 1}`, week, date: addDays(start, day), focus, place: pick.place, light,
 			tests: testItems, warmup, ...(balance.length > 0 ? { balance } : {}), main: work, cooldown,

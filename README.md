@@ -25,13 +25,15 @@ Le premier lancement des tests navigateur demande `npx playwright install chromi
 - [x] 1. Socle
 - [x] 2. Silhouettes : moteur et 10 exercices
 - [x] 3. Profil et santé : questionnaire par étapes, filtre de santé, plusieurs profils. Les [règles](docs/regles-sante.md) restent à faire relire par un professionnel.
-- [x] 4. Catalogue : 340 exercices (crunchs et abdominaux, musculation avec et sans matériel, assouplissements, yoga, remise en forme, versions assises, un seul bras, une jambe amputée, un côté faible, équilibre, vélo elliptique, sorties avec ou sans chien compris) avec poses, consignes, erreurs fréquentes et conseils de morphologie ; filtres et fiches ([planche](docs/catalogue.png))
+- [x] 4. Catalogue : 357 exercices (crunchs et abdominaux, musculation avec et sans matériel, assouplissements, yoga, remise en forme, versions assises, un seul bras, une jambe amputée, un côté faible, équilibre, vélo elliptique, sorties avec ou sans chien, 17 exercices à deux compris) avec poses, consignes, erreurs fréquentes et conseils de morphologie ; filtres et fiches ([planche](docs/catalogue.png))
 - [x] 5. Programme : 26 semaines en quatre phases, semaines allégées, bilans, détail de chaque série, progression, reprise après une absence, déplacement et remplacement ([règles et sources](docs/programme.md), à faire relire par un professionnel)
 - [x] 6. Séance : lecteur guidé avec minuteurs et reprise, bouton « J’ai mal », mini-séances maison et travail, 16 séances guidées (yoga, souplesse, renforcement, cardio) ([règles et sources](docs/seance.md), à faire relire par un professionnel)
 - [x] 7. Progrès et sauvegarde : niveaux, muscles travaillés, graphiques, records, bilans, sauvegarde et restauration, rappel mensuel, séances vers l’agenda ([règles et format](docs/progres.md))
 - [x] 8. Finition : accessibilité vérifiée écran par écran, texte à 200 %, mesures ci-dessous
 - [x] 9. Langues : français, anglais et espagnol, selon la langue du téléphone ou au choix. Traductions à faire relire, surtout les consignes de santé
 - [x] 10. Sources : une page dans le profil, avec un lien et une description pour chacune
+- [x] 11. Confort : consignes lues par la voix du téléphone, livres et pouces, contraste renforcé, gros chiffres, dessins décrits avec des mots
+- [x] 12. Mes séances : composer sa propre séance, toujours filtrée par la santé
 
 ## Objectifs et mesures
 
@@ -40,9 +42,9 @@ Mesuré le 26 décembre 2026 sur un ordinateur, avec un processeur bridé quatre
 | Objectif | Résultat |
 |---|---|
 | Lighthouse mobile, 95 ou plus | Performance 88 au tout premier lancement, qui reçoit toute l'application d'un coup ; ensuite 95 sur l'accueil et 97 sur les exercices. Accessibilité et bonnes pratiques 100 |
-| Toute l'application hors ligne dès la première page | 447 Ko gzip en tout, code, styles, polices et trois langues compris. La limite de 100 Ko du cahier des charges est levée |
+| Toute l'application hors ligne dès la première page | 487 Ko gzip en tout, code, styles, polices et trois langues compris. La limite de 100 Ko du cahier des charges est levée |
 | Animations à 60 images/s | 60 images/s pendant une série. Entre deux pages, une image en retard au plus sur 25 |
-| Programme de 26 semaines, moins de 500 ms | 252 ms, affichage compris, pour le profil le plus chargé |
+| Programme de 26 semaines, moins de 500 ms | 347 ms, affichage compris, pour le profil le plus chargé |
 
 Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:4173 --form-factor=mobile` pendant que `npm run serve` tourne.
 
@@ -51,7 +53,7 @@ Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:
 | Critère | Vérifié par |
 |---|---|
 | Tout fonctionne en mode avion, même après redémarrage, et réseau coupé juste après la première page | `tests/e2e/shell.test.ts` |
-| Une image sur chaque écran, en version assise pour une personne en fauteuil | `tests/unit/scenes.test.ts`, `tests/e2e/shell.test.ts` |
+| Une image sur les écrans à bannière, en version assise pour une personne en fauteuil | `tests/unit/scenes.test.ts`, `tests/e2e/shell.test.ts` |
 | Le site publié dans un sous-dossier : navigation, installation, hors ligne | `tests/pages/pages.test.ts` |
 | Aucune requête vers un domaine externe | `tests/e2e/shell.test.ts` |
 | Plus de 1 000 programmes au hasard sans exercice interdit, matériel absent ni âge non respecté | `tests/unit/program-sweep-*.test.ts` |
@@ -65,10 +67,21 @@ Lighthouse 13.9 ne fait pas partie du projet : `npx lighthouse http://127.0.0.1:
 | Séances guidées : enchaînements sûrs, à la durée annoncée, sans toucher le téléphone | `tests/unit/flow.test.ts`, `tests/e2e/flow.test.ts` |
 | Équilibre à chaque séance dès 65 ans, appui gardé après une chute | `tests/unit/program.test.ts`, `tests/unit/mini.test.ts`, `tests/e2e/program.test.ts` |
 | Barre du bas : aucun nom coupé, de 320 à 430 px et jusqu'à 200 % | `tests/e2e/shell.test.ts` |
+| Une seule action principale sur l'accueil, reprise avec l'avancée réelle, minuteur à place fixe, « À suivre » au repos | `tests/unit/player.test.ts`, `tests/e2e/ecrans.test.ts` |
+| Exercices : raccourcis cumulables, compteur juste, filtre retiré en un geste | `tests/e2e/ecrans.test.ts` |
+| La barre flottante ne cache jamais la fin d'une page, à 320 × 568 et jusqu'à 200 % | `tests/e2e/ecrans.test.ts` |
+| Exercices à deux : seulement avec un partenaire, jamais placés d'office, deux silhouettes justes | `tests/unit/duo.test.ts`, `tests/unit/silhouette.test.ts`, `tests/e2e/duo.test.ts` |
+| Échauffement et étirements choisis pour les muscles de chaque séance | `tests/unit/suit.test.ts` |
 | Affichage simple par défaut, avancé au choix ; consignes de santé dans les deux | `tests/e2e/display.test.ts` |
-| Contrastes des six palettes, en sombre et en clair | `tests/e2e/shell.test.ts` |
+| Contrastes des quatorze palettes, en sombre et en clair | `tests/e2e/shell.test.ts` |
 | Anglais et espagnol : tous les textes traduits, aucun débordement, numéros d'urgence adaptés | `tests/unit/languages.test.ts`, `tests/e2e/langues.test.ts` |
 | Chaque source citée par les règles et la documentation figure dans l'application | `tests/unit/languages.test.ts` |
+| Séance composée : jamais d'exercice interdit, réglages dans les bornes, enregistrement immédiat, historique | `tests/unit/custom.test.ts`, `tests/e2e/perso.test.ts` |
+| Voix : seulement celles installées sur le téléphone, rien de dit si elle est coupée | `tests/unit/announce.test.ts`, `tests/e2e/confort.test.ts`, avec une voix simulée |
+| Un poids de départ existe pour chaque exercice avec charge ; il suit le profil et n’est jamais noté sans accord | `tests/unit/load.test.ts`, `tests/e2e/confort.test.ts` |
+| Une charge, une taille ou un poids saisis en livres ou en pouces se relisent tels quels | `tests/unit/units.test.ts`, `tests/e2e/confort.test.ts` |
+| Contraste renforcé : 7 pour 1 au moins sur chaque texte, dans les deux thèmes | `tests/e2e/confort.test.ts` |
+| Chaque dessin a une description, dans les trois langues | `tests/unit/describe.test.ts` |
 | WCAG 2.2 AA, dans les deux thèmes, les trois langues et avec le texte à 200 % | `tests/e2e/a11y.test.ts`. L'outil automatique ne remplace pas un essai avec TalkBack ou VoiceOver |
 
 ## Mettre en ligne et installer
@@ -105,4 +118,4 @@ L'hébergeur sert seulement les fichiers de l'application. Les données de la pe
 
 - Faire relire les règles de santé et d'entraînement par un professionnel.
 - Faire relire l'anglais et l'espagnol par des personnes dont c'est la langue.
-- Essayer sur de vrais téléphones, Android et iPhone : installation, rotation, sons, écran allumé, sauvegarde, agenda, lecteur d'écran.
+- Essayer sur de vrais téléphones, Android et iPhone : installation, rotation, sons, voix, écran allumé, sauvegarde, agenda, lecteur d'écran.

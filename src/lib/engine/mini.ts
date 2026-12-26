@@ -26,7 +26,11 @@ export interface MiniLog {
 	exerciseIds: string[];
 	/** Enchaînement de yoga ou de souplesse, et non une mini-séance. */
 	flow?: FlowId;
+	/** Nom d'une séance composée par la personne. Ses séries sont dans l'historique. */
+	custom?: string;
 }
+/** Une vraie séance, et non quelques minutes en plus : elle compte autant qu'une séance du programme. */
+export const isSession = ({ flow, custom }: Pick<MiniLog, 'flow' | 'custom'>) => flow !== undefined || custom !== undefined;
 
 const dayOf = (session: Pick<Session, 'date' | 'done'>) => session.done?.date ?? session.date;
 

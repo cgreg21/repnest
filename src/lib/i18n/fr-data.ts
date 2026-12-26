@@ -10,7 +10,7 @@ const refusals: Record<BackupRefusal, string> = {
 export const frData = {
 	palette: 'Couleurs',
 	paletteText: 'Les silhouettes changent aussi.',
-	palettes: { turquoise: 'Turquoise', bleu: 'Bleu', violet: 'Violet', rose: 'Rose', orange: 'Orange', vert: 'Vert' },
+	palettes: { turquoise: 'Turquoise', bleu: 'Bleu', indigo: 'Indigo', violet: 'Violet', fuchsia: 'Fuchsia', rose: 'Rose', cerise: 'Cerise', cuivre: 'Cuivre', orange: 'Orange', jaune: 'Jaune', citron: 'Citron', vert: 'Vert', menthe: 'Menthe', argent: 'Argent' },
 	preview: 'Aperçu des couleurs sur une silhouette',
 	dataLocal:
 		'Tout reste sur cet appareil. Effacer les données du navigateur supprime aussi ton historique.',

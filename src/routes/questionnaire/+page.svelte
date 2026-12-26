@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import LanguageChoice from '#lib/components/LanguageChoice.svelte';
@@ -46,6 +46,9 @@
 	import Art from '#lib/silhouette/Art.svelte';
 	import JointMap from '#lib/silhouette/JointMap.svelte';
 	import MuscleMap from '#lib/silhouette/MuscleMap.svelte';
+	import { units } from '#lib/state/units.svelte.ts';
+	import { centimetersOf, feetOf, inchesOf, inside, kilosOf, poundsOf } from '#lib/units.ts';
+	import UnitsChoice from '#lib/components/UnitsChoice.svelte';
 	import { profiles, today } from '#lib/state/profiles.svelte.ts';
 
 	const t = $derived({ ...profileText(), ...questionText() });
@@ -95,6 +98,18 @@
 					{ key: 'weight' as const, range: WEIGHT }
 				]
 	);
+	const imperial = $derived(units.system === 'imperial');
+	const TALL = inside(HEIGHT, inchesOf, centimetersOf);
+	const HEAVY = inside(WEIGHT, poundsOf, kilosOf);
+	/** Pieds et pouces tapés : la taille n'est connue qu'avec les pieds. */
+	let feet = $state<number | null>(null);
+	let inches = $state<number | null>(null);
+	const setHeight = () => (draft!.height = feet ? centimetersOf(feet * 12 + (inches ?? 0)) : undefined);
+	$effect(() => {
+		if (step !== 'taille' || !imperial) return;
+		const height = untrack(() => draft?.height);
+		[feet, inches] = height ? feetOf(inchesOf(height)) : [null, null];
+	});
 	const result = $derived(person ? assess(person, day) : undefined);
 	const weeks = $derived.by(() => {
 		const start = draft?.health.details['grossesse-semaine'];
@@ -255,6 +270,32 @@
 
 <svelte:head><title>{t.form.title} · {i18n.t.app.name}</title></svelte:head>
 
+{#snippet imperialFields()}
+	<fieldset>
+		<legend class="mb-2 font-semibold">{t.form.height('ft, in')}</legend>
+		<div class="grid grid-cols-2 gap-3">
+			<label class="block"><span class="mb-1 block text-sm text-muted">{t.form.feet}</span><input class="field" type="number" inputmode="numeric" min="3" max="7" bind:value={feet} oninput={setHeight} /></label>
+			<label class="block"><span class="mb-1 block text-sm text-muted">{t.form.inches}</span><input class="field" type="number" inputmode="numeric" min="0" max="11" bind:value={inches} oninput={setHeight} /></label>
+		</div>
+		<p class="mt-1 text-sm text-muted">{t.form.range(units.height(centimetersOf(TALL.min)), units.height(centimetersOf(TALL.max)))}</p>
+	</fieldset>
+	{#if !teen}
+		<label class="block">
+			<span class="mb-2 block font-semibold">{t.form.weight('lb')}</span>
+			<input
+				class="field"
+				type="number"
+				inputmode="numeric"
+				min={HEAVY.min}
+				max={HEAVY.max}
+				value={draft?.weight === undefined ? '' : poundsOf(draft.weight)}
+				oninput={(event) => (draft!.weight = event.currentTarget.value ? kilosOf(event.currentTarget.valueAsNumber) : undefined)}
+			/>
+			<span class="mt-1 block text-sm text-muted">{t.form.range(String(HEAVY.min), String(HEAVY.max))}</span>
+		</label>
+	{/if}
+{/snippet}
+
 {#if draft}
 	<header>
 		<div class="flex items-center justify-between gap-3">
@@ -353,9 +394,14 @@
 					</fieldset>
 				{:else if step === 'taille'}
 					<div class="grid gap-4">
-						{#each measures as { key, range } (key)}
+						<!-- La question ne se pose que là où les deux s'emploient. -->
+						{#if i18n.locale === 'en' || imperial}
+							<fieldset><legend class="sr-only">{t.settings.units}</legend><UnitsChoice /></fieldset>
+						{/if}
+						{#if imperial}{@render imperialFields()}
+						{:else}{#each measures as { key, range } (key)}
 							<label class="block">
-								<span class="mb-2 block font-semibold">{t.form[key]}</span>
+								<span class="mb-2 block font-semibold">{t.form[key](key === 'height' ? 'cm' : 'kg')}</span>
 								<input
 									class="field"
 									type="number"
@@ -368,9 +414,9 @@
 											? event.currentTarget.valueAsNumber
 											: undefined)}
 								/>
-								<span class="mt-1 block text-sm text-muted">{t.form.range(range.min, range.max)}</span>
+								<span class="mt-1 block text-sm text-muted">{t.form.range(String(range.min), String(range.max))}</span>
 							</label>
-						{/each}
+						{/each}{/if}
 					</div>
 				{:else if step === 'morphologie'}
 					{@render choices('build', options(BUILDS, t.builds))}
@@ -531,7 +577,7 @@
 								});
 							}}
 						/>
-						<span class="mt-1 block text-sm text-muted">{t.form.range(1, LIMITS.pregnancyWeeks)}</span>
+						<span class="mt-1 block text-sm text-muted">{t.form.range(String(1), String(LIMITS.pregnancyWeeks))}</span>
 					</label>
 				{:else if step === 'accouchement-date'}
 					<label class="block">

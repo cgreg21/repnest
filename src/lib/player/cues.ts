@@ -1,10 +1,12 @@
 import { settings } from '#lib/state/settings.svelte.ts';
+import { voice } from './voice.svelte.ts';
 
 export type Cue = 'bip' | 'depart' | 'fin';
 let audio: AudioContext | undefined;
 
 /** Les navigateurs n'autorisent le son qu'après un geste : à appeler depuis un clic. */
 export function unlock() {
+	if (settings.value.voice) voice.unlock();
 	try {
 		audio ??= new AudioContext();
 		void audio.resume();

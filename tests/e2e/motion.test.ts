@@ -31,7 +31,7 @@ test('la vignette devient la silhouette, et le retour retrouve la liste au même
 	page.on('pageerror', (error) => errors.push(error.message));
 	await start(page);
 	await page.getByRole('link', { name: 'Exercices', exact: true }).click();
-	await expect(page.getByRole('radio', { name: 'Musculation' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Sans matériel' })).toBeVisible();
 	await still(page);
 	expect(await seen(page)).toContain('right');
 
@@ -53,7 +53,7 @@ test('la vignette devient la silhouette, et le retour retrouve la liste au même
 	expect(await seen(page)).toEqual(expect.arrayContaining(['forward', '::view-transition-group(morph-image)']));
 
 	await page.getByRole('button', { name: 'Retour' }).click();
-	await expect(page.getByRole('radio', { name: 'Musculation' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Sans matériel' })).toBeVisible();
 	await still(page);
 	expect(await seen(page)).toEqual(expect.arrayContaining(['back', '::view-transition-group(morph-image)']));
 	expect(Math.abs((await page.evaluate(() => scrollY)) - place)).toBeLessThan(2);
@@ -82,7 +82,7 @@ test('les pages arrivent déjà dessinées, sans travail pendant l’animation',
 	});
 	const arrival = () => page.evaluate(() => (window as unknown as { arrival: { shown: number; blank: number; charts: number } }).arrival);
 	await page.getByRole('link', { name: 'Exercices', exact: true }).click();
-	await expect(page.getByRole('radio', { name: 'Musculation' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Sans matériel' })).toBeVisible();
 	await still(page);
 	const list = await arrival();
 	expect(list.shown).toBeGreaterThan(0);
@@ -112,7 +112,7 @@ test('la carte s’ouvre en séance, et le retour garde la semaine choisie', asy
 
 test('le titre d’une carte de l’accueil devient celui de sa page', async ({ page }) => {
 	await start(page);
-	for (const [link, title] of [['Choisir ma mini-séance', 'Mini-séance du jour'], ['Choisir une séance', 'Séances guidées']] as const) {
+	for (const [link, title] of [[/^Mini-séance du jour/, 'Mini-séance du jour'], [/^Séances guidées/, 'Séances guidées']] as const) {
 		await page.getByRole('link', { name: link }).click();
 		await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
 		await still(page);

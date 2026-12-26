@@ -19,7 +19,7 @@ export const NO_HANDS = list(`
 	pince-debout papillon bateau savasana coquille fente-sautee saut-groupe pas-croises squat-cosaque fente-croisee
 	pont-marche adduction-allongee talons-avant coups-de-pied
 	crunch crunch-jambes-levees crunch-inverse double-crunch releve-buste battements-jambes
-	demi-pont sauterelle tete-genou jambes-au-mur
+	demi-pont sauterelle tete-genou jambes-au-mur dos-a-dos
 `);
 
 /** Se fait aussi avec un seul bras : un seul poids, un seul côté, ou une seule main sur l'appui. */
@@ -46,6 +46,7 @@ export const ONE_HAND = list(`
 	rotation-russe portefeuille jack-sans-saut saut-etoile
 	crunch-mains-dos crunch-croise toucher-talons crunch-toucher-pieds crunch-bras-tendus
 	angle-cote croissant-lune quadriceps-ventre ecart-assis inclinaison-tailleur torsion-allongee
+	mains-duo releve-duo genoux-duo
 `);
 
 /** Au sol ou assis, avec une seule jambe : elle travaille seule, ou le buste et les bras font tout. */

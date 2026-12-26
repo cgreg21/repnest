@@ -3849,5 +3849,192 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: EFFORT,
 		mistakes: ['Subir más que el hombro', 'Tirar de los dedos de la mano débil']
+	},
+	'squat-duo': {
+		name: 'Sentadilla cara a cara',
+		steps: [
+			'Cara a cara, agarraos de las muñecas con los brazos estirados.',
+			'Separad los pies al ancho de los hombros.',
+			'Bajad a la vez, como para sentaros. Cada uno sujeta al otro.',
+			'Empujad con los talones para subir al mismo tiempo.'
+		],
+		breathing: LOWER,
+		mistakes: ['Tirar de golpe de los brazos', 'Dejar que las rodillas se metan hacia dentro']
+	},
+	'dos-a-dos': {
+		name: 'Silla espalda con espalda',
+		steps: [
+			'Espalda con espalda, adelantad los pies un paso largo.',
+			'Apoyaos el uno en el otro y bajad a la vez, despacio.',
+			'Aguantad con los muslos casi horizontales y los brazos a los lados.',
+			'Para terminar, empujad con los pies y subid al mismo tiempo.'
+		],
+		breathing: CALM,
+		mistakes: ['Levantarse sin avisar a la otra persona', 'Adelantar las rodillas más que los dedos de los pies']
+	},
+	'fente-duo': {
+		name: 'Zancada atrás cara a cara',
+		steps: [
+			'Cara a cara, daos las manos para mantener el equilibrio.',
+			'Llevad los dos un pie atrás, con un paso largo.',
+			'Bajad hasta que la rodilla de atrás casi roce el suelo.',
+			'Empujad con el pie delantero para volver a la vez.'
+		],
+		breathing: LOWER,
+		mistakes: ['Colgarse de las manos del otro para subir', 'Dar un paso demasiado corto']
+	},
+	'poussee-duo': {
+		name: 'Empuje palma con palma',
+		steps: [
+			'Cara a cara, un pie delante, palmas contra palmas.',
+			'Uno empuja mientras el otro resiste un poco y deja ir las manos atrás.',
+			'Con los brazos casi estirados, cambiad: empuja la otra persona.',
+			'Mantened un esfuerzo igual y lento, sin intentar ganar.'
+		],
+		breathing: PUSH,
+		mistakes: ['Empujar de golpe', 'Arquear la zona lumbar']
+	},
+	'equilibre-duo': {
+		name: 'Equilibrio a una pierna en pareja',
+		steps: [
+			'Cara a cara, brazos estirados delante, tocaos la punta de los dedos.',
+			'Dobla una rodilla para levantar el pie del suelo.',
+			'Mira un punto fijo, detrás del hombro de la otra persona.',
+			'Aguantad y cambiad de pierna.'
+		],
+		breathing: CALM,
+		mistakes: ['Apoyarse con fuerza en la otra persona', 'Bloquear la rodilla de la pierna de apoyo']
+	},
+	'tirage-duo': {
+		name: 'Remo sentados pie con pie',
+		steps: [
+			'En el suelo, pies contra pies y rodillas un poco dobladas.',
+			'Agarraos de las muñecas, con la espalda larga.',
+			'Uno lleva los codos atrás; el otro resiste y se adelanta un poco.',
+			'Cambiad despacio, como dos remeros.'
+		],
+		breathing: PULL,
+		mistakes: ['Redondear la espalda', 'Tirar a sacudidas']
+	},
+	'pompe-duo': {
+		name: 'Flexión y choque de manos',
+		steps: [
+			'En plancha, cara a cara, a un brazo de distancia.',
+			'Bajad a la vez en flexión, con el cuerpo recto.',
+			'Subid y chocad la mano de enfrente.',
+			'Haced otra flexión y cambiad de mano.'
+		],
+		breathing: 'Toma aire al bajar, suelta el aire al empujar.',
+		mistakes: ['Dejar que la cadera gire al levantar la mano', 'Empezar sin esperar a la otra persona']
+	},
+	'planche-duo': {
+		name: 'Plancha y choque de manos',
+		steps: [
+			'En plancha, cara a cara, con las manos bajo los hombros.',
+			'Separa un poco los pies para mantenerte estable.',
+			'Chocad a la vez la mano de enfrente y volved a apoyarla.',
+			'Cambiad de mano cada vez.'
+		],
+		breathing: CALM,
+		mistakes: ['Dejar que la cadera gire', 'Dejar caer el abdomen']
+	},
+	'releve-duo': {
+		name: 'Abdominales en pareja',
+		steps: [
+			'Boca arriba, frente a frente, rodillas dobladas y pies planos.',
+			'Suelta el aire y enrolla la espalda para incorporarte.',
+			'Arriba, chocad las manos.',
+			'Bajad a la vez, despacio, vértebra a vértebra.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Tirar del cuello', 'Dejarse caer']
+	},
+	'bateau-duo': {
+		name: 'Postura del barco en pareja',
+		steps: [
+			'En el suelo, cara a cara, daos las manos y juntad las plantas de los pies.',
+			'Con la espalda larga, subid las dos piernas a la vez.',
+			'Estirad las rodillas solo si la espalda sigue recta.',
+			'Aguantad respirando y bajad con suavidad.'
+		],
+		breathing: CALM,
+		mistakes: ['Redondear la espalda para estirar las piernas', 'Tirar de los brazos de la otra persona']
+	},
+	'jambes-duo': {
+		name: 'Elevación de piernas agarrando tobillos',
+		steps: [
+			'Túmbate boca arriba y agarra los tobillos de la otra persona, de pie detrás de ti.',
+			'Sube las dos piernas hasta la vertical, con las rodillas sueltas.',
+			'Baja despacio, sin tocar el suelo.',
+			'Mantén la zona lumbar pegada a la esterilla. Luego cambiad de sitio.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arquear la zona lumbar', 'Bajar las piernas demasiado o muy rápido']
+	},
+	'nordique-duo': {
+		name: 'Curl nórdico',
+		steps: [
+			'De rodillas en una esterilla, la otra persona sujeta tus tobillos contra el suelo.',
+			'Aprieta los glúteos y mantén el cuerpo recto, de las rodillas a la cabeza.',
+			'Inclínate hacia delante lo más despacio posible.',
+			'Frena con la parte trasera de los muslos y vuelve. Ayúdate con las manos.'
+		],
+		breathing: 'Toma aire al bajar, suelta el aire al volver.',
+		mistakes: ['Doblar la cadera', 'Bajar más de lo que puedes frenar']
+	},
+	brouette: {
+		name: 'Carretilla',
+		steps: [
+			'Con las manos en el suelo, la otra persona levanta tus piernas por los tobillos.',
+			'Aprieta el abdomen: el cuerpo queda recto.',
+			'Avanza una mano tras otra, a pasos cortos. La otra persona te sigue.',
+			'Avisa antes de parar, apoya los pies y cambiad.'
+		],
+		breathing: EVEN,
+		mistakes: ['Dejar caer el abdomen', 'Empujar a quien camina con las manos']
+	},
+	'genoux-duo': {
+		name: 'Rodillas arriba cara a cara',
+		steps: [
+			'Cara a cara, brazos delante, palmas contra palmas.',
+			'Corre en el sitio subiendo las rodillas a la altura de la cadera.',
+			'Mantened el mismo ritmo, como en un espejo.',
+			'Cae sobre la parte delantera del pie, sin ruido.'
+		],
+		breathing: EVEN,
+		mistakes: ['Inclinarse hacia atrás', 'Apoyarse en las manos de la otra persona']
+	},
+	'mains-duo': {
+		name: 'Choque de manos en silla',
+		steps: [
+			'En sillas, cara a cara, espalda recta y pies planos.',
+			'Estira un brazo y choca la mano de enfrente.',
+			'Recoge la mano y cambia de brazo.',
+			'Acelerad a la vez, sin perder el ritmo.'
+		],
+		breathing: EVEN,
+		mistakes: ['Hundirse en el respaldo', 'Estirar el codo de golpe']
+	},
+	'epaules-duo': {
+		name: 'Estiramiento de espalda cara a cara',
+		steps: [
+			'Cara a cara, poned las manos en los hombros de la otra persona.',
+			'Llevad los pies atrás e inclinad el tronco, con las rodillas sueltas.',
+			'Dejad bajar el pecho entre los brazos, con la espalda larga.',
+			'Para volver, dad un paso adelante y subid despacio.'
+		],
+		breathing: CALM,
+		mistakes: ['Presionar los hombros de la otra persona', 'Forzar los hombros']
+	},
+	'ischios-duo': {
+		name: 'Estiramiento de isquios en pareja',
+		steps: [
+			'Túmbate boca arriba con una pierna en alto. La otra persona, de rodillas, sujeta tu tobillo.',
+			'Deja que la pierna suba con suavidad, con la rodilla casi estirada.',
+			'Di «para» en cuanto tire un poco: la otra persona se detiene ahí.',
+			'Aguanta, suelta despacio y cambia de pierna.'
+		],
+		breathing: CALM,
+		mistakes: ['Empujar sin preguntar a la otra persona', 'Llegar hasta el dolor']
 	}
 };

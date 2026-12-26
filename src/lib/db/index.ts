@@ -1,4 +1,5 @@
 import Dexie, { type EntityTable, type Table } from 'dexie';
+import type { Custom } from '#lib/engine/custom.ts';
 import type { Log, Program, Session } from '#lib/engine/program-types.ts';
 import type { MiniLog } from '#lib/engine/mini.ts';
 import type { Run } from '#lib/engine/player.ts';
@@ -18,6 +19,7 @@ export class AppDatabase extends Dexie {
 	/** Séance en cours : une seule par profil. */
 	runs!: EntityTable<Run, 'profileId'>;
 	minis!: EntityTable<MiniLog, 'id'>;
+	customs!: EntityTable<Custom, 'id'>;
 
 	constructor(name = 'repnest') {
 		super(name);
@@ -29,6 +31,7 @@ export class AppDatabase extends Dexie {
 			logs: '++id, profileId, [programId+sessionId]'
 		});
 		this.version(3).stores({ runs: 'profileId', minis: '++id, profileId' });
+		this.version(4).stores({ customs: 'id, profileId' });
 	}
 }
 

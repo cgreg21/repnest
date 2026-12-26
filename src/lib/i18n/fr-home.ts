@@ -42,6 +42,9 @@ export const frHome = {
 	done: 'Faite',
 	missed: 'Pas faite',
 	today: {
+		planned: 'Dans ton programme',
+		short: 'Séances courtes',
+		span: (min: number, max: number) => `${min} à ${max} min`,
 		session: 'Séance du jour',
 		next: 'Prochaine séance',
 		missed: 'Séance à rattraper',
@@ -49,7 +52,8 @@ export const frHome = {
 		open: 'Voir la séance',
 		none: 'Ton programme de 26 semaines est prêt à être créé.',
 		create: 'Créer mon programme',
-		over: 'Programme terminé. Tu peux en commencer un nouveau.'
+		over: 'Programme terminé. Tu peux en commencer un nouveau.',
+		custom: { title: 'Mes séances', text: 'Compose ta propre séance avec les exercices que tu aimes.', open: 'Voir mes séances' }
 	}
 };
 export type HomeMessages = typeof frHome;

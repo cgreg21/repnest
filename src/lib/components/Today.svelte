@@ -3,10 +3,14 @@
 	import BackupReminder from '#lib/components/BackupReminder.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import SessionCard from '#lib/components/SessionCard.svelte';
+	import ResumeCard from '#lib/components/ResumeCard.svelte';
 	import WeekStrip from '#lib/components/WeekStrip.svelte';
+	import { absence } from '#lib/engine/absence.ts';
 	import Art from '#lib/silhouette/Art.svelte';
 	import { backupDue } from '#lib/engine/backup-due.ts';
 	import { assess } from '#lib/engine/assess.ts';
+	import { FLOW_MINUTES } from '#lib/engine/flow.ts';
+	import { isSession, MINI_MINUTES } from '#lib/engine/mini.ts';
 	import { activeDays } from '#lib/engine/week.ts';
 	import type { Profile } from '#lib/engine/types.ts';
 	import { dailyText } from '#lib/i18n/daily.ts';
@@ -27,7 +31,10 @@
 	const doneToday = $derived(plan.sessions.some((item) => item.done?.date === now));
 	/** La séance d'aujourd'hui, sinon celle manquée depuis peu, sinon la prochaine. */
 	const next = $derived.by(() => {
-		const open = plan.sessions.filter((item) => !item.done);
+		const source = current.run?.source;
+		// Déjà en cours : la carte du haut la reprend, celle-ci annonce la suite.
+		const started = source?.kind === 'seance' ? source.sessionId : undefined;
+		const open = plan.sessions.filter((item) => !item.done && item.id !== started);
 		const lastDone = plan.sessions.findLast((item) => item.done)?.date ?? '';
 		return (
 			open.find((item) => item.date === now) ??
@@ -35,6 +42,13 @@
 			open.find((item) => item.date > now)
 		);
 	});
+	/** Après une absence, choisir comment reprendre passe avant la séance. */
+	const away = $derived(ready && plan.program && absence(plan.sessions, now).kind !== 'aucune');
+	const minutesOf = (values: readonly number[]) => t.span(Math.min(...values), Math.max(...values));
+	const shorts = $derived([
+		{ path: '/mini', scene: 'mini', title: p.daily.title, text: minutesOf(MINI_MINUTES), done: current.minis.some((item) => item.date === now && !isSession(item)) },
+		{ path: '/yoga', scene: 'yoga', title: p.yoga.title, text: minutesOf(FLOW_MINUTES), done: false }
+	] as const);
 	const due = $derived(
 		ready &&
 			backupDue(activeDays(plan.sessions, [...current.minis, ...plan.logs]), now, {
@@ -49,46 +63,48 @@
 
 <div class="mt-6 space-y-4">
 	{#if blocked}<HealthSummary person={profile} link />{/if}
-	{#if ready && current.run}
-		<section class="card border-mark p-5">
-			<h2>{p.idle.resumeTitle}</h2>
-			<p class="mt-2">{p.idle.resumeText(current.run.index + 1, current.run.items.length)}</p>
-			<a href={pathTo('/seance')} class="btn btn-primary mt-4 min-h-14">{p.idle.resume}</a>
-		</section>
-	{/if}
+	{#if ready && current.run}<ResumeCard run={current.run} />{/if}
 	{#if ready && plan.program}
-		<AbsenceCard {profile} />
+		{#if away}<AbsenceCard {profile} quiet={current.run !== undefined} />{/if}
 		{#if doneToday}<p class="card border-mark p-5" role="status">{t.done}</p>{/if}
-		{#if next}
+		{#if next && current.run}
 			<section>
-				<h2>{next.date === now ? t.session : next.date < now ? t.missed : t.next}</h2>
-				<div class="mt-3"><SessionCard session={next} {now} hero /></div>
+				<h2>{t.planned}</h2>
+				<div class="mt-3"><SessionCard session={next} {now} /></div>
 			</section>
-		{:else if !doneToday}
+		{:else if next}
+			<SessionCard session={next} {now} lead={next.date === now ? t.session : next.date < now ? t.missed : t.next} calm={away} />
+		{:else if !doneToday && !current.run}
 			<div class="card p-5">
 				<p>{t.over}</p>
 				<a href={pathTo('/programme')} class="btn btn-primary mt-4">{homeText().program}</a>
 			</div>
 		{/if}
 	{:else if ready}
-		<div class="card p-5">
+		<div class="card hero p-5">
 			<h2>{homeText().create}</h2>
 			<p class="mt-2">{t.none}</p>
-			<a href={pathTo('/programme')} class="btn btn-primary mt-4">{t.create}</a>
+			<a href={pathTo('/programme')} class={['btn mt-4 min-h-14 w-full', current.run ? 'btn-quiet' : 'btn-primary']}>{t.create}</a>
 		</div>
 	{/if}
 	{#if ready}
-		<section class="card with-art p-5">
-			<Art scene="mini" />
-			<h2 data-morph="/mini">{p.daily.title}</h2>
-			<p class="mt-2">{current.minis.some((item) => item.date === now && !item.flow) ? p.daily.done : p.daily.text}</p>
-			<a href={pathTo('/mini')} class="btn btn-quiet mt-4">{p.daily.open}</a>
-		</section>
-		<section class="card with-art p-5">
-			<Art scene="yoga" />
-			<h2 data-morph="/yoga">{p.yoga.title}</h2>
-			<p class="mt-2">{p.yoga.text}</p>
-			<a href={pathTo('/yoga')} class="btn btn-quiet mt-4">{p.yoga.open}</a>
+		<section>
+			<h2>{t.short}</h2>
+			<div class="mt-3 grid grid-cols-2 gap-3">
+				{#each shorts as { path, scene, title, text, done } (path)}
+					<a href={pathTo(path)} class="card tile">
+						<Art {scene} />
+						<h3 data-morph={path}>{title}</h3>
+						<span class="text-sm text-muted">{text}</span>
+						{#if done}<span class="text-sm text-mark">✓ {homeText().done}</span>{/if}
+					</a>
+				{/each}
+				<a href={pathTo('/perso')} class="card tile wide col-span-2">
+					<Art scene="perso" />
+					<h3 data-morph="/perso">{t.custom.title}</h3>
+					<span class="text-sm text-muted">{t.custom.text}</span>
+				</a>
+			</div>
 		</section>
 		<WeekStrip {now} />
 		{#if due}<BackupReminder />{/if}
@@ -96,3 +112,43 @@
 	<!-- Avec le reste : affichée seule d'abord, elle sauterait vers le bas. -->
 	{#if ready}<HealthSummary person={profile} />{/if}
 </div>
+
+<style>
+	/* Silhouette en haut, texte en bas : deux cartes tiennent côte à côte. */
+	.tile {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-end;
+		padding: 0.875rem;
+		overflow: hidden;
+	}
+	.tile > :global(.art) {
+		width: min(100%, 6rem);
+		margin: -0.25rem 0 0.25rem auto;
+	}
+	h3 {
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		font-weight: 650;
+		line-height: 1.25;
+		text-transform: none;
+	}
+	.wide {
+		position: relative;
+		min-height: 5rem;
+		padding-right: 7rem;
+	}
+	.wide > :global(.art) {
+		position: absolute;
+		right: 0.5rem;
+		bottom: -0.25rem;
+		width: 5.5rem;
+	}
+	:global([data-big]) .tile {
+		padding-right: 0.875rem;
+	}
+	:global([data-big]) .tile > :global(.art) {
+		display: none;
+	}
+</style>

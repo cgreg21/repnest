@@ -62,7 +62,8 @@ const equipment: Record<Equipment, string> = {
 	rameur: 'Rameur',
 	elliptique: 'Vélo elliptique',
 	batons: 'Bâtons de marche',
-	chien: 'Un chien'
+	chien: 'Un chien',
+	partenaire: 'Un partenaire'
 };
 const conditions: Record<Condition, string> = {
 	lombaires: 'Bas du dos',
@@ -145,6 +146,15 @@ export const frProfile = {
 		themeDark: 'Sombre',
 		sound: 'Sons des minuteurs',
 		vibration: 'Vibrations',
+		units: 'Mesures',
+		unitNames: { metrique: 'kg et cm', imperial: 'Livres et pouces' },
+		voice: 'Consignes lues à voix haute',
+		voiceText: 'L’exercice, la série et le repos sont annoncés pendant la séance, avec la voix du téléphone et sans internet.',
+		voiceNone: 'Aucune voix dans cette langue n’est installée sur ce téléphone. Ajoute-en une dans ses réglages de synthèse vocale.',
+		contrast: 'Contraste renforcé',
+		contrastText: 'Fond uni, textes et contours plus marqués.',
+		large: 'Gros chiffres',
+		largeText: 'Le minuteur et les répétitions s’affichent en très grand pendant la séance.',
 		data: 'Données'
 	},
 	install: {

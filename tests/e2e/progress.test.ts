@@ -11,7 +11,7 @@ async function restore(page: Page, data = history(localDay())) {
 	await page.goto('/profil');
 	await choose(page, JSON.stringify(data));
 	await page.getByRole('dialog').getByRole('button', { name: 'Remplacer', exact: true }).click();
-	await expect(heading(page)).toHaveText('Aujourd’hui');
+	await expect(heading(page)).toHaveText(/^Salut /);
 }
 /** Contenu de toutes les tables, sans la date de sauvegarde ni le brouillon du questionnaire. */
 const dump = (page: Page) =>

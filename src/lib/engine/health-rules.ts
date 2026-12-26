@@ -45,6 +45,8 @@ export const NOTES = [
 	'progressif',
 	'chien-calme',
 	'chien-tire',
+	'partenaire-doux',
+	'partenaire-tire',
 	'garde-appui',
 	'releve',
 	'tiens-toi',
@@ -186,6 +188,7 @@ export const RULES: Record<Condition, RuleSet> = {
 	lombaires: {
 		sources: ['has-lombalgie', 'prudence'],
 		rules: {
+			partenaire: adapt('partenaire-doux'),
 			enroulement: no(),
 			torsion: no(),
 			'impact-eleve': no('impact'),
@@ -198,6 +201,7 @@ export const RULES: Record<Condition, RuleSet> = {
 	hernie: {
 		sources: ['has-lombalgie', 'prudence'],
 		rules: {
+			partenaire: no('partenaire-tire'),
 			enroulement: no(),
 			torsion: no(),
 			'charge-axiale': no(),
@@ -211,6 +215,7 @@ export const RULES: Record<Condition, RuleSet> = {
 	cervicales: {
 		sources: ['prudence'],
 		rules: {
+			partenaire: adapt('partenaire-doux'),
 			nuque: no(),
 			'tete-basse': no(),
 			'impact-eleve': no('impact'),
@@ -222,6 +227,7 @@ export const RULES: Record<Condition, RuleSet> = {
 	epaule: {
 		sources: ['prudence'],
 		rules: {
+			partenaire: adapt('partenaire-doux'),
 			'bras-leves': no(),
 			suspension: no(),
 			'epaule-etiree': no(),
@@ -232,6 +238,7 @@ export const RULES: Record<Condition, RuleSet> = {
 	coude: {
 		sources: ['prudence'],
 		rules: {
+			partenaire: adapt('partenaire-doux'),
 			suspension: no(),
 			coude: adapt('coude-doux'),
 			'epaule-etiree': no()
@@ -239,7 +246,7 @@ export const RULES: Record<Condition, RuleSet> = {
 	},
 	poignet: {
 		sources: ['prudence'],
-		rules: { 'appui-mains': no(), charge: adapt('poignet-neutre'), suspension: adapt('poignet-neutre') }
+		rules: { partenaire: adapt('partenaire-doux'), 'appui-mains': no(), charge: adapt('poignet-neutre'), suspension: adapt('poignet-neutre') }
 	},
 	hanche: {
 		sources: ['has-arthrose', 'prudence'],
@@ -304,6 +311,7 @@ export const RULES: Record<Condition, RuleSet> = {
 	osteoporose: {
 		sources: ['bjsm', 'chiens-chutes'],
 		rules: {
+			partenaire: adapt('partenaire-doux'),
 			chien: adapt('chien-calme'),
 			'chien-attache': no('chien-tire'),
 			enroulement: no(),
@@ -317,6 +325,7 @@ export const RULES: Record<Condition, RuleSet> = {
 	grossesse: {
 		sources: ['has-grossesse', 'prudence'],
 		rules: {
+			partenaire: no('partenaire-tire'),
 			'intensite-elevee': no(),
 			'impact-eleve': no('impact'),
 			'impact-moyen': no('impact'),
@@ -336,6 +345,7 @@ export const RULES: Record<Condition, RuleSet> = {
 	'post-partum': {
 		sources: ['has-grossesse', 'csep', 'prudence'],
 		rules: {
+			partenaire: adapt('partenaire-doux'),
 			'intensite-elevee': no(),
 			'impact-eleve': no('impact'),
 			enroulement: no(),
@@ -346,6 +356,7 @@ export const RULES: Record<Condition, RuleSet> = {
 	canne: {
 		sources: ['oms', 'prudence'],
 		rules: {
+			partenaire: no('partenaire-tire'),
 			debout: adapt('appui-proche'),
 			appui: adapt('tiens-toi'),
 			sol: adapt('releve'),
@@ -410,6 +421,7 @@ export const RULES: Record<Condition, RuleSet> = {
 	'amputation-jambe': {
 		sources: ['oms', 'amputation', 'prudence'],
 		rules: {
+			partenaire: no('partenaire-tire'),
 			debout: adapt('appui-proche'),
 			appui: adapt('tiens-toi'),
 			sol: adapt('releve'),
@@ -429,6 +441,7 @@ export const RULES: Record<Condition, RuleSet> = {
 	hemiplegie: {
 		sources: ['avc', 'avc-chronique', 'avc-epaule', 'prudence'],
 		rules: {
+			partenaire: no('partenaire-tire'),
 			debout: adapt('appui-proche'),
 			appui: adapt('tiens-toi'),
 			sol: adapt('releve'),
@@ -467,6 +480,7 @@ export const EXTRA_RULES = {
 	'osteoporose-fracture': {
 		sources: ['bjsm'],
 		rules: {
+			partenaire: no('partenaire-tire'),
 			'impact-eleve': no('impact'),
 			'impact-moyen': no('impact'),
 			'charge-axiale': no(),
@@ -487,6 +501,7 @@ export const EXTRA_RULES = {
 	equilibre: {
 		sources: ['has-chutes', 'chiens-chutes', 'prudence'],
 		rules: {
+			partenaire: adapt('partenaire-doux'),
 			equilibre: adapt('appui-proche'),
 			'impact-eleve': adapt('progressif'),
 			chien: adapt('chien-calme'),
@@ -496,7 +511,7 @@ export const EXTRA_RULES = {
 	/** Chute dans l'année : jamais sans se tenir, et pas de chien qui peut tirer. */
 	chute: {
 		sources: ['has-chutes', 'chiens-chutes', 'prudence'],
-		rules: { 'sans-appui': no('garde-appui'), chien: no('chien-tire') }
+		rules: { partenaire: no('partenaire-tire'), 'sans-appui': no('garde-appui'), chien: no('chien-tire') }
 	},
 	/** Béquilles, une jambe ne doit pas porter. */
 	'appui-jambes': {

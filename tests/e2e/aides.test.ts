@@ -113,20 +113,22 @@ test('une seule aide à la fois, et revenir à « Aucune aide » retire ses ques
 	await expect(heading(page)).toHaveText(/béquilles/i);
 });
 
-test('les onglets Yoga et Assis, et la recherche par mot courant', async ({ page }) => {
+test('les filtres Yoga, Assis et Mobilité', async ({ page }) => {
 	await page.goto('/');
 	await build(page);
 	await page.goto('/exercices');
 	const list = page.getByRole('main').getByRole('listitem');
 	await expect(list.first()).toBeVisible();
+	await page.getByText('Filtres', { exact: true }).click();
 	await page.getByText('Yoga', { exact: true }).click();
 	await expect(list.filter({ hasText: 'Guerrier' }).first()).toBeVisible();
 	await expect(list.filter({ hasText: 'Pompe' })).toHaveCount(0);
-	await page.getByText('Assis', { exact: true }).click();
+	await page.getByText('Tous', { exact: true }).click();
+	await page.getByRole('button', { name: 'Assis', exact: true }).click();
 	await expect(list.filter({ hasText: 'Chat-vache assis' })).toHaveCount(1);
 	await expect(list.filter({ hasText: 'Guerrier' })).toHaveCount(0);
-	await page.getByText('Tous', { exact: true }).click();
-	await page.getByText('Souplesse', { exact: true }).click();
+	await page.getByRole('button', { name: 'Assis', exact: true }).click();
+	await page.getByRole('button', { name: 'Mobilité', exact: true }).click();
 	await expect(list.first()).toBeVisible();
 	await noOverflow(page, 'liste');
 });

@@ -3,7 +3,7 @@ import { catalog, findExercise } from '../../src/lib/data/catalog.ts';
 import { checkExercise } from '../../src/lib/engine/health.ts';
 import { painAlternatives, sparesZone } from '../../src/lib/engine/pain.ts';
 import {
-	act, clock, current, painStop, reopen, startRun, tally, tick, toLogs, toRunItem, upcoming,
+	act, clock, current, fillOf, painStop, reopen, secondsLeft, spanOf, startRun, tally, tick, toLogs, toRunItem, upcoming,
 	type Action, type Run, type RunContext
 } from '../../src/lib/engine/player.ts';
 import type { Item, Session } from '../../src/lib/engine/program-types.ts';
@@ -236,5 +236,40 @@ describe('« J’ai mal »', () => {
 	test('une épaule douloureuse aux pompes laisse un vrai choix', () => {
 		const options = painAlternatives(findExercise('pompe')!, 'epaule', { profile: profileOf({ ...person(30), level: 2 }), catalog, place: 'maison', day: TODAY, taken: [] });
 		expect(options.length).toBeGreaterThan(0);
+	});
+});
+
+describe('avancée affichée', () => {
+	const run = make({ main: [reps('squat'), reps('pompe')] });
+	test('les segments suivent les séries faites, et un exercice quitté est plein', () => {
+		expect(fillOf(run)).toEqual([0, 0]);
+		const resting = play(run, [30, ok(9)]);
+		expect(fillOf(resting)).toEqual([0.5, 0]);
+		// La fin du repos ne compte pas une série de plus.
+		expect(fillOf(play(resting, [35, skip]))).toEqual([0.5, 0]);
+		expect(fillOf(play(resting, [35, skip], [60, ok(9)], [65, skip]))).toEqual([1, 0]);
+	});
+	test('le temps restant part de la durée de la séance et ne remonte jamais', () => {
+		let state = run;
+		let before = secondsLeft(state, findExercise);
+		expect(before).toBeGreaterThan(120);
+		for (let second = 30; state.phase !== 'fin' && second < 900; second += 30) {
+			state = play(state, [second, state.phase === 'repos' ? skip : ok(8)]);
+			const left = secondsLeft(state, findExercise);
+			expect(left).toBeLessThanOrEqual(before);
+			before = left;
+		}
+		expect(state.phase).toBe('fin');
+		expect(before).toBeLessThan(secondsLeft(run, findExercise) / 2);
+		// Un exercice retiré du catalogue ne casse pas l'accueil.
+		expect(secondsLeft(run, () => undefined)).toBe(0);
+	});
+	test('l’anneau d’un minuteur commence plein', () => {
+		const resting = play(run, [30, ok(9)]);
+		expect(clock(resting, T + 30_000)).toBe(spanOf(resting));
+		const longer = act(resting, { type: 'plus-de-repos' }, T + 31_000);
+		expect(clock(longer, T + 31_000)! / spanOf(longer)).toBeGreaterThan(0.9);
+		const counting = play(make({ main: [timed('planche')] }), [1, go]);
+		expect(clock(counting, T + 1000)).toBe(spanOf(counting));
 	});
 });

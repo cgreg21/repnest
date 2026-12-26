@@ -27,7 +27,7 @@
 	/** Un exercice déjà prévu dans la séance n'est pas un remplaçant. */
 	const inProgram = (id: string) => {
 		const { source } = run;
-		if (source.kind === 'mini') return true;
+		if (source.kind !== 'seance') return true;
 		const session = plan.sessions.find((item) => item.programId === source.programId && item.id === source.sessionId);
 		return session?.main.some((item) => item.exerciseId === id) ?? true;
 	};

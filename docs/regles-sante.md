@@ -49,37 +49,37 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 ### Bas du dos
 
 - **Interdit** : `enroulement`, `torsion`, `impact-eleve`
-- **À adapter** : `impact-moyen` (Fais-le sans saut, un pied toujours au sol.), `charge-axiale` (Prends une charge légère, que tu contrôles du début à la fin.), `buste-penche` (Garde le dos droit et penche-toi à partir des hanches.), `dos-arrondi` (Réduis l’amplitude et reste dans la zone sans douleur.)
+- **À adapter** : `partenaire` (L’autre pousse ou tire doucement, et s’arrête dès que tu le dis.), `impact-moyen` (Fais-le sans saut, un pied toujours au sol.), `charge-axiale` (Prends une charge légère, que tu contrôles du début à la fin.), `buste-penche` (Garde le dos droit et penche-toi à partir des hanches.), `dos-arrondi` (Réduis l’amplitude et reste dans la zone sans douleur.)
 - **Sources** : [has-lombalgie](#has-lombalgie), [prudence](#prudence)
 
 ### Hernie discale
 
-- **Interdit** : `enroulement`, `torsion`, `charge-axiale`, `buste-penche`, `impact-eleve`, `impact-moyen`
+- **Interdit** : `partenaire`, `enroulement`, `torsion`, `charge-axiale`, `buste-penche`, `impact-eleve`, `impact-moyen`
 - **À adapter** : `dos-arrondi` (Réduis l’amplitude et reste dans la zone sans douleur.), `charge` (Prends une charge légère, que tu contrôles du début à la fin.)
 - **Sources** : [has-lombalgie](#has-lombalgie), [prudence](#prudence)
 
 ### Cou (cervicales)
 
 - **Interdit** : `nuque`, `tete-basse`, `impact-eleve`, `charge-axiale`, `enroulement`
-- **À adapter** : `bras-leves` (Prends une charge légère, que tu contrôles du début à la fin.)
+- **À adapter** : `partenaire` (L’autre pousse ou tire doucement, et s’arrête dès que tu le dis.), `bras-leves` (Prends une charge légère, que tu contrôles du début à la fin.)
 - **Sources** : [prudence](#prudence)
 
 ### Épaule
 
 - **Interdit** : `bras-leves`, `suspension`, `epaule-etiree`
-- **À adapter** : `bras-horizontaux` (Ne monte pas les bras au-dessus de la zone sans douleur.), `appui-mains` (Réduis l’amplitude et reste dans la zone sans douleur.)
+- **À adapter** : `partenaire` (L’autre pousse ou tire doucement, et s’arrête dès que tu le dis.), `bras-horizontaux` (Ne monte pas les bras au-dessus de la zone sans douleur.), `appui-mains` (Réduis l’amplitude et reste dans la zone sans douleur.)
 - **Sources** : [prudence](#prudence)
 
 ### Coude
 
 - **Interdit** : `suspension`, `epaule-etiree`
-- **À adapter** : `coude` (Charge légère, sans verrouiller le coude.)
+- **À adapter** : `partenaire` (L’autre pousse ou tire doucement, et s’arrête dès que tu le dis.), `coude` (Charge légère, sans verrouiller le coude.)
 - **Sources** : [prudence](#prudence)
 
 ### Poignet
 
 - **Interdit** : `appui-mains`
-- **À adapter** : `charge` (Garde le poignet dans l’axe de l’avant-bras.), `suspension` (Garde le poignet dans l’axe de l’avant-bras.)
+- **À adapter** : `partenaire` (L’autre pousse ou tire doucement, et s’arrête dès que tu le dis.), `charge` (Garde le poignet dans l’axe de l’avant-bras.), `suspension` (Garde le poignet dans l’axe de l’avant-bras.)
 - **Sources** : [prudence](#prudence)
 
 ### Hanche
@@ -133,24 +133,24 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 ### Ostéoporose
 
 - **Interdit** : `chien-attache`, `enroulement`, `dos-arrondi`, `torsion`
-- **À adapter** : `chien` (Seulement avec un chien calme. Tiens la laisse à la main, sans l’enrouler : s’il tire fort, lâche-la.), `impact-eleve` (Échauffe-toi bien et augmente l’effort petit à petit.), `buste-penche` (Garde le dos droit et penche-toi à partir des hanches.), `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.)
+- **À adapter** : `partenaire` (L’autre pousse ou tire doucement, et s’arrête dès que tu le dis.), `chien` (Seulement avec un chien calme. Tiens la laisse à la main, sans l’enrouler : s’il tire fort, lâche-la.), `impact-eleve` (Échauffe-toi bien et augmente l’effort petit à petit.), `buste-penche` (Garde le dos droit et penche-toi à partir des hanches.), `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.)
 - **Sources** : [bjsm](#bjsm), [chiens-chutes](#chiens-chutes)
 
 ### Grossesse
 
-- **Interdit** : `intensite-elevee`, `impact-eleve`, `impact-moyen`, `statique`, `equilibre`, `chien`, `suspension`, `enroulement`, `torsion`, `tete-basse`, `sur-le-ventre`
+- **Interdit** : `partenaire`, `intensite-elevee`, `impact-eleve`, `impact-moyen`, `statique`, `equilibre`, `chien`, `suspension`, `enroulement`, `torsion`, `tete-basse`, `sur-le-ventre`
 - **À adapter** : `sur-le-dos` (En cas de malaise sur le dos, passe sur le côté ou assis·e.), `debout-immobile` (Ne reste pas immobile debout : marche entre les séries.), `charge` (Souffle pendant l’effort, sans jamais bloquer ta respiration.)
 - **Sources** : [has-grossesse](#has-grossesse), [prudence](#prudence)
 
 ### Accouchement il y a moins d’un an
 
 - **Interdit** : `intensite-elevee`, `impact-eleve`, `enroulement`
-- **À adapter** : `charge` (Souffle pendant l’effort, sans jamais bloquer ta respiration.), `statique` (Tiens moins longtemps, et respire en continu.)
+- **À adapter** : `partenaire` (L’autre pousse ou tire doucement, et s’arrête dès que tu le dis.), `charge` (Souffle pendant l’effort, sans jamais bloquer ta respiration.), `statique` (Tiens moins longtemps, et respire en continu.)
 - **Sources** : [has-grossesse](#has-grossesse), [csep](#csep), [prudence](#prudence)
 
 ### Canne
 
-- **Interdit** : `debout-charge`, `debout-equilibre`, `sans-appui`, `suspension`, `impact-eleve`, `impact-moyen`, `chien`
+- **Interdit** : `partenaire`, `debout-charge`, `debout-equilibre`, `sans-appui`, `suspension`, `impact-eleve`, `impact-moyen`, `chien`
 - **À adapter** : `debout` (Fais-le à côté d’un mur ou d’une chaise stable.), `appui` (Tiens-toi à un appui solide et fixe, jamais seulement sur ta canne ou ton déambulateur.), `sol` (Pose une chaise solide à côté, pour descendre au sol et te relever.)
 - **Sources** : [oms](#oms), [prudence](#prudence)
 
@@ -180,13 +180,13 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 
 ### Amputation d’une jambe
 
-- **Interdit** : `debout-charge`, `debout-equilibre`, `sans-appui`, `genou-profond`, `appui-genoux`, `suspension`, `impact-eleve`, `impact-moyen`, `chien`
+- **Interdit** : `partenaire`, `debout-charge`, `debout-equilibre`, `sans-appui`, `genou-profond`, `appui-genoux`, `suspension`, `impact-eleve`, `impact-moyen`, `chien`
 - **À adapter** : `debout` (Fais-le à côté d’un mur ou d’une chaise stable.), `appui` (Tiens-toi à un appui solide et fixe, jamais seulement sur ta canne ou ton déambulateur.), `sol` (Pose une chaise solide à côté, pour descendre au sol et te relever.), `une-jambe` (Fais-le avec ta jambe valide. L’autre travaille aussi si elle bouge sans douleur.)
 - **Sources** : [oms](#oms), [amputation](#amputation), [prudence](#prudence)
 
 ### Un côté faible ou paralysé (hémiplégie)
 
-- **Interdit** : `debout-charge`, `debout-equilibre`, `sans-appui`, `suspension`, `epaule-etiree`, `tete-basse`, `intensite-elevee`, `impact-eleve`, `impact-moyen`, `chien`
+- **Interdit** : `partenaire`, `debout-charge`, `debout-equilibre`, `sans-appui`, `suspension`, `epaule-etiree`, `tete-basse`, `intensite-elevee`, `impact-eleve`, `impact-moyen`, `chien`
 - **À adapter** : `debout` (Fais-le à côté d’un mur ou d’une chaise stable.), `appui` (Tiens-toi à un appui solide et fixe, jamais seulement sur ta canne ou ton déambulateur.), `sol` (Pose une chaise solide à côté, pour descendre au sol et te relever.), `bras-leves` (Ne lève pas le bras faible plus haut que l’épaule, et ne le laisse jamais tirer par une corde ou un poids.), `transfert` (Installe-toi lentement, avec quelqu’un à côté si besoin.)
 - **Sources** : [avc](#avc), [avc-chronique](#avc-chronique), [avc-epaule](#avc-epaule), [prudence](#prudence)
 
@@ -200,7 +200,7 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 
 ### Ostéoporose avec fracture
 
-- **Interdit** : `impact-eleve`, `impact-moyen`, `charge-axiale`, `sans-appui`, `chien`
+- **Interdit** : `partenaire`, `impact-eleve`, `impact-moyen`, `charge-axiale`, `sans-appui`, `chien`
 - **À adapter** : `charge` (Prends une charge légère, que tu contrôles du début à la fin.)
 - **Sources** : [bjsm](#bjsm)
 
@@ -219,12 +219,12 @@ Les réponses sont redemandées au bout d’un an. Un nouveau risque déclaré a
 ### 65 ans et plus
 
 - **Interdit** : `chien-attache`
-- **À adapter** : `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.), `impact-eleve` (Échauffe-toi bien et augmente l’effort petit à petit.), `chien` (Seulement avec un chien calme. Tiens la laisse à la main, sans l’enrouler : s’il tire fort, lâche-la.)
+- **À adapter** : `partenaire` (L’autre pousse ou tire doucement, et s’arrête dès que tu le dis.), `equilibre` (Fais-le à côté d’un mur ou d’une chaise stable.), `impact-eleve` (Échauffe-toi bien et augmente l’effort petit à petit.), `chien` (Seulement avec un chien calme. Tiens la laisse à la main, sans l’enrouler : s’il tire fort, lâche-la.)
 - **Sources** : [has-chutes](#has-chutes), [chiens-chutes](#chiens-chutes), [prudence](#prudence)
 
 ### Chute dans l’année, à partir de 65 ans
 
-- **Interdit** : `sans-appui`, `chien`
+- **Interdit** : `partenaire`, `sans-appui`, `chien`
 - **À adapter** : rien
 - **Sources** : [has-chutes](#has-chutes), [chiens-chutes](#chiens-chutes), [prudence](#prudence)
 

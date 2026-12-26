@@ -1,3 +1,4 @@
+import type { Hold } from '../engine/load.ts';
 import type { Pattern } from '../data/types.ts';
 import type { Item, Rating } from '../engine/program-types.ts';
 import type { ProgramMessages } from './fr-program.ts';
@@ -27,6 +28,14 @@ const patterns: Record<Pattern, string> = {
 	equilibre: 'equilibrio'
 };
 const ratings: Record<Rating, string> = { facile: 'Fácil', bien: 'Bien', dur: 'Demasiado duro' };
+const holds: Record<Hold, (load: string) => string> = {
+	un: (load) => `una mancuerna de ${load}`,
+	deux: (load) => `dos mancuernas de ${load} cada una`,
+	kettlebell: (load) => `una kettlebell de ${load}`,
+	barre: (load) => `${load} en total, barra incluida`,
+	machine: (load) => `${load} en la máquina`,
+	sac: (load) => `una mochila de ${load}`
+};
 const steps: ProgramMessages['set']['step'] = (step, amount, load) =>
 	({
 		debut: `Primera vez: intenta ${amount}.`,
@@ -146,6 +155,12 @@ export const esProgram: ProgramMessages = {
 		reserveTime: 'Para en cuanto pierdas la posición.',
 		load: 'Peso',
 		loadFind: (reps, reserve) => `Elige un peso con el que podrías hacer ${reps + reserve} repeticiones, no más.`,
+		loadStart: (hold, load) => `Para empezar: ${holds[hold](load)}.`,
+		loadCheck: (reps) => `Es una estimación prudente. El peso adecuado es uno con el que podrías hacer ${reps} repeticiones, no más.`,
+		loadCarry: 'Es una estimación prudente: elige menos peso si tu espalda no se mantiene recta.',
+		loadMachine: 'Las máquinas varían mucho: prueba primero con un punto menos.',
+		loadRough: 'Con tu peso en el perfil, la estimación sería más precisa.',
+		loadUse: (load) => `Usar ${load}`,
 		loadLast: (load) => `Como la última vez: ${load}.`,
 		loadNew: (load) => `Pasa a ${load}.`,
 		loadRamp: 'Más o menos la mitad de tu peso de trabajo.',
@@ -153,7 +168,6 @@ export const esProgram: ProgramMessages = {
 		bandText: 'Usa una goma con la que cuesten las 3 últimas repeticiones.',
 		effort: 'Esfuerzo',
 		ramp: 'Serie de preparación',
-		kilos: (load) => `${String(load).replace('.', ',')} kg`,
 		last: 'Última vez',
 		lastText: (sets, amount, rating) => `${sets} × ${amount}, ${ratings[rating].toLowerCase()}`,
 		first: 'Primera vez',

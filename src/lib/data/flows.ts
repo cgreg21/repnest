@@ -13,6 +13,8 @@ export interface FlowPlan {
 	/** Comment on se tient, dans l'ordre. On ne revient jamais à une position quittée. */
 	positions: readonly ('debout' | 'sol' | 'assis')[];
 	kind: FlowKind;
+	/** Proposée seulement à qui a un partenaire. */
+	duo?: true;
 	steps: readonly FlowStep[];
 	/** Détente finale, tenue plus longtemps. */
 	close: readonly string[];
@@ -20,7 +22,7 @@ export interface FlowPlan {
 
 export const FLOWS = [
 	'reveil', 'yoga-debout', 'yoga-complet', 'dos', 'hanches', 'souplesse', 'soir', 'yoga-chaise', 'epaules',
-	'abdos', 'jambes-fessiers', 'haut-du-corps', 'corps-entier', 'renfo-assis', 'cardio-doux', 'cardio-assis'
+	'abdos', 'jambes-fessiers', 'haut-du-corps', 'corps-entier', 'renfo-assis', 'a-deux', 'cardio-doux', 'cardio-assis'
 ] as const;
 export type FlowId = (typeof FLOWS)[number];
 
@@ -289,6 +291,29 @@ export const flows: Record<FlowId, FlowPlan> = {
 			step(3, 'chat-vache-assis')
 		],
 		close: ['respiration-ventre']
+	},
+	/* Les deux personnes font toujours le même geste au même moment : personne n'attend son tour. */
+	'a-deux': {
+		positions: ['debout', 'sol'],
+		kind: 'renfo',
+		duo: true,
+		steps: [
+			step(1, 'marche-sur-place', 'marche-appui'),
+			step(2, 'epaules-duo', 'inclinaison-laterale'),
+			work(1, 'squat-duo'),
+			work(1, 'poussee-duo'),
+			work(1, 'fente-duo'),
+			work(3, 'equilibre-duo'),
+			work(2, 'dos-a-dos'),
+			work(1, 'tirage-duo'),
+			work(1, 'planche-duo'),
+			work(2, 'releve-duo'),
+			work(2, 'bateau-duo'),
+			work(3, 'pompe-duo'),
+			step(1, 'etirement-ischios-sol'),
+			step(2, 'posture-enfant', 'genou-poitrine')
+		],
+		close: ['savasana', 'papillon']
 	},
 	'cardio-doux': {
 		positions: ['debout'],

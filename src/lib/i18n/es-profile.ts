@@ -37,7 +37,8 @@ export const esProfile: ProfileMessages = {
 		rameur: 'Máquina de remo',
 		elliptique: 'Bicicleta elíptica',
 		batons: 'Bastones de marcha',
-		chien: 'Un perro'
+		chien: 'Un perro',
+		partenaire: 'Una persona para entrenar'
 	},
 	conditions: {
 		lombaires: 'Zona lumbar',
@@ -109,6 +110,15 @@ export const esProfile: ProfileMessages = {
 		themeDark: 'Oscuro',
 		sound: 'Sonidos del temporizador',
 		vibration: 'Vibración',
+		units: 'Medidas',
+		unitNames: { metrique: 'kg y cm', imperial: 'Libras y pulgadas' },
+		voice: 'Indicaciones en voz alta',
+		voiceText: 'El ejercicio, la serie y el descanso se anuncian durante la sesión, con la voz del teléfono y sin internet.',
+		voiceNone: 'No hay ninguna voz en este idioma instalada en este teléfono. Añade una en sus ajustes de síntesis de voz.',
+		contrast: 'Contraste alto',
+		contrastText: 'Fondo liso, textos y contornos más marcados.',
+		large: 'Números grandes',
+		largeText: 'El temporizador y las repeticiones se ven muy grandes durante la sesión.',
 		data: 'Datos'
 	},
 	install: {

@@ -143,7 +143,7 @@
 			</summary>
 			<div class="border-t border-line p-4">
 				<h3 class="sr-only">{t.session.details}</h3>
-				<SetDetail {item} {exercise} {target} />
+				<SetDetail {item} {exercise} {profile} {target} />
 				{#if reasons.length}<div class="mt-3 text-sm"><Reasons {reasons} /></div>{/if}
 				<div class="mt-4 flex flex-wrap gap-2">
 					<a href={pathTo(`/exercices/${exercise.id}`)} class="btn btn-quiet">{t.session.see}</a>

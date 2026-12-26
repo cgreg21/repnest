@@ -71,7 +71,7 @@ test('une séance complète, coupée en plein milieu, reprend à la bonne série
 	}
 	await expect(end).toBeVisible();
 	await button(again, 'Trop dur').click();
-	await expect(heading(again)).toHaveText('Aujourd’hui');
+	await expect(heading(again)).toHaveText(/^Salut /);
 	await expect(again.getByText('Séance du jour faite')).toBeVisible();
 	expect(await recorded(again, 'runs')).toEqual([]);
 	const logs = await recorded(again, 'logs');
@@ -150,7 +150,7 @@ test('« J’ai mal » propose un exercice sûr et retire ce qui touche la zone'
 	await button(page, new RegExp(`Remplacer aussi « ${name} »`)).click();
 	await expect(page.getByText('Remplacé dans les prochaines séances.')).toBeVisible();
 	await button(page, 'Bien').click();
-	await expect(heading(page)).toHaveText('Aujourd’hui');
+	await expect(heading(page)).toHaveText(/^Salut /);
 	expect((await recorded(page, 'logs'))[0]).toMatchObject({ pain: true });
 });
 
@@ -173,7 +173,7 @@ test('douleur dans la poitrine : appeler le 15, et séances bloquées', async ({
 	await expect(button(page, 'Série faite')).toBeVisible();
 	await alert();
 	await button(page, 'Fermer la séance').click();
-	await expect(heading(page)).toHaveText('Aujourd’hui');
+	await expect(heading(page)).toHaveText(/^Salut /);
 	await expect(page.getByRole('main')).toContainText('accord');
 	for (const path of ['/seance', '/mini', '/programme/w1s1']) {
 		await page.goto(path);
@@ -189,7 +189,7 @@ test('mini-séance : choix, exécution au minuteur et jour actif', async ({ page
 	await page.clock.install();
 	await page.goto('/');
 	await build(page);
-	await page.getByRole('main').getByRole('link', { name: 'Choisir ma mini-séance' }).click();
+	await page.getByRole('main').getByRole('link', { name: /^Mini-séance du jour/ }).click();
 	const list = page.getByRole('list', { name: 'Exercices de la mini-séance' });
 	await expect(list.getByRole('listitem').first()).toBeVisible();
 	// Le message « prêt hors ligne » s'affiche une seule fois, à la première visite.
@@ -210,8 +210,8 @@ test('mini-séance : choix, exécution au minuteur et jour actif', async ({ page
 	}
 	await expect(end).toBeVisible();
 	await button(page, 'Enregistrer').click();
-	await expect(heading(page)).toHaveText('Aujourd’hui');
-	await expect(page.getByText('Déjà faite aujourd’hui')).toBeVisible();
+	await expect(heading(page)).toHaveText(/^Salut /);
+	await expect(page.getByRole('link', { name: /^Mini-séance du jour.*Faite/ })).toBeVisible();
 	await expect(page.getByRole('listitem').filter({ hasText: 'actif' })).toHaveCount(1);
 	const [mini] = await recorded(page, 'minis');
 	expect(mini).toMatchObject({ place: 'travail' });

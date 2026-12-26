@@ -2,6 +2,7 @@ import { chromium, expect, test, type Page } from '@playwright/test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { PALETTES } from '../../src/lib/palettes.ts';
 import { build, heading, next } from './helpers.ts';
 
 const routes: [string, string][] = [
@@ -129,9 +130,9 @@ test('les palettes changent toute l’application, silhouettes comprises, et res
 	const seen = new Set<string>();
 	for (const theme of ['Sombre', 'Clair']) {
 		await page.getByText(theme, { exact: true }).click();
-		for (const name of ['Turquoise', 'Bleu', 'Violet', 'Rose', 'Orange', 'Vert']) {
-			await page.getByText(name, { exact: true }).click();
-			await expect(page.locator('html')).toHaveAttribute('data-palette', name.toLowerCase());
+		for (const name of PALETTES) {
+			await page.locator('label.tab', { has: page.locator(`[name=palette][value=${name}]`) }).click();
+			await expect(page.locator('html')).toHaveAttribute('data-palette', name);
 			const { ratios, muscle } = await page.evaluate(() => {
 				const canvas = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
 				const probe = document.body.appendChild(document.createElement('i'));
@@ -160,10 +161,10 @@ test('les palettes changent toute l’application, silhouettes comprises, et res
 		}
 	}
 	// Chaque palette donne sa propre couleur aux muscles, en sombre comme en clair.
-	expect(seen.size).toBe(12);
+	expect(seen.size).toBe(PALETTES.length * 2);
 	await page.reload();
-	await expect(page.locator('html')).toHaveAttribute('data-palette', 'vert');
-	await expect(page.getByRole('radio', { name: 'Vert' })).toBeChecked();
+	await expect(page.locator('html')).toHaveAttribute('data-palette', 'argent');
+	await expect(page.getByRole('radio', { name: 'Argent' })).toBeChecked();
 });
 
 test('barre du bas : aucun nom coupé, quelles que soient la largeur et la taille du texte', async ({ page }) => {
@@ -247,16 +248,16 @@ test('la première réponse est gardée, même si on ferme tout de suite après'
 	await expect(page.getByLabel('Année')).toBeVisible();
 });
 
-test('chaque écran principal a son image, cachée aux lecteurs d’écran', async ({ page }) => {
+test('les écrans à bannière ont chacun leur image, cachée aux lecteurs d’écran', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('.crew svg').first()).toBeVisible();
 	const images = new Set<string>();
-	for (const path of ['/programme', '/exercices', '/mini', '/yoga', '/progres', '/profil']) {
+	for (const path of ['/programme', '/mini', '/yoga', '/profil']) {
 		await page.goto(path);
 		const banner = page.locator('main .banner');
 		await expect(banner.getByRole('heading', { level: 1 })).toBeVisible();
 		await expect(banner.locator('[aria-hidden=true] svg').last()).toBeVisible();
 		images.add(await banner.locator('svg').last().evaluate((svg) => [...svg.querySelectorAll('path')].map((part) => part.getAttribute('d')).join()));
 	}
-	expect(images.size).toBe(6);
+	expect(images.size).toBe(4);
 });

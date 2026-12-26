@@ -65,6 +65,8 @@ test('crée le programme, montre les 26 semaines et le détail des séries', asy
 test('noter une séance, déplacer la suivante et remplacer un exercice', async ({ page }) => {
 	await page.goto('/');
 	await build(page);
+	// Un robot appuie pendant que l'effet de défilement déplace encore la carte (voir progress.test.ts).
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await advanced(page);
 	await create(page);
 	await page.goto('/');

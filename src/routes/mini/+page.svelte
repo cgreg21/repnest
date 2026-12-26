@@ -3,7 +3,7 @@
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
 	import { catalog, findExercise } from '#lib/data/catalog.ts';
 	import { assess } from '#lib/engine/assess.ts';
-	import { MINI_MINUTES, MINI_PLACES, miniSession, type MiniMinutes, type MiniPlace } from '#lib/engine/mini.ts';
+	import { MINI_MINUTES, MINI_PLACES, isSession, miniSession, type MiniMinutes, type MiniPlace } from '#lib/engine/mini.ts';
 	import { exerciseText } from '#lib/i18n/catalog.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { dailyText } from '#lib/i18n/daily.ts';
@@ -35,8 +35,8 @@
 	);
 	let minutes = $state<MiniMinutes>(5);
 	let attempt = $state(0);
-	/** Sans les séances de yoga et de souplesse, qui se choisissent à part. */
-	const minis = $derived(current.minis.filter((item) => !item.flow));
+	/** Sans les séances guidées ou composées, qui se choisissent à part. */
+	const minis = $derived(current.minis.filter((item) => !isSession(item)));
 	const mini = $derived(
 		profile && ready && !blocked
 			? miniSession(profile, catalog, {

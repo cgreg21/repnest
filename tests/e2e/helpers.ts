@@ -97,6 +97,6 @@ export async function build(page: Page, options: Options = {}) {
 	}
 	await expect(heading(page)).toHaveText('Ton profil est prêt');
 	await next(page);
-	await expect(heading(page)).toHaveText('Aujourd’hui');
+	await expect(heading(page)).toHaveText(/^Salut /);
 	if (!options.onScreen) await page.emulateMedia({ reducedMotion: null });
 }

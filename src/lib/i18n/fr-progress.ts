@@ -21,6 +21,12 @@ export const frProgress = {
 	ranges: { 13: '3 mois', 26: '6 mois' } as Record<13 | 26, string>,
 	weekOf: (day: string) => `Semaine du ${day}`,
 	thisWeek: 'Cette semaine',
+	review: {
+		span: (from: string, to: string) => `Du ${from} au ${to}`,
+		done: (count: number): string => (count > 1 ? 'séances terminées' : 'séance terminée'),
+		time: 'd’entraînement',
+		minis: (count: number) => `et ${plural(count, 'mini-séance')}`
+	},
 	regularity: 'Régularité',
 	activeDays: (count: number) => plural(Math.round(count), 'jour actif', 'jours actifs'),
 	volume: 'Volume',
@@ -34,10 +40,12 @@ export const frProgress = {
 	date: 'Date',
 	value: 'Valeur',
 	exercise: {
-		title: 'Par exercice',
+		title: 'Évolution par exercice',
+		last: 'Dernière fois',
+		curve: 'Toute la courbe',
+		recent: (name: string) => `Dernières fois, ${name}`,
 		choose: 'Exercice',
 		none: 'La courbe apparaît quand un exercice a été fait deux fois avec l’application.',
-		load: (value: number) => `${number(value)} kg`,
 		reps: (value: number) => plural(Math.round(value), 'répétition'),
 		since: (first: string) => `Au départ : ${first}`,
 		chart: (name: string) => `Évolution, ${name}`
@@ -56,9 +64,9 @@ export const frProgress = {
 		same: 'Pareil qu’au premier'
 	},
 	/** « 8 × 12 kg », « 12 répétitions », « 45 s ». */
-	best: ({ amount, load }: { amount: number; load?: number }, unit: 'reps' | 'secondes', duration: (seconds: number) => string) => {
+	best: ({ amount, load }: { amount: number; load?: string }, unit: 'reps' | 'secondes', duration: (seconds: number) => string) => {
 		const value = unit === 'reps' ? plural(amount, 'répétition') : duration(amount);
-		return load ? `${unit === 'reps' ? `${amount} ×` : `${value},`} ${number(load)} kg` : value;
+		return load ? `${unit === 'reps' ? `${amount} ×` : `${value},`} ${load}` : value;
 	}
 };
 export type ProgressMessages = typeof frProgress;

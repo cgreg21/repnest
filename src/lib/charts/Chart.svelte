@@ -20,12 +20,14 @@
 		/** Haut de l'axe, si la mesure a un maximum naturel. */
 		max?: number;
 		head: string;
+		/** Colonnes : la valeur est écrite au-dessus de chacune. Pour quelques points seulement. */
+		named?: boolean;
 	}
-	let { kind, points, title, format, max, head }: Props = $props();
+	let { kind, points, title, format, max, head, named = false }: Props = $props();
 	const t = $derived(progressText());
 
 	const HEIGHT = 168;
-	const TOP = 10;
+	const TOP = $derived(named ? 22 : 10);
 	const BOTTOM = 24;
 	const LEFT = 30;
 	const RIGHT = 10;
@@ -48,7 +50,7 @@
 	const y = $derived((value: number) => TOP + (HEIGHT - TOP - BOTTOM) * (1 - (value - low) / (high - low)));
 	const plot = $derived(width - LEFT - RIGHT);
 	const slot = $derived(plot / points.length);
-	const bar = $derived(Math.min(24, Math.max(3, slot - 2)));
+	const bar = $derived(Math.min(named ? 32 : 24, Math.max(3, slot - 2)));
 	const x = $derived((i: number) => {
 		if (kind === 'colonnes') return LEFT + slot * (i + 0.5);
 		const [first, last] = [points[0]!.at, points.at(-1)!.at];
@@ -86,6 +88,7 @@
 		{#if kind === 'colonnes'}
 			{#each points as item, i (item.at)}
 				{#if item.value > 0}<path class={['column', { on: i === index }]} d={column(x(i), item.value)} />{/if}
+				{#if named}<text class={['value', { on: i === index }]} x={x(i)} y={y(item.value) - 6} text-anchor="middle">{t.number(item.value)}</text>{/if}
 			{/each}
 			<path class="cursor" d="M{x(index) - 3} {HEIGHT - BOTTOM + 3}h6" />
 		{:else}
@@ -98,7 +101,7 @@
 		{/if}
 		{#each points as item, i (item.at)}
 			{#if item.tick}
-				<text class="axis" x={x(i)} y={HEIGHT - 4} text-anchor={x(i) > width - 40 ? 'end' : x(i) < 50 ? 'start' : 'middle'}>{item.tick}</text>
+				<text class="axis" x={x(i)} y={HEIGHT - 4} text-anchor={named ? 'middle' : x(i) > width - 40 ? 'end' : x(i) < 50 ? 'start' : 'middle'}>{item.tick}</text>
 			{/if}
 		{/each}
 	</svg>
@@ -127,6 +130,17 @@
 	.axis {
 		fill: var(--muted);
 		font-size: 0.75rem;
+	}
+	.value {
+		fill: var(--ink);
+		/* Lisible même posée sur une ligne de repère. */
+		stroke: var(--surface);
+		stroke-width: 4;
+		paint-order: stroke;
+		font-size: 0.8125rem;
+	}
+	.value.on {
+		font-weight: 700;
 	}
 	.column {
 		fill: color-mix(in oklab, var(--mark) 65%, var(--surface));

@@ -5,7 +5,7 @@ const plural = (count: number, one: string, many: string) => `${count} ${count =
 export const esData: DataMessages = {
 	palette: 'Colores',
 	paletteText: 'Las siluetas también cambian.',
-	palettes: { turquoise: 'Turquesa', bleu: 'Azul', violet: 'Violeta', rose: 'Rosa', orange: 'Naranja', vert: 'Verde' },
+	palettes: { turquoise: 'Turquesa', bleu: 'Azul', indigo: 'Índigo', violet: 'Violeta', fuchsia: 'Fucsia', rose: 'Rosa', cerise: 'Cereza', cuivre: 'Cobre', orange: 'Naranja', jaune: 'Amarillo', citron: 'Limón', vert: 'Verde', menthe: 'Menta', argent: 'Plata' },
 	preview: 'Muestra de los colores en una silueta',
 	dataLocal: 'Todo se queda en este dispositivo. Borrar los datos del navegador también elimina tu historial.',
 	persisted: 'Almacenamiento protegido: el navegador no lo borrará por su cuenta.',

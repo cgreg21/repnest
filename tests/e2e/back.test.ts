@@ -47,7 +47,7 @@ test('le bouton du téléphone suit les écrans de l’application, pas l’hist
 
 	await phoneBack(page);
 	await at(page, '/exercices');
-	await expect(page.getByRole('radio', { name: 'Musculation' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Sans matériel' })).toBeVisible();
 	await calm(page);
 	// Les onglets ouverts avant ne reviennent pas : on rentre à l'accueil.
 	await phoneBack(page);
@@ -57,7 +57,7 @@ test('le bouton du téléphone suit les écrans de l’application, pas l’hist
 	await page.evaluate(() => history.forward());
 	await page.waitForTimeout(200);
 	await at(page, '/');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aujourd’hui');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Salut /);
 	expect(errors).toEqual([]);
 });
 
@@ -82,7 +82,7 @@ test('au retour, aucun autre écran ne s’affiche avant le bon, ni dans l’ima
 	await at(page, '/profil');
 	await calm(page);
 	const detail = await page.evaluate(() => (window as any).seen.titles.at(-2) as string);
-	for (const [path, title] of [[/^\/exercices\/.+/, detail], [/^\/exercices$/, 'Exercices'], [/^\/$/, 'Aujourd’hui']] as const) {
+	for (const [path, title] of [[/^\/exercices\/.+/, detail], [/^\/exercices$/, 'Exercices'], [/^\/$/, 'Salut Sam']] as const) {
 		await page.evaluate(() => ((window as any).seen.titles.length = (window as any).seen.places.length = 0));
 		await phoneBack(page);
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
@@ -118,7 +118,7 @@ test('la flèche de la barre et le bouton du téléphone se mélangent sans se d
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Programme');
 	await calm(page);
 	await phoneBack(page);
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aujourd’hui');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Salut /);
 	await calm(page);
 	await phoneBack(page);
 	await expect(page.getByText('Appuie encore une fois sur Retour pour quitter.')).toBeVisible();
@@ -143,7 +143,7 @@ test('le bouton du téléphone ferme d’abord le volet ouvert', async ({ page }
 	await watch(page);
 	await phoneBack(page);
 	await at(page, '/');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aujourd’hui');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Salut /);
 	expect(await places(page)).toEqual(['/']);
 });
 
@@ -224,7 +224,7 @@ test('la barre du haut mène au profil et affiche le titre une fois la page déf
 	const bar = page.getByRole('banner');
 	await expect(bar.getByRole('button', { name: 'Retour' })).toHaveCount(0);
 	await tab(page, 'Exercices');
-	await expect(page.getByRole('radio', { name: 'Musculation' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Sans matériel' })).toBeVisible();
 	await calm(page);
 	await page.evaluate(() => scrollTo(0, 600));
 	await expect(bar.getByText('Exercices')).toBeVisible();
@@ -299,7 +299,7 @@ test('chaque écran retrouvé avec le retour est à la même hauteur', async ({ 
 	const height = () => page.evaluate(() => Math.round(scrollY));
 	for (const name of ['Aujourd’hui', 'Programme', 'Exercices']) {
 		await tab(page, name);
-		await expect(page.getByRole('heading', { level: 1, name })).toBeAttached();
+		await expect(page.getByRole('heading', { level: 1, name: name === 'Aujourd’hui' ? /^Salut / : name })).toBeAttached();
 		await calm(page);
 		await page.evaluate(() => scrollTo(0, 300));
 		await expect.poll(height, name).toBe(300);
@@ -307,7 +307,7 @@ test('chaque écran retrouvé avec le retour est à la même hauteur', async ({ 
 		await at(page, '/profil');
 		await calm(page);
 		await phoneBack(page);
-		await expect(page.getByRole('heading', { level: 1, name })).toBeAttached();
+		await expect(page.getByRole('heading', { level: 1, name: name === 'Aujourd’hui' ? /^Salut / : name })).toBeAttached();
 		await calm(page);
 		await expect.poll(height, name).toBe(300);
 	}

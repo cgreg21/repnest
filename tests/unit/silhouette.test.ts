@@ -7,6 +7,7 @@ import {
 	angleOf,
 	buildSkeleton,
 	cycleDuration,
+	partnerOf,
 	poseAt,
 	type Limb
 } from '../../src/lib/silhouette/skeleton.ts';
@@ -43,6 +44,22 @@ describe.each([...catalog])('$id', ({ id, pattern, illustration, primary, second
 			for (const l of flatArms ? [s.arm, s.arm2] : []) {
 				expect(elbow(l)).toBeGreaterThan(-6);
 				expect(elbow(l)).toBeLessThan(155);
+			}
+		}
+	});
+
+	const partner = partnerOf(illustration);
+	it.runIf(partner)('dessine aussi la seconde personne : appuis atteints, au-dessus du sol, articulations plausibles', () => {
+		const flat = !partner!.poses.some((pose) => [pose.arm, pose.arm2].some((limb) => limb && 'scale' in limb));
+		// Les deux dessins avancent ensemble : même nombre de poses, même cycle.
+		expect([partner!.poses.length, partner!.cycle]).toEqual([illustration.poses.length, illustration.cycle]);
+		for (const time of times) {
+			const s = buildSkeleton(poseAt(partner!, time), partner!.view, 'neutre');
+			expect(s.miss).toBeLessThan(1);
+			expect(lowestPoint(s)).toBeGreaterThan(-1.2);
+			for (const angle of [knee(s.leg), knee(s.leg2), ...(flat ? [elbow(s.arm), elbow(s.arm2)] : [])]) {
+				expect(angle).toBeGreaterThan(-6);
+				expect(angle).toBeLessThan(155);
 			}
 		}
 	});

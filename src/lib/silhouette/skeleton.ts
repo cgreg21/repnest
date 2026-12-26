@@ -201,6 +201,10 @@ export function endPose({ poses, view }: Illustration): number {
 export const cycleDuration = ({ cycle }: Illustration) =>
 	cycle.reduce((total, beat) => total + beat.move + (beat.hold ?? 0), 0);
 
+/** La seconde personne, vue comme une illustration à part, dans son propre repère. */
+export const partnerOf = ({ view, poses, cycle, flow, partner }: Illustration): Illustration | undefined =>
+	partner && { view, cycle, flow, gear: partner.gear, poses: poses.map((_, i) => partner.poses[i] ?? partner.poses[0]!) };
+
 /** Pose à l'instant `time` (secondes) du mouvement, qui tourne en boucle. */
 export function poseAt(illustration: Illustration, time: number): Pose {
 	const { poses, cycle } = illustration;

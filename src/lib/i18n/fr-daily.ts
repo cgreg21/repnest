@@ -13,7 +13,8 @@ export const frDaily = {
 		open: 'Commencer la séance',
 		resume: 'Reprendre la séance',
 		resumeTitle: 'Séance en cours',
-		resumeText: (item: number, total: number) => `Tu en étais à l’exercice ${item} sur ${total}.`,
+		resumeText: (item: number, total: number) => `Exercice ${item} sur ${total}`,
+		left: (minutes: number) => `environ ${minutes} min restantes`,
 		busy: 'Une autre séance est en cours. Termine-la d’abord.',
 		offline: 'Faite sans l’application ?'
 	},

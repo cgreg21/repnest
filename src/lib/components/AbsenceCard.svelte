@@ -6,7 +6,7 @@
 	import { plan } from '#lib/state/program.svelte.ts';
 
 	/** Propose la bonne reprise après une absence. Rien ne change sans l'accord de la personne. */
-	let { profile }: { profile: Profile } = $props();
+	let { profile, quiet = false }: { profile: Profile; quiet?: boolean } = $props();
 	const away = $derived(absence(plan.sessions, today()));
 	const all = $derived(homeText().absences);
 	const text = $derived(away.kind === 'aucune' ? undefined : all[away.kind]);
@@ -23,7 +23,7 @@
 		<p class="mt-2">{text.text(away.days)}</p>
 		<div class="mt-4 flex flex-wrap gap-2">
 			<button
-				class="btn btn-primary"
+				class={['btn', quiet ? 'btn-quiet' : 'btn-primary']}
 				disabled={busy}
 				onclick={() =>
 					run(() =>

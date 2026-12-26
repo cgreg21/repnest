@@ -2,24 +2,33 @@
 	import { onMount, untrack } from 'svelte';
 	import { findExercise } from '#lib/data/catalog.ts';
 	import { isLoaded } from '#lib/engine/dose.ts';
+	import { suggestLoad } from '#lib/engine/load.ts';
 	import { checkExercise } from '#lib/engine/health.ts';
 	import type { Alarm } from '#lib/engine/pain.ts';
 	import { isEffortFlow } from '#lib/data/flows.ts';
-	import { clock, countsReps, current, FIRST_GUESS, flowOf, isRecorded, isStopwatch, isTimed, upcoming, type Run } from '#lib/engine/player.ts';
+	import { clock, countsReps, current, fillOf, FIRST_GUESS, flowOf, isRecorded, isStopwatch, isTimed, spanOf, upcoming, type Run } from '#lib/engine/player.ts';
 	import type { Place, Profile } from '#lib/engine/types.ts';
 	import { exerciseText } from '#lib/i18n/catalog.ts';
 	import { flowsText } from '#lib/i18n/flows.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { playerText } from '#lib/i18n/player.ts';
 	import { programText } from '#lib/i18n/program.ts';
+	import { reasonText } from '#lib/i18n/reason.ts';
+	import { voiceText } from '#lib/i18n/voice.ts';
 	import { catalogText } from '#lib/i18n/catalog.ts';
 	import { pathTo } from '#lib/path.ts';
+	import { announce, lastSeconds, type Spoken } from '#lib/player/announce.ts';
 	import { cue, keepAwake, unlock } from '#lib/player/cues.ts';
+	import { voice } from '#lib/player/voice.svelte.ts';
 	import Silhouette from '#lib/silhouette/Silhouette.svelte';
 	import { cycleDuration } from '#lib/silhouette/skeleton.ts';
 	import { player } from '#lib/state/player.svelte.ts';
+	import { current as saved } from '#lib/state/run.svelte.ts';
 	import { today } from '#lib/state/profiles.svelte.ts';
 	import { settings } from '#lib/state/settings.svelte.ts';
+	import { units } from '#lib/state/units.svelte.ts';
+	import Describe from './Describe.svelte';
+	import Icon from './Icon.svelte';
 	import PainDialog from './PainDialog.svelte';
 	import Reasons from './Reasons.svelte';
 	import Stepper from './Stepper.svelte';
@@ -33,6 +42,8 @@
 	}
 	let { run, profile, place, week, onalarm }: Props = $props();
 	const t = $derived(playerText());
+	/** Écart entre deux charges courantes : petit geste, puis grand mouvement. */
+	const LOAD_STEPS = { metrique: [1, 2.5], imperial: [2.5, 5] } as const;
 	/** Le premier exercice arrive avec la page : sa silhouette n'a pas à apparaître une seconde fois. */
 	const opened = untrack(() => run.index);
 	const set = $derived(programText().set);
@@ -49,6 +60,8 @@
 	const item = $derived(shown.item.item);
 	const changes = $derived(resting && shown.item !== current(run));
 	const weights = $derived(shown.item.part === 'main' && !item.ramp && isLoaded(exercise) && item.unit === 'reps');
+	/** Poids proposé, tant que la personne n'en a noté aucun. */
+	const start = $derived(shown.item.part === 'main' && !shown.item.load ? suggestLoad(exercise, item, profile, today(), units.system) : undefined);
 	/** La silhouette suit le tempo demandé. */
 	const speed = $derived(
 		item.tempo
@@ -78,6 +91,9 @@
 			clearInterval(timer);
 			document.removeEventListener('visibilitychange', refresh);
 			release();
+			// La séance finie affiche un autre écran : c'est le moment de le dire.
+			if (saved.latest?.phase === 'fin') say(saved.latest);
+			else voice.stop();
 			player.settle();
 		};
 	});
@@ -93,13 +109,52 @@
 		before = { phase, time };
 	});
 
-	const fill = $derived(
-		run.items.map((entry, index) => {
-			if (index < run.index || entry.left) return 1;
-			if (index > run.index) return 0;
-			return (run.set - 1 + (resting ? 1 : 0)) / entry.item.sets;
-		})
-	);
+	const calm = (entry: Run['items'][number]) => flow !== undefined && (!isEffortFlow(flow) || entry.item.effort === 'leger');
+	const words = $derived<Spoken>({
+		t: voiceText(),
+		name: (id) => exerciseText(id).name,
+		steps: (id) => exerciseText(id).steps,
+		notes: (id) => checkExercise(findExercise(id)!, profile, today()).reasons.map(reasonText),
+		unilateral: (id) => findExercise(id)!.unilateral,
+		load: (kilos) => String(units.loadValue(kilos)).replace('.', i18n.t.decimal),
+		imperial: units.system === 'imperial',
+		calm
+	});
+	/** Dernier état annoncé. */
+	let told: Run | undefined;
+	let second: number | undefined;
+	function say(next: Run) {
+		if (!settings.value.voice) return;
+		const speech = announce(told, next, words);
+		told = next;
+		if (speech) voice.say(speech.lines, speech.after);
+	}
+	$effect(() => {
+		const next = run;
+		untrack(() => {
+			if (next.paused !== undefined) voice.stop();
+			else say(next);
+		});
+	});
+	$effect(() => {
+		const at = time;
+		untrack(() => {
+			if (settings.value.voice && run.paused === undefined && lastSeconds(run, second, at)) voice.say([voiceText().last], true);
+			second = at;
+		});
+	});
+	/** Réactivée, la voix reprend depuis le début de ce qui est à l'écran. */
+	const toggleVoice = async () => {
+		await settings.set('voice', !settings.value.voice);
+		told = undefined;
+		if (settings.value.voice) say(run);
+		else voice.stop();
+	};
+
+	const fill = $derived(fillOf(run));
+	/** Avancée de l'anneau : ce qui reste d'un minuteur, ce qui est fait d'un chronomètre. */
+	const ring = $derived(running ? Math.min(1, (time ?? 0) / spanOf(run)) : 1);
+	const digits = (seconds: number) => (seconds >= 60 ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : String(seconds));
 	const stopping = $derived(run.phase === 'decompte' || run.phase === 'effort');
 	const main = $derived.by((): { label: string; action: Parameters<typeof player.act>[0] } => {
 		if (resting) return { label: t.next, action: { type: 'fin-repos' } };
@@ -108,6 +163,13 @@
 		if (isTimed(shown.item)) return { label: t.begin, action: { type: 'demarrer' } };
 		return { label: countsReps(shown.item) ? t.finished : t.done, action: { type: 'fait', amount: made } };
 	});
+	/** Sous le nombre, quand rien ne tourne : jusqu'où pousser l'effort. */
+	const hint = $derived(
+		item.most ? (isStopwatch(shown.item) ? t.mostTime : isTimed(shown.item) ? t.mostMinute : t.mostReps)
+		: item.ramp ? set.loadRamp
+		: item.reserve !== undefined && item.unit === 'reps' ? set.reserveText(item.reserve)
+		: item.effort ? `${set.effort}${i18n.t.colon} ${programText().efforts[item.effort].name.toLowerCase()}` : undefined
+	);
 	const act = (action: Parameters<typeof player.act>[0]) => {
 		unlock();
 		now = Date.now();
@@ -124,49 +186,70 @@
 	{#each fill as part, i (i)}<i data-part style:--fill={part}></i>{/each}
 </div>
 
-<div class="mt-3 grid gap-3 pb-44 short:gap-2 short:pb-28">
-	<div class="player-stage stage h-[30dvh] short:h-[22dvh]" data-morph={exercise.id}>
-		{#key exercise.id}
-			<Silhouette
-				illustration={exercise.illustration}
-				sex={profile.sex}
-				highlight={{ primary: exercise.primary, secondary: exercise.secondary }}
-				{speed}
-				class={run.index === opened ? 'size-full' : 'enter size-full'}
-				label={catalogText().animated(text.name)}
-			/>
-		{/key}
+<div class="mt-3 pb-44 short:mt-2 short:pb-28">
+	<!-- Toujours au même endroit, de la même taille : le chrono, ou les répétitions à faire. -->
+	<div class={['card dial-card relative px-3 text-center', { 'border-mark': run.phase === 'effort' }]}>
+		{#if voice.available}
+			<button class="glass absolute top-2 right-2 z-1 grid size-12 place-items-center rounded-full text-mark" aria-label={settings.value.voice ? voiceText().off : voiceText().on} onclick={toggleVoice}>
+				<Icon name={settings.value.voice ? 'voice' : 'mute'} />
+			</button>
+		{/if}
+		<p class={['font-semibold', { 'text-mark': running, 'px-12': voice.available }]}>
+			{#if running}
+				{run.phase === 'decompte' ? t.ready : run.phase === 'effort' ? (item.most ? t.most : calm(current(run)) ? t.breathe : t.work) : run.side < current(run).sides ? t.switchSide : flow ? t.settle : t.rest}
+			{:else if item.most && run.phase !== 'saisie'}{t.most}
+			{:else}{isTimed(shown.item) ? set.time : set.reps}{/if}
+		</p>
+		<div class={['dial', { wide: settings.value.large }]} style:--ring={ring}>
+			{#if running}
+				<p class="number" role="timer" aria-label={t.timer(duration(time ?? 0))}>{digits(time ?? 0)}</p>
+			{:else}
+				<p class="number">{run.phase === 'saisie' ? counted : item.most ? (isTimed(shown.item) && !isStopwatch(shown.item) ? digits(shown.item.goal) : t.max) : isTimed(shown.item) ? digits(shown.item.goal) : made}</p>
+			{/if}
+		</div>
+		<div class="flex min-h-12 flex-wrap items-center justify-center gap-2">
+			{#if running}
+				<button class="btn btn-quiet" onclick={() => act({ type: run.paused === undefined ? 'pause' : 'reprendre' })}>
+					{run.paused === undefined ? t.hold : t.resume}
+				</button>
+				{#if resting}<button class="btn btn-quiet" onclick={() => act({ type: 'plus-de-repos' })}>{t.more}</button>{/if}
+			{:else if hint}<p class="text-sm text-balance text-muted">{hint}</p>{/if}
+		</div>
+	</div>
+
+	{#if resting}<h2 class="mt-4 short:mt-3">{t.after}</h2>{/if}
+	<!-- Nom et geste ensemble : ils se lisent sans défiler, même sur un petit téléphone. -->
+	<div class={['stage exercise', resting ? 'mt-2' : 'mt-3']}>
+		<div class="min-w-0">
+			<p class="flex flex-wrap gap-1.5 text-sm">
+				<span class="chip border-mark text-mark">{flow ? flowsText().names[flow].name : run.source.kind === 'mini' ? t.mini : run.source.kind === 'perso' && shown.item.part === 'main' ? run.source.name : t.parts[shown.item.part]}</span>
+				{#if item.ramp}<span class="chip">{t.ramp}</span>
+				{:else if item.sets > 1}<span class="chip">{t.set(shown.set, item.sets)}</span>{/if}
+				{#if shown.item.sides === 2}<span class="chip">{t.side(shown.side)}</span>{/if}
+			</p>
+			<h1 class="mt-2">{text.name}</h1>
+			{#if !item.most}
+				<p class="mt-1 text-muted">{t.amount(shown.item, duration)}{exercise.unilateral ? ` ${t.perSide}` : ''}{shown.item.load ? ` · ${units.load(shown.item.load)}` : ''}</p>
+			{/if}
+		</div>
+		<div class="player-stage" data-morph={exercise.id}>
+			{#key exercise.id}
+				<Silhouette
+					illustration={exercise.illustration}
+					sex={profile.sex}
+					highlight={{ primary: exercise.primary, secondary: exercise.secondary }}
+					{speed}
+					class={run.index === opened ? 'figure' : 'enter figure'}
+					label={catalogText().animated(text.name)}
+				/>
+			{/key}
+		</div>
 	</div>
 
 	<div class="min-w-0">
-		<p class="flex flex-wrap gap-2 text-sm">
-			<span class="chip border-mark text-mark">{resting ? t.after : flow ? flowsText().names[flow].name : run.source.kind === 'mini' ? t.mini : t.parts[shown.item.part]}</span>
-			{#if item.ramp}<span class="chip">{t.ramp}</span>
-			{:else if item.sets > 1}<span class="chip">{t.set(shown.set, item.sets)}</span>{/if}
-			{#if shown.item.sides === 2}<span class="chip">{t.side(shown.side)}</span>{/if}
-		</p>
-		<h1 class="mt-2">{text.name}</h1>
-
 		<div aria-live="polite" class="sr-only">
 			{#if resting}{changes ? `${t.rest}. ${t.after}${i18n.t.colon} ${text.name}` : t.rest}{:else if run.phase === 'effort'}{t.work}{/if}
 		</div>
-
-		{#if running}
-			<div class={['card mt-3 p-4 text-center', { 'border-mark': run.phase === 'effort' }]}>
-				<p class="text-muted">
-					{run.phase === 'decompte' ? t.ready : run.phase === 'effort' ? (item.most ? t.most : flow && (!isEffortFlow(flow) || item.effort === 'leger') ? t.breathe : t.work) : run.side < current(run).sides ? t.switchSide : flow ? t.settle : t.rest}
-				</p>
-				<p class="font-display text-6xl leading-tight tabular-nums" role="timer" aria-label={t.timer(duration(time ?? 0))}>
-					{(time ?? 0) >= 60 ? `${Math.floor(time! / 60)}:${String(time! % 60).padStart(2, '0')}` : time}
-				</p>
-				<div class="mt-3 flex flex-wrap justify-center gap-2">
-					{#if resting}<button class="btn btn-quiet" onclick={() => act({ type: 'plus-de-repos' })}>{t.more}</button>{/if}
-					<button class="btn btn-quiet" onclick={() => act({ type: run.paused === undefined ? 'pause' : 'reprendre' })}>
-						{run.paused === undefined ? t.hold : t.resume}
-					</button>
-				</div>
-			</div>
-		{/if}
 
 		{#if resting && isRecorded(current(run))}
 			<div class="card mt-3 p-4">
@@ -179,28 +262,38 @@
 			</div>
 		{/if}
 
-		{#if run.phase === 'pret' || resting}
-			<p class="mt-2 text-3xl font-semibold">
-				{#if item.most}{t.most}{:else}{t.amount(shown.item, duration)}{exercise.unilateral ? ` ${t.perSide}` : ''}{/if}
-			</p>
-		{/if}
 		{#if run.phase === 'pret' && !isTimed(shown.item) && !item.most && (isRecorded(shown.item) || weights)}
 			<div class="card mt-3 divide-y divide-line px-4 *:py-2">
 				{#if isRecorded(shown.item)}<Stepper label={t.madeReps} value={made} onchange={(value) => (made = value)} />{/if}
-				{#if weights}<Stepper label={t.load} value={shown.item.load} step={exercise.pattern === 'isolation' ? 1 : 2.5} max={500} empty={t.noLoad} onchange={(load) => act({ type: 'charge', load })} />{/if}
+				{#if weights}<Stepper
+					label={t.load(units.mass)}
+					value={shown.item.load === undefined ? undefined : units.loadValue(shown.item.load)}
+					step={LOAD_STEPS[units.system][exercise.pattern === 'isolation' ? 0 : 1]}
+					max={units.system === 'imperial' ? 1100 : 500}
+					empty={t.noLoad}
+					onchange={(value) => act({ type: 'charge', load: units.loadFrom(value) })}
+				/>{/if}
 			</div>
-			{#if weights && !shown.item.load}<p class="mt-2 text-sm text-muted">{set.loadFind(item.amount[0], item.reserve ?? 2)}</p>{/if}
+			{#if weights && !shown.item.load && !start}<p class="mt-2 text-sm text-muted">{set.loadFind(item.amount[0], item.reserve ?? 2)}</p>{/if}
+		{/if}
+		{#if start && (run.phase === 'pret' || changes)}
+			<div class="mt-3" data-start>
+				<p class="font-semibold">{set.loadStart(start.hold, units.load(start.load))}</p>
+				<p class="mt-1 text-sm text-muted">
+					{item.unit === 'reps' ? set.loadCheck(item.amount[0] + (item.reserve ?? 2)) : set.loadCarry}
+					{#if start.hold === 'machine'}{set.loadMachine}{/if}
+				</p>
+				{#if weights && run.phase === 'pret'}
+					<button class="btn btn-quiet mt-2" onclick={() => act({ type: 'charge', load: start.load })}>{set.loadUse(units.load(start.load))}</button>
+				{/if}
+			</div>
 		{/if}
 
 		{#if run.phase === 'pret' || resting}
-			<p class="mt-3 text-muted">
-				{#if item.most}{isStopwatch(shown.item) ? t.mostTime : isTimed(shown.item) ? t.mostMinute : t.mostReps}
-				{:else if item.ramp}{set.loadRamp}
-				{:else}
-					{#if item.tempo && settings.advanced}{set.tempo}{i18n.t.colon} {set.tempoText(item.tempo)}.{/if}
-					{#if item.reserve !== undefined && item.unit === 'reps'}{set.reserveText(item.reserve)}
-					{:else if item.effort}{set.effort}{i18n.t.colon} {programText().efforts[item.effort].name.toLowerCase()}. {programText().efforts[item.effort].text}{/if}
-				{/if}
+			<p class="mt-3 text-muted empty:hidden">
+				{#if resting && hint}{hint}{hint.endsWith('.') ? '' : '.'}{/if}
+				{#if item.tempo && !item.most && !item.ramp && settings.advanced}{set.tempo}{i18n.t.colon} {set.tempoText(item.tempo)}.{/if}
+				{#if item.effort && item.reserve === undefined && !item.most && !item.ramp}{programText().efforts[item.effort].text}{/if}
 			</p>
 		{/if}
 
@@ -212,6 +305,7 @@
 			</ol>
 			<p class="mt-3 text-sm text-muted">{text.breathing}</p>
 		</details>
+		<div class="mt-3"><Describe {exercise} /></div>
 	</div>
 </div>
 
@@ -221,8 +315,104 @@
 			<!-- Un seul bouton pour toutes les phases : le focus du clavier et du lecteur d'écran y reste. -->
 			<button class={['btn min-h-16 w-full short:px-1', stopping ? 'btn-quiet' : 'btn-primary']} onclick={() => act(main.action)}>{main.label}</button>
 		</div>
-		<button class="btn min-h-14 short:min-h-16 border-2 border-danger text-danger" onclick={() => pain.open()}>{t.pain.button}</button>
+		<button class="btn min-h-14 short:min-h-16 border-2 border-danger text-danger" onclick={() => {
+			voice.stop();
+			pain.open();
+		}}>{t.pain.button}</button>
 		<button class="btn btn-quiet min-h-14 short:min-h-16" onclick={() => act({ type: 'passer' })}>{t.skip}</button>
 	</div>
 </div>
 <PainDialog bind:this={pain} {run} {profile} {place} {week} {onalarm} />
+
+<style>
+	.dial-card {
+		padding-block: 0.75rem;
+		background:
+			radial-gradient(16rem 12rem at 50% 45%, var(--tint), transparent),
+			linear-gradient(135deg, var(--surface), var(--surface-2));
+	}
+	/* L'anneau se vide avec le temps. Le nombre se règle sur sa largeur, pas sur la taille du texte. */
+	.dial {
+		position: relative;
+		display: grid;
+		width: min(9.5rem, 23dvh, 60vw);
+		aspect-ratio: 1;
+		margin: 0.5rem auto;
+		place-items: center;
+		container-type: size;
+	}
+	.dial::before {
+		position: absolute;
+		inset: 0;
+		border-radius: 99rem;
+		background: conic-gradient(var(--mark) calc(var(--ring) * 1turn), var(--control) 0);
+		content: '';
+		mask: radial-gradient(closest-side, transparent calc(100% - 0.5rem), #000 calc(100% - 0.45rem));
+	}
+	.number {
+		font-size: 34cqw;
+		font-weight: 750;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: -0.03em;
+		line-height: 1;
+		white-space: nowrap;
+	}
+	/* Gros chiffres : toute la largeur de la carte, et une barre à la place de l'anneau. */
+	.wide {
+		width: 100%;
+		height: clamp(5.5rem, 24dvh, 9rem);
+		aspect-ratio: auto;
+	}
+	.wide::before {
+		inset: auto 0 0;
+		height: 0.5rem;
+		background: linear-gradient(90deg, var(--mark) calc(var(--ring) * 100%), var(--control) 0);
+		mask: none;
+	}
+	.wide .number {
+		font-size: min(33cqw, 82cqh);
+	}
+	.exercise {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) min(46%, 27dvh);
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.75rem 0.5rem 0.75rem 1rem;
+	}
+	.exercise h1 {
+		font-family: var(--font-sans);
+		font-size: 1.375rem;
+		font-weight: 700;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		text-transform: none;
+	}
+	.player-stage {
+		aspect-ratio: 1;
+	}
+	:global([data-big]) .exercise {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 0.5rem;
+
+		& h1 {
+			font-size: 1.125rem;
+		}
+	}
+	.player-stage > :global(.figure) {
+		width: 100%;
+		height: 100%;
+	}
+	@media (max-height: 700px) {
+		.dial {
+			width: min(6.5rem, 18dvh);
+			margin-block: 0.25rem;
+		}
+		.wide {
+			width: 100%;
+			height: 5.5rem;
+		}
+		.dial-card {
+			padding-block: 0.5rem;
+		}
+	}
+</style>

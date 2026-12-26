@@ -20,7 +20,9 @@ export const EQUIPMENT = [
 	'elliptique',
 	'batons',
 	/** Pour les sorties à deux : proposé seulement à qui en a un. */
-	'chien'
+	'chien',
+	/** Une autre personne, pour les exercices à deux. */
+	'partenaire'
 ] as const;
 /** Matériel qui ajoute une charge extérieure. Les élastiques n'en font pas partie. */
 export const LOADED: readonly Equipment[] = ['halteres', 'kettlebell', 'barre-banc', 'machines'];
@@ -124,6 +126,8 @@ export const STRAINS = [
 	'chien',
 	/** Longe attachée à la taille : on ne peut pas la lâcher. */
 	'chien-attache',
+	/** Une autre personne pousse, tire ou retient : l'effort peut varier d'un coup. */
+	'partenaire',
 	/** Position tenue plus de quelques secondes sous tension. */
 	'statique',
 	'tete-basse',

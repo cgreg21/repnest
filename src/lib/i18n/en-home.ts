@@ -28,6 +28,9 @@ export const enHome: HomeMessages = {
 	done: 'Done',
 	missed: 'Missed',
 	today: {
+		planned: 'In your program',
+		short: 'Short sessions',
+		span: (min, max) => `${min} to ${max} min`,
 		session: 'Today’s session',
 		next: 'Next session',
 		missed: 'Session to catch up on',
@@ -35,6 +38,7 @@ export const enHome: HomeMessages = {
 		open: 'See the session',
 		none: 'Your 26-week program is ready to be created.',
 		create: 'Create my program',
-		over: 'Program complete. You can start a new one.'
+		over: 'Program complete. You can start a new one.',
+		custom: { title: 'My sessions', text: 'Build your own session with the exercises you like.', open: 'See my sessions' }
 	}
 };

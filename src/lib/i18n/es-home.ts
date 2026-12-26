@@ -28,6 +28,9 @@ export const esHome: HomeMessages = {
 	done: 'Hecha',
 	missed: 'No hecha',
 	today: {
+		planned: 'En tu programa',
+		short: 'Sesiones cortas',
+		span: (min, max) => `${min} a ${max} min`,
 		session: 'Sesión del día',
 		next: 'Próxima sesión',
 		missed: 'Sesión por recuperar',
@@ -35,6 +38,7 @@ export const esHome: HomeMessages = {
 		open: 'Ver la sesión',
 		none: 'Tu programa de 26 semanas está listo para crearse.',
 		create: 'Crear mi programa',
-		over: 'Programa terminado. Puedes empezar uno nuevo.'
+		over: 'Programa terminado. Puedes empezar uno nuevo.',
+		custom: { title: 'Mis sesiones', text: 'Crea tu propia sesión con los ejercicios que te gustan.', open: 'Ver mis sesiones' }
 	}
 };

@@ -19,6 +19,7 @@ import {
 	cycleDuration,
 	LENGTH,
 	polar,
+	partnerOf,
 	poseAt,
 	type Limb,
 	type Skeleton
@@ -483,8 +484,8 @@ export interface Frame {
 	size: number;
 }
 
-/** Cadre carré qui contient tout le mouvement, avec le sol en bas. */
-export function frameOf(illustration: Illustration): Frame {
+/** Abscisses et hauteurs occupées pendant tout le mouvement, matériel compris. */
+function boundsOf(illustration: Illustration): { xs: number[]; ys: number[] } {
 	const xs: number[] = [];
 	const ys: number[] = [0];
 	const total = cycleDuration(illustration);
@@ -527,6 +528,18 @@ export function frameOf(illustration: Illustration): Frame {
 		if (item.type === 'chaise') xs.push(item.x - 14, item.x + 16);
 		if (item.type === 'fauteuil') xs.push(item.x - 36, item.x + (illustration.view === 'profil' ? 52 : 36));
 		if (item.type === 'deambulateur') xs.push(50);
+	}
+	return { xs, ys };
+}
+
+/** Cadre carré qui contient tout le mouvement, des deux personnes s'il y en a deux, avec le sol en bas. */
+export function frameOf(illustration: Illustration): Frame {
+	const { xs, ys } = boundsOf(illustration);
+	const { partner } = illustration;
+	if (partner) {
+		const other = boundsOf(partnerOf(illustration)!);
+		xs.push(...other.xs.map((x) => partner.at + (partner.mirror ? -x : x)));
+		ys.push(...other.ys);
 	}
 	const pad = 14;
 	const [x0, x1] = [Math.min(...xs) - pad, Math.max(...xs) + pad];

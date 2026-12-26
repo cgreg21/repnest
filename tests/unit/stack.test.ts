@@ -11,6 +11,7 @@ test.each([
 	['progrès et profil s’ouvrent au-dessus de l’onglet', ['/', '/programme', '/progres', '/profil'], ['/', '/programme', '/progres', '/profil']],
 	['l’accueil vide la pile', ['/', '/programme', '/programme/w1s1', '/seance', '/'], ['/']],
 	['ouvert directement, un détail a sa liste dessous', ['/yoga/dos'], ['/', '/yoga', '/yoga/dos']],
+	['ouvert directement, un écran profond a toutes ses listes dessous', ['/perso/a/ajouter'], ['/', '/perso', '/perso/a', '/perso/a/ajouter']],
 	['ouvert directement, un écran a l’accueil dessous', ['/profil'], ['/', '/profil']],
 	['un questionnaire fini ne se rouvre pas', ['/', '/questionnaire', '/mini'], ['/', '/mini']]
 ])('%s', (_, paths, expected) => {

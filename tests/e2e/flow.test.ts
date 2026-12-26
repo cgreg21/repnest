@@ -15,7 +15,7 @@ test('séance de yoga : du choix à la fin, sans toucher le téléphone', async 
 	await page.clock.install();
 	await page.goto('/');
 	await build(page);
-	await page.getByRole('link', { name: 'Choisir une séance' }).click();
+	await page.getByRole('link', { name: /^Séances guidées/ }).click();
 	await expect(heading(page)).toHaveText('Séances guidées');
 	await page.getByRole('link', { name: /Yoga complet/ }).click();
 	await expect(heading(page)).toHaveText('Yoga complet');
@@ -41,9 +41,9 @@ test('séance de yoga : du choix à la fin, sans toucher le téléphone', async 
 	await expect(end).toBeVisible();
 	await expect(page.getByText('Postures faites')).toBeVisible();
 	await button(page, 'Enregistrer').click();
-	await expect(heading(page)).toHaveText('Aujourd’hui');
+	await expect(heading(page)).toHaveText(/^Salut /);
 	// La mini-séance du jour reste à faire : ce n'en est pas une.
-	await expect(page.getByText('Déjà faite aujourd’hui')).toHaveCount(0);
+	await expect(page.getByRole('link', { name: /^Mini-séance du jour.*Faite/ })).toHaveCount(0);
 	const [done] = await stored(page, 'minis');
 	expect(done).toMatchObject({ flow: 'yoga-complet', place: 'maison' });
 	expect(done.exerciseIds).toHaveLength(poses);

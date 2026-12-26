@@ -1,3 +1,4 @@
+import type { Hold } from '../engine/load.ts';
 import type { Pattern } from '../data/types.ts';
 import type { Item, Rating } from '../engine/program-types.ts';
 import type { ProgramMessages } from './fr-program.ts';
@@ -27,6 +28,14 @@ const patterns: Record<Pattern, string> = {
 	equilibre: 'balance'
 };
 const ratings: Record<Rating, string> = { facile: 'Easy', bien: 'Good', dur: 'Too hard' };
+const holds: Record<Hold, (load: string) => string> = {
+	un: (load) => `one ${load} dumbbell`,
+	deux: (load) => `two dumbbells, ${load} each`,
+	kettlebell: (load) => `one ${load} kettlebell`,
+	barre: (load) => `${load} in total, bar included`,
+	machine: (load) => `${load} on the machine`,
+	sac: (load) => `a ${load} backpack`
+};
 const steps: ProgramMessages['set']['step'] = (step, amount, load) =>
 	({
 		debut: `First time: aim for ${amount}.`,
@@ -146,6 +155,12 @@ export const enProgram: ProgramMessages = {
 		reserveTime: 'Stop as soon as your position slips.',
 		load: 'Weight',
 		loadFind: (reps, reserve) => `Choose a weight you could lift ${reps + reserve} times, no more.`,
+		loadStart: (hold, load) => `To start: ${holds[hold](load)}.`,
+		loadCheck: (reps) => `This is a cautious estimate. The right weight is one you could lift ${reps} times, no more.`,
+		loadCarry: 'This is a cautious estimate: go lighter if your back does not stay straight.',
+		loadMachine: 'Machines vary a lot: try one step lighter first.',
+		loadRough: 'With your weight in your profile, the estimate would be more accurate.',
+		loadUse: (load) => `Use ${load}`,
 		loadLast: (load) => `Same as last time: ${load}.`,
 		loadNew: (load) => `Move up to ${load}.`,
 		loadRamp: 'About half of your working weight.',
@@ -153,7 +168,6 @@ export const enProgram: ProgramMessages = {
 		bandText: 'Use a band that makes the last 3 reps hard.',
 		effort: 'Effort',
 		ramp: 'Warm-up set',
-		kilos: (load) => `${load} kg`,
 		last: 'Last time',
 		lastText: (sets, amount, rating) => `${sets} × ${amount}, ${ratings[rating].toLowerCase()}`,
 		first: 'First time',

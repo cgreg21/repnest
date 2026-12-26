@@ -8,7 +8,8 @@ export const enDaily: DailyMessages = {
 		open: 'Start the session',
 		resume: 'Resume the session',
 		resumeTitle: 'Session in progress',
-		resumeText: (item, total) => `You were on exercise ${item} of ${total}.`,
+		resumeText: (item, total) => `Exercise ${item} of ${total}`,
+		left: (minutes) => `about ${minutes} min left`,
 		busy: 'Another session is in progress. Finish it first.',
 		offline: 'Done without the app?'
 	},

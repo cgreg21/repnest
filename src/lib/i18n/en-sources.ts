@@ -67,6 +67,22 @@ const references: Record<ReferenceId, { title: string; text: string }> = {
 		title: 'What stretching does not do',
 		text: 'The same consensus advises against using it to prevent injuries or recover better. The app does not promise that.'
 	},
+	duo: {
+		title: 'Bodyweight exercises in pairs',
+		text: 'Plank with high five, wheelbarrow, leg raises, and the advice to choose someone of similar strength.'
+	},
+	'duo-force': {
+		title: 'Strength training in pairs',
+		text: 'The back-to-back wall sit, the plank with high five and the wheelbarrow.'
+	},
+	'etirement-aide': {
+		title: 'Getting help to stretch',
+		text: 'Keep talking during the stretch, and only go a few degrees further.'
+	},
+	nordique: {
+		title: 'Nordic curl and injuries',
+		text: 'In athletes, this exercise cut injuries to the back of the thigh by up to 51%.'
+	},
 	yoga: {
 		title: 'Building a yoga session',
 		text: 'The order of the poses: warm-up, standing, on the floor, then relaxation.'
@@ -78,6 +94,14 @@ const references: Record<ReferenceId, { title: string; text: string }> = {
 	progression: {
 		title: 'Increasing the weight',
 		text: 'How much weight to add, and when.'
+	},
+	charges: {
+		title: 'Starting weights',
+		text: 'What volunteer lifters can lift, by sex, body weight and age. The app suggests less.'
+	},
+	repetitions: {
+		title: 'From a maximum lift to a working set',
+		text: 'The Epley formula, which estimates the weight to use for a given number of reps.'
 	},
 	repos: {
 		title: 'Rest between sets',

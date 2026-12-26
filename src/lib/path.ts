@@ -1,6 +1,6 @@
 import type { RouteId } from '$app/types';
 
-type Page = Exclude<RouteId, `${string}[${string}`> | `/exercices/${string}` | `/programme/${string}` | `/yoga/${string}`;
+type Page = Exclude<RouteId, `${string}[${string}`> | `/exercices/${string}` | `/programme/${string}` | `/yoga/${string}` | `/perso/${string}`;
 
 /**
  * Adresse d'une page, avec le sous-dossier où l'application est servie (voir `vite.config.ts`).

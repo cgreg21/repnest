@@ -37,8 +37,9 @@ export function history(today: string, display: 'simple' | 'avance' = 'avance'):
 		id: i + 1, profileId: profile.id, date: addDays(today, -days), place: 'travail' as const, minutes: 5, exerciseIds: ['squat', 'pompe-mur'].filter((id) => findExercise(id))
 	}));
 	return {
-		app: 'repnest', version: 1, date: today, settings: [{ key: 'display', value: display }, { key: 'theme', value: 'dark' }, { key: 'activeProfile', value: profile.id }],
-		profiles: [profile], programs: [built.program], sessions, logs, minis, runs: []
+		app: 'repnest', version: 2, date: today, settings: [{ key: 'display', value: display }, { key: 'theme', value: 'dark' }, { key: 'activeProfile', value: profile.id }],
+		profiles: [profile], programs: [built.program], sessions, logs, minis, runs: [],
+		customs: [{ id: 'force', profileId: profile.id, name: 'Force 1', createdAt: 1, items: [{ exerciseId: 'squat-goblet' }, { exerciseId: 'pompe', sets: 4, amount: 10 }, { exerciseId: 'marche-rapide', amount: 600 }] }]
 	};
 }
 /** Jour local du navigateur de test. */

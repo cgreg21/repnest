@@ -3845,5 +3845,192 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: EFFORT,
 		mistakes: ['Going higher than your shoulder', 'Pulling on the fingers of your weak hand']
+	},
+	'squat-duo': {
+		name: 'Face-to-face squat',
+		steps: [
+			'Stand face to face and hold each other’s wrists, arms straight.',
+			'Place your feet shoulder-width apart.',
+			'Go down together, as if to sit. Each of you holds the other back.',
+			'Push through your heels to stand up at the same time.'
+		],
+		breathing: LOWER,
+		mistakes: ['Yanking on the arms', 'Letting your knees cave in']
+	},
+	'dos-a-dos': {
+		name: 'Back-to-back wall sit',
+		steps: [
+			'Stand back to back and step your feet well forward.',
+			'Lean on each other and slide down together, slowly.',
+			'Hold with your thighs almost level and your arms by your sides.',
+			'To finish, push through your feet and rise at the same time.'
+		],
+		breathing: CALM,
+		mistakes: ['Standing up without warning the other person', 'Pushing your knees past your toes']
+	},
+	'fente-duo': {
+		name: 'Face-to-face reverse lunge',
+		steps: [
+			'Stand face to face and hold hands for balance.',
+			'Both of you take a big step back with one foot.',
+			'Go down until your back knee nearly touches the floor.',
+			'Push through your front foot to come back together.'
+		],
+		breathing: LOWER,
+		mistakes: ['Hanging on the other person’s hands to stand up', 'Taking too short a step']
+	},
+	'poussee-duo': {
+		name: 'Palm-to-palm press',
+		steps: [
+			'Stand face to face, one foot forward, palms against palms.',
+			'One person pushes while the other resists a little and lets the hands move back.',
+			'With arms almost straight, switch: the other person pushes.',
+			'Keep the effort even and slow, without trying to win.'
+		],
+		breathing: PUSH,
+		mistakes: ['Pushing suddenly', 'Arching your lower back']
+	},
+	'equilibre-duo': {
+		name: 'Two-person single-leg balance',
+		steps: [
+			'Stand face to face, arms straight in front, fingertips touching.',
+			'Bend one knee to lift your foot off the floor.',
+			'Look at a fixed point behind the other person’s shoulder.',
+			'Hold, then switch legs.'
+		],
+		breathing: CALM,
+		mistakes: ['Leaning heavily on the other person', 'Locking the knee of your standing leg']
+	},
+	'tirage-duo': {
+		name: 'Seated partner row',
+		steps: [
+			'Sit on the floor, feet against feet, knees slightly bent.',
+			'Hold each other’s wrists and keep your back long.',
+			'One person pulls the elbows back, the other resists and leans forward a little.',
+			'Switch slowly, like two rowers.'
+		],
+		breathing: PULL,
+		mistakes: ['Rounding your back', 'Pulling in jerks']
+	},
+	'pompe-duo': {
+		name: 'Push-up with high five',
+		steps: [
+			'Get into a plank face to face, one arm’s length apart.',
+			'Go down together into a push-up, body straight.',
+			'Push back up, then high-five the hand in front of you.',
+			'Do another push-up, then switch hands.'
+		],
+		breathing: 'Breathe in on the way down, breathe out as you push.',
+		mistakes: ['Letting your hips turn as you lift your hand', 'Starting without waiting for the other person']
+	},
+	'planche-duo': {
+		name: 'Plank with high five',
+		steps: [
+			'Get into a plank face to face, hands under your shoulders.',
+			'Move your feet slightly apart to stay steady.',
+			'High-five the hand in front of you together, then put it down.',
+			'Switch hands every time.'
+		],
+		breathing: CALM,
+		mistakes: ['Letting your hips turn', 'Letting your belly drop']
+	},
+	'releve-duo': {
+		name: 'Partner sit-up',
+		steps: [
+			'Lie down facing each other, knees bent, feet flat.',
+			'Breathe out and curl your back to sit up.',
+			'At the top, clap the other person’s hands.',
+			'Go down together, slowly, one vertebra at a time.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Pulling on your neck', 'Letting yourself drop back']
+	},
+	'bateau-duo': {
+		name: 'Partner boat pose',
+		steps: [
+			'Sit face to face, hold hands and put the soles of your feet together.',
+			'With a long back, raise both legs together.',
+			'Straighten your knees only if your back stays straight.',
+			'Hold while breathing, then lower gently.'
+		],
+		breathing: CALM,
+		mistakes: ['Rounding your back to straighten your legs', 'Pulling on the other person’s arms']
+	},
+	'jambes-duo': {
+		name: 'Leg raise holding ankles',
+		steps: [
+			'Lie on your back and hold the ankles of the other person, standing behind you.',
+			'Raise both legs until they are vertical, knees soft.',
+			'Lower them slowly, without touching the floor.',
+			'Keep your lower back on the mat. Then swap places.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Arching your lower back', 'Lowering your legs too far or too fast']
+	},
+	'nordique-duo': {
+		name: 'Nordic hamstring curl',
+		steps: [
+			'Kneel on a mat while the other person holds your ankles firmly to the floor.',
+			'Squeeze your glutes and keep your body straight from knees to head.',
+			'Lean forward as slowly as you can.',
+			'Brake with the back of your thighs, then return. Use your hands if you need to.'
+		],
+		breathing: 'Breathe in on the way down, breathe out as you return.',
+		mistakes: ['Bending at the hips', 'Going lower than you can control']
+	},
+	brouette: {
+		name: 'Wheelbarrow walk',
+		steps: [
+			'With your hands on the floor, the other person lifts your legs by the ankles.',
+			'Tighten your belly: your body stays straight.',
+			'Move one hand after the other in small steps. The other person follows.',
+			'Say so before you stop, put your feet down, then swap.'
+		],
+		breathing: EVEN,
+		mistakes: ['Letting your belly drop', 'Pushing the person who is walking on their hands']
+	},
+	'genoux-duo': {
+		name: 'Face-to-face high knees',
+		steps: [
+			'Stand face to face, arms in front, palms against palms.',
+			'Run in place, lifting your knees to hip height.',
+			'Keep the same rhythm, like a mirror.',
+			'Land on the front of your foot, without noise.'
+		],
+		breathing: EVEN,
+		mistakes: ['Leaning back', 'Leaning on the other person’s hands']
+	},
+	'mains-duo': {
+		name: 'Seated hand claps',
+		steps: [
+			'Sit face to face, back straight, feet flat.',
+			'Straighten one arm and clap the hand in front of you.',
+			'Bring your hand back, then switch arms.',
+			'Speed up together without losing the rhythm.'
+		],
+		breathing: EVEN,
+		mistakes: ['Slumping into the backrest', 'Snapping your elbow straight']
+	},
+	'epaules-duo': {
+		name: 'Face-to-face back stretch',
+		steps: [
+			'Stand face to face and put your hands on each other’s shoulders.',
+			'Step back and lean your torso forward, knees soft.',
+			'Let your chest sink between your arms, back long.',
+			'To come back, take a step forward and stand up slowly.'
+		],
+		breathing: CALM,
+		mistakes: ['Pressing down on the other person’s shoulders', 'Forcing your shoulders']
+	},
+	'ischios-duo': {
+		name: 'Partner hamstring stretch',
+		steps: [
+			'Lie on your back with one leg up. The other person kneels and holds your ankle.',
+			'Let your leg rise gently, knee almost straight.',
+			'Say stop as soon as it pulls a little: the other person stops there.',
+			'Hold, release slowly, then switch legs.'
+		],
+		breathing: CALM,
+		mistakes: ['Pushing without asking the other person', 'Going as far as pain']
 	}
 };

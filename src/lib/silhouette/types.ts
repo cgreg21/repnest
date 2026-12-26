@@ -109,6 +109,18 @@ export interface Beat {
 	hold?: number;
 }
 
+/** Seconde personne d'un exercice à deux. Elle suit le même cycle que la première. */
+export interface Partner {
+	/** Ce qu'elle fait : le même geste en face ou dos à dos, ou elle aide sans faire le geste. */
+	way: 'face' | 'dos' | 'aide';
+	/** Mêmes numéros de poses que la première personne. Une seule pose : elle ne bouge pas. */
+	poses: Pose[];
+	/** Abscisse de son origine dans le dessin. Avec `mirror`, elle regarde vers la gauche. */
+	at: number;
+	mirror?: boolean;
+	gear?: Gear[];
+}
+
 export interface Illustration {
 	view: View;
 	poses: Pose[];
@@ -116,4 +128,5 @@ export interface Illustration {
 	/** Mouvement continu, sans ralentir à chaque pose : marche, course, pédalage. */
 	flow?: boolean;
 	gear?: Gear[];
+	partner?: Partner;
 }

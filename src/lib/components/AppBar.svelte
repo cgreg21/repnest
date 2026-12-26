@@ -6,6 +6,7 @@
 	import { TABS } from '#lib/stack.ts';
 	import { profiles } from '#lib/state/profiles.svelte.ts';
 	import Icon from './Icon.svelte';
+	import Logo from './Logo.svelte';
 
 	const root = $derived(TABS.includes(page.route.id ?? ''));
 	const at = (path: string) => (page.route.id === path ? 'page' : undefined);
@@ -33,7 +34,7 @@
 		{/if}
 		<!-- Le même titre est déjà lu dans la page. -->
 		<p class="title relative min-w-0 flex-1 text-xs" aria-hidden="true">
-			<span class={['brand', { gone: title || !root }]}>{i18n.t.app.name}</span>
+			<span class={['brand', { gone: title || !root }]}><Logo />{i18n.t.app.name}</span>
 			<span class={['now', { gone: !title }]}>{title}</span>
 		</p>
 		<a href={pathTo('/progres')} class="round tool" aria-label={i18n.t.nav.progress} aria-current={at('/progres')}><Icon name="progress" size={22} /></a>
@@ -61,6 +62,10 @@
 		background: color-mix(in srgb, var(--bg) 60%, transparent);
 		backdrop-filter: blur(20px) saturate(1.6);
 	}
+	:global([data-contrast]) .scrolled {
+		background: var(--bg);
+		backdrop-filter: none;
+	}
 	.title > span {
 		display: block;
 		overflow: hidden;
@@ -71,9 +76,30 @@
 			opacity 0.25s,
 			translate 0.35s var(--ease);
 	}
+	.title > .brand {
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		padding-block: 0;
+		color: var(--ink);
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		font-weight: 700;
+		text-transform: none;
+	}
+	/* Texte très agrandi : le logo seul, plutôt qu'un nom coupé. */
+	:global([data-big]) .title > .brand {
+		font-size: 0;
+	}
+	.brand > :global(svg) {
+		flex: none;
+	}
 	.now {
 		position: absolute;
-		inset: 0;
+		/* Plus haut que le logo : un titre agrandi garde ses accents. */
+		inset: -0.5rem 0;
+		align-content: center;
+		font-size: min(0.75rem, 18px);
 	}
 	.brand.gone {
 		opacity: 0;
@@ -85,8 +111,9 @@
 	}
 	.round {
 		display: flex;
-		width: 3rem;
-		height: 3rem;
+		/* Assez grand pour le doigt : inutile de suivre un texte agrandi, la barre n'a pas la place. */
+		width: min(3rem, 56px);
+		height: min(3rem, 56px);
 		flex: none;
 		align-items: center;
 		justify-content: center;
@@ -100,8 +127,8 @@
 	}
 	:is(.me, .tool) > :global(*) {
 		display: flex;
-		width: 2.25rem;
-		height: 2.25rem;
+		width: min(2.25rem, 44px);
+		height: min(2.25rem, 44px);
 		align-items: center;
 		justify-content: center;
 		border-radius: 99px;

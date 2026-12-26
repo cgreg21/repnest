@@ -2,8 +2,8 @@
 	import { settled } from '../motion.ts';
 	import { profiles } from '../state/profiles.svelte.ts';
 	import { unusedLimbs, withAid } from './aid.ts';
-	import { drawFigure, frameOf, type Frame, type Highlight } from './render.ts';
-	import { buildSkeleton, poseAt } from './skeleton.ts';
+	import { drawFigure, frameOf, type Frame, type Highlight, type Layer } from './render.ts';
+	import { buildSkeleton, partnerOf, poseAt } from './skeleton.ts';
 	import type { Illustration, Sex } from './types.ts';
 
 	interface Props {
@@ -35,6 +35,11 @@
 	let svg: SVGSVGElement;
 	let time = $state(0);
 	const frame = $derived(crop ?? frameOf(illustration));
+	/** Second personnage, dans son propre repère. S'il ne fait qu'aider, ses muscles ne s'allument pas. */
+	const other = $derived(partnerOf(illustration));
+	const otherLayers = $derived(
+		other && drawFigure(buildSkeleton(pose === undefined ? poseAt(other, time) : other.poses[pose]!, other.view, sex), sex, other.gear, illustration.partner!.way === 'aide' ? undefined : highlight)
+	);
 	const layers = $derived(
 		drawFigure(
 			buildSkeleton(
@@ -83,6 +88,20 @@
 	});
 </script>
 
+{#snippet shapes(list: Layer[])}
+	{#each list as layer, i (i)}
+		<path
+			class={[layer.role, layer.faint && 'faint']}
+			d={layer.d}
+			fill={layer.role === 'm1'
+				? `url(#${id}-glow)`
+				: layer.role === 'plate'
+					? `url(#${id}-plate)`
+					: undefined}
+		/>
+	{/each}
+{/snippet}
+
 <svg
 	bind:this={svg}
 	class={className}
@@ -100,17 +119,10 @@
 			<stop class="shade" offset="1" />
 		</linearGradient>
 	</defs>
-	{#each layers as layer, i (i)}
-		<path
-			class={[layer.role, layer.faint && 'faint']}
-			d={layer.d}
-			fill={layer.role === 'm1'
-				? `url(#${id}-glow)`
-				: layer.role === 'plate'
-					? `url(#${id}-plate)`
-					: undefined}
-		/>
-	{/each}
+	{#if otherLayers}
+		<g transform="translate({illustration.partner!.at} 0){illustration.partner!.mirror ? ' scale(-1 1)' : ''}">{@render shapes(otherLayers)}</g>
+	{/if}
+	{@render shapes(layers)}
 </svg>
 
 <style>

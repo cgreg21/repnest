@@ -1,4 +1,5 @@
 import type { FlowId } from '#lib/data/flows.ts';
+import type { Custom, CustomPlan } from '#lib/engine/custom.ts';
 import type { MiniLog, MiniPlace } from '#lib/engine/mini.ts';
 import type { Alarm } from '#lib/engine/pain.ts';
 import { act, painStop, reopen, startRun, tick, toLogs, type Action, type Run, type RunContext } from '#lib/engine/player.ts';
@@ -28,6 +29,12 @@ export const player = {
 		// Sans saisie ni progression : ces gestes suivent les mêmes règles qu'un échauffement.
 		const content = { warmup: $state.snapshot(mini.items), tests: [], main: [], cooldown: [] };
 		state.set(startRun(profile.id, source, content, context, today(), Date.now()));
+		await state.saved();
+	},
+	async startCustom(profile: Profile, { id, name }: Pick<Custom, 'id' | 'name'>, content: CustomPlan['content'], context: RunContext) {
+		await state.load(profile);
+		const source = { kind: 'perso', customId: id, name } as const;
+		state.set(startRun(profile.id, source, $state.snapshot(content), context, today(), Date.now()));
 		await state.saved();
 	},
 	act(action: Action) {
@@ -66,6 +73,13 @@ export const player = {
 					...(done.source.flow ? { flow: done.source.flow } : {})
 				};
 				await state.addMini(row);
+			}
+		} else if (done.source.kind === 'perso') {
+			if (done.results.length > 0) {
+				await plan.keep(toLogs(done, rating, today()));
+				await state.addMini({
+					profileId: done.profileId, date: today(), place: 'maison', minutes: minutesOf(done), exerciseIds: [], custom: done.source.name
+				});
 			}
 		} else if (done.results.length > 0) {
 			await plan.finish(done.source, rating, toLogs(done, rating, today()), minutesOf(done));

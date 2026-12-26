@@ -26,6 +26,7 @@ const pose = z.strictObject({
 	leg: limb,
 	leg2: z.optional(limb)
 });
+const gear = z.optional(z.array(z.looseObject({ type: z.string() })));
 const text = z.string().check(z.minLength(3), z.maxLength(140));
 const id = z.string().check(z.regex(/^[a-z]+(-[a-z]+)*$/));
 const muscles = z.array(z.enum(MUSCLES));
@@ -53,7 +54,10 @@ export const exerciseSchema = z.strictObject({
 			.array(z.strictObject({ pose: z.int(), move: z.number().check(z.gte(0)), hold: turn }))
 			.check(z.minLength(2)),
 		flow: z.optional(z.boolean()),
-		gear: z.optional(z.array(z.looseObject({ type: z.string() })))
+		gear,
+		partner: z.optional(
+			z.strictObject({ way: z.enum(['face', 'dos', 'aide']), poses: z.array(pose).check(z.minLength(1), z.maxLength(8)), at: z.number(), mirror: z.optional(z.boolean()), gear })
+		)
 	})
 });
 

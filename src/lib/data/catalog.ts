@@ -2,6 +2,7 @@ import { abdos } from './abdos.ts';
 import { assis } from './assis.ts';
 import { cardio } from './cardio.ts';
 import { complements } from './complements.ts';
+import { duo } from './duo.ts';
 import { endurance } from './endurance.ts';
 import { adaptes } from './adaptes.ts';
 import { equilibre } from './equilibre.ts';
@@ -15,7 +16,7 @@ import { souplesse } from './souplesse.ts';
 import type { Exercise } from './types.ts';
 import { yoga } from './yoga.ts';
 
-const all: Exercise[] = [...musculation, ...renforcement, ...cardio, ...mobilite, ...equilibre, ...endurance, ...assis, ...yoga, ...forme, ...fauteuil, ...complements, ...abdos, ...souplesse, ...adaptes];
+const all: Exercise[] = [...musculation, ...renforcement, ...cardio, ...mobilite, ...equilibre, ...endurance, ...assis, ...yoga, ...forme, ...fauteuil, ...complements, ...abdos, ...souplesse, ...adaptes, ...duo];
 /** Tous les exercices. Pour choisir ceux d'une personne, passer par `safeExercises`. */
 export const catalog: readonly Exercise[] = all.map((exercise) => ({
 	hands: NO_HANDS.has(exercise.id) ? 0 : ONE_HAND.has(exercise.id) ? 1 : 2,

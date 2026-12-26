@@ -153,6 +153,7 @@ export function flowsFor(profile: Profile, catalog: readonly Exercise[], day: Da
 	if (safe.size === 0) return [];
 	const slow = assess(profile, day).age >= LIMITS.balanceAge || profile.health.conditions.some(needsSeat);
 	return FLOWS.flatMap((id) => {
+		if (flows[id].duo && !profile.equipment.includes('partenaire')) return [];
 		const { close, poses, replaced, removed } = choose(flows[id], safe, profile.level);
 		// Trop de postures changées : ce ne serait plus le même enchaînement.
 		if (!close || replaced + removed > (flows[id].steps.length + 1) / 2) return [];

@@ -3485,5 +3485,193 @@ export const exercises: Record<string, ExerciseText> = {
 		],
 		breathing: EFFORT,
 		mistakes: ['Monter plus haut que l’épaule', 'Tirer sur les doigts de la main faible']
+	},
+	/* À deux */
+	'squat-duo': {
+		name: 'Squat face à face',
+		steps: [
+			'Face à face, tenez-vous par les poignets, bras tendus.',
+			'Écartez les pieds à la largeur des épaules.',
+			'Descendez ensemble, comme pour vous asseoir. Chacun retient l’autre.',
+			'Poussez dans les talons pour remonter en même temps.'
+		],
+		breathing: LOWER,
+		mistakes: ['Tirer d’un coup sur les bras', 'Laisser les genoux rentrer vers l’intérieur']
+	},
+	'dos-a-dos': {
+		name: 'Chaise dos à dos',
+		steps: [
+			'Dos contre dos, avancez les pieds d’un grand pas.',
+			'Appuyez-vous l’un sur l’autre et descendez ensemble, lentement.',
+			'Tenez, cuisses presque à l’horizontale, bras le long du corps.',
+			'Pour finir, poussez dans les pieds et remontez en même temps.'
+		],
+		breathing: CALM,
+		mistakes: ['Se relever sans prévenir l’autre', 'Avancer les genoux plus loin que les orteils']
+	},
+	'fente-duo': {
+		name: 'Fente arrière face à face',
+		steps: [
+			'Face à face, tenez-vous les mains pour l’équilibre.',
+			'Reculez tous les deux un pied, d’un grand pas.',
+			'Descendez jusqu’à ce que le genou arrière frôle le sol.',
+			'Poussez dans le pied avant pour revenir ensemble.'
+		],
+		breathing: LOWER,
+		mistakes: ['S’accrocher aux mains de l’autre pour remonter', 'Faire un pas trop court']
+	},
+	'poussee-duo': {
+		name: 'Poussée paume contre paume',
+		steps: [
+			'Face à face, un pied devant, paumes contre paumes.',
+			'L’un pousse pendant que l’autre résiste un peu et recule les mains.',
+			'Bras presque tendus, inversez : l’autre pousse à son tour.',
+			'Gardez un effort égal et lent, sans chercher à gagner.'
+		],
+		breathing: PUSH,
+		mistakes: ['Pousser d’un coup', 'Creuser le bas du dos']
+	},
+	'equilibre-duo': {
+		name: 'Équilibre sur une jambe à deux',
+		steps: [
+			'Face à face, touchez-vous le bout des doigts, bras tendus devant.',
+			'Pliez un genou pour décoller le pied du sol.',
+			'Regarde un point fixe, derrière l’épaule de l’autre.',
+			'Tenez, puis changez de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['S’appuyer lourdement sur l’autre', 'Bloquer le genou de la jambe au sol']
+	},
+	'tirage-duo': {
+		name: 'Tirage assis pieds contre pieds',
+		steps: [
+			'Assis au sol, pieds contre pieds, genoux un peu pliés.',
+			'Tenez-vous par les poignets, dos long.',
+			'L’un tire les coudes vers l’arrière, l’autre résiste et avance un peu.',
+			'Inversez lentement, comme un mouvement de rameurs.'
+		],
+		breathing: PULL,
+		mistakes: ['Arrondir le dos', 'Tirer par à-coups']
+	},
+	'pompe-duo': {
+		name: 'Pompe et tape dans la main',
+		steps: [
+			'En planche, face à face, à une longueur de bras.',
+			'Descendez ensemble en pompe, le corps bien droit.',
+			'Remontez, puis tapez dans la main d’en face.',
+			'Refaites une pompe, puis changez de main.'
+		],
+		breathing: 'Inspire en descendant, souffle en poussant.',
+		mistakes: ['Laisser le bassin tourner en levant la main', 'Partir sans attendre l’autre']
+	},
+	'planche-duo': {
+		name: 'Planche et tape dans la main',
+		steps: [
+			'En planche, face à face, mains sous les épaules.',
+			'Écarte un peu les pieds pour rester stable.',
+			'Tapez ensemble dans la main d’en face, puis reposez-la.',
+			'Changez de main à chaque fois.'
+		],
+		breathing: CALM,
+		mistakes: ['Laisser le bassin tourner', 'Laisser le ventre descendre']
+	},
+	'releve-duo': {
+		name: 'Relevé de buste à deux',
+		steps: [
+			'Allongés face à face, genoux pliés, pieds à plat.',
+			'Souffle et enroule le dos pour te redresser.',
+			'En haut, tapez dans les mains de l’autre.',
+			'Redescendez ensemble, lentement, une vertèbre après l’autre.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Tirer sur la nuque', 'Se laisser retomber']
+	},
+	'bateau-duo': {
+		name: 'Bateau à deux',
+		steps: [
+			'Assis face à face, tenez-vous les mains, plantes de pieds collées.',
+			'Dos long, montez les deux jambes ensemble.',
+			'Tendez les genoux seulement si votre dos reste droit.',
+			'Tenez en respirant, puis redescendez doucement.'
+		],
+		breathing: CALM,
+		mistakes: ['Arrondir le dos pour tendre les jambes', 'Tirer sur les bras de l’autre']
+	},
+	'jambes-duo': {
+		name: 'Levé de jambes, chevilles tenues',
+		steps: [
+			'Allonge-toi sur le dos et tiens les chevilles de l’autre, debout derrière toi.',
+			'Monte les deux jambes jusqu’à la verticale, genoux souples.',
+			'Redescends lentement, sans toucher le sol.',
+			'Garde le bas du dos collé au tapis. Échangez ensuite vos places.'
+		],
+		breathing: EFFORT,
+		mistakes: ['Creuser le bas du dos', 'Descendre les jambes trop bas ou trop vite']
+	},
+	'nordique-duo': {
+		name: 'Flexion nordique',
+		steps: [
+			'À genoux sur un tapis, l’autre tient fermement tes chevilles au sol.',
+			'Serre les fessiers et garde le corps droit, des genoux à la tête.',
+			'Penche-toi en avant le plus lentement possible.',
+			'Freine avec l’arrière des cuisses, puis reviens. Aide-toi des mains si besoin.'
+		],
+		breathing: 'Inspire en descendant, souffle en revenant.',
+		mistakes: ['Plier les hanches', 'Descendre plus bas que tu ne peux freiner']
+	},
+	brouette: {
+		name: 'Brouette',
+		steps: [
+			'Mains au sol, l’autre soulève tes jambes et les tient aux chevilles.',
+			'Serre le ventre : ton corps reste droit.',
+			'Avance une main après l’autre, à petits pas. L’autre te suit.',
+			'Préviens avant d’arrêter, pose les pieds, puis échangez.'
+		],
+		breathing: EVEN,
+		mistakes: ['Laisser le ventre descendre', 'Pousser celui ou celle qui marche sur les mains']
+	},
+	'genoux-duo': {
+		name: 'Montées de genoux face à face',
+		steps: [
+			'Face à face, bras devant, paumes contre paumes.',
+			'Cours sur place en montant les genoux à hauteur de hanches.',
+			'Gardez le même rythme, comme en miroir.',
+			'Retombe sur l’avant du pied, sans bruit.'
+		],
+		breathing: EVEN,
+		mistakes: ['Se pencher en arrière', 'S’appuyer sur les mains de l’autre']
+	},
+	'mains-duo': {
+		name: 'Tape dans les mains, assis',
+		steps: [
+			'Assis face à face, dos droit, pieds à plat.',
+			'Tends un bras et tape dans la main d’en face.',
+			'Ramène la main, puis change de bras.',
+			'Accélérez ensemble, sans perdre le rythme.'
+		],
+		breathing: EVEN,
+		mistakes: ['S’enfoncer dans le dossier', 'Tendre le coude d’un coup sec']
+	},
+	'epaules-duo': {
+		name: 'Étirement du dos face à face',
+		steps: [
+			'Face à face, posez les mains sur les épaules de l’autre.',
+			'Reculez les pieds et penchez le buste, genoux souples.',
+			'Laissez la poitrine descendre entre les bras, dos long.',
+			'Pour revenir, avancez d’un pas et redressez-vous lentement.'
+		],
+		breathing: CALM,
+		mistakes: ['Appuyer sur les épaules de l’autre', 'Forcer sur les épaules']
+	},
+	'ischios-duo': {
+		name: 'Étirement des ischios à deux',
+		steps: [
+			'Allonge-toi sur le dos, une jambe levée. L’autre, à genoux, tient ta cheville.',
+			'Laisse ta jambe monter doucement, genou presque tendu.',
+			'Dis stop dès que ça tire un peu : l’autre s’arrête là.',
+			'Tiens, relâche lentement, puis change de jambe.'
+		],
+		breathing: CALM,
+		mistakes: ['Pousser sans demander à l’autre', 'Aller jusqu’à la douleur']
 	}
 };

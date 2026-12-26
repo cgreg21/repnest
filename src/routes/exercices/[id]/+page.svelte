@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import Describe from '#lib/components/Describe.svelte';
 	import ExerciseList from '#lib/components/ExerciseList.svelte';
 	import HealthSummary from '#lib/components/HealthSummary.svelte';
+	import Listen from '#lib/components/Listen.svelte';
 	import MoreDetails from '#lib/components/MoreDetails.svelte';
 	import Reasons from '#lib/components/Reasons.svelte';
 	import SetDetail from '#lib/components/SetDetail.svelte';
@@ -12,10 +14,11 @@
 	import { isAid } from '#lib/engine/types.ts';
 	import { adviceDose } from '#lib/engine/dose.ts';
 	import { nextTarget } from '#lib/engine/progress.ts';
-	import { alternatives, isAvailable, traitsOf } from '#lib/engine/select.ts';
+	import { alternatives, isAvailable, isDuo, traitsOf } from '#lib/engine/select.ts';
 	import { catalogText, exerciseText } from '#lib/i18n/catalog.ts';
 	import { formatDay } from '#lib/i18n/day.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
+	import { reasonText } from '#lib/i18n/reason.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { programText } from '#lib/i18n/program.ts';
 	import { pathTo } from '#lib/path.ts';
@@ -161,6 +164,12 @@
 					{#if young}<p class="mt-2">{t.young}</p>{/if}
 				</div>
 			{/if}
+			{#if isDuo(exercise)}
+				<section class="card p-5">
+					<h2>{t.duo.title}</h2>
+					{#each t.duo.text as line (line)}<p class="mt-2">{line}</p>{/each}
+				</section>
+			{/if}
 			{#if dose}
 				<section class="card p-5">
 					<h2>{programText().set.title}</h2>
@@ -171,11 +180,12 @@
 							>
 						{:else}{programText().set.advice}{/if}
 					</p>
-					<SetDetail item={dose.item} {exercise} target={dose.target} />
+					<SetDetail item={dose.item} {exercise} {profile} target={dose.target} />
 				</section>
 			{/if}
 			<section>
 				<h2>{t.steps}</h2>
+				<div class="mt-3 empty:hidden"><Listen lines={[...(verdict?.reasons.map(reasonText) ?? []), ...text.steps, text.breathing]} /></div>
 				<ol class="mt-3 space-y-3">
 					{#each text.steps as step, i (i)}
 						<li class="flex gap-3">
@@ -188,6 +198,7 @@
 				<h2>{t.breathing}</h2>
 				<p class="mt-2">{text.breathing}</p>
 			</section>
+			<Describe {exercise} />
 			<section>
 				<h2>{t.mistakes}</h2>
 				<ul class="mt-2 list-disc space-y-1 pl-5 marker:text-danger">

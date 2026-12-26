@@ -26,13 +26,23 @@
 	import { pathTo } from '#lib/path.ts';
 	import Thumb from '#lib/silhouette/Thumb.svelte';
 
-	let { items, sex }: { items: readonly Exercise[]; sex?: Sex } = $props();
+	interface Props {
+		items: readonly Exercise[];
+		sex?: Sex;
+		/** Mode choix : un appui coche l'exercice au lieu d'ouvrir sa fiche. */
+		onpick?: (id: string) => void;
+		picked?: ReadonlySet<string>;
+		/** Plus rien à ajouter : seuls les exercices cochés répondent. */
+		full?: boolean;
+	}
+	let { items, sex, onpick, picked, full = false }: Props = $props();
 	const t = $derived(catalogText());
 	let list: HTMLUListElement;
 	onNavigate(() => {
 		const rows = [...list.children] as HTMLElement[];
 		// Hauteur du contenu : le navigateur ajoute lui-même les marges intérieures.
-		const { paddingTop, paddingBottom } = getComputedStyle(rows[0]!);
+		if (!rows[0]) return;
+		const { paddingTop, paddingBottom } = getComputedStyle(rows[0]);
 		const padding = parseFloat(paddingTop) + parseFloat(paddingBottom);
 		for (const [i, item] of items.entries()) heights.set(item.id, rows[i]!.offsetHeight - padding);
 	});
@@ -42,7 +52,7 @@
 	{#each items as item (item.id)}
 		{const height = $derived(heights.get(item.id))}
 		<li class="row -mx-2 px-2 py-1.5" style:contain-intrinsic-height={height && `auto ${height}px`}>
-			<a href={pathTo(`/exercices/${item.id}`)} class="card flex h-full items-center overflow-hidden">
+			{#snippet content()}
 				<span class="thumb w-28" data-morph={item.id}>
 					<Thumb
 						illustration={item.illustration}
@@ -59,8 +69,21 @@
 						{item.equipment.map((name) => profileText().equipment[name]).join(', ') || t.noEquipment}
 					</span>
 				</span>
-				<span class="pr-3 text-muted"><Icon name="next" size={20} /></span>
-			</a>
+			{/snippet}
+			{#if onpick}
+				{const on = $derived(picked?.has(item.id) ?? false)}
+				<button class={['card flex h-full w-full items-center overflow-hidden text-left', { 'border-mark': on }]} aria-pressed={on} disabled={full && !on} onclick={() => onpick(item.id)}>
+					{@render content()}
+					<span class={['mr-3 grid size-8 flex-none place-items-center rounded-full border-2', on ? 'border-mark bg-mark text-surface' : 'border-muted']}>
+						{#if on}<Icon name="check" size={18} />{/if}
+					</span>
+				</button>
+			{:else}
+				<a href={pathTo(`/exercices/${item.id}`)} class="card flex h-full items-center overflow-hidden">
+					{@render content()}
+					<span class="pr-3 text-muted"><Icon name="next" size={20} /></span>
+				</a>
+			{/if}
 		</li>
 	{/each}
 </ul>

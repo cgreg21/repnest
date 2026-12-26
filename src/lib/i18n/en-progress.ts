@@ -23,6 +23,12 @@ export const enProgress: ProgressMessages = {
 	ranges: { 13: '3 months', 26: '6 months' },
 	weekOf: (day) => `Week of ${day}`,
 	thisWeek: 'This week',
+	review: {
+		span: (from, to) => `${from} to ${to}`,
+		done: (count) => (count === 1 ? 'session done' : 'sessions done'),
+		time: 'of training',
+		minis: (count) => `plus ${plural(count, 'mini-session')}`
+	},
 	regularity: 'Consistency',
 	activeDays: (count) => plural(Math.round(count), 'active day'),
 	volume: 'Volume',
@@ -36,10 +42,12 @@ export const enProgress: ProgressMessages = {
 	date: 'Date',
 	value: 'Value',
 	exercise: {
-		title: 'By exercise',
+		title: 'Progress by exercise',
+		last: 'Last time',
+		curve: 'The whole chart',
+		recent: (name) => `Latest times, ${name}`,
 		choose: 'Exercise',
 		none: 'The chart appears once an exercise has been done twice with the app.',
-		load: (value) => `${number(value)} kg`,
 		reps: (value) => plural(Math.round(value), 'rep'),
 		since: (first) => `At the start: ${first}`,
 		chart: (name) => `Progress, ${name}`
@@ -59,6 +67,6 @@ export const enProgress: ProgressMessages = {
 	},
 	best: ({ amount, load }, unit, duration) => {
 		const value = unit === 'reps' ? plural(amount, 'rep') : duration(amount);
-		return load ? `${unit === 'reps' ? `${amount} ×` : `${value},`} ${number(load)} kg` : value;
+		return load ? `${unit === 'reps' ? `${amount} ×` : `${value},`} ${load}` : value;
 	}
 };
