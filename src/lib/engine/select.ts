@@ -11,13 +11,17 @@ export const hasEquipment = (exercise: Pick<Exercise, 'equipment'>, { equipment 
 export const isDuo = ({ equipment }: Pick<Exercise, 'equipment'>) => equipment.includes('partenaire');
 /** L'accessoire à fabriquer avant l'exercice, s'il en faut un. */
 export const craftedOf = ({ props }: Pick<Exercise, 'props'>) => props.find((item): item is Crafted => (CRAFTED as readonly string[]).includes(item));
-/** Jamais choisi d'office non plus : rien ne dit que l'accessoire est déjà fabriqué. */
 export const isCrafted = (exercise: Pick<Exercise, 'props'>) => craftedOf(exercise) !== undefined;
+/** Rien à fabriquer avant, ou déjà fait. Sinon, l'exercice n'est jamais choisi d'office. */
+export const isReady = (exercise: Pick<Exercise, 'props'>, { made = [] }: Pick<Profile, 'made'>) => {
+	const object = craftedOf(exercise);
+	return !object || made.includes(object);
+};
 /** Rien à acheter, à fabriquer ni à sortir. */
 export const isBare = ({ equipment, props }: Pick<Exercise, 'equipment' | 'props'>) => equipment.every((item) => item === 'partenaire') && !isCrafted({ props });
 
-/** Poids de fortune : un sac à dos, des bouteilles d'eau, un bidon, des sacs de courses, ou un poids fabriqué. */
-const MAKESHIFT: readonly string[] = ['sac', 'bouteilles', 'bidon', 'cabas', 'boudin', 'chevilleres', 'enrouleur'];
+/** Poids de fortune : un sac à dos, des bouteilles d'eau, un bidon, des sacs de courses, ou un poids fabriqué. Rien ne remplace un poids aux chevilles. */
+const MAKESHIFT: readonly string[] = ['sac', 'bouteilles', 'bidon', 'cabas', 'boudin', 'enrouleur'];
 export const isMakeshift = ({ props }: Pick<Exercise, 'props'>) => props.some((item) => MAKESHIFT.includes(item));
 
 /** Matériel présent, dans un des lieux de la personne. */
@@ -40,9 +44,9 @@ const APART: readonly Category[] = ['cardio', 'equilibre'];
 
 /**
  * Remplaçants, du plus proche au plus éloigné : même mouvement, puis mêmes muscles.
- * `pool` doit déjà être passé par le filtre de santé.
+ * `pool` doit déjà être passé par le filtre de santé. `made` : accessoires fabriqués par la personne.
  */
-export function alternatives(exercise: Exercise, pool: readonly Exercise[], count = 4): Exercise[] {
+export function alternatives(exercise: Exercise, pool: readonly Exercise[], count = 4, { made }: Pick<Profile, 'made'> = {}): Exercise[] {
 	const shared = (other: Exercise) =>
 		other.primary.filter((muscle) => exercise.primary.includes(muscle)).length;
 	return pool
@@ -51,7 +55,7 @@ export function alternatives(exercise: Exercise, pool: readonly Exercise[], coun
 				other.id !== exercise.id &&
 				// Un exercice à faire seul ne devient jamais un exercice à deux.
 				(!isDuo(other) || isDuo(exercise)) &&
-				(!isCrafted(other) || craftedOf(other) === craftedOf(exercise)) &&
+				(isReady(other, { made }) || craftedOf(other) === craftedOf(exercise)) &&
 				APART.every((category) => (other.category === category) === (exercise.category === category))
 		)
 		.map((other) => ({

@@ -4,6 +4,16 @@ const plural = (count: number, one: string, many = `${one}s`) => `${count} ${cou
 
 export const enFlows: FlowsMessages = {
 	names: {
+		'avec-sac': { name: 'Backpack session', text: 'Legs, back, arms and chest, with a filled backpack.' },
+		'avec-bouteilles': { name: 'Bottle session', text: 'Full body, with two full bottles.' },
+		'avec-boudin': { name: 'Sandbag session', text: 'One soft weight for your legs, back and core.' },
+		'avec-chevilleres': { name: 'Ankle weight session', text: 'Thighs, hips and glutes, with a small weight at your ankles.' },
+		'avec-balle': { name: 'Ball session', text: 'Hands, feet and upper back: squeeze, roll, release.' },
+		'avec-echelle': { name: 'Floor ladder session', text: 'Quick, precise steps, with no jumping required.' },
+		'avec-obstacles': { name: 'Mini hurdle session', text: 'Lift your knees and step over, forward and sideways.' },
+		'avec-carre': { name: 'Balance pad session', text: 'Ankles and hips, on a soft surface, near a support.' },
+		'avec-sangle': { name: 'Strap session', text: 'Legs and hips, without rounding your back.' },
+		'avec-brique': { name: 'Yoga with a brick', text: 'The brick brings the floor closer in each pose.' },
 		reveil: { name: 'Gentle wake-up', text: 'Slow movements, then a few stretches.' },
 		'yoga-debout': { name: 'Standing yoga', text: 'Poses that tone your legs, then you let go.' },
 		'yoga-complet': { name: 'Full yoga', text: 'The whole body, with relaxation to finish.' },

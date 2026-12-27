@@ -7,7 +7,7 @@ import { safeExercises } from './health.ts';
 import { LIMITS } from './limits.ts';
 import type { Focus, Item, Session } from './program-types.ts';
 import { draws } from './random.ts';
-import { isTooEasy } from './select.ts';
+import { isReady, isTooEasy } from './select.ts';
 import { TRAINS, zoneOf, type Zone } from './split.ts';
 import type { Day, Profile } from './types.ts';
 
@@ -43,10 +43,11 @@ export function busyZones(sessions: readonly Pick<Session, 'date' | 'done' | 'fo
 /** Allongé, à quatre pattes ou au sol : pas au bureau. */
 const FLOOR = ['sur-le-dos', 'sur-le-ventre', 'appui-genoux', 'tete-basse'] as const;
 
-/** Exercices possibles : sans matériel, sans bruit, et discrets au travail. */
+/** Exercices possibles : sans matériel, sans bruit, et discrets au travail. Un accessoire doit déjà être fabriqué. */
 export function miniPool(profile: Profile, catalog: readonly Exercise[], place: MiniPlace, day: Day, busy: ReadonlySet<Zone>) {
 	const senior = ageOn(profile.birth, day) >= LIMITS.balanceAge;
 	return safeExercises(catalog, profile, day).filter(({ exercise }) => {
+		if (!isReady(exercise, profile)) return false;
 		// Équilibre : à partir de 65 ans, et toujours avec un appui hors d'une séance.
 		if (exercise.category === 'equilibre' && (!senior || exercise.strains.includes('sans-appui'))) return false;
 		if (exercise.equipment.length > 0 || exercise.category === 'cardio' || !exercise.places.includes(place)) return false;

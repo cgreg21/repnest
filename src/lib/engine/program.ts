@@ -30,8 +30,8 @@ import {
 	type Session
 } from './program-types.ts';
 import { draws } from './random.ts';
-import { alternatives, isAvailable, isCrafted, isDuo, isMakeshift, isTooEasy } from './select.ts';
-import { fill, REST, suited, workOf } from './suit.ts';
+import { alternatives, isAvailable, isDuo, isMakeshift, isReady, isTooEasy } from './select.ts';
+import { fill, isHeldByEffort, REST, suited, workOf } from './suit.ts';
 import { clash, fits, planDays, planFocus, TRAINS, zoneOf } from './split.ts';
 import { ADAPTED, INTENSITIES, LOADED, MATERNITY, type Day, type Goal, type Place, type Profile } from './types.ts';
 
@@ -175,7 +175,7 @@ const placeFor = (profile: Profile, focus: Focus): Place =>
 		: PLACE_ORDER.find((place) => profile.places.includes(place))!;
 const usable = (exercise: Exercise, profile: Profile, place: Place) =>
 	!isDuo(exercise) &&
-	!isCrafted(exercise) &&
+	isReady(exercise, profile) &&
 	isAvailable(exercise, { equipment: profile.equipment, places: [place] }) &&
 	// Avec de vrais poids, ou après des années de pratique, des bouteilles seraient trop légères.
 	!(isMakeshift(exercise) && (profile.equipment.some((item) => LOADED.includes(item)) || (profile.level === 3 && exercise.props.includes('bouteilles'))));
@@ -316,7 +316,7 @@ function swapAll(plan: Plan, phase: string, place: Place, list: Option[]): Optio
 		const next = free
 			? wanted
 			: ready(
-					alternatives(option.exercise, others, others.length).find(
+					alternatives(option.exercise, others, others.length, plan.profile).find(
 						(item) =>
 							!plan.swaps[item.id] && !taken(item.id) && !list.some((other) => other.exercise.id === item.id) &&
 							item.level <= Math.max(plan.profile.level, option.exercise.level) &&
@@ -505,10 +505,11 @@ function buildWeek(plan: Plan, week: number, programId: string, picks: Picks[]):
 		}
 		const calmly = (list: Option[], open: number, most: number) =>
 			fill(list.filter(({ exercise }) => !taken.has(exercise.id)), open, most, ({ exercise, notes }, sets) => mobilityDose(exercise, notes, sets), time);
-		/** Un seul mouvement utile, ou aucun qui tienne dans le temps : un autre, doux, complète. */
+		const helps = ({ exercise }: Option) => !REST.includes(exercise.id) && !isHeldByEffort(exercise) && exercise.primary.some((muscle) => worked.has(muscle));
+		/** Un seul mouvement utile, ou aucun qui tienne dans le temps : un autre, doux, complète. D'abord pour un muscle qui a un peu servi. */
 		const fillUp = (list: Option[], others: Option[], open: number, most: number) => {
 			const items = calmly(list, open, most);
-			return items.length > 1 ? items : calmly([...new Set([...list, ...others])], open, 2);
+			return items.length > 1 ? items : calmly([...new Set([...list, ...others.filter(helps), ...others])], open, 2);
 		};
 		const moves = fillUp(suited(pick.mobility, worked, easy), pick.mobility, spare, 6);
 		warmup.push(...moves);

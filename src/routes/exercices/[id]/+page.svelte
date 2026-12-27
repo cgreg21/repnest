@@ -53,7 +53,7 @@
 		profile ? safeExercises(core, profile, today()).map((item) => item.exercise) : []
 	);
 	const usable = $derived(profile ? pool.filter((item) => isAvailable(item, profile)) : []);
-	const swaps = $derived(exercise ? alternatives(exercise, usable) : []);
+	const swaps = $derived(exercise ? alternatives(exercise, usable, 4, profile) : []);
 	/** Autres façons de faire cet exercice, sûres et faisables avec le matériel de la personne. */
 	const versions = $derived(
 		exercise && profile && !blocked

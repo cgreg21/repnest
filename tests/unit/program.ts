@@ -1,12 +1,12 @@
 import { core as catalog, findExercise } from '../../src/lib/data/catalog.ts';
-import type { Exercise } from '../../src/lib/data/types.ts';
+import { CRAFTED, type Exercise } from '../../src/lib/data/types.ts';
 import { daysBetween } from '../../src/lib/engine/dates.ts';
 import { itemSeconds, WEEKLY_SETS } from '../../src/lib/engine/dose.ts';
 import { assess } from '../../src/lib/engine/assess.ts';
 import { checkExercise } from '../../src/lib/engine/health.ts';
 import { generateProgram, type Built } from '../../src/lib/engine/program.ts';
 import type { Item, Session } from '../../src/lib/engine/program-types.ts';
-import { isAvailable, isDuo } from '../../src/lib/engine/select.ts';
+import { isAvailable, isDuo, isReady } from '../../src/lib/engine/select.ts';
 import {
 	BUILDS,
 	EQUIPMENT,
@@ -36,7 +36,8 @@ export function randomProfile(r: ReturnType<typeof random>): Profile {
 		places: places.length > 0 ? places : [r.pick(PLACES)],
 		equipment: r.some(EQUIPMENT, 0.3),
 		sessions: r.pick([2, 3, 4, 5, 6]), minutes: r.pick([15, 20, 30, 45, 60, 75]),
-		days: r.some([1, 2, 3, 4, 5, 6, 7], 0.35)
+		days: r.some([1, 2, 3, 4, 5, 6, 7], 0.35),
+		made: r.some(CRAFTED, 0.25)
 	});
 }
 
@@ -68,6 +69,7 @@ export function problems(profile: Profile, { sessions }: Built): string[] {
 			if (forbidden(exercise, session.date, limits.age)) say(`${exercise.id} interdit`);
 			if (!isAvailable(exercise, { equipment: profile.equipment, places: [session.place] })) say(`${exercise.id} sans matériel ou lieu`);
 			if (isDuo(exercise)) say(`${exercise.id} demande une autre personne`);
+			if (!isReady(exercise, profile)) say(`${exercise.id} demande un accessoire à fabriquer`);
 			if (limits.age < exercise.minAge) say(`${exercise.id} trop jeune`);
 			if (item.sets < 1 || item.sets > 12 || item.amount[0] > item.amount[1] || item.amount[0] < 1) say(`${exercise.id} dosage absurde`);
 			if (item.reserve !== undefined && item.reserve < limits.minReserve) say(`${exercise.id} réserve ${item.reserve}`);

@@ -4,7 +4,8 @@ import type { Crafted, Exercise } from './types.ts';
 
 /**
  * Exercices avec un accessoire fabriqué à la maison. Chacun part d'un exercice du catalogue et en garde
- * les règles de santé. Ils ne sont jamais choisis d'office : rien ne dit que l'objet existe déjà.
+ * les règles de santé. Ils ne sont choisis d'office que si la personne a dit avoir
+ * fabriqué l'objet (`isReady`).
  */
 type Changes = Partial<Exercise> & Pick<Exercise, 'easierId'>;
 
@@ -59,7 +60,7 @@ export function buildCrafted(find: (id: string) => Exercise): Exercise[] {
 	const soft = (from: string, id: string, x: readonly [number, number]) =>
 		made(from, id, 'carre', (base) => ({
 			strains: [...new Set([...base.strains, 'equilibre' as const])],
-			level: 3,
+			level: 2,
 			easierId: from,
 			illustration: redraw(base.illustration, [...(base.illustration.gear ?? []), { type: 'carre', from: x[0], to: x[1] }])
 		}));
@@ -198,7 +199,6 @@ export function buildCrafted(find: (id: string) => Exercise): Exercise[] {
 		/* Petits obstacles */
 		made('pas-obstacle', 'obstacles-genoux', 'obstacles', (base) => ({
 			easierId: 'pas-obstacle',
-			level: 2,
 			strains: [...base.strains],
 			illustration: redraw(base.illustration, [...kept(base, 'plan'), { type: 'obstacles', at: [25], y: 14 }])
 		})),
@@ -206,7 +206,6 @@ export function buildCrafted(find: (id: string) => Exercise): Exercise[] {
 			intensity: 'moderee',
 			strains: ['equilibre', 'cheville'],
 			maternity: ['post-partum'],
-			level: 2,
 			easierId: 'pas-lateral',
 			illustration: face(over, thereAndBack, { gear: [{ type: 'obstacles', at: [0], y: 14 }] })
 		})),

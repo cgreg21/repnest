@@ -6,6 +6,8 @@ export const basisOf = (profile: Profile): string => {
 	return JSON.stringify([
 		profile.birth, profile.sex, profile.level, profile.goal, [...profile.places].sort(),
 		profile.equipment.filter((item) => item !== 'partenaire').sort(), profile.sessions, profile.minutes, [...profile.days].sort(),
-		Object.entries(screening).sort(), [...conditions].sort(), Object.entries(details).sort(), clearedOn
+		Object.entries(screening).sort(), [...conditions].sort(), Object.entries(details).sort(), clearedOn,
+		// Rien de plus sans accessoire : les programmes déjà créés gardent la même empreinte.
+		...(profile.made?.length ? [[...profile.made].sort()] : [])
 	]);
 };

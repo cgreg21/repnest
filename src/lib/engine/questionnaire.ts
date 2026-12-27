@@ -171,6 +171,7 @@ export function finish(draft: Draft, today: Day, now: number): Profile | undefin
 		goal: draft.goal!,
 		places: draft.places!,
 		equipment: allowedEquipment(draft.equipment ?? [], draft.birth!, today),
+		...(draft.made?.length ? { made: draft.made } : {}),
 		sessions: draft.sessions!,
 		minutes: draft.minutes!,
 		days: [...(draft.days ?? [])].sort((a, b) => a - b),

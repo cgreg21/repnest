@@ -25,7 +25,7 @@ export const MAIN_PATTERNS = PATTERNS.slice(0, 8);
 /** Objets courants, à portée de main. Ils ne comptent pas comme du matériel de sport. */
 export const PROPS = ['tapis', 'chaise', 'mur', 'marche', 'bureau', 'serviette', 'sac', 'support', 'appui', 'coussin', 'bouteilles', 'bidon', 'cabas', 'balai', 'livre', 'boudin', 'chevilleres', 'balle', 'echelle', 'obstacles', 'carre', 'sangle', 'brique', 'enrouleur'] as const;
 export type Prop = (typeof PROPS)[number];
-/** Accessoires qu'il faut d'abord fabriquer : leurs exercices ne sont jamais choisis d'office. */
+/** Accessoires qu'il faut d'abord fabriquer : leurs exercices ne sont pas choisis d'office avant. */
 export const CRAFTED = ['boudin', 'chevilleres', 'balle', 'echelle', 'obstacles', 'carre', 'sangle', 'brique', 'enrouleur'] as const satisfies readonly Prop[];
 export type Crafted = (typeof CRAFTED)[number];
 

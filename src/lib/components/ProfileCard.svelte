@@ -3,6 +3,7 @@
 	import { isTeen } from '#lib/engine/assess.ts';
 	import type { Phase } from '#lib/engine/questionnaire.ts';
 	import type { Profile } from '#lib/engine/types.ts';
+	import { catalogText } from '#lib/i18n/catalog.ts';
 	import { i18n } from '#lib/i18n/index.svelte.ts';
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { conditionText } from '#lib/i18n/side.ts';
@@ -36,7 +37,7 @@
 			'materiel',
 			[
 				...profile.places.map((item) => t.places[item]),
-				list(profile.equipment.map((item) => t.equipment[item]))
+				list([...profile.equipment.map((item) => t.equipment[item]), ...(profile.made ?? []).map((item) => catalogText().props[item])])
 			]
 		],
 		[

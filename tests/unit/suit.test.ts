@@ -4,7 +4,7 @@ import type { Exercise } from '../../src/lib/data/types.ts';
 import { planCustom } from '../../src/lib/engine/custom.ts';
 import { safeExercises } from '../../src/lib/engine/health.ts';
 import type { Item } from '../../src/lib/engine/program-types.ts';
-import { isAvailable, isDuo } from '../../src/lib/engine/select.ts';
+import { isAvailable, isDuo, isReady } from '../../src/lib/engine/select.ts';
 import { fill, isHeldByEffort, REST, suited, workOf, type Work } from '../../src/lib/engine/suit.ts';
 import { random, TODAY } from './people.ts';
 import { generate, profileOf, randomProfile } from './program.ts';
@@ -72,7 +72,7 @@ test('programmes au hasard : l’échauffement et les étirements suivent les mu
 			if (worked.size === 0) continue;
 			sessions++;
 			const taken = new Set(items.map(({ exerciseId }) => exerciseId));
-			const mine = safe.filter((item) => !taken.has(item.id) && isAvailable(item, { equipment: profile.equipment, places: [session.place] }));
+			const mine = safe.filter((item) => !taken.has(item.id) && isReady(item, profile) && isAvailable(item, { equipment: profile.equipment, places: [session.place] }));
 			const [most] = [...worked].sort((a, b) => b[1] - a[1])[0]!;
 			for (const [name, held] of [['warmup', false], ['cooldown', true]] as const) {
 				const fitting = mine.filter((item) => (item.measure !== 'repetitions') === held);

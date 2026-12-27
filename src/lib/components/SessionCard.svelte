@@ -7,6 +7,7 @@
 	import { profileText } from '#lib/i18n/profile.ts';
 	import { pathTo } from '#lib/path.ts';
 	import { findExercise } from '#lib/data/catalog.ts';
+	import { craftedOf } from '#lib/engine/select.ts';
 	import Thumb from '#lib/silhouette/Thumb.svelte';
 	import { profiles } from '#lib/state/profiles.svelte.ts';
 	import Icon from './Icon.svelte';
@@ -22,8 +23,12 @@
 	const missed = $derived(!session.done && session.date < now);
 	const equipment = $derived.by(() => {
 		const items = [...session.warmup, ...(session.balance ?? []), ...session.tests, ...session.main, ...session.cooldown];
-		const used = new Set(items.flatMap((item) => findExercise(item.exerciseId)?.equipment ?? []));
-		return [...used].map((name) => profileText().equipment[name]).join(', ') || catalogText().noEquipment;
+		const names = items.flatMap((item) => {
+			const found = findExercise(item.exerciseId);
+			const craft = found && craftedOf(found);
+			return [...(found?.equipment ?? []).map((name) => profileText().equipment[name]), ...(craft ? [catalogText().props[craft]] : [])];
+		});
+		return [...new Set(names)].join(', ') || catalogText().noEquipment;
 	});
 </script>
 

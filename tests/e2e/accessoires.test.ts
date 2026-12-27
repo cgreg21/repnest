@@ -39,6 +39,42 @@ test('fabriquer un accessoire depuis l’accueil ou le profil, puis faire un exe
 	await expect(heading(page)).toHaveText('Cet accessoire n’existe pas.');
 });
 
+test('« Je l’ai fabriqué » : retenu, et sa séance rejoint les séances guidées', async ({ page }) => {
+	await page.goto('/');
+	await build(page);
+	const main = page.getByRole('main');
+	const session = main.getByRole('link', { name: /Séance échelle au sol/ });
+	const open = async (path: string, title: RegExp) => {
+		await page.goto(path);
+		await expect(heading(page)).toHaveText(title);
+	};
+	await open('/yoga', /./);
+	await main.getByText('Cardio', { exact: true }).first().click();
+	await expect(main.getByRole('radio', { name: 'Cardio' })).toBeChecked();
+	await expect(session).toHaveCount(0);
+
+	await open('/accessoires/echelle', /chelle/);
+	const button = main.getByRole('button', { name: 'Je l’ai fabriqué' });
+	await expect(button).toHaveAttribute('aria-pressed', 'false');
+	await expect(session).toBeVisible();
+	await button.click();
+	await expect(button).toHaveAttribute('aria-pressed', 'true');
+	await open('/accessoires', /Accessoires maison/);
+	await expect(main.getByRole('link', { name: /chelle/ })).toContainText('Fabriqué');
+	await open('/yoga', /./);
+	await main.getByText('Cardio', { exact: true }).first().click();
+	await session.click();
+	await expect(heading(page)).toHaveText('Séance échelle au sol');
+
+	await open('/accessoires/echelle', /chelle/);
+	await button.click();
+	await expect(button).toHaveAttribute('aria-pressed', 'false');
+	// Un objet qu'on a déjà n'a pas de bouton.
+	await open('/accessoires/sac', /./);
+	await expect(session.or(main.getByRole('link', { name: /Séance sac à dos/ }))).toBeVisible();
+	await expect(button).toHaveCount(0);
+});
+
 test('avant 16 ans : aucun accessoire qui sert de poids', async ({ page }) => {
 	await page.goto('/');
 	await build(page, { age: 14 });

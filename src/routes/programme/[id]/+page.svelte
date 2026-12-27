@@ -85,7 +85,7 @@
 			.filter((item) => (item.category === 'mobilite') === (from!.category === 'mobilite'));
 		// Les variantes directes d'abord, puis les exercices proches.
 		const near = [from.harderId, from.easierId].flatMap((id) => pool.filter((item) => item.id === id));
-		return [...new Set([...near, ...alternatives(from, pool, 6)])].slice(0, 6);
+		return [...new Set([...near, ...alternatives(from, pool, 6, profile)])].slice(0, 6);
 	});
 
 	const running = $derived.by(() => {

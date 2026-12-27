@@ -1,6 +1,6 @@
 import type { Exercise } from '../data/types.ts';
 import { checkExercise, ONLY_NOTES } from './health.ts';
-import { alternatives, craftedOf, isAvailable, isCrafted, isDuo } from './select.ts';
+import { alternatives, craftedOf, isAvailable, isDuo, isReady } from './select.ts';
 import { isPaired, type Day, type Joint, type Place, type Profile, type Side } from './types.ts';
 
 /** Douleurs qui imposent d'arrêter et d'appeler les secours. Mêmes clés que le questionnaire. */
@@ -55,7 +55,7 @@ export function painAlternatives(
 	const pool = catalog.filter(
 		(item) =>
 			(!isDuo(item) || isDuo(sore)) &&
-			(!isCrafted(item) || craftedOf(item) === craftedOf(sore)) &&
+			(isReady(item, profile) || craftedOf(item) === craftedOf(sore)) &&
 			item.id !== sore.id && !taken.includes(item.id) &&
 			(item.category === 'mobilite') === (sore.category === 'mobilite') &&
 			(item.category === 'cardio') === (sore.category === 'cardio') &&
@@ -64,7 +64,7 @@ export function painAlternatives(
 			isAvailable(item, { equipment: profile.equipment, places: [place] }) &&
 			sparesZone(item, sore, zone, profile, day, side)
 	);
-	const near = alternatives(sore, pool, count);
+	const near = alternatives(sore, pool, count, profile);
 	const others = pool
 		.filter((item) => !near.includes(item))
 		.sort((a, b) => a.level - b.level || a.id.localeCompare(b.id));

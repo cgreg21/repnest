@@ -87,7 +87,7 @@ test.describe('poids proposé', () => {
 			await page.setViewportSize({ width: 320, height: 700 });
 			await restore(page, [{ key: 'units', value: units }], first);
 			await page.goto('/exercices/squat-goblet');
-			await expect(page.getByText(new RegExp(`Pour commencer : un haltère de \\d+ ${mass}\\..*Avec ton poids dans le profil`))).toBeVisible();
+			await expect(page.getByText(new RegExp(`Pour commencer : un haltère de \\d+\\s${mass}\\..*Avec ton poids dans le profil`))).toBeVisible();
 			await page.goto('/perso/force');
 			await button(page, 'Commencer').click();
 			const load = page.getByLabel(spoken, { exact: true });
@@ -98,7 +98,7 @@ test.describe('poids proposé', () => {
 			// Rien n'est noté sans l'accord de la personne.
 			await expect(load).toHaveValue('');
 			await noOverflow(page, 'poids proposé');
-			const use = button(page, new RegExp(`^Utiliser \\d+ ${mass}$`));
+			const use = button(page, new RegExp(`^Utiliser \\d+\\s${mass}$`));
 			const size = (await use.textContent())!.match(/\d+/)![0];
 			await use.click();
 			await expect(load).toHaveValue(size);

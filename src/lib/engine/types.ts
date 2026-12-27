@@ -1,3 +1,4 @@
+import type { Crafted } from '../data/types.ts';
 import type { Note } from './health-rules.ts';
 
 /** Vocabulaire commun au profil, aux exercices et aux règles. Aucune dépendance à l'interface. */
@@ -217,6 +218,8 @@ export interface Profile {
 	goal: Goal;
 	places: Place[];
 	equipment: Equipment[];
+	/** Accessoires fabriqués : leurs exercices peuvent être choisis d'office. */
+	made?: Crafted[];
 	sessions: number;
 	minutes: number;
 	/** Jours préférés, 1 = lundi. */

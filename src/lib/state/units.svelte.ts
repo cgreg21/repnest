@@ -20,9 +20,9 @@ export const units = {
 	loadFrom(value: number) {
 		return loadFrom(value, this.system);
 	},
-	/** « 12,5 kg » ou « 27.5 lb ». */
+	/** « 12,5 kg » ou « 27.5 lb », jamais coupé en fin de ligne. */
 	load(kilos: number) {
-		return `${write(this.loadValue(kilos))} ${this.mass}`;
+		return `${write(this.loadValue(kilos))}\u00a0${this.mass}`;
 	},
 	/** « 170 cm » ou « 5′ 7″ ». */
 	height(centimeters: number) {

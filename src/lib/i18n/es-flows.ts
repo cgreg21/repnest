@@ -4,6 +4,16 @@ const plural = (count: number, one: string, many = `${one}s`) => `${count} ${cou
 
 export const esFlows: FlowsMessages = {
 	names: {
+		'avec-sac': { name: 'Sesión con mochila', text: 'Piernas, espalda, brazos y pecho, con una mochila llena.' },
+		'avec-bouteilles': { name: 'Sesión con botellas', text: 'Todo el cuerpo, con dos botellas llenas.' },
+		'avec-boudin': { name: 'Sesión con saco de arena', text: 'Un solo peso blando para piernas, espalda y abdomen.' },
+		'avec-chevilleres': { name: 'Sesión con tobilleras', text: 'Muslos, cadera y glúteos, con un pequeño peso en los tobillos.' },
+		'avec-balle': { name: 'Sesión con pelota', text: 'Manos, pies y parte alta de la espalda: apretar, rodar, soltar.' },
+		'avec-echelle': { name: 'Sesión de escalera en el suelo', text: 'Pasos rápidos y precisos, sin saltos obligatorios.' },
+		'avec-obstacles': { name: 'Sesión de pequeños obstáculos', text: 'Subir las rodillas y pasar, de frente y de lado.' },
+		'avec-carre': { name: 'Sesión de equilibrio en la toalla', text: 'Tobillos y cadera, sobre un suelo blando, junto a un apoyo.' },
+		'avec-sangle': { name: 'Sesión con cinta', text: 'Piernas y cadera, sin redondear la espalda.' },
+		'avec-brique': { name: 'Yoga con bloque', text: 'El bloque acerca el suelo en cada postura.' },
 		reveil: { name: 'Despertar suave', text: 'Gestos lentos y luego algunos estiramientos.' },
 		'yoga-debout': { name: 'Yoga de pie', text: 'Posturas que tonifican las piernas, y luego sueltas.' },
 		'yoga-complet': { name: 'Yoga completo', text: 'Todo el cuerpo, con una relajación para terminar.' },

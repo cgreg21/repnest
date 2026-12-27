@@ -1,6 +1,6 @@
 import { FLOWS, flows, isEffortFlow, type FlowId, type FlowKind, type FlowPlan, type FlowPosition } from '../data/flows.ts';
 import { FLOW_GEAR } from '../data/flows-muscu.ts';
-import type { Exercise } from '../data/types.ts';
+import { CRAFTED, type Crafted, type Exercise } from '../data/types.ts';
 import { assess } from './assess.ts';
 import { onlySide, safeExercises, type Verdict } from './health.ts';
 import { LIMITS } from './limits.ts';
@@ -48,6 +48,8 @@ const FILLED = 0.85;
 /** Exercices d'effort sans lesquels une séance d'effort n'est pas proposée. */
 const LEAST_EFFORTS = 3;
 const LEAST_MUSCU = 4;
+/** Exercices avec l'objet de la séance. En dessous, elle ne porterait plus son nom. */
+const LEAST_OBJECT = 2;
 /** Au-delà, refaire presque tout deux fois lasserait : cette durée n'est pas proposée. */
 const MOST_TWICE = 0.8;
 
@@ -177,7 +179,8 @@ export function positionsOf({ id, versions }: Pick<FlowChoice, 'id' | 'versions'
 /**
  * Enchaînements possibles pour cette personne. Chaque posture interdite est remplacée par une plus
  * facile, ou retirée ; un enchaînement qui n'aurait plus de sens n'est pas proposé.
- * `place` : lieu des séances de musculation, la salle par défaut pour qui y va. `only` : une seule séance.
+ * `place` : lieu des séances de musculation, la salle par défaut pour qui y va. `only` : une seule séance,
+ * même si son accessoire reste à fabriquer.
  */
 export function flowsFor(profile: Profile, catalog: readonly Exercise[], day: Day, place: FlowPlace = flowPlaces(profile).at(-1)!, only?: FlowId): FlowChoice[] {
 	const safe = new Map(safeExercises(catalog, profile, day).map((option) => [option.exercise.id, option]));
@@ -190,6 +193,8 @@ export function flowsFor(profile: Profile, catalog: readonly Exercise[], day: Da
 	return (only ? [only] : FLOWS).flatMap((id) => {
 		const plan = flows[id];
 		if (plan.duo && !profile.equipment.includes('partenaire')) return [];
+		const { object } = plan;
+		if (object && !only && (CRAFTED as readonly string[]).includes(object) && !profile.made?.includes(object as Crafted)) return [];
 		const gear: Equipment | undefined = (FLOW_GEAR as Partial<Record<FlowId, Equipment>>)[id];
 		if (gear && !profile.equipment.includes(gear)) return [];
 		if (gear === 'machines' && place !== 'salle') return [];
@@ -199,7 +204,8 @@ export function flowsFor(profile: Profile, catalog: readonly Exercise[], day: Da
 		if (!close || (plan.kind === 'muscu' ? 0 : replaced) + removed > (plan.steps.length + 1) / 2) return [];
 		// Sans assez d'efforts, il ne resterait qu'une suite d'étirements.
 		if (isEffortFlow(id) && poses.filter(({ effort }) => effort).length < LEAST_EFFORTS) return [];
-		const versions = FLOW_MINUTES.flatMap((minutes) => build(poses, close, minutes, slow, plan.kind) ?? []);
+		const withObject = ({ items }: Flow) => items.filter(({ exerciseId }) => safe.get(exerciseId)!.exercise.props.includes(object!)).length;
+		const versions = FLOW_MINUTES.flatMap((minutes) => build(poses, close, minutes, slow, plan.kind) ?? []).filter((flow) => !object || withObject(flow) >= LEAST_OBJECT);
 		return versions.length > 0 ? [{ id, versions, replaced, removed }] : [];
 	});
 }

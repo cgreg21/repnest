@@ -1,16 +1,6 @@
-import type { FlowKind, FlowPlan, FlowPosition, FlowStep } from './flow-plan.ts';
+import { plan, type FlowPlan } from './flow-plan.ts';
 
-/**
- * Séances sans matériel, écrites sur une ligne par étape : rang, « ! » pour un effort, puis les
- * exercices par ordre de préférence. Mêmes règles que dans flows.ts.
- */
-function plan(kind: FlowKind, positions: readonly FlowPosition[], text: string, close: string): FlowPlan {
-	const steps = text.trim().split('\n').map((line): FlowStep => {
-		const [, rank, effort, ids] = /^([123])(!?) (.+)$/.exec(line.trim())!;
-		return { ids: ids!.split(' '), rank: Number(rank) as FlowStep['rank'], ...(effort ? { effort: true as const } : {}) };
-	});
-	return { kind, positions, steps, close: close.split(' ') };
-}
+/** Séances sans matériel. Mêmes règles que dans flows.ts. */
 const duo = (made: FlowPlan): FlowPlan => ({ ...made, duo: true });
 const STAND = ['debout'] as const;
 const FLOOR = ['sol'] as const;

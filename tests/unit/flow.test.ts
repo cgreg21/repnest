@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import { catalog, findExercise } from '../../src/lib/data/catalog.ts';
 import { FLOW_AREAS, FLOWS, flows, isEffortFlow } from '../../src/lib/data/flows.ts';
+import { OBJECT_FLOWS } from '../../src/lib/data/flows-objets.ts';
 import { FLOW_GEAR } from '../../src/lib/data/flows-muscu.ts';
+import { CRAFTED, type Crafted } from '../../src/lib/data/types.ts';
 import { assess } from '../../src/lib/engine/assess.ts';
 import { FLOW_PLACES, flowsFor, positionOf, type Flow } from '../../src/lib/engine/flow.ts';
 import { checkExercise } from '../../src/lib/engine/health.ts';
@@ -17,6 +19,9 @@ const start = (flow: Flow): Run =>
 	startRun('p', { kind: 'mini', place: 'maison', date: TODAY, minutes: flow.minutes, flow: 'dos' },
 		{ warmup: flow.items, tests: [], main: [], cooldown: [] }, { find: findExercise, logs: [], longest: 60 }, TODAY, T);
 const versionOf = (id: string, minutes = 10) => flowsFor(profileOf(), catalog, TODAY).find((item) => item.id === id)!.versions.find((item) => item.minutes === minutes)!;
+
+/** Un sol mou est trop difficile pour un débutant : cette séance commence au niveau 2. */
+const fits = (id: string, level: number) => id !== 'avec-carre' || level >= 2;
 
 describe('données des enchaînements', () => {
 	const poses = FLOWS.filter((id) => flows[id].kind !== 'muscu');
@@ -92,17 +97,38 @@ describe('enchaînements proposés', () => {
 
 	test('sans problème de santé : tout est proposé, en 10 et 20 minutes au moins', () => {
 		for (const level of [1, 2, 3] as const) {
-			const full = { level, equipment: [...EQUIPMENT], places: ['salle' as const] };
-			const bare = flowsFor(profileOf({ level, equipment: ['partenaire'] }), catalog, TODAY);
+			const full = { level, equipment: [...EQUIPMENT], places: ['salle' as const], made: [...CRAFTED] };
+			const bare = flowsFor(profileOf({ level, equipment: ['partenaire'], made: [...CRAFTED] }), catalog, TODAY);
 			const choices = flowsFor(profileOf(full), catalog, TODAY);
-			expect(choices.map(({ id }) => id)).toEqual([...FLOWS]);
+			expect(choices.map(({ id }) => id)).toEqual(FLOWS.filter((id) => fits(id, level)));
 			// Sans rien acheter, il ne manque que les séances d'un matériel précis.
-			expect(bare.map(({ id }) => id)).toEqual(FLOWS.filter((id) => !(id in FLOW_GEAR)));
+			expect(bare.map(({ id }) => id)).toEqual(FLOWS.filter((id) => !(id in FLOW_GEAR) && fits(id, level)));
 			for (const { id, versions, replaced, removed } of [...choices, ...bare]) {
 				expect(versions.map(({ minutes }) => minutes), `${id} ${level}`).toEqual(expect.arrayContaining([10, 20]));
 				expect([replaced, removed], id).toEqual([0, 0]);
 			}
 		}
+	});
+	test.each(OBJECT_FLOWS)('%s : seulement avec son objet, qui sert au moins deux fois', (id) => {
+		const object = flows[id].object!;
+		const crafted = (CRAFTED as readonly string[]).includes(object);
+		const ids = (made: Crafted[]) => flowsFor(profileOf({ level: 2, made }), catalog, TODAY).map((item) => item.id);
+		expect(ids([]).includes(id)).toBe(!crafted);
+		if (crafted) expect(ids([object as Crafted])).toContain(id);
+		for (const level of [1, 2, 3] as const) {
+			// Depuis la page de l'accessoire, la séance se montre avant même de le fabriquer.
+			const [choice] = flowsFor(profileOf({ level }), catalog, TODAY, undefined, id);
+			expect(choice !== undefined).toBe(fits(id, level));
+			const versions = choice?.versions ?? [];
+			for (const { items, minutes } of versions) {
+				expect(items.filter(({ exerciseId }) => get(exerciseId).props.includes(object)).length, `${minutes} min, niveau ${level}`).toBeGreaterThanOrEqual(2);
+			}
+		}
+	});
+	test('avant 16 ans : aucune séance avec un objet qui sert de poids', () => {
+		const ids = flowsFor(profileOf({ ...person(14), level: 3, made: [...CRAFTED] }), catalog, TODAY).map(({ id }) => id);
+		for (const id of ['avec-sac', 'avec-bouteilles', 'avec-boudin', 'avec-chevilleres'] as const) expect(ids).not.toContain(id);
+		expect(ids).toContain('avec-echelle');
 	});
 	test('en fauteuil, sans les jambes : seulement assis, jusqu’à 30 minutes', () => {
 		const profile = profileOf(person(40, ['fauteuil'], { 'jambes-actives': false, moelle: false }, { clearedOn: TODAY }));

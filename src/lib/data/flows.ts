@@ -1,5 +1,6 @@
 import { type FlowPlan, step, work } from './flow-plan.ts';
 import { muscu, MUSCU_FLOWS } from './flows-muscu.ts';
+import { OBJECT_FLOWS, objects } from './flows-objets.ts';
 import { plus, PLUS_FLOWS } from './flows-plus.ts';
 
 export { FLOW_AREAS, FLOW_KINDS } from './flow-plan.ts';
@@ -10,7 +11,7 @@ export const FLOWS = [
 	'abdos', 'jambes-fessiers', 'haut-du-corps', 'corps-entier', 'renfo-assis', 'a-deux', 'cardio-doux', 'cardio-assis',
 	'yoga-matin', 'yoga-equilibre', 'jambes-souples', 'poitrine-ouverte', 'dos-assis', 'fessiers', 'gainage-debout',
 	'posture', 'stabilite', 'buste-assis', 'cardio-boxe', 'cardio-tonique', 'rythme-assis', 'etirements-duo',
-	...PLUS_FLOWS, ...MUSCU_FLOWS
+	...PLUS_FLOWS, ...OBJECT_FLOWS, ...MUSCU_FLOWS
 ] as const;
 export type FlowId = (typeof FLOWS)[number];
 
@@ -597,5 +598,6 @@ export const flows: Record<FlowId, FlowPlan> = {
 		close: ['savasana', 'papillon']
 	},
 	...plus,
+	...objects,
 	...muscu
 };

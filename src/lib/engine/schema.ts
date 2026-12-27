@@ -1,4 +1,5 @@
 import * as z from 'zod/mini';
+import { CRAFTED } from '../data/types.ts';
 import { NOTES } from './health-rules.ts';
 import {
 	ADAPTED,
@@ -41,6 +42,7 @@ export const profileSchema: z.ZodMiniType<Profile> = z.object({
 	goal: z.enum(GOALS),
 	places: z.array(z.enum(PLACES)).check(z.minLength(1)),
 	equipment: z.array(z.enum(EQUIPMENT)),
+	made: z.optional(z.array(z.enum(CRAFTED))),
 	sessions: z.int().check(z.gte(2), z.lte(6)),
 	minutes: z.int().check(z.gte(15), z.lte(75)),
 	days: z.array(z.int().check(z.gte(1), z.lte(7))),

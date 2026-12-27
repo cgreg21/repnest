@@ -29,7 +29,8 @@ describe('poids proposés', () => {
 			if (needed) expect(equipment, id).toContain(needed);
 			else {
 				expect(equipment, id).toEqual([]);
-				expect(isMakeshift(exercise), id).toBe(true);
+				// Rien ne remplace un poids aux chevilles : il sert même à qui a des haltères.
+				expect(isMakeshift(exercise) || exercise.props.includes('chevilleres'), id).toBe(true);
 			}
 		}
 	});

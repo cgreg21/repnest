@@ -2,6 +2,16 @@ import type { FlowArea, FlowId, FlowKind, FlowPlan } from '../data/flows.ts';
 
 const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count > 1 ? many : one}`;
 const names: Record<FlowId, { name: string; text: string }> = {
+	'avec-sac': { name: 'Séance sac à dos', text: 'Jambes, dos, bras et poitrine, avec un sac rempli.' },
+	'avec-bouteilles': { name: 'Séance bouteilles', text: 'Tout le corps, avec deux bouteilles pleines.' },
+	'avec-boudin': { name: 'Séance boudin de sable', text: 'Un seul poids souple pour les jambes, le dos et le ventre.' },
+	'avec-chevilleres': { name: 'Séance chevillères', text: 'Cuisses, hanches et fessiers, avec un petit poids aux chevilles.' },
+	'avec-balle': { name: 'Séance balle', text: 'Mains, pieds et haut du dos : serrer, rouler, relâcher.' },
+	'avec-echelle': { name: 'Séance échelle au sol', text: 'Des pas rapides et précis, sans saut obligatoire.' },
+	'avec-obstacles': { name: 'Séance petits obstacles', text: 'Lever les genoux, passer devant et sur le côté.' },
+	'avec-carre': { name: 'Séance carré d’équilibre', text: 'Chevilles et hanches, sur un sol mou, près d’un appui.' },
+	'avec-sangle': { name: 'Séance sangle', text: 'Jambes et hanches, sans arrondir le dos.' },
+	'avec-brique': { name: 'Yoga avec une brique', text: 'La brique rapproche le sol dans chaque posture.' },
 	reveil: { name: 'Réveil en douceur', text: 'Des gestes lents, puis quelques étirements.' },
 	'yoga-debout': { name: 'Yoga debout', text: 'Des postures qui tonifient les jambes, puis on relâche.' },
 	'yoga-complet': { name: 'Yoga complet', text: 'Tout le corps, avec une détente pour finir.' },
